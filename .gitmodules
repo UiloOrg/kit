@@ -1,0 +1,12 @@
+[submodule "packages/core"]
+	path = packages/core
+	url = git@github.com:UiloOrg/ui-core.git
+[submodule "packages/icons"]
+	path = packages/icons
+	url = git@github.com:UiloOrg/ui-icons.git
+[submodule "packages/business"]
+	path = packages/business
+	url = git@github.com:UiloOrg/ui-business.git
+[submodule "packages/utils"]
+	path = packages/utils
+	url = git@github.com:UiloOrg/ui-utils.git
