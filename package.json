@@ -21,18 +21,21 @@
     "test": "vitest run --dir src --passWithNoTests",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
-    "prepare": "simple-git-hooks"
+    "prepare": "simple-git-hooks",
+    "format:check": "prettier --check .",
+    "ci": "node scripts/ci.mjs",
+    "test:rules": "node scripts/rules-check.mjs"
   },
   "dependencies": {
-    "@uilo/ui-business": "workspace:*",
-    "@uilo/ui-core": "workspace:*",
-    "@uilo/ui-icons": "workspace:*",
-    "@uilo/ui-utils": "workspace:*"
+    "@uilo/ui-business": "^0.1.0",
+    "@uilo/ui-core": "^0.1.0",
+    "@uilo/ui-icons": "^0.1.0",
+    "@uilo/ui-utils": "^0.1.0"
   },
   "devDependencies": {
     "typescript": "^5.7.2",
     "vitest": "^2.1.8",
-    "@uilo/lint-config": "workspace:*",
+    "@uilo/lint-config": "^0.1.0",
     "eslint": "^9.17.0",
     "lint-staged": "^15.2.11",
     "prettier": "^3.4.2",
@@ -43,5 +46,7 @@
   },
   "engines": {
     "node": ">=24"
-  }
+  },
+  "packageManager": "pnpm@9.15.0",
+  "prettier": "@uilo/lint-config/prettier"
 }
