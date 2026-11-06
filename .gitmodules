@@ -14,3 +14,7 @@
 	path = packages/utils
 	url = git@github.com:UiloOrg/ui-utils.git
 	branch = main
+[submodule "docs/uilo-rules"]
+	path = docs/uilo-rules
+	url = git@github.com:UiloOrg/agent-rules.git
+	branch = main
