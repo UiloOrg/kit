@@ -1,6 +1,6 @@
 # @uilo/ui — 子项目规则
 
-> 共用规则与加载顺序：`docs/agents/README.md`；独立规则：`docs/agents.local/`。
+> 共用规则与加载顺序：`docs/agents/AGENTS.md`；独立规则：`docs/agents.local/`。
 > 本文件只写差异与强制项，不复制通用规则。
 
 ## 差异
