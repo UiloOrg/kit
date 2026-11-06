@@ -1,0 +1,8 @@
+{
+  "source": "UiloOrg/agent-rules",
+  "sourceCommit": "5e9d204",
+  "profile": "container",
+  "generatedAt": "2026-11-06",
+  "files": ["架构与仓库.md", "测试框架.md"],
+  "note": "生成物，勿手改；独立规则放 docs/agents.local/"
+}
