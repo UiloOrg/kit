@@ -14,3 +14,11 @@
 	path = packages/utils
 	url = git@github.com:UiloOrg/ui-utils.git
 	branch = main
+[submodule "docs/agents/core"]
+	path = docs/agents/core
+	url = git@github.com:UiloOrg/agent-rules-core.git
+	branch = main
+[submodule "docs/agents/testing"]
+	path = docs/agents/testing
+	url = git@github.com:UiloOrg/agent-rules-testing.git
+	branch = main

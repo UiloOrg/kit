@@ -10,11 +10,11 @@
 
 ## 强制读取
 
-- `docs/agents/架构与仓库.md`
-- `docs/agents/前端样式规范.md`
-- `docs/agents/组件规范.md`
-- `docs/agents/页面拆分规范.md`
-- `docs/agents/测试框架.md`
+- `docs/agents/core/架构与仓库.md`
+- `docs/agents/frontend/前端样式规范.md`
+- `docs/agents/frontend/组件规范.md`
+- `docs/agents/frontend/页面拆分规范.md`
+- `docs/agents/testing/测试框架.md`
 
 ## 强制红线
 
