@@ -40,5 +40,8 @@
   },
   "simple-git-hooks": {
     "pre-commit": "pnpm exec lint-staged"
+  },
+  "engines": {
+    "node": ">=24"
   }
 }
