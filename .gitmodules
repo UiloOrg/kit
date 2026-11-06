@@ -22,3 +22,7 @@
 	path = docs/agents/testing
 	url = git@github.com:UiloOrg/agent-rules-testing.git
 	branch = main
+[submodule "docs/agents/frontend"]
+	path = docs/agents/frontend
+	url = git@github.com:UiloOrg/agent-rules-frontend.git
+	branch = main
