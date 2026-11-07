@@ -9,3 +9,7 @@ coverage/
 *.tsbuildinfo
 .vite/
 tests/artifacts/
+docs/components/
+docs/en/components/
+docs/.vitepress/sidebar.json
+docs/i18n-missing.json
