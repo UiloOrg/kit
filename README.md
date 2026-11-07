@@ -14,19 +14,18 @@ packages/
   overlay/              # 浮层：dialog、tooltip…
   data/                 # 数据：table、tree…
   hooks/                # Vue 组合式函数：use-id、use-controllable-state
-  functions/            # 与框架无关的纯函数（按能力拆包）
-  commons/              # 非 hook 通用库：tokens、config
+  commons/              # 基础能力：tokens、config、overlay
     tokens/             # @uilo/kit-tokens
     config/             # @uilo/kit-config
+    overlay/            # @uilo/kit-overlay
 docs/                   # VitePress 组件文档（由 @uilo/cli-docs 生成）
-scripts/                # 仅保留 ci / rules-check
 ```
 
-- 每个组件子项目自带 `AGENTS.md`、`src/*.types.ts`（TSDoc 属性/事件/插槽说明）、`src/meta.ts`（组件元信息）、`examples/*.vue`、`tests/`、独立 `package.json`。
+- 每个组件是独立 Git 仓（`UiloOrg/kit-<名称>`），在父仓以 submodule 引入；仓内自带 `AGENTS.md`、`src/*.types.ts`（TSDoc 属性/事件/插槽说明）、`src/meta.ts`（组件元信息）、`examples/*.vue`、`tests/`、独立 `package.json`。
 - 示例按语言拆分：`<ExampleKey>.vue` 为中文源，必须同时提供 `<ExampleKey>.en-US.vue`；含中文文案却缺少英文示例时 `pnpm docs:gen` 直接失败。
 - 组件内不硬编码用户可见文案；文案走 props / slots，默认值保持语言中立。
 - 共享规则见 `docs/agents/frontend/组件规范.md` 与 `docs/agents/frontend/组件文档与示例.md`。
-- 文档与组件 README 均由生成器扫描产出，不手写 API 表。
+- 站点页面由父仓聚合生成（不入库）；各组件仓的 `README.md` / `README.en.md` 由子仓 `uilo-docs --root . --standalone` 生成后**提交入库**，供仓库首页与 npm 页面展示。
 - 中文是唯一源文本；英文文档按增量翻译缓存生成。
 
 ## 全局配置
@@ -69,7 +68,7 @@ dialog、drawer、toast、popover、dropdown、tooltip 默认挂到按类型区�
 | `pnpm build`            | 构建聚合入口                                     |
 | `pnpm components:build` | 构建全部组件与通用能力子项目                     |
 | `pnpm components:test`  | 运行全部组件测试                                 |
-| `pnpm docs:gen`         | 调用 `@uilo/cli-docs` 生成页面、README、翻译清单 |
+| `pnpm docs:gen`         | 调用 `@uilo/cli-docs` 生成站点页面、组件总览与翻译清单 |
 | `pnpm docs:dev`         | 本地预览文档                                     |
 | `pnpm docs:build`       | 构建静态文档                                     |
 | `pnpm docs:translate`   | 调用 `@uilo/cli-docs translate` 补齐英文（增量） |
