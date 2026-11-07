@@ -1,0 +1,9 @@
+:root {
+  --vp-c-brand-1: #2563eb;
+  --vp-font-family-base: var(--uilo-font-sans);
+}
+
+.component-meta {
+  color: var(--uilo-color-text-muted);
+  font-size: var(--uilo-font-size-12);
+}

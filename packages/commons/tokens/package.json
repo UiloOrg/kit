@@ -1,0 +1,29 @@
+{
+  "name": "@uilo/kit-tokens",
+  "version": "0.1.0",
+  "description": "Uilo design tokens 与基础样式",
+  "type": "module",
+  "exports": {
+    "./style.css": "./dist/index.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "vite build",
+    "lint:style": "stylelint \"src/**/*.css\" --allow-empty-input",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@uilo/lint-config": "^0.1.0",
+    "prettier": "^3.4.2",
+    "stylelint": "^16.12.0",
+    "vite": "^6.0.5"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@9.15.0",
+  "prettier": "@uilo/lint-config/prettier"
+}

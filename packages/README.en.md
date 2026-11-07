@@ -1,0 +1,42 @@
+# Base component subprojects
+
+- [Badge](./badge/README.en.md) — `@uilo/kit-badge`
+- [Button](./button/README.en.md) — `@uilo/kit-button`
+- [Icon Button](./icon-button/README.en.md) — `@uilo/kit-icon-button`
+- [Link](./link/README.en.md) — `@uilo/kit-link`
+- [Checkbox](./checkbox/README.en.md) — `@uilo/kit-checkbox`
+- [Form field](./form-field/README.en.md) — `@uilo/kit-form-field`
+- [Input](./input/README.en.md) — `@uilo/kit-input`
+- [Label](./label/README.en.md) — `@uilo/kit-label`
+- [Radio](./radio/README.en.md) — `@uilo/kit-radio`
+- [Radio Group](./radio-group/README.en.md) — `@uilo/kit-radio-group`
+- [Select](./select/README.en.md) — `@uilo/kit-select`
+- [Slider](./slider/README.en.md) — `@uilo/kit-slider`
+- [Switch](./switch/README.en.md) — `@uilo/kit-switch`
+- [Textarea](./textarea/README.en.md) — `@uilo/kit-textarea`
+- [Alert](./alert/README.en.md) — `@uilo/kit-alert`
+- [Empty](./empty/README.en.md) — `@uilo/kit-empty`
+- [Error State](./error-state/README.en.md) — `@uilo/kit-error-state`
+- [Progress](./progress/README.en.md) — `@uilo/kit-progress`
+- [Skeleton](./skeleton/README.en.md) — `@uilo/kit-skeleton`
+- [Spinner](./spinner/README.en.md) — `@uilo/kit-spinner`
+- [Toast](./toast/README.en.md) — `@uilo/kit-toast`
+- [Card](./card/README.en.md) — `@uilo/kit-card`
+- [Divider](./divider/README.en.md) — `@uilo/kit-divider`
+- [Grid](./grid/README.en.md) — `@uilo/kit-grid`
+- [Stack](./stack/README.en.md) — `@uilo/kit-stack`
+- [Tabs](./tabs/README.en.md) — `@uilo/kit-tabs`
+- [Toolbar](./toolbar/README.en.md) — `@uilo/kit-toolbar`
+- [Breadcrumb](./breadcrumb/README.en.md) — `@uilo/kit-breadcrumb`
+- [Menu](./menu/README.en.md) — `@uilo/kit-menu`
+- [Pagination](./pagination/README.en.md) — `@uilo/kit-pagination`
+- [Sidebar](./sidebar/README.en.md) — `@uilo/kit-sidebar`
+- [Dialog](./dialog/README.en.md) — `@uilo/kit-dialog`
+- [Drawer](./drawer/README.en.md) — `@uilo/kit-drawer`
+- [Dropdown](./dropdown/README.en.md) — `@uilo/kit-dropdown`
+- [Popover](./popover/README.en.md) — `@uilo/kit-popover`
+- [Tooltip](./tooltip/README.en.md) — `@uilo/kit-tooltip`
+- [Data Grid](./data-grid/README.en.md) — `@uilo/kit-data-grid`
+- [List](./list/README.en.md) — `@uilo/kit-list`
+- [Table](./table/README.en.md) — `@uilo/kit-table`
+- [Tree](./tree/README.en.md) — `@uilo/kit-tree`

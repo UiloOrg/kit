@@ -1,19 +1,3 @@
-[submodule "packages/core"]
-	path = packages/core
-	url = git@github.com:UiloOrg/ui-core.git
-	branch = main
-[submodule "packages/icons"]
-	path = packages/icons
-	url = git@github.com:UiloOrg/ui-icons.git
-	branch = main
-[submodule "packages/business"]
-	path = packages/business
-	url = git@github.com:UiloOrg/ui-business.git
-	branch = main
-[submodule "packages/utils"]
-	path = packages/utils
-	url = git@github.com:UiloOrg/ui-utils.git
-	branch = main
 [submodule "docs/agents/core"]
 	path = docs/agents/core
 	url = git@github.com:UiloOrg/agent-rules-core.git
@@ -26,3 +10,123 @@
 	path = docs/agents/frontend
 	url = git@github.com:UiloOrg/agent-rules-frontend.git
 	branch = main
+[submodule "packages/basic/link"]
+	path = packages/basic/link
+	url = git@github.com:UiloOrg/kit-link.git
+[submodule "packages/basic/icon-button"]
+	path = packages/basic/icon-button
+	url = git@github.com:UiloOrg/kit-icon-button.git
+[submodule "packages/basic/badge"]
+	path = packages/basic/badge
+	url = git@github.com:UiloOrg/kit-badge.git
+[submodule "packages/basic/button"]
+	path = packages/basic/button
+	url = git@github.com:UiloOrg/kit-button.git
+[submodule "packages/form/input"]
+	path = packages/form/input
+	url = git@github.com:UiloOrg/kit-input.git
+[submodule "packages/form/textarea"]
+	path = packages/form/textarea
+	url = git@github.com:UiloOrg/kit-textarea.git
+[submodule "packages/form/select"]
+	path = packages/form/select
+	url = git@github.com:UiloOrg/kit-select.git
+[submodule "packages/form/checkbox"]
+	path = packages/form/checkbox
+	url = git@github.com:UiloOrg/kit-checkbox.git
+[submodule "packages/form/radio"]
+	path = packages/form/radio
+	url = git@github.com:UiloOrg/kit-radio.git
+[submodule "packages/form/radio-group"]
+	path = packages/form/radio-group
+	url = git@github.com:UiloOrg/kit-radio-group.git
+[submodule "packages/form/switch"]
+	path = packages/form/switch
+	url = git@github.com:UiloOrg/kit-switch.git
+[submodule "packages/form/slider"]
+	path = packages/form/slider
+	url = git@github.com:UiloOrg/kit-slider.git
+[submodule "packages/form/form-field"]
+	path = packages/form/form-field
+	url = git@github.com:UiloOrg/kit-form-field.git
+[submodule "packages/form/label"]
+	path = packages/form/label
+	url = git@github.com:UiloOrg/kit-label.git
+[submodule "packages/feedback/alert"]
+	path = packages/feedback/alert
+	url = git@github.com:UiloOrg/kit-alert.git
+[submodule "packages/feedback/toast"]
+	path = packages/feedback/toast
+	url = git@github.com:UiloOrg/kit-toast.git
+[submodule "packages/feedback/progress"]
+	path = packages/feedback/progress
+	url = git@github.com:UiloOrg/kit-progress.git
+[submodule "packages/feedback/spinner"]
+	path = packages/feedback/spinner
+	url = git@github.com:UiloOrg/kit-spinner.git
+[submodule "packages/feedback/skeleton"]
+	path = packages/feedback/skeleton
+	url = git@github.com:UiloOrg/kit-skeleton.git
+[submodule "packages/feedback/empty"]
+	path = packages/feedback/empty
+	url = git@github.com:UiloOrg/kit-empty.git
+[submodule "packages/feedback/error-state"]
+	path = packages/feedback/error-state
+	url = git@github.com:UiloOrg/kit-error-state.git
+[submodule "packages/layout/card"]
+	path = packages/layout/card
+	url = git@github.com:UiloOrg/kit-card.git
+[submodule "packages/layout/tabs"]
+	path = packages/layout/tabs
+	url = git@github.com:UiloOrg/kit-tabs.git
+[submodule "packages/layout/stack"]
+	path = packages/layout/stack
+	url = git@github.com:UiloOrg/kit-stack.git
+[submodule "packages/layout/grid"]
+	path = packages/layout/grid
+	url = git@github.com:UiloOrg/kit-grid.git
+[submodule "packages/layout/divider"]
+	path = packages/layout/divider
+	url = git@github.com:UiloOrg/kit-divider.git
+[submodule "packages/layout/toolbar"]
+	path = packages/layout/toolbar
+	url = git@github.com:UiloOrg/kit-toolbar.git
+[submodule "packages/navigation/pagination"]
+	path = packages/navigation/pagination
+	url = git@github.com:UiloOrg/kit-pagination.git
+[submodule "packages/navigation/breadcrumb"]
+	path = packages/navigation/breadcrumb
+	url = git@github.com:UiloOrg/kit-breadcrumb.git
+[submodule "packages/navigation/menu"]
+	path = packages/navigation/menu
+	url = git@github.com:UiloOrg/kit-menu.git
+[submodule "packages/navigation/sidebar"]
+	path = packages/navigation/sidebar
+	url = git@github.com:UiloOrg/kit-sidebar.git
+[submodule "packages/overlay/dialog"]
+	path = packages/overlay/dialog
+	url = git@github.com:UiloOrg/kit-dialog.git
+[submodule "packages/overlay/drawer"]
+	path = packages/overlay/drawer
+	url = git@github.com:UiloOrg/kit-drawer.git
+[submodule "packages/overlay/tooltip"]
+	path = packages/overlay/tooltip
+	url = git@github.com:UiloOrg/kit-tooltip.git
+[submodule "packages/overlay/popover"]
+	path = packages/overlay/popover
+	url = git@github.com:UiloOrg/kit-popover.git
+[submodule "packages/overlay/dropdown"]
+	path = packages/overlay/dropdown
+	url = git@github.com:UiloOrg/kit-dropdown.git
+[submodule "packages/data/table"]
+	path = packages/data/table
+	url = git@github.com:UiloOrg/kit-table.git
+[submodule "packages/data/data-grid"]
+	path = packages/data/data-grid
+	url = git@github.com:UiloOrg/kit-data-grid.git
+[submodule "packages/data/list"]
+	path = packages/data/list
+	url = git@github.com:UiloOrg/kit-list.git
+[submodule "packages/data/tree"]
+	path = packages/data/tree
+	url = git@github.com:UiloOrg/kit-tree.git

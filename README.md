@@ -1,34 +1,91 @@
-# @uilo/ui
+# @uilo/kit
 
-> Uilo Vue3 组件库聚合入口
+> Uilo 前端基础库：Vue 组件、组合式函数、纯函数与基础设施的聚合入口。
 
-## 用途
+## 结构
 
-UI 组件库聚合仓：汇总 ui-core、ui-icons、ui-business、ui-utils。
+```text
+packages/
+  basic/                # 基础：button、icon-button、link、badge
+  form/                 # 表单：input、select、checkbox…
+  feedback/             # 反馈：alert、toast、progress…
+  layout/               # 布局：card、tabs、grid…
+  navigation/           # 导航：pagination、breadcrumb…
+  overlay/              # 浮层：dialog、tooltip…
+  data/                 # 数据：table、tree…
+  hooks/                # Vue 组合式函数：use-id、use-controllable-state
+  functions/            # 与框架无关的纯函数（按能力拆包）
+  commons/              # 非 hook 通用库：tokens、config
+    tokens/             # @uilo/kit-tokens
+    config/             # @uilo/kit-config
+docs/                   # VitePress 组件文档（由 @uilo/cli-docs 生成）
+scripts/                # 仅保留 ci / rules-check
+```
+
+- 每个组件子项目自带 `AGENTS.md`、`src/*.types.ts`（TSDoc 属性/事件/插槽说明）、`src/meta.ts`（组件元信息）、`examples/*.vue`、`tests/`、独立 `package.json`。
+- 示例按语言拆分：`<ExampleKey>.vue` 为中文源，必须同时提供 `<ExampleKey>.en-US.vue`；含中文文案却缺少英文示例时 `pnpm docs:gen` 直接失败。
+- 组件内不硬编码用户可见文案；文案走 props / slots，默认值保持语言中立。
+- 共享规则见 `docs/agents/frontend/组件规范.md` 与 `docs/agents/frontend/组件文档与示例.md`。
+- 文档与组件 README 均由生成器扫描产出，不手写 API 表。
+- 中文是唯一源文本；英文文档按增量翻译缓存生成。
+
+## 全局配置
+
+```ts
+import { UiloConfigProvider } from '@uilo/kit-config';
+import { createApp } from 'vue';
+
+createApp(App)
+  .use(UiloConfigProvider, {
+    config: { locale: 'zh-CN', size: 'md', messages: { 'zh-CN': { 'button.submit': '提交' } } },
+  })
+  .mount('#app');
+```
+
+- 默认语言 `zh-CN`、默认尺寸 `md`；组件 props 显式传值时优先。
+- `useUiloConfig()` 读取配置，`useUiloLocale()` 提供 `t(key)` 与当前语言。
+- 构建配置统一来自 CLI 的 `@uilo/cli-config`，组件不自行维护 Vite/Vitest 配置。
+
+## 浮层挂载
+
+dialog、drawer、toast、popover、dropdown、tooltip 默认挂到按类型区分的容器：
+
+```html
+<div class="uilo-overlay-root" data-uilo-overlay-root>
+  <div class="uilo-overlay-container uilo-overlay-container--dialog" data-uilo-overlay="dialog">
+    <div class="u-dialog">…</div>
+  </div>
+</div>
+```
+
+- 浮层全部关闭后，空容器与根节点自动移除。
+- 全局：`setDefaultOverlayContainer('#app')`（`@uilo/kit-overlay`）。
+- 单次：组件传 `append-to`，或调用 `resolveOverlayContainer('dialog', target)`。
 
 ## 命令
 
-| 命令             | 说明     |
-| ---------------- | -------- |
-| `pnpm build`     | 构建     |
-| `pnpm typecheck` | 类型检查 |
-| `pnpm lint`      | 代码检查 |
-| `pnpm test`      | 运行测试 |
-| `pnpm format`    | 格式化   |
+| 命令                    | 说明                                             |
+| ----------------------- | ------------------------------------------------ |
+| `pnpm build`            | 构建聚合入口                                     |
+| `pnpm components:build` | 构建全部组件与通用能力子项目                     |
+| `pnpm components:test`  | 运行全部组件测试                                 |
+| `pnpm docs:gen`         | 调用 `@uilo/cli-docs` 生成页面、README、翻译清单 |
+| `pnpm docs:dev`         | 本地预览文档                                     |
+| `pnpm docs:build`       | 构建静态文档                                     |
+| `pnpm docs:translate`   | 调用 `@uilo/cli-docs translate` 补齐英文（增量） |
 
-## 环境变量
+## 增量翻译
 
-无。
+1. `pnpm docs:gen` 生成 `docs/i18n-missing.json`，列出未翻译的 key 与中文源文。
+2. 设置 `UILO_DOC_TRANSLATOR` 为翻译命令，运行 `pnpm docs:translate`。
+   命令从 stdin 读取 `{ locale, component, entries }`，向 stdout 输出 `{"translations": {"key": "text"}}`。
+3. 翻译结果写入 `components/<name>/src/i18n/en-US.json`，再次生成文档时复用。
 
-## 子包
+## 文档生成
 
-- `packages/core` → `@uilo/ui-core`
-- `packages/icons` → `@uilo/ui-icons`
-- `packages/business` → `@uilo/ui-business`
-- `packages/utils` → `@uilo/ui-utils`
+`@uilo/cli-docs` 会：
 
-## 规则与克隆
-
-- 共用规则：`docs/agents/AGENTS.md`；本仓差异：`AGENTS.md`。
-- 独立克隆需带规则 submodule：`git clone --recurse-submodules <repo>`。
-- 规则只在规则子仓修改，本仓只更新 submodule 指针。
+- 解析 `src/*.types.ts` 的 `Props` / `Emits` / `Slots` 接口与 TSDoc；
+- 读取 `src/meta.ts` 的中英文元信息；
+- 扫描 `examples/*.vue` 与 `examples/*.<locale>.vue` 作为真实可运行示例，按文档语言选择对应版本；
+- 生成 `docs/components/<slug>.md`、`docs/en/components/<slug>.md`、sidebar、总览与每个组件的 `README.md` / `README.en.md`。

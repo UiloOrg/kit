@@ -1,0 +1,396 @@
+{
+  "zh-CN": [
+    {
+      "text": "基础",
+      "items": [
+        {
+          "text": "徽标 UBadge",
+          "link": "/components/badge"
+        },
+        {
+          "text": "按钮 UButton",
+          "link": "/components/button"
+        },
+        {
+          "text": "图标按钮 UIconButton",
+          "link": "/components/icon-button"
+        },
+        {
+          "text": "链接 ULink",
+          "link": "/components/link"
+        }
+      ]
+    },
+    {
+      "text": "表单",
+      "items": [
+        {
+          "text": "复选框 UCheckbox",
+          "link": "/components/checkbox"
+        },
+        {
+          "text": "表单字段 UFormField",
+          "link": "/components/form-field"
+        },
+        {
+          "text": "输入框 UInput",
+          "link": "/components/input"
+        },
+        {
+          "text": "标签 ULabel",
+          "link": "/components/label"
+        },
+        {
+          "text": "单选框 URadio",
+          "link": "/components/radio"
+        },
+        {
+          "text": "单选组 URadioGroup",
+          "link": "/components/radio-group"
+        },
+        {
+          "text": "选择器 USelect",
+          "link": "/components/select"
+        },
+        {
+          "text": "滑块 USlider",
+          "link": "/components/slider"
+        },
+        {
+          "text": "开关 USwitch",
+          "link": "/components/switch"
+        },
+        {
+          "text": "多行输入 UTextarea",
+          "link": "/components/textarea"
+        }
+      ]
+    },
+    {
+      "text": "反馈",
+      "items": [
+        {
+          "text": "提示条 UAlert",
+          "link": "/components/alert"
+        },
+        {
+          "text": "空状态 UEmpty",
+          "link": "/components/empty"
+        },
+        {
+          "text": "错误态 UErrorState",
+          "link": "/components/error-state"
+        },
+        {
+          "text": "进度条 UProgress",
+          "link": "/components/progress"
+        },
+        {
+          "text": "骨架屏 USkeleton",
+          "link": "/components/skeleton"
+        },
+        {
+          "text": "加载指示 USpinner",
+          "link": "/components/spinner"
+        },
+        {
+          "text": "轻提示 UToast",
+          "link": "/components/toast"
+        }
+      ]
+    },
+    {
+      "text": "布局",
+      "items": [
+        {
+          "text": "卡片 UCard",
+          "link": "/components/card"
+        },
+        {
+          "text": "分割线 UDivider",
+          "link": "/components/divider"
+        },
+        {
+          "text": "网格布局 UGrid",
+          "link": "/components/grid"
+        },
+        {
+          "text": "堆叠布局 UStack",
+          "link": "/components/stack"
+        },
+        {
+          "text": "标签页 UTabs",
+          "link": "/components/tabs"
+        },
+        {
+          "text": "工具栏 UToolbar",
+          "link": "/components/toolbar"
+        }
+      ]
+    },
+    {
+      "text": "导航",
+      "items": [
+        {
+          "text": "面包屑 UBreadcrumb",
+          "link": "/components/breadcrumb"
+        },
+        {
+          "text": "菜单 UMenu",
+          "link": "/components/menu"
+        },
+        {
+          "text": "分页 UPagination",
+          "link": "/components/pagination"
+        },
+        {
+          "text": "侧边栏 USidebar",
+          "link": "/components/sidebar"
+        }
+      ]
+    },
+    {
+      "text": "浮层",
+      "items": [
+        {
+          "text": "对话框 UDialog",
+          "link": "/components/dialog"
+        },
+        {
+          "text": "抽屉 UDrawer",
+          "link": "/components/drawer"
+        },
+        {
+          "text": "下拉菜单 UDropdown",
+          "link": "/components/dropdown"
+        },
+        {
+          "text": "气泡卡片 UPopover",
+          "link": "/components/popover"
+        },
+        {
+          "text": "文字提示 UTooltip",
+          "link": "/components/tooltip"
+        }
+      ]
+    },
+    {
+      "text": "数据展示",
+      "items": [
+        {
+          "text": "数据网格 UDataGrid",
+          "link": "/components/data-grid"
+        },
+        {
+          "text": "列表 UList",
+          "link": "/components/list"
+        },
+        {
+          "text": "数据表格 UTable",
+          "link": "/components/table"
+        },
+        {
+          "text": "树 UTree",
+          "link": "/components/tree"
+        }
+      ]
+    }
+  ],
+  "en-US": [
+    {
+      "text": "Basic",
+      "items": [
+        {
+          "text": "Badge UBadge",
+          "link": "/components/badge"
+        },
+        {
+          "text": "Button UButton",
+          "link": "/components/button"
+        },
+        {
+          "text": "Icon Button UIconButton",
+          "link": "/components/icon-button"
+        },
+        {
+          "text": "Link ULink",
+          "link": "/components/link"
+        }
+      ]
+    },
+    {
+      "text": "Form",
+      "items": [
+        {
+          "text": "Checkbox UCheckbox",
+          "link": "/components/checkbox"
+        },
+        {
+          "text": "Form field UFormField",
+          "link": "/components/form-field"
+        },
+        {
+          "text": "Input UInput",
+          "link": "/components/input"
+        },
+        {
+          "text": "Label ULabel",
+          "link": "/components/label"
+        },
+        {
+          "text": "Radio URadio",
+          "link": "/components/radio"
+        },
+        {
+          "text": "Radio Group URadioGroup",
+          "link": "/components/radio-group"
+        },
+        {
+          "text": "Select USelect",
+          "link": "/components/select"
+        },
+        {
+          "text": "Slider USlider",
+          "link": "/components/slider"
+        },
+        {
+          "text": "Switch USwitch",
+          "link": "/components/switch"
+        },
+        {
+          "text": "Textarea UTextarea",
+          "link": "/components/textarea"
+        }
+      ]
+    },
+    {
+      "text": "Feedback",
+      "items": [
+        {
+          "text": "Alert UAlert",
+          "link": "/components/alert"
+        },
+        {
+          "text": "Empty UEmpty",
+          "link": "/components/empty"
+        },
+        {
+          "text": "Error State UErrorState",
+          "link": "/components/error-state"
+        },
+        {
+          "text": "Progress UProgress",
+          "link": "/components/progress"
+        },
+        {
+          "text": "Skeleton USkeleton",
+          "link": "/components/skeleton"
+        },
+        {
+          "text": "Spinner USpinner",
+          "link": "/components/spinner"
+        },
+        {
+          "text": "Toast UToast",
+          "link": "/components/toast"
+        }
+      ]
+    },
+    {
+      "text": "Layout",
+      "items": [
+        {
+          "text": "Card UCard",
+          "link": "/components/card"
+        },
+        {
+          "text": "Divider UDivider",
+          "link": "/components/divider"
+        },
+        {
+          "text": "Grid UGrid",
+          "link": "/components/grid"
+        },
+        {
+          "text": "Stack UStack",
+          "link": "/components/stack"
+        },
+        {
+          "text": "Tabs UTabs",
+          "link": "/components/tabs"
+        },
+        {
+          "text": "Toolbar UToolbar",
+          "link": "/components/toolbar"
+        }
+      ]
+    },
+    {
+      "text": "Navigation",
+      "items": [
+        {
+          "text": "Breadcrumb UBreadcrumb",
+          "link": "/components/breadcrumb"
+        },
+        {
+          "text": "Menu UMenu",
+          "link": "/components/menu"
+        },
+        {
+          "text": "Pagination UPagination",
+          "link": "/components/pagination"
+        },
+        {
+          "text": "Sidebar USidebar",
+          "link": "/components/sidebar"
+        }
+      ]
+    },
+    {
+      "text": "Overlay",
+      "items": [
+        {
+          "text": "Dialog UDialog",
+          "link": "/components/dialog"
+        },
+        {
+          "text": "Drawer UDrawer",
+          "link": "/components/drawer"
+        },
+        {
+          "text": "Dropdown UDropdown",
+          "link": "/components/dropdown"
+        },
+        {
+          "text": "Popover UPopover",
+          "link": "/components/popover"
+        },
+        {
+          "text": "Tooltip UTooltip",
+          "link": "/components/tooltip"
+        }
+      ]
+    },
+    {
+      "text": "Data Display",
+      "items": [
+        {
+          "text": "Data Grid UDataGrid",
+          "link": "/components/data-grid"
+        },
+        {
+          "text": "List UList",
+          "link": "/components/list"
+        },
+        {
+          "text": "Table UTable",
+          "link": "/components/table"
+        },
+        {
+          "text": "Tree UTree",
+          "link": "/components/tree"
+        }
+      ]
+    }
+  ]
+}

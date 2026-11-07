@@ -1,0 +1,209 @@
+:root {
+  color-scheme: light;
+
+  /* Primitive: color (OKLCH) */
+  --uilo-color-white: oklch(1 0 0);
+  --uilo-color-black: oklch(0 0 0);
+  --uilo-color-neutral-50: oklch(0.985 0 0);
+  --uilo-color-neutral-100: oklch(0.97 0 0);
+  --uilo-color-neutral-200: oklch(0.922 0 0);
+  --uilo-color-neutral-300: oklch(0.87 0 0);
+  --uilo-color-neutral-400: oklch(0.708 0 0);
+  --uilo-color-neutral-500: oklch(0.556 0 0);
+  --uilo-color-neutral-600: oklch(0.439 0 0);
+  --uilo-color-neutral-700: oklch(0.371 0 0);
+  --uilo-color-neutral-800: oklch(0.269 0 0);
+  --uilo-color-neutral-900: oklch(0.205 0 0);
+  --uilo-color-neutral-950: oklch(0.145 0 0);
+  --uilo-color-blue-100: oklch(0.932 0.032 255.585);
+  --uilo-color-blue-200: oklch(0.882 0.059 254.128);
+  --uilo-color-blue-300: oklch(0.809 0.105 251.813);
+  --uilo-color-blue-400: oklch(0.707 0.165 254.624);
+  --uilo-color-blue-500: oklch(0.623 0.214 259.815);
+  --uilo-color-blue-600: oklch(0.546 0.245 262.881);
+  --uilo-color-blue-700: oklch(0.488 0.243 264.376);
+  --uilo-color-blue-800: oklch(0.424 0.199 265.638);
+  --uilo-color-blue-900: oklch(0.282 0.091 267.935);
+  --uilo-color-green-100: oklch(0.962 0.044 156.743);
+  --uilo-color-green-300: oklch(0.871 0.15 154.449);
+  --uilo-color-green-400: oklch(0.792 0.209 151.711);
+  --uilo-color-green-500: oklch(0.723 0.219 149.579);
+  --uilo-color-green-600: oklch(0.627 0.194 149.214);
+  --uilo-color-green-700: oklch(0.527 0.154 150.069);
+  --uilo-color-green-900: oklch(0.266 0.065 152.934);
+  --uilo-color-amber-100: oklch(0.962 0.059 95.617);
+  --uilo-color-amber-300: oklch(0.879 0.169 91.605);
+  --uilo-color-amber-400: oklch(0.828 0.189 84.429);
+  --uilo-color-amber-500: oklch(0.769 0.188 70.08);
+  --uilo-color-amber-600: oklch(0.666 0.179 58.318);
+  --uilo-color-amber-700: oklch(0.555 0.163 48.998);
+  --uilo-color-amber-900: oklch(0.279 0.077 45.635);
+  --uilo-color-red-100: oklch(0.936 0.032 17.717);
+  --uilo-color-red-300: oklch(0.808 0.114 19.571);
+  --uilo-color-red-400: oklch(0.704 0.191 22.216);
+  --uilo-color-red-500: oklch(0.637 0.237 25.331);
+  --uilo-color-red-600: oklch(0.577 0.245 27.325);
+  --uilo-color-red-700: oklch(0.505 0.213 27.518);
+  --uilo-color-red-900: oklch(0.258 0.092 26.042);
+
+  /* Primitive: spacing (4px base) */
+  --uilo-space-1: 4px;
+  --uilo-space-2: 8px;
+  --uilo-space-3: 12px;
+  --uilo-space-4: 16px;
+  --uilo-space-6: 24px;
+  --uilo-space-8: 32px;
+  --uilo-space-10: 40px;
+  --uilo-space-12: 48px;
+  --uilo-space-16: 64px;
+
+  /* Primitive: radius */
+  --uilo-radius-sm: 4px;
+  --uilo-radius-md: 6px;
+  --uilo-radius-lg: 8px;
+  --uilo-radius-xl: 12px;
+  --uilo-radius-2xl: 16px;
+  --uilo-radius-full: 9999px;
+
+  /* Primitive: typography */
+  --uilo-font-sans:
+    system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --uilo-font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --uilo-font-size-12: 12px;
+  --uilo-font-size-13: 13px;
+  --uilo-font-size-14: 14px;
+  --uilo-font-size-16: 16px;
+  --uilo-font-size-20: 20px;
+  --uilo-font-size-24: 24px;
+  --uilo-font-size-32: 32px;
+  --uilo-font-size-body: var(--uilo-font-size-13);
+  --uilo-font-size-body-comfortable: var(--uilo-font-size-14);
+  --uilo-line-height-tight: 1.4;
+  --uilo-line-height-body: 1.45;
+  --uilo-line-height-normal: 1.5;
+  --uilo-line-height-relaxed: 1.6;
+  --uilo-font-weight-regular: 400;
+  --uilo-font-weight-medium: 500;
+  --uilo-font-weight-semibold: 600;
+  --uilo-letter-spacing-tight: -0.01em;
+
+  /* Primitive: density */
+  --uilo-control-height-sm: 28px;
+  --uilo-control-height-md: 32px;
+  --uilo-control-height-lg: 36px;
+  --uilo-control-height-touch: 44px;
+  --uilo-row-height-compact: 36px;
+  --uilo-row-height-default: 40px;
+
+  /* Primitive: shadow */
+  --uilo-shadow-sm: 0 1px 2px oklch(0.145 0 0 / 0.08);
+  --uilo-shadow-md: 0 4px 12px oklch(0.145 0 0 / 0.12);
+  --uilo-shadow-lg: 0 12px 32px oklch(0.145 0 0 / 0.16);
+
+  /* Primitive: motion */
+  --uilo-duration-fast: 150ms;
+  --uilo-duration-normal: 200ms;
+  --uilo-duration-slow: 250ms;
+  --uilo-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --uilo-ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+
+  /* Semantic: text */
+  --uilo-color-text-primary: var(--uilo-color-neutral-900);
+  --uilo-color-text-secondary: var(--uilo-color-neutral-700);
+  --uilo-color-text-muted: var(--uilo-color-neutral-500);
+  --uilo-color-text-inverse: var(--uilo-color-white);
+
+  /* Semantic: background */
+  --uilo-color-bg-canvas: var(--uilo-color-neutral-50);
+  --uilo-color-bg-surface: var(--uilo-color-white);
+  --uilo-color-bg-raised: var(--uilo-color-white);
+  --uilo-color-bg-subtle: var(--uilo-color-neutral-100);
+  --uilo-color-bg-accent: var(--uilo-color-neutral-100);
+  --uilo-color-bg-overlay: oklch(0.145 0 0 / 0.5);
+
+  /* Semantic: border */
+  --uilo-color-border-default: var(--uilo-color-neutral-200);
+  --uilo-color-border-subtle: var(--uilo-color-neutral-100);
+  --uilo-color-border-strong: var(--uilo-color-neutral-300);
+  --uilo-color-border-input: var(--uilo-color-neutral-300);
+
+  /* Semantic: action */
+  --uilo-color-action-primary: var(--uilo-color-blue-600);
+  --uilo-color-action-primary-hover: var(--uilo-color-blue-700);
+  --uilo-color-action-primary-pressed: var(--uilo-color-blue-800);
+  --uilo-color-action-primary-fg: var(--uilo-color-white);
+  --uilo-color-action-subtle: var(--uilo-color-blue-100);
+
+  /* Semantic: state */
+  --uilo-color-state-success: var(--uilo-color-green-600);
+  --uilo-color-state-warning: var(--uilo-color-amber-600);
+  --uilo-color-state-danger: var(--uilo-color-red-600);
+  --uilo-color-state-info: var(--uilo-color-blue-600);
+  --uilo-color-state-success-bg: var(--uilo-color-green-100);
+  --uilo-color-state-warning-bg: var(--uilo-color-amber-100);
+  --uilo-color-state-danger-bg: var(--uilo-color-red-100);
+  --uilo-color-state-info-bg: var(--uilo-color-blue-100);
+  --uilo-color-state-success-fg: var(--uilo-color-green-700);
+  --uilo-color-state-warning-fg: var(--uilo-color-amber-700);
+  --uilo-color-state-danger-fg: var(--uilo-color-red-700);
+  --uilo-color-state-info-fg: var(--uilo-color-blue-700);
+
+  /* Semantic: focus */
+  --uilo-color-focus-ring: var(--uilo-color-blue-500);
+  --uilo-focus-ring-width: 2px;
+  --uilo-focus-ring-offset: 2px;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --uilo-color-text-primary: var(--uilo-color-neutral-50);
+  --uilo-color-text-secondary: var(--uilo-color-neutral-300);
+  --uilo-color-text-muted: var(--uilo-color-neutral-400);
+  --uilo-color-text-inverse: var(--uilo-color-neutral-950);
+
+  --uilo-color-bg-canvas: var(--uilo-color-neutral-950);
+  --uilo-color-bg-surface: var(--uilo-color-neutral-900);
+  --uilo-color-bg-raised: var(--uilo-color-neutral-800);
+  --uilo-color-bg-subtle: var(--uilo-color-neutral-900);
+  --uilo-color-bg-accent: var(--uilo-color-neutral-800);
+  --uilo-color-bg-overlay: oklch(0 0 0 / 0.6);
+
+  --uilo-color-border-default: var(--uilo-color-neutral-800);
+  --uilo-color-border-subtle: var(--uilo-color-neutral-900);
+  --uilo-color-border-strong: var(--uilo-color-neutral-700);
+  --uilo-color-border-input: var(--uilo-color-neutral-700);
+
+  --uilo-color-action-primary: var(--uilo-color-blue-400);
+  --uilo-color-action-primary-hover: var(--uilo-color-blue-300);
+  --uilo-color-action-primary-pressed: var(--uilo-color-blue-200);
+  --uilo-color-action-primary-fg: var(--uilo-color-neutral-950);
+  --uilo-color-action-subtle: var(--uilo-color-blue-900);
+
+  --uilo-color-state-success: var(--uilo-color-green-400);
+  --uilo-color-state-warning: var(--uilo-color-amber-400);
+  --uilo-color-state-danger: var(--uilo-color-red-400);
+  --uilo-color-state-info: var(--uilo-color-blue-400);
+  --uilo-color-state-success-bg: var(--uilo-color-green-900);
+  --uilo-color-state-warning-bg: var(--uilo-color-amber-900);
+  --uilo-color-state-danger-bg: var(--uilo-color-red-900);
+  --uilo-color-state-info-bg: var(--uilo-color-blue-900);
+  --uilo-color-state-success-fg: var(--uilo-color-green-300);
+  --uilo-color-state-warning-fg: var(--uilo-color-amber-300);
+  --uilo-color-state-danger-fg: var(--uilo-color-red-300);
+  --uilo-color-state-info-fg: var(--uilo-color-blue-300);
+
+  --uilo-color-focus-ring: var(--uilo-color-blue-400);
+
+  --uilo-shadow-sm: 0 1px 2px oklch(0 0 0 / 0.4);
+  --uilo-shadow-md: 0 4px 12px oklch(0 0 0 / 0.45);
+  --uilo-shadow-lg: 0 12px 32px oklch(0 0 0 / 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --uilo-duration-fast: 0ms;
+    --uilo-duration-normal: 0ms;
+    --uilo-duration-slow: 0ms;
+  }
+}
