@@ -1,42 +1,42 @@
 # Base component subprojects
 
-- [Badge](./badge/README.en.md) — `@uilo/kit-badge`
-- [Button](./button/README.en.md) — `@uilo/kit-button`
-- [Icon Button](./icon-button/README.en.md) — `@uilo/kit-icon-button`
-- [Link](./link/README.en.md) — `@uilo/kit-link`
-- [Checkbox](./checkbox/README.en.md) — `@uilo/kit-checkbox`
-- [Form field](./form-field/README.en.md) — `@uilo/kit-form-field`
-- [Input](./input/README.en.md) — `@uilo/kit-input`
-- [Label](./label/README.en.md) — `@uilo/kit-label`
-- [Radio](./radio/README.en.md) — `@uilo/kit-radio`
-- [Radio Group](./radio-group/README.en.md) — `@uilo/kit-radio-group`
-- [Select](./select/README.en.md) — `@uilo/kit-select`
-- [Slider](./slider/README.en.md) — `@uilo/kit-slider`
-- [Switch](./switch/README.en.md) — `@uilo/kit-switch`
-- [Textarea](./textarea/README.en.md) — `@uilo/kit-textarea`
-- [Alert](./alert/README.en.md) — `@uilo/kit-alert`
-- [Empty](./empty/README.en.md) — `@uilo/kit-empty`
-- [Error State](./error-state/README.en.md) — `@uilo/kit-error-state`
-- [Progress](./progress/README.en.md) — `@uilo/kit-progress`
-- [Skeleton](./skeleton/README.en.md) — `@uilo/kit-skeleton`
-- [Spinner](./spinner/README.en.md) — `@uilo/kit-spinner`
-- [Toast](./toast/README.en.md) — `@uilo/kit-toast`
-- [Card](./card/README.en.md) — `@uilo/kit-card`
-- [Divider](./divider/README.en.md) — `@uilo/kit-divider`
-- [Grid](./grid/README.en.md) — `@uilo/kit-grid`
-- [Stack](./stack/README.en.md) — `@uilo/kit-stack`
-- [Tabs](./tabs/README.en.md) — `@uilo/kit-tabs`
-- [Toolbar](./toolbar/README.en.md) — `@uilo/kit-toolbar`
-- [Breadcrumb](./breadcrumb/README.en.md) — `@uilo/kit-breadcrumb`
-- [Menu](./menu/README.en.md) — `@uilo/kit-menu`
-- [Pagination](./pagination/README.en.md) — `@uilo/kit-pagination`
-- [Sidebar](./sidebar/README.en.md) — `@uilo/kit-sidebar`
-- [Dialog](./dialog/README.en.md) — `@uilo/kit-dialog`
-- [Drawer](./drawer/README.en.md) — `@uilo/kit-drawer`
-- [Dropdown](./dropdown/README.en.md) — `@uilo/kit-dropdown`
-- [Popover](./popover/README.en.md) — `@uilo/kit-popover`
-- [Tooltip](./tooltip/README.en.md) — `@uilo/kit-tooltip`
-- [Data Grid](./data-grid/README.en.md) — `@uilo/kit-data-grid`
-- [List](./list/README.en.md) — `@uilo/kit-list`
-- [Table](./table/README.en.md) — `@uilo/kit-table`
-- [Tree](./tree/README.en.md) — `@uilo/kit-tree`
+- [Badge](https://github.com/UiloOrg/kit-badge) — `@uilo/kit-badge`
+- [Button](https://github.com/UiloOrg/kit-button) — `@uilo/kit-button`
+- [Icon Button](https://github.com/UiloOrg/kit-icon-button) — `@uilo/kit-icon-button`
+- [Link](https://github.com/UiloOrg/kit-link) — `@uilo/kit-link`
+- [Checkbox](https://github.com/UiloOrg/kit-checkbox) — `@uilo/kit-checkbox`
+- [Form field](https://github.com/UiloOrg/kit-form-field) — `@uilo/kit-form-field`
+- [Input](https://github.com/UiloOrg/kit-input) — `@uilo/kit-input`
+- [Label](https://github.com/UiloOrg/kit-label) — `@uilo/kit-label`
+- [Radio](https://github.com/UiloOrg/kit-radio) — `@uilo/kit-radio`
+- [Radio Group](https://github.com/UiloOrg/kit-radio-group) — `@uilo/kit-radio-group`
+- [Select](https://github.com/UiloOrg/kit-select) — `@uilo/kit-select`
+- [Slider](https://github.com/UiloOrg/kit-slider) — `@uilo/kit-slider`
+- [Switch](https://github.com/UiloOrg/kit-switch) — `@uilo/kit-switch`
+- [Textarea](https://github.com/UiloOrg/kit-textarea) — `@uilo/kit-textarea`
+- [Alert](https://github.com/UiloOrg/kit-alert) — `@uilo/kit-alert`
+- [Empty](https://github.com/UiloOrg/kit-empty) — `@uilo/kit-empty`
+- [Error State](https://github.com/UiloOrg/kit-error-state) — `@uilo/kit-error-state`
+- [Progress](https://github.com/UiloOrg/kit-progress) — `@uilo/kit-progress`
+- [Skeleton](https://github.com/UiloOrg/kit-skeleton) — `@uilo/kit-skeleton`
+- [Spinner](https://github.com/UiloOrg/kit-spinner) — `@uilo/kit-spinner`
+- [Toast](https://github.com/UiloOrg/kit-toast) — `@uilo/kit-toast`
+- [Card](https://github.com/UiloOrg/kit-card) — `@uilo/kit-card`
+- [Divider](https://github.com/UiloOrg/kit-divider) — `@uilo/kit-divider`
+- [Grid](https://github.com/UiloOrg/kit-grid) — `@uilo/kit-grid`
+- [Stack](https://github.com/UiloOrg/kit-stack) — `@uilo/kit-stack`
+- [Tabs](https://github.com/UiloOrg/kit-tabs) — `@uilo/kit-tabs`
+- [Toolbar](https://github.com/UiloOrg/kit-toolbar) — `@uilo/kit-toolbar`
+- [Breadcrumb](https://github.com/UiloOrg/kit-breadcrumb) — `@uilo/kit-breadcrumb`
+- [Menu](https://github.com/UiloOrg/kit-menu) — `@uilo/kit-menu`
+- [Pagination](https://github.com/UiloOrg/kit-pagination) — `@uilo/kit-pagination`
+- [Sidebar](https://github.com/UiloOrg/kit-sidebar) — `@uilo/kit-sidebar`
+- [Dialog](https://github.com/UiloOrg/kit-dialog) — `@uilo/kit-dialog`
+- [Drawer](https://github.com/UiloOrg/kit-drawer) — `@uilo/kit-drawer`
+- [Dropdown](https://github.com/UiloOrg/kit-dropdown) — `@uilo/kit-dropdown`
+- [Popover](https://github.com/UiloOrg/kit-popover) — `@uilo/kit-popover`
+- [Tooltip](https://github.com/UiloOrg/kit-tooltip) — `@uilo/kit-tooltip`
+- [Data Grid](https://github.com/UiloOrg/kit-data-grid) — `@uilo/kit-data-grid`
+- [List](https://github.com/UiloOrg/kit-list) — `@uilo/kit-list`
+- [Table](https://github.com/UiloOrg/kit-table) — `@uilo/kit-table`
+- [Tree](https://github.com/UiloOrg/kit-tree) — `@uilo/kit-tree`
