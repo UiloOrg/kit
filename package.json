@@ -23,7 +23,7 @@
     "format": "prettier --write .",
     "prepare": "simple-git-hooks",
     "format:check": "prettier --check .",
-    "ci": "node scripts/ci.mjs",
+    "ci": "uilo-ci",
     "test:rules": "uilo-rules check --components basic,form,feedback,layout,navigation,overlay,data",
     "docs:gen": "uilo-docs --root packages --docs docs && prettier --write \"docs/**/*.{md,json}\" \"packages/*/*/README*.md\" \"packages/README*.md\"",
     "docs:dev": "pnpm docs:gen && vitepress dev docs",
@@ -83,6 +83,7 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.49.1",
+    "@uilo/cli-config": "^0.1.0",
     "@uilo/cli-docs": "^0.1.0",
     "@uilo/cli-rules": "^0.1.0",
     "@uilo/lint-config": "^0.1.0",
