@@ -2,6 +2,21 @@
 
 浮层定位与关闭行为。
 
+## 安装
+
+```bash
+pnpm add @uilo/kit-overlay
+```
+
+## 使用
+
+```ts
+import { openOverlay } from '@uilo/kit-overlay';
+
+const handle = openOverlay({ component: Dialog, props: { open: true } });
+handle.close();
+```
+
 ## 容器
 
 默认在 `document.body` 下按类型创建容器，同类复用：

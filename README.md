@@ -2,6 +2,23 @@
 
 > Uilo 前端基础库：Vue 组件、组合式函数、纯函数与基础设施的聚合入口。
 
+## 安装
+
+```bash
+pnpm add @uilo/kit
+```
+
+## 使用
+
+```ts
+import { UButton } from '@uilo/kit';
+import '@uilo/kit-button/style.css';
+```
+
+```vue
+<UButton>保存</UButton>
+```
+
 ## 结构
 
 ```text

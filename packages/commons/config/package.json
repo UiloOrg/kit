@@ -46,5 +46,14 @@
   "prettier": "@uilo/lint-config/prettier",
   "dependencies": {
     "@uilo/kit-overlay": "^0.1.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/UiloOrg/kit.git",
+    "directory": "packages/commons/config"
+  },
+  "publishConfig": {
+    "registry": "http://localhost:4873",
+    "access": "restricted"
   }
 }
