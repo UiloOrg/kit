@@ -54,8 +54,23 @@ export default defineConfig({
     lineNumbers: true,
   },
   themeConfig: {
-    outline: { level: [2, 3], label: '本页目录' },
-    search: { provider: 'local' },
+    search: {
+      provider: 'local',
+      options: {
+        locales: {
+          root: {
+            translations: {
+              button: { buttonText: '搜索', buttonAriaLabel: '搜索' },
+            },
+          },
+          en: {
+            translations: {
+              button: { buttonText: 'Search', buttonAriaLabel: 'Search' },
+            },
+          },
+        },
+      },
+    },
     socialLinks: [{ icon: 'github', link: 'https://github.com/UiloOrg/kit' }],
   },
   locales: {
@@ -65,6 +80,8 @@ export default defineConfig({
       themeConfig: {
         nav: nav['zh-CN'],
         sidebar: { '/components/': sidebar['zh-CN'] },
+        outline: { level: [2, 3], label: '本页目录' },
+        docFooter: { prev: '上一页', next: '下一页' },
       },
     },
     en: {
@@ -74,6 +91,8 @@ export default defineConfig({
       themeConfig: {
         nav: nav['en-US'],
         sidebar: { '/en/components/': sidebar['en-US'] },
+        outline: { level: [2, 3], label: 'On this page' },
+        docFooter: { prev: 'Previous page', next: 'Next page' },
       },
     },
   },
