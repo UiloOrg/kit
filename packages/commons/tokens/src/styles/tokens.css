@@ -78,6 +78,7 @@
   --uilo-font-size-32: 32px;
   --uilo-font-size-body: var(--uilo-font-size-13);
   --uilo-font-size-body-comfortable: var(--uilo-font-size-14);
+  --uilo-line-height-none: 1;
   --uilo-line-height-tight: 1.4;
   --uilo-line-height-body: 1.45;
   --uilo-line-height-normal: 1.5;
@@ -96,9 +97,16 @@
   --uilo-row-height-default: 40px;
 
   /* Primitive: shadow */
+  --uilo-shadow-inset-ring: inset 0 0 0 4px var(--uilo-color-action-primary);
   --uilo-shadow-sm: 0 1px 2px oklch(0.145 0 0 / 0.08);
   --uilo-shadow-md: 0 4px 12px oklch(0.145 0 0 / 0.12);
   --uilo-shadow-lg: 0 12px 32px oklch(0.145 0 0 / 0.16);
+  --uilo-gradient-shimmer: linear-gradient(
+    90deg,
+    var(--uilo-color-bg-accent) 25%,
+    var(--uilo-color-bg-subtle) 50%,
+    var(--uilo-color-bg-accent) 75%
+  );
 
   /* Primitive: motion */
   --uilo-duration-fast: 150ms;
