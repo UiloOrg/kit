@@ -190,12 +190,19 @@ onMounted(() => {
 }
 
 .playground__field select {
-  padding: var(--uilo-space-2);
+  height: 32px;
+  padding: 0 var(--uilo-space-2);
   border: 1px solid var(--uilo-color-border-default);
   border-radius: var(--uilo-radius-md);
   background: var(--uilo-color-bg-surface);
   color: var(--uilo-color-text-primary);
   font-size: var(--uilo-font-size-13);
+}
+
+.playground__field select:focus-visible {
+  border-color: var(--uilo-color-action-primary);
+  outline: 2px solid color-mix(in oklch, var(--uilo-color-action-primary) 24%, transparent);
+  outline-offset: 1px;
 }
 
 .playground__preview {
@@ -204,7 +211,11 @@ onMounted(() => {
   padding: var(--uilo-space-6);
   border: 1px solid var(--uilo-color-border-default);
   border-radius: var(--uilo-radius-lg);
-  background: var(--uilo-color-bg-surface);
+  background: var(--uilo-color-bg-canvas);
+}
+
+.playground__preview > :deep(*) {
+  max-width: 100%;
 }
 
 .playground__preview h3,
@@ -242,7 +253,8 @@ onMounted(() => {
 }
 
 .playground__bar button {
-  padding: var(--uilo-space-1) var(--uilo-space-2);
+  height: 28px;
+  padding: 0 var(--uilo-space-2);
   border: 1px solid var(--uilo-color-border-default);
   border-radius: var(--uilo-radius-sm);
   background: var(--uilo-color-bg-surface);
@@ -254,7 +266,7 @@ onMounted(() => {
 .playground__source {
   max-height: 640px;
   overflow: auto;
-  background: var(--uilo-color-bg-canvas);
+  background: var(--uilo-color-bg-subtle);
 }
 
 .playground__source :deep(pre) {

@@ -39,13 +39,11 @@ const nav = {
     { text: '指南', link: '/guide/' },
     { text: '组件', link: '/components/' },
     { text: '演练场', link: '/playground' },
-    { text: 'GitHub', link: 'https://github.com/UiloOrg/kit' },
   ],
   'en-US': [
     { text: 'Guide', link: '/en/guide/' },
     { text: 'Components', link: '/en/components/' },
     { text: 'Playground', link: '/en/playground' },
-    { text: 'GitHub', link: 'https://github.com/UiloOrg/kit' },
   ],
 };
 

@@ -114,29 +114,41 @@ const labels = computed(() =>
 
 <style scoped>
 .api {
-  margin-top: var(--uilo-space-8);
+  margin-top: var(--uilo-space-6);
 }
 
-.api h2 {
-  margin-top: var(--uilo-space-8);
+.api h3 {
+  margin: var(--uilo-space-4) 0 var(--uilo-space-2);
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-semibold);
 }
 
 .api table {
   width: 100%;
-  border-collapse: collapse;
+  border: 1px solid var(--uilo-color-border-subtle);
+  border-radius: var(--uilo-radius-lg);
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
   font-size: var(--uilo-font-size-13);
 }
 
 .api th,
 .api td {
   padding: var(--uilo-space-2) var(--uilo-space-3);
-  border-bottom: 1px solid var(--uilo-color-border-default);
+  border-bottom: 1px solid var(--uilo-color-border-subtle);
   text-align: left;
   vertical-align: top;
 }
 
 .api th {
-  color: var(--uilo-color-text-muted);
-  font-weight: var(--uilo-font-weight-medium);
+  background: var(--uilo-color-bg-subtle);
+  color: var(--uilo-color-text-secondary);
+  font-weight: var(--uilo-font-weight-semibold);
+}
+
+.api tr:last-child td {
+  border-bottom: 0;
 }
 </style>

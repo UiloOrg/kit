@@ -59,11 +59,12 @@ watchEffect(async () => {
 
 .example__preview {
   padding: var(--uilo-space-6);
-  background: var(--uilo-color-bg-surface);
+  background: var(--uilo-color-bg-canvas);
 }
 
 .example__bar {
   display: flex;
+  min-height: 32px;
   align-items: center;
   justify-content: space-between;
   border-top: 1px solid var(--uilo-color-border-default);
