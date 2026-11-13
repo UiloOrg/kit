@@ -25,7 +25,7 @@
     "format:check": "prettier --check .",
     "ci": "uilo-ci",
     "test:rules": "uilo-rules check --components basic,form,feedback,layout,navigation,overlay,data",
-    "docs:gen": "node scripts/gen-playground-meta.mjs && uilo-docs --root packages --docs docs && prettier --write \"docs/**/*.{md,json}\" \"packages/README*.md\"",
+    "docs:gen": "node scripts/gen-playground-meta.mjs && uilo-docs --root packages --docs docs && prettier --write \"docs/**/*.{md,json}\" \"docs/.vitepress/playground/meta.ts\" \"packages/README*.md\"",
     "docs:dev": "pnpm docs:gen && vitepress dev docs",
     "docs:build": "pnpm docs:gen && vitepress build docs",
     "components:build": "pnpm --filter @uilo/kit-overlay build && pnpm --filter @uilo/kit-tokens build && pnpm --filter @uilo/kit-config build && pnpm -r --filter \"./packages/*/*\" --filter \"!./packages/commons/*\" build",
