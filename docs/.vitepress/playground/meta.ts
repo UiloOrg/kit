@@ -1,0 +1,1226 @@
+// 由 scripts/gen-playground-meta.mjs 生成，禁止手改。
+export interface PropMeta {
+  name: string;
+  type: string;
+}
+
+export interface ComponentMeta {
+  name: string;
+  package: string;
+  props: PropMeta[];
+}
+
+export const components: ComponentMeta[] = [
+  {
+    name: 'UBadge',
+    package: '@uilo/kit-badge',
+    props: [
+      {
+        name: 'variant',
+        type: 'BadgeVariant',
+      },
+      {
+        name: 'dot',
+        type: 'boolean',
+      },
+      {
+        name: 'label',
+        type: 'string',
+      },
+    ],
+  },
+  {
+    name: 'UButton',
+    package: '@uilo/kit-button',
+    props: [
+      {
+        name: 'disabled',
+        type: 'boolean',
+      },
+      {
+        name: 'loading',
+        type: 'boolean',
+      },
+      {
+        name: 'block',
+        type: 'boolean',
+      },
+      {
+        name: 'type',
+        type: "'button' | 'submit'",
+      },
+      {
+        name: 'variant',
+        type: 'ButtonVariant',
+      },
+      {
+        name: 'size',
+        type: 'ButtonSize',
+      },
+    ],
+  },
+  {
+    name: 'UIconButton',
+    package: '@uilo/kit-icon-button',
+    props: [
+      {
+        name: 'label',
+        type: 'string',
+      },
+      {
+        name: 'size',
+        type: 'IconButtonSize',
+      },
+      {
+        name: 'variant',
+        type: 'IconButtonVariant',
+      },
+      {
+        name: 'disabled',
+        type: 'boolean',
+      },
+      {
+        name: 'loading',
+        type: 'boolean',
+      },
+      {
+        name: 'type',
+        type: "'button' | 'submit'",
+      },
+    ],
+  },
+  {
+    name: 'ULink',
+    package: '@uilo/kit-link',
+    props: [
+      {
+        name: 'href',
+        type: 'string',
+      },
+      {
+        name: 'target',
+        type: "'_self' | '_blank'",
+      },
+      {
+        name: 'variant',
+        type: 'LinkVariant',
+      },
+      {
+        name: 'underline',
+        type: 'boolean',
+      },
+      {
+        name: 'disabled',
+        type: 'boolean',
+      },
+    ],
+  },
+  {
+    name: 'UCheckbox',
+    package: '@uilo/kit-checkbox',
+    props: [
+      {
+        name: 'modelValue',
+        type: 'boolean',
+      },
+      {
+        name: 'label',
+        type: 'string',
+      },
+      {
+        name: 'indeterminate',
+        type: 'boolean',
+      },
+      {
+        name: 'disabled',
+        type: 'boolean',
+      },
+      {
+        name: 'id',
+        type: 'string',
+      },
+      {
+        name: 'name',
+        type: 'string',
+      },
+    ],
+  },
+  {
+    name: 'UFormField',
+    package: '@uilo/kit-form-field',
+    props: [
+      {
+        name: 'label',
+        type: 'string',
+      },
+      {
+        name: 'hint',
+        type: 'string',
+      },
+      {
+        name: 'error',
+        type: 'string',
+      },
+      {
+        name: 'required',
+        type: 'boolean',
+      },
+      {
+        name: 'htmlFor',
+        type: 'string',
+      },
+      {
+        name: 'id',
+        type: 'string',
+      },
+    ],
+  },
+  {
+    name: 'UInput',
+    package: '@uilo/kit-input',
+    props: [
+      {
+        name: 'modelValue',
+        type: 'string | number',
+      },
+      {
+        name: 'type',
+        type: "'text' | 'password' | 'email' | 'search' | 'number' | 'url' | 'tel'",
+      },
+      {
+        name: 'size',
+        type: 'InputSize',
+      },
+      {
+        name: 'placeholder',
+        type: 'string',
+      },
+      {
+        name: 'disabled',
+        type: 'boolean',
+      },
+      {
+        name: 'readonly',
+        type: 'boolean',
+      },
+      {
+        name: 'invalid',
+        type: 'boolean',
+      },
+      {
+        name: 'clearable',
+        type: 'boolean',
+      },
+      {
+        name: 'id',
+        type: 'string',
+      },
+      {
+        name: 'name',
+        type: 'string',
+      },
+      {
+        name: 'autocomplete',
+        type: 'string',
+      },
+      {
+        name: 'clearLabel',
+        type: 'string',
+      },
+    ],
+  },
+  {
+    name: 'ULabel',
+    package: '@uilo/kit-label',
+    props: [
+      {
+        name: 'text',
+        type: 'string',
+      },
+      {
+        name: 'htmlFor',
+        type: 'string',
+      },
+      {
+        name: 'required',
+        type: 'boolean',
+      },
+      {
+        name: 'size',
+        type: 'LabelSize',
+      },
+    ],
+  },
+  {
+    name: 'URadio',
+    package: '@uilo/kit-radio',
+    props: [
+      {
+        name: 'modelValue',
+        type: 'string | number | boolean',
+      },
+      {
+        name: 'value',
+        type: 'string | number | boolean',
+      },
+      {
+        name: 'label',
+        type: 'string',
+      },
+      {
+        name: 'name',
+        type: 'string',
+      },
+      {
+        name: 'disabled',
+        type: 'boolean',
+      },
+      {
+        name: 'id',
+        type: 'string',
+      },
+    ],
+  },
+  {
+    name: 'URadioGroup',
+    package: '@uilo/kit-radio-group',
+    props: [
+      {
+        name: 'modelValue',
+        type: 'string | number',
+      },
+      {
+        name: 'options',
+        type: 'RadioOption[]',
+      },
+      {
+        name: 'direction',
+        type: "'horizontal' | 'vertical'",
+      },
+      {
+        name: 'disabled',
+        type: 'boolean',
+      },
+      {
+        name: 'name',
+        type: 'string',
+      },
+    ],
+  },
+  {
+    name: 'USelect',
+    package: '@uilo/kit-select',
+    props: [
+      {
+        name: 'modelValue',
+        type: 'string | number',
+      },
+      {
+        name: 'options',
+        type: 'SelectOption[]',
+      },
+      {
+        name: 'size',
+        type: "'sm' | 'md' | 'lg'",
+      },
+      {
+        name: 'placeholder',
+        type: 'string',
+      },
+      {
+        name: 'disabled',
+        type: 'boolean',
+      },
+      {
+        name: 'invalid',
+        type: 'boolean',
+      },
+      {
+        name: 'id',
+        type: 'string',
+      },
+      {
+        name: 'name',
+        type: 'string',
+      },
+    ],
+  },
+  {
+    name: 'USlider',
+    package: '@uilo/kit-slider',
+    props: [
+      {
+        name: 'modelValue',
+        type: 'number',
+      },
+      {
+        name: 'min',
+        type: 'number',
+      },
+      {
+        name: 'max',
+        type: 'number',
+      },
+      {
+        name: 'step',
+        type: 'number',
+      },
+      {
+        name: 'disabled',
+        type: 'boolean',
+      },
+      {
+        name: 'showValue',
+        type: 'boolean',
+      },
+      {
+        name: 'id',
+        type: 'string',
+      },
+    ],
+  },
+  {
+    name: 'USwitch',
+    package: '@uilo/kit-switch',
+    props: [
+      {
+        name: 'modelValue',
+        type: 'boolean',
+      },
+      {
+        name: 'label',
+        type: 'string',
+      },
+      {
+        name: 'size',
+        type: "'sm' | 'md'",
+      },
+      {
+        name: 'disabled',
+        type: 'boolean',
+      },
+      {
+        name: 'id',
+        type: 'string',
+      },
+    ],
+  },
+  {
+    name: 'UTextarea',
+    package: '@uilo/kit-textarea',
+    props: [
+      {
+        name: 'modelValue',
+        type: 'string',
+      },
+      {
+        name: 'rows',
+        type: 'number',
+      },
+      {
+        name: 'placeholder',
+        type: 'string',
+      },
+      {
+        name: 'disabled',
+        type: 'boolean',
+      },
+      {
+        name: 'readonly',
+        type: 'boolean',
+      },
+      {
+        name: 'invalid',
+        type: 'boolean',
+      },
+      {
+        name: 'resize',
+        type: "'none' | 'vertical' | 'horizontal' | 'both'",
+      },
+      {
+        name: 'maxlength',
+        type: 'number',
+      },
+      {
+        name: 'id',
+        type: 'string',
+      },
+      {
+        name: 'name',
+        type: 'string',
+      },
+    ],
+  },
+  {
+    name: 'UAlert',
+    package: '@uilo/kit-alert',
+    props: [
+      {
+        name: 'variant',
+        type: 'AlertVariant',
+      },
+      {
+        name: 'title',
+        type: 'string',
+      },
+      {
+        name: 'closable',
+        type: 'boolean',
+      },
+      {
+        name: 'closeLabel',
+        type: 'string',
+      },
+    ],
+  },
+  {
+    name: 'UEmpty',
+    package: '@uilo/kit-empty',
+    props: [
+      {
+        name: 'title',
+        type: 'string',
+      },
+      {
+        name: 'description',
+        type: 'string',
+      },
+      {
+        name: 'size',
+        type: "'sm' | 'md'",
+      },
+    ],
+  },
+  {
+    name: 'UErrorState',
+    package: '@uilo/kit-error-state',
+    props: [
+      {
+        name: 'title',
+        type: 'string',
+      },
+      {
+        name: 'description',
+        type: 'string',
+      },
+      {
+        name: 'retryText',
+        type: 'string',
+      },
+      {
+        name: 'size',
+        type: 'ErrorStateSize',
+      },
+    ],
+  },
+  {
+    name: 'UProgress',
+    package: '@uilo/kit-progress',
+    props: [
+      {
+        name: 'value',
+        type: 'number',
+      },
+      {
+        name: 'max',
+        type: 'number',
+      },
+      {
+        name: 'size',
+        type: 'ProgressSize',
+      },
+      {
+        name: 'variant',
+        type: 'ProgressVariant',
+      },
+      {
+        name: 'showLabel',
+        type: 'boolean',
+      },
+      {
+        name: 'label',
+        type: 'string',
+      },
+    ],
+  },
+  {
+    name: 'USkeleton',
+    package: '@uilo/kit-skeleton',
+    props: [
+      {
+        name: 'rows',
+        type: 'number',
+      },
+      {
+        name: 'animated',
+        type: 'boolean',
+      },
+      {
+        name: 'width',
+        type: 'string',
+      },
+      {
+        name: 'height',
+        type: 'string',
+      },
+    ],
+  },
+  {
+    name: 'USpinner',
+    package: '@uilo/kit-spinner',
+    props: [
+      {
+        name: 'size',
+        type: "'sm' | 'md' | 'lg'",
+      },
+      {
+        name: 'label',
+        type: 'string',
+      },
+    ],
+  },
+  {
+    name: 'UToast',
+    package: '@uilo/kit-toast',
+    props: [
+      {
+        name: 'appendTo',
+        type: 'OverlayTarget',
+      },
+      {
+        name: 'open',
+        type: 'boolean',
+      },
+      {
+        name: 'message',
+        type: 'string',
+      },
+      {
+        name: 'type',
+        type: 'ToastType',
+      },
+      {
+        name: 'duration',
+        type: 'number',
+      },
+      {
+        name: 'closable',
+        type: 'boolean',
+      },
+      {
+        name: 'closeLabel',
+        type: 'string',
+      },
+    ],
+  },
+  {
+    name: 'UCard',
+    package: '@uilo/kit-card',
+    props: [
+      {
+        name: 'title',
+        type: 'string',
+      },
+      {
+        name: 'subtitle',
+        type: 'string',
+      },
+      {
+        name: 'variant',
+        type: "'outlined' | 'plain' | 'raised'",
+      },
+      {
+        name: 'padding',
+        type: "'none' | 'sm' | 'md' | 'lg'",
+      },
+    ],
+  },
+  {
+    name: 'UDivider',
+    package: '@uilo/kit-divider',
+    props: [
+      {
+        name: 'orientation',
+        type: 'DividerOrientation',
+      },
+      {
+        name: 'text',
+        type: 'string',
+      },
+      {
+        name: 'dashed',
+        type: 'boolean',
+      },
+    ],
+  },
+  {
+    name: 'UGrid',
+    package: '@uilo/kit-grid',
+    props: [
+      {
+        name: 'columns',
+        type: 'number',
+      },
+      {
+        name: 'gap',
+        type: 'GridGap',
+      },
+      {
+        name: 'minItemWidth',
+        type: 'string',
+      },
+    ],
+  },
+  {
+    name: 'UStack',
+    package: '@uilo/kit-stack',
+    props: [
+      {
+        name: 'direction',
+        type: 'StackDirection',
+      },
+      {
+        name: 'gap',
+        type: 'StackGap',
+      },
+      {
+        name: 'align',
+        type: 'StackAlign',
+      },
+      {
+        name: 'justify',
+        type: 'StackJustify',
+      },
+      {
+        name: 'wrap',
+        type: 'boolean',
+      },
+    ],
+  },
+  {
+    name: 'UTabs',
+    package: '@uilo/kit-tabs',
+    props: [
+      {
+        name: 'tabs',
+        type: 'TabItem[]',
+      },
+      {
+        name: 'modelValue',
+        type: 'string',
+      },
+      {
+        name: 'size',
+        type: "'sm' | 'md'",
+      },
+    ],
+  },
+  {
+    name: 'UToolbar',
+    package: '@uilo/kit-toolbar',
+    props: [
+      {
+        name: 'label',
+        type: 'string',
+      },
+      {
+        name: 'sticky',
+        type: 'boolean',
+      },
+    ],
+  },
+  {
+    name: 'UBreadcrumb',
+    package: '@uilo/kit-breadcrumb',
+    props: [
+      {
+        name: 'items',
+        type: 'BreadcrumbItem[]',
+      },
+      {
+        name: 'separator',
+        type: 'string',
+      },
+      {
+        name: 'label',
+        type: 'string',
+      },
+    ],
+  },
+  {
+    name: 'UMenu',
+    package: '@uilo/kit-menu',
+    props: [
+      {
+        name: 'items',
+        type: 'MenuItem[]',
+      },
+      {
+        name: 'modelValue',
+        type: 'string',
+      },
+      {
+        name: 'orientation',
+        type: 'MenuOrientation',
+      },
+      {
+        name: 'label',
+        type: 'string',
+      },
+    ],
+  },
+  {
+    name: 'UPagination',
+    package: '@uilo/kit-pagination',
+    props: [
+      {
+        name: 'total',
+        type: 'number',
+      },
+      {
+        name: 'pageSize',
+        type: 'number',
+      },
+      {
+        name: 'modelValue',
+        type: 'number',
+      },
+      {
+        name: 'siblingCount',
+        type: 'number',
+      },
+      {
+        name: 'disabled',
+        type: 'boolean',
+      },
+      {
+        name: 'label',
+        type: 'string',
+      },
+      {
+        name: 'prevLabel',
+        type: 'string',
+      },
+      {
+        name: 'nextLabel',
+        type: 'string',
+      },
+    ],
+  },
+  {
+    name: 'USidebar',
+    package: '@uilo/kit-sidebar',
+    props: [
+      {
+        name: 'width',
+        type: 'string',
+      },
+      {
+        name: 'collapsed',
+        type: 'boolean',
+      },
+      {
+        name: 'label',
+        type: 'string',
+      },
+      {
+        name: 'toggleLabel',
+        type: 'string',
+      },
+    ],
+  },
+  {
+    name: 'UDialog',
+    package: '@uilo/kit-dialog',
+    props: [
+      {
+        name: 'appendTo',
+        type: 'OverlayTarget',
+      },
+      {
+        name: 'open',
+        type: 'boolean',
+      },
+      {
+        name: 'title',
+        type: 'string',
+      },
+      {
+        name: 'label',
+        type: 'string',
+      },
+      {
+        name: 'size',
+        type: "'sm' | 'md' | 'lg'",
+      },
+      {
+        name: 'closeOnBackdrop',
+        type: 'boolean',
+      },
+      {
+        name: 'closeOnEscape',
+        type: 'boolean',
+      },
+    ],
+  },
+  {
+    name: 'UDrawer',
+    package: '@uilo/kit-drawer',
+    props: [
+      {
+        name: 'appendTo',
+        type: 'OverlayTarget',
+      },
+      {
+        name: 'open',
+        type: 'boolean',
+      },
+      {
+        name: 'title',
+        type: 'string',
+      },
+      {
+        name: 'label',
+        type: 'string',
+      },
+      {
+        name: 'side',
+        type: "'left' | 'right'",
+      },
+      {
+        name: 'size',
+        type: "'sm' | 'md' | 'lg'",
+      },
+      {
+        name: 'closeOnBackdrop',
+        type: 'boolean',
+      },
+      {
+        name: 'closeOnEscape',
+        type: 'boolean',
+      },
+    ],
+  },
+  {
+    name: 'UDropdown',
+    package: '@uilo/kit-dropdown',
+    props: [
+      {
+        name: 'appendTo',
+        type: 'OverlayTarget',
+      },
+      {
+        name: 'items',
+        type: 'DropdownItem[]',
+      },
+      {
+        name: 'open',
+        type: 'boolean',
+      },
+      {
+        name: 'placement',
+        type: "'bottom-start' | 'bottom-end'",
+      },
+      {
+        name: 'label',
+        type: 'string',
+      },
+    ],
+  },
+  {
+    name: 'UPopover',
+    package: '@uilo/kit-popover',
+    props: [
+      {
+        name: 'appendTo',
+        type: 'OverlayTarget',
+      },
+      {
+        name: 'open',
+        type: 'boolean',
+      },
+      {
+        name: 'placement',
+        type: 'Placement',
+      },
+      {
+        name: 'trigger',
+        type: 'PopoverTrigger',
+      },
+      {
+        name: 'label',
+        type: 'string',
+      },
+    ],
+  },
+  {
+    name: 'UTooltip',
+    package: '@uilo/kit-tooltip',
+    props: [
+      {
+        name: 'appendTo',
+        type: 'OverlayTarget',
+      },
+      {
+        name: 'content',
+        type: 'string',
+      },
+      {
+        name: 'placement',
+        type: "'top' | 'bottom'",
+      },
+      {
+        name: 'disabled',
+        type: 'boolean',
+      },
+    ],
+  },
+  {
+    name: 'UDataGrid',
+    package: '@uilo/kit-data-grid',
+    props: [
+      {
+        name: 'columns',
+        type: 'DataGridColumn[]',
+      },
+      {
+        name: 'rows',
+        type: 'DataGridRow[]',
+      },
+      {
+        name: 'rowKey',
+        type: 'string',
+      },
+      {
+        name: 'loading',
+        type: 'boolean',
+      },
+      {
+        name: 'emptyText',
+        type: 'string',
+      },
+      {
+        name: 'size',
+        type: "'sm' | 'md'",
+      },
+    ],
+  },
+  {
+    name: 'UList',
+    package: '@uilo/kit-list',
+    props: [
+      {
+        name: 'items',
+        type: 'ListItem[]',
+      },
+      {
+        name: 'bordered',
+        type: 'boolean',
+      },
+      {
+        name: 'size',
+        type: "'sm' | 'md'",
+      },
+    ],
+  },
+  {
+    name: 'UTable',
+    package: '@uilo/kit-table',
+    props: [
+      {
+        name: 'columns',
+        type: 'TableColumn[]',
+      },
+      {
+        name: 'rows',
+        type: 'TableRow[]',
+      },
+      {
+        name: 'rowKey',
+        type: 'string',
+      },
+      {
+        name: 'size',
+        type: "'sm' | 'md'",
+      },
+      {
+        name: 'striped',
+        type: 'boolean',
+      },
+      {
+        name: 'bordered',
+        type: 'boolean',
+      },
+      {
+        name: 'loading',
+        type: 'boolean',
+      },
+      {
+        name: 'emptyText',
+        type: 'string',
+      },
+    ],
+  },
+  {
+    name: 'UTree',
+    package: '@uilo/kit-tree',
+    props: [
+      {
+        name: 'nodes',
+        type: 'TreeNode[]',
+      },
+      {
+        name: 'expandedKeys',
+        type: 'string[]',
+      },
+      {
+        name: 'selectedKey',
+        type: 'string',
+      },
+      {
+        name: 'label',
+        type: 'string',
+      },
+    ],
+  },
+  {
+    name: 'UiloConfigProvider',
+    package: '@uilo/kit-config',
+    props: [],
+  },
+];
+
+export const functions: { name: string; package: string }[] = [
+  {
+    name: 'showToast',
+    package: '@uilo/kit-toast',
+  },
+  {
+    name: 'openDialog',
+    package: '@uilo/kit-dialog',
+  },
+  {
+    name: 'alert',
+    package: '@uilo/kit-dialog',
+  },
+  {
+    name: 'confirm',
+    package: '@uilo/kit-dialog',
+  },
+  {
+    name: 'useUiloConfig',
+    package: '@uilo/kit-config',
+  },
+  {
+    name: 'useUiloLocale',
+    package: '@uilo/kit-config',
+  },
+  {
+    name: 'useComponentSize',
+    package: '@uilo/kit-config',
+  },
+  {
+    name: 'setDefaultOverlayContainer',
+    package: '@uilo/kit-overlay',
+  },
+  {
+    name: 'getDefaultOverlayContainer',
+    package: '@uilo/kit-overlay',
+  },
+  {
+    name: 'resolveOverlayContainer',
+    package: '@uilo/kit-overlay',
+  },
+  {
+    name: 'getOverlayContainer',
+    package: '@uilo/kit-overlay',
+  },
+  {
+    name: 'releaseOverlayContainer',
+    package: '@uilo/kit-overlay',
+  },
+  {
+    name: 'getOverlayRoot',
+    package: '@uilo/kit-overlay',
+  },
+  {
+    name: 'useAnchorStyle',
+    package: '@uilo/kit-overlay',
+  },
+  {
+    name: 'useDismiss',
+    package: '@uilo/kit-overlay',
+  },
+  {
+    name: 'useControllableState',
+    package: '@uilo/kit-use-controllable-state',
+  },
+  {
+    name: 'useId',
+    package: '@uilo/kit-use-id',
+  },
+];
+
+export const packages: string[] = [
+  '@uilo/kit-alert',
+  '@uilo/kit-badge',
+  '@uilo/kit-breadcrumb',
+  '@uilo/kit-button',
+  '@uilo/kit-card',
+  '@uilo/kit-checkbox',
+  '@uilo/kit-config',
+  '@uilo/kit-data-grid',
+  '@uilo/kit-dialog',
+  '@uilo/kit-divider',
+  '@uilo/kit-drawer',
+  '@uilo/kit-dropdown',
+  '@uilo/kit-empty',
+  '@uilo/kit-error-state',
+  '@uilo/kit-form-field',
+  '@uilo/kit-grid',
+  '@uilo/kit-icon-button',
+  '@uilo/kit-input',
+  '@uilo/kit-label',
+  '@uilo/kit-link',
+  '@uilo/kit-list',
+  '@uilo/kit-menu',
+  '@uilo/kit-overlay',
+  '@uilo/kit-pagination',
+  '@uilo/kit-popover',
+  '@uilo/kit-progress',
+  '@uilo/kit-radio',
+  '@uilo/kit-radio-group',
+  '@uilo/kit-select',
+  '@uilo/kit-sidebar',
+  '@uilo/kit-skeleton',
+  '@uilo/kit-slider',
+  '@uilo/kit-spinner',
+  '@uilo/kit-stack',
+  '@uilo/kit-switch',
+  '@uilo/kit-table',
+  '@uilo/kit-tabs',
+  '@uilo/kit-textarea',
+  '@uilo/kit-toast',
+  '@uilo/kit-tokens',
+  '@uilo/kit-toolbar',
+  '@uilo/kit-tooltip',
+  '@uilo/kit-tree',
+  '@uilo/kit-use-controllable-state',
+  '@uilo/kit-use-id',
+];
+
+export const vueApis: string[] = [
+  'ref',
+  'reactive',
+  'computed',
+  'watch',
+  'watchEffect',
+  'onMounted',
+  'onBeforeUnmount',
+  'nextTick',
+  'provide',
+  'inject',
+  'defineProps',
+  'defineEmits',
+  'withDefaults',
+];

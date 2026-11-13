@@ -1,6 +1,5 @@
 <script setup lang="ts">
 /* eslint-disable no-console -- 演练场需要劫持控制台输出 */
-import { codeToHtml } from 'shiki';
 import { useData } from 'vitepress';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { createApp, type App } from 'vue';
@@ -12,8 +11,9 @@ import {
   loadModules,
   type ConsoleEntry,
 } from '../playground/compile';
+import { createEditor, type EditorHandle } from '../playground/editor';
 
-const { lang, isDark } = useData();
+const { lang } = useData();
 
 const modules = import.meta.glob('../../../packages/*/*/examples/*.vue');
 const sources = import.meta.glob('../../../packages/*/*/examples/*.vue', {
@@ -102,17 +102,15 @@ const status = ref<'idle' | 'compiling' | 'ready' | 'error'>('idle');
 const logs = ref<ConsoleEntry[]>([]);
 const copied = ref(false);
 const previewHost = ref<HTMLElement | null>(null);
-const editor = ref<HTMLTextAreaElement | null>(null);
-const highlightEl = ref<HTMLElement | null>(null);
+const editorHost = ref<HTMLElement | null>(null);
 const consoleList = ref<HTMLElement | null>(null);
 
 let app: App | null = null;
+let editor: EditorHandle | null = null;
 let revision = 0;
 let timer: ReturnType<typeof setTimeout> | null = null;
 let styleNodes: HTMLStyleElement[] = [];
 let restoreConsole: (() => void) | null = null;
-
-const lineCount = computed(() => source.value.split('\n').length);
 
 const current = computed(() => entries.value.find((entry) => entry.key === selected.value));
 
@@ -126,7 +124,7 @@ const pushLog = (level: ConsoleEntry['level'], text: string): void => {
 
 const captureConsole = (): void => {
   if (restoreConsole) return;
-  const original = {
+  const raw = {
     log: console.log.bind(console),
     info: console.info.bind(console),
     warn: console.warn.bind(console),
@@ -136,14 +134,14 @@ const captureConsole = (): void => {
   for (const level of levels) {
     console[level] = (...args: unknown[]) => {
       pushLog(level, formatArgs(args));
-      original[level](...args);
+      raw[level](...args);
     };
   }
   restoreConsole = () => {
-    console.log = original.log;
-    console.info = original.info;
-    console.warn = original.warn;
-    console.error = original.error;
+    console.log = raw.log;
+    console.info = raw.info;
+    console.warn = raw.warn;
+    console.error = raw.error;
     restoreConsole = null;
   };
 };
@@ -170,8 +168,9 @@ const run = async (): Promise<void> => {
   try {
     const loaded = await loadModules(source.value, {
       load: async (pkg) => {
-        if (pkg === '@uilo/kit')
+        if (pkg === '@uilo/kit') {
           return (await import('@uilo/kit')) as unknown as Record<string, unknown>;
+        }
         const loader = componentModules[pkg];
         return loader ? loader() : undefined;
       },
@@ -232,45 +231,9 @@ const copy = async (): Promise<void> => {
   }, 1500);
 };
 
-const onKeydown = (event: KeyboardEvent): void => {
-  if (event.key !== 'Tab') return;
-  event.preventDefault();
-  const target = event.target as HTMLTextAreaElement;
-  const start = target.selectionStart;
-  const end = target.selectionEnd;
-  source.value = `${source.value.slice(0, start)}  ${source.value.slice(end)}`;
-  void nextTick(() => {
-    target.selectionStart = start + 2;
-    target.selectionEnd = start + 2;
-  });
-};
-
-const syncScroll = (): void => {
-  if (!editor.value) return;
-  const gutter = document.querySelector<HTMLElement>('.pg__gutter');
-  if (gutter) gutter.scrollTop = editor.value.scrollTop;
-  if (highlightEl.value) {
-    highlightEl.value.scrollTop = editor.value.scrollTop;
-    highlightEl.value.scrollLeft = editor.value.scrollLeft;
-  }
-};
-
-const highlightEnabled = ref(true);
-const highlighted = ref('');
-watch(
-  [source, isDark, highlightEnabled],
-  async () => {
-    if (!highlightEnabled.value || !source.value) {
-      highlighted.value = '';
-      return;
-    }
-    highlighted.value = await codeToHtml(source.value, {
-      lang: 'vue',
-      theme: isDark.value ? 'github-dark' : 'github-light',
-    });
-  },
-  { immediate: true },
-);
+watch(source, (value) => {
+  editor?.setDoc(value);
+});
 
 onMounted(async () => {
   captureConsole();
@@ -283,11 +246,19 @@ onMounted(async () => {
   );
   selected.value = target?.key ?? entries.value[0]?.key ?? '';
   await loadExample(current.value);
+  if (editorHost.value) {
+    editor = createEditor(editorHost.value, source.value, (value) => {
+      source.value = value;
+      schedule();
+    });
+    editor.focus();
+  }
 });
 
 onBeforeUnmount(() => {
   if (timer) clearTimeout(timer);
   resetPreview();
+  editor?.destroy();
   restoreConsole?.();
 });
 </script>
@@ -353,36 +324,8 @@ onBeforeUnmount(() => {
       <section class="pg__editor-wrap">
         <header class="pg__panel-head">
           <span>{{ labels.editor }}</span>
-          <button type="button" @click="highlightEnabled = !highlightEnabled">
-            {{ highlightEnabled ? '高亮' : '纯文本' }}
-          </button>
         </header>
-        <div class="pg__editor">
-          <div class="pg__gutter" aria-hidden="true">
-            <span v-for="line in lineCount" :key="line">{{ line }}</span>
-          </div>
-          <div class="pg__code">
-            <pre
-              v-if="highlightEnabled"
-              ref="highlightEl"
-              class="pg__highlight"
-              aria-hidden="true"
-            ><!-- eslint-disable-next-line vue/no-v-html -- 本地示例源码高亮 -->
-<code v-html="highlighted" /></pre>
-            <textarea
-              ref="editor"
-              v-model="source"
-              class="pg__textarea"
-              :class="{ 'pg__textarea--overlay': highlightEnabled }"
-              spellcheck="false"
-              autocapitalize="off"
-              autocomplete="off"
-              @input="schedule"
-              @keydown="onKeydown"
-              @scroll="syncScroll"
-            />
-          </div>
-        </div>
+        <div ref="editorHost" class="pg__editor-host" />
       </section>
     </div>
   </div>
@@ -569,82 +512,14 @@ onBeforeUnmount(() => {
   height: 100%;
 }
 
-.pg__editor {
-  display: flex;
+.pg__editor-host {
   flex: 1;
-  min-height: 480px;
-  background: var(--uilo-color-bg-canvas);
-}
-
-.pg__gutter {
-  display: flex;
-  flex: 0 0 44px;
-  flex-direction: column;
-  align-items: flex-end;
-  padding: 12px 8px 12px 0;
+  height: 516px;
   overflow: hidden;
-  border-right: 1px solid var(--uilo-color-border-subtle);
-  color: var(--uilo-color-text-muted);
-  font-family: var(--uilo-font-mono);
-  font-size: 12px;
-  line-height: 20px;
-  user-select: none;
 }
 
-.pg__code {
-  position: relative;
-  flex: 1;
-  min-width: 0;
-}
-
-.pg__highlight {
-  position: absolute;
-  inset: 0;
-  margin: 0;
-  padding: 12px 14px;
-  overflow: hidden;
-  pointer-events: none;
-  font-family: var(--uilo-font-mono);
-  font-size: 12px;
-  line-height: 20px;
-  white-space: pre;
-  tab-size: 2;
-}
-
-.pg__highlight :deep(pre),
-.pg__highlight :deep(code) {
-  margin: 0;
-  padding: 0;
-  background: transparent !important;
-  font: inherit;
-  white-space: pre;
-}
-
-.pg__textarea {
-  position: relative;
-  z-index: 1;
-  flex: 1;
-  width: 100%;
-  min-height: 480px;
-  padding: 12px 14px;
-  border: 0;
-  background: transparent;
-  color: var(--uilo-color-text-primary);
-  font-family: var(--uilo-font-mono);
-  font-size: 12px;
-  line-height: 20px;
-  resize: none;
-  outline: none;
-  tab-size: 2;
-}
-
-.pg__textarea--overlay {
-  color: transparent;
-  caret-color: var(--uilo-color-text-primary);
-}
-
-.pg__textarea--overlay::selection {
-  background: color-mix(in oklch, var(--uilo-color-action-primary) 24%, transparent);
+.pg__editor-host :deep(.cm-editor) {
+  height: 100%;
 }
 
 @media (max-width: 960px) {
@@ -652,12 +527,8 @@ onBeforeUnmount(() => {
     grid-template-columns: 1fr;
   }
 
-  .pg__editor {
-    min-height: 360px;
-  }
-
-  .pg__textarea {
-    min-height: 360px;
+  .pg__editor-host {
+    height: 380px;
   }
 }
 </style>

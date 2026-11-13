@@ -695,24 +695,13 @@ body {
 }
 
 /* 主题切换：与控件一致的 32 高、6 圆角 */
-.VPSwitch.VPSwitchAppearance {
-  width: 40px;
-  height: 22px;
+.VPSwitchAppearance {
   border: 1px solid var(--uilo-color-border-default);
-  border-radius: var(--uilo-radius-full);
   background: var(--uilo-color-bg-subtle);
 }
 
-.VPSwitchAppearance .check {
-  width: 18px;
-  height: 18px;
-  top: 1px;
-  left: 1px;
-}
-
-.VPSwitchAppearance .vpi-sun,
-.VPSwitchAppearance .vpi-moon {
-  font-size: 12px;
+.VPSwitchAppearance:hover {
+  border-color: var(--uilo-color-border-strong);
 }
 
 /* 侧边栏紧凑顶部 */
@@ -731,8 +720,59 @@ body {
 
 /* 搜索：导航按钮与弹层输入框统一到控件规范 */
 .VPNavBarSearch .DocSearch-Button {
+  display: flex;
   width: 200px;
-  justify-content: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 10px;
+}
+
+.DocSearch-Button .DocSearch-Button-Container {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.DocSearch-Button .DocSearch-Button-Placeholder {
+  padding: 0;
+  overflow: hidden;
+  color: var(--uilo-color-text-muted);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.DocSearch-Button .DocSearch-Button-Keys {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 2px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.DocSearch-Button .DocSearch-Button-Key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border: 1px solid var(--uilo-color-border-default);
+  border-radius: var(--uilo-radius-sm);
+  background: var(--uilo-color-bg-surface);
+  color: var(--uilo-color-text-muted);
+  font-family: var(--uilo-font-mono);
+  font-size: 10px;
+  line-height: 1;
+}
+
+.DocSearch-Button .DocSearch-Button-Key:first-child {
+  font-size: 11px;
 }
 
 .VPLocalSearchBox .shell {
