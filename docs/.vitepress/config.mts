@@ -76,7 +76,7 @@ export default defineConfig({
   srcExclude: ['agents/**', 'agents.local/**'],
   markdown: {
     theme: { light: 'github-light', dark: 'github-dark' },
-    lineNumbers: true,
+    lineNumbers: false,
   },
   themeConfig: {
     search: {
