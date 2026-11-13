@@ -3,7 +3,7 @@ import { codeToHtml } from 'shiki';
 import { useData } from 'vitepress';
 import { computed, ref, watchEffect } from 'vue';
 
-const props = defineProps<{ source: string }>();
+const props = defineProps<{ source: string; component?: string; example?: string }>();
 const open = ref(false);
 const { lang, isDark } = useData();
 const highlighted = ref('');
@@ -11,9 +11,18 @@ let revision = 0;
 
 const labels = computed(() =>
   lang.value.startsWith('en')
-    ? { show: 'View code', hide: 'Hide code' }
-    : { show: '查看代码', hide: '收起代码' },
+    ? { show: 'View code', hide: 'Hide code', playground: 'Open in playground' }
+    : { show: '查看代码', hide: '收起代码', playground: '在演练场打开' },
 );
+
+const playground = computed(() => {
+  const prefix = lang.value.startsWith('en') ? '/en/playground' : '/playground';
+  const params = new URLSearchParams();
+  if (props.component) params.set('component', props.component);
+  if (props.example) params.set('example', props.example);
+  const query = params.toString();
+  return query ? `${prefix}?${query}` : prefix;
+});
 
 watchEffect(async () => {
   if (!open.value) return;
@@ -29,9 +38,12 @@ watchEffect(async () => {
 <template>
   <div class="example">
     <div class="example__preview"><slot /></div>
-    <button type="button" class="example__toggle" @click="open = !open">
-      {{ open ? labels.hide : labels.show }}
-    </button>
+    <div class="example__bar">
+      <button type="button" class="example__toggle" @click="open = !open">
+        {{ open ? labels.hide : labels.show }}
+      </button>
+      <a class="example__playground" :href="playground">{{ labels.playground }}</a>
+    </div>
     <!-- eslint-disable-next-line vue/no-v-html -- 内容来自本地示例源码，非用户输入 -->
     <div v-if="open" class="example__code" v-html="highlighted" />
   </div>
@@ -50,16 +62,33 @@ watchEffect(async () => {
   background: var(--uilo-color-bg-surface);
 }
 
+.example__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--uilo-color-border-default);
+  background: var(--uilo-color-bg-subtle);
+}
+
 .example__toggle {
   padding: var(--uilo-space-2) var(--uilo-space-4);
   border: 0;
-  border-top: 1px solid var(--uilo-color-border-default);
-  background: var(--uilo-color-bg-subtle);
+  background: transparent;
   color: var(--uilo-color-text-secondary);
   font-size: var(--uilo-font-size-12);
   cursor: pointer;
-  width: 100%;
   text-align: left;
+}
+
+.example__playground {
+  padding: var(--uilo-space-2) var(--uilo-space-4);
+  color: var(--uilo-color-action-primary);
+  font-size: var(--uilo-font-size-12);
+  text-decoration: none;
+}
+
+.example__playground:hover {
+  text-decoration: underline;
 }
 
 .example__code {

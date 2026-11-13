@@ -1,0 +1,61 @@
+# 快速开始
+
+## 安装
+
+```bash
+pnpm add @uilo/kit
+```
+
+也可以只安装用到的组件，包名与组件目录一致：
+
+```bash
+pnpm add @uilo/kit-badge @uilo/kit-button
+```
+
+## 使用组件
+
+```vue
+<script setup lang="ts">
+import { UButton } from '@uilo/kit-button';
+import { UCard } from '@uilo/kit-card';
+</script>
+
+<template>
+  <UCard>
+    <UButton variant="primary">安装应用</UButton>
+  </UCard>
+</template>
+```
+
+## 组件配置
+
+应用入口可统一设置语言、密度与浮层挂载点：
+
+```ts
+import { UiloConfigProvider } from '@uilo/kit-config';
+import { createApp } from 'vue';
+
+createApp(App)
+  .use(UiloConfigProvider, { config: { locale: 'zh-CN', size: 'md' } })
+  .mount('#app');
+```
+
+## 主题
+
+```ts
+import { setTheme } from '@uilo/kit-tokens';
+
+setTheme('system', { persistKey: 'uilo-theme' });
+```
+
+完整的主题与品牌定制见[主题定制](/guide/theme)。
+
+## 类型
+
+组件包自带类型声明；`vue-tsc` 下直接获得 props、事件与插槽提示。
+
+## 下一步
+
+- [主题定制](/guide/theme)
+- [组件总览](/components/)
+- [演练场](/playground)

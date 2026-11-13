@@ -36,12 +36,39 @@ const alias = async (): Promise<Record<string, string>> => {
 
 const nav = {
   'zh-CN': [
+    { text: '指南', link: '/guide/' },
     { text: '组件', link: '/components/' },
+    { text: '演练场', link: '/playground' },
     { text: 'GitHub', link: 'https://github.com/UiloOrg/kit' },
   ],
   'en-US': [
+    { text: 'Guide', link: '/en/guide/' },
     { text: 'Components', link: '/en/components/' },
+    { text: 'Playground', link: '/en/playground' },
     { text: 'GitHub', link: 'https://github.com/UiloOrg/kit' },
+  ],
+};
+
+const guideSidebar = {
+  'zh-CN': [
+    {
+      text: '指南',
+      items: [
+        { text: '总览', link: '/guide/' },
+        { text: '快速开始', link: '/guide/getting-started' },
+        { text: '主题定制', link: '/guide/theme' },
+      ],
+    },
+  ],
+  'en-US': [
+    {
+      text: 'Guide',
+      items: [
+        { text: 'Overview', link: '/en/guide/' },
+        { text: 'Getting started', link: '/en/guide/getting-started' },
+        { text: 'Themes', link: '/en/guide/theme' },
+      ],
+    },
   ],
 };
 
@@ -79,7 +106,10 @@ export default defineConfig({
       lang: 'zh-CN',
       themeConfig: {
         nav: nav['zh-CN'],
-        sidebar: { '/components/': sidebar['zh-CN'] },
+        sidebar: {
+          '/guide/': guideSidebar['zh-CN'],
+          '/components/': sidebar['zh-CN'],
+        },
         outline: { level: [2, 3], label: '本页目录' },
         docFooter: { prev: '上一页', next: '下一页' },
       },
@@ -90,7 +120,10 @@ export default defineConfig({
       link: '/en/',
       themeConfig: {
         nav: nav['en-US'],
-        sidebar: { '/en/components/': sidebar['en-US'] },
+        sidebar: {
+          '/en/guide/': guideSidebar['en-US'],
+          '/en/components/': sidebar['en-US'],
+        },
         outline: { level: [2, 3], label: 'On this page' },
         docFooter: { prev: 'Previous page', next: 'Next page' },
       },
