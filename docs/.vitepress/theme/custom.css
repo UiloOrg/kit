@@ -728,3 +728,76 @@ body {
 .example:hover {
   border-color: var(--uilo-color-border-strong);
 }
+
+/* 搜索：导航按钮与弹层输入框统一到控件规范 */
+.VPNavBarSearch .DocSearch-Button {
+  width: 200px;
+  justify-content: flex-start;
+}
+
+.VPLocalSearchBox .shell {
+  overflow: hidden;
+  border: 1px solid var(--uilo-color-border-default);
+  border-radius: var(--uilo-radius-xl);
+  background: var(--uilo-color-bg-surface);
+  box-shadow: var(--uilo-shadow-lg);
+}
+
+.VPLocalSearchBox .search-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--uilo-color-border-subtle);
+  background: var(--uilo-color-bg-surface);
+}
+
+.VPLocalSearchBox .search-bar .search-input {
+  flex: 1;
+  width: auto;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--uilo-color-border-default);
+  border-radius: var(--uilo-radius-md);
+  background: var(--uilo-color-bg-canvas);
+  color: var(--uilo-color-text-primary);
+  font-size: 14px;
+  outline: none;
+}
+
+.VPLocalSearchBox .search-bar .search-input:focus {
+  border-color: var(--uilo-color-action-primary);
+  background: var(--uilo-color-bg-surface);
+  box-shadow: 0 0 0 2px color-mix(in oklch, var(--uilo-color-action-primary) 18%, transparent);
+}
+
+.VPLocalSearchBox .search-bar .search-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 4px;
+}
+
+.VPLocalSearchBox .results {
+  padding: 8px;
+}
+
+.VPLocalSearchBox .result {
+  padding: 8px 10px;
+  border-radius: var(--uilo-radius-md);
+}
+
+.VPLocalSearchBox .result:hover,
+.VPLocalSearchBox .result.selected {
+  background: var(--uilo-color-bg-subtle);
+}
+
+.VPLocalSearchBox .result .title {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.VPLocalSearchBox .result .text {
+  color: var(--uilo-color-text-muted);
+  font-size: 12px;
+}
