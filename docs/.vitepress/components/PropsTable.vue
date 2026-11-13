@@ -12,7 +12,6 @@ const { lang } = useData();
 const labels = computed(() =>
   lang.value.startsWith('en')
     ? {
-        api: 'API',
         props: 'Props',
         prop: 'Prop',
         type: 'Type',
@@ -25,7 +24,6 @@ const labels = computed(() =>
         slot: 'Slot',
       }
     : {
-        api: 'API',
         props: '属性',
         prop: '属性',
         type: '类型',
@@ -42,7 +40,6 @@ const labels = computed(() =>
 
 <template>
   <section class="api">
-    <h2>{{ labels.api }}</h2>
     <h3>{{ labels.props }}</h3>
     <table>
       <thead>

@@ -55,11 +55,11 @@ describe('overlay 容器', () => {
     const container = getOverlayContainer('dialog') as HTMLElement;
     const child = document.createElement('div');
     container.appendChild(child);
-    await new Promise((resolve) => setTimeout(resolve, 0));
+    await new Promise((resolve) => setTimeout(resolve, 20));
     expect(container.isConnected).toBe(true);
 
     child.remove();
-    await new Promise((resolve) => setTimeout(resolve, 0));
+    await new Promise((resolve) => setTimeout(resolve, 20));
     expect(container.isConnected).toBe(false);
     expect(document.querySelector('.uilo-overlay-root')).toBeNull();
   });
@@ -68,9 +68,9 @@ describe('overlay 容器', () => {
     const first = getOverlayContainer('dialog') as HTMLElement;
     const child = document.createElement('div');
     first.appendChild(child);
-    await new Promise((resolve) => setTimeout(resolve, 0));
+    await new Promise((resolve) => setTimeout(resolve, 20));
     child.remove();
-    await new Promise((resolve) => setTimeout(resolve, 0));
+    await new Promise((resolve) => setTimeout(resolve, 20));
     expect(first.isConnected).toBe(false);
 
     const second = getOverlayContainer('dialog') as HTMLElement;

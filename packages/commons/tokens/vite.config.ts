@@ -10,4 +10,8 @@ export default defineConfig({
       fileName: 'index',
     },
   },
+  test: {
+    environment: 'jsdom',
+    include: ['tests/**/*.test.ts'],
+  },
 });

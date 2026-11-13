@@ -35,8 +35,6 @@
     "test:e2e": "pnpm -r --workspace-concurrency=1 --if-present run test:e2e"
   },
   "dependencies": {
-    "@uilo/kit-use-controllable-state": "^0.1.0",
-    "@uilo/kit-use-id": "^0.1.0",
     "@uilo/kit-alert": "^0.1.0",
     "@uilo/kit-badge": "^0.1.0",
     "@uilo/kit-breadcrumb": "^0.1.0",
@@ -79,7 +77,9 @@
     "@uilo/kit-tokens": "^0.1.0",
     "@uilo/kit-toolbar": "^0.1.0",
     "@uilo/kit-tooltip": "^0.1.0",
-    "@uilo/kit-tree": "^0.1.0"
+    "@uilo/kit-tree": "^0.1.0",
+    "@uilo/kit-use-controllable-state": "^0.1.0",
+    "@uilo/kit-use-id": "^0.1.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.49.1",
@@ -93,6 +93,7 @@
     "eslint": "^9.17.0",
     "lint-staged": "^15.2.11",
     "prettier": "^3.4.2",
+    "shiki": "^2.5.0",
     "simple-git-hooks": "^2.11.1",
     "typescript": "^5.7.2",
     "vitepress": "^1.6.4",

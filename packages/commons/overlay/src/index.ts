@@ -7,6 +7,7 @@ export type OverlayTarget = HTMLElement | string | null | undefined;
 const OVERLAY_ROOT_CLASS = 'uilo-overlay-root';
 const OVERLAY_CONTAINER_CLASS = 'uilo-overlay-container';
 const containers = new Map<string, HTMLElement>();
+const usedContainers = new WeakSet<HTMLElement>();
 let autoRoot: HTMLElement | null = null;
 let defaultTarget: OverlayTarget = null;
 let observer: MutationObserver | null = null;
@@ -22,13 +23,17 @@ const resolveTarget = (target: OverlayTarget): HTMLElement | null => {
 const watchRoot = (node: HTMLElement, auto: boolean): void => {
   observer?.disconnect();
   observedRoot = node;
-  observer = new MutationObserver(() => {
+  let timer: ReturnType<typeof setTimeout> | null = null;
+  const cleanup = (): void => {
+    timer = null;
+    if (!node.isConnected) return;
     for (const [kind, container] of containers) {
       if (!container.isConnected) {
         containers.delete(kind);
         continue;
       }
-      if (container.childElementCount === 0) {
+      // 只清理曾经挂过内容的容器；刚创建、Teleport 尚未插入的空容器不能删。
+      if (usedContainers.has(container) && container.childElementCount === 0) {
         container.remove();
         containers.delete(kind);
       }
@@ -40,6 +45,14 @@ const watchRoot = (node: HTMLElement, auto: boolean): void => {
       observer = null;
       observedRoot = null;
     }
+  };
+  observer = new MutationObserver(() => {
+    for (const container of containers.values()) {
+      if (container.childElementCount > 0) usedContainers.add(container);
+    }
+    // Teleport 在渲染后异步插入内容，延迟一拍再清理，避免误删刚创建的空容器。
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(cleanup, 0);
   });
   observer.observe(node, { childList: true, subtree: true });
 };

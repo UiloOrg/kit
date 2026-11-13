@@ -13,3 +13,5 @@ docs/components/
 docs/en/components/
 docs/.vitepress/sidebar.json
 docs/i18n-missing.json
+docs/.vitepress/cache/
+docs/.vitepress/dist/

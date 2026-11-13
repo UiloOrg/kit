@@ -12,7 +12,7 @@ const CATEGORIES = ['basic', 'form', 'feedback', 'layout', 'navigation', 'overla
 
 const alias = async (): Promise<Record<string, string>> => {
   const pairs: [string, string][] = [];
-  for (const category of CATEGORIES) {
+  for (const category of [...CATEGORIES, 'commons', 'hooks']) {
     let entries;
     try {
       entries = await readdir(join(packagesDir, category), { withFileTypes: true });
@@ -21,8 +21,14 @@ const alias = async (): Promise<Record<string, string>> => {
     }
     for (const entry of entries.filter((item) => item.isDirectory())) {
       const dir = join(packagesDir, category, entry.name);
+      const entryFile = join(dir, 'src', 'index.ts');
+      try {
+        await readFile(entryFile);
+      } catch {
+        continue;
+      }
       const pkg = JSON.parse(await readFile(join(dir, 'package.json'), 'utf8')) as { name: string };
-      pairs.push([pkg.name, join(dir, 'src', 'index.ts')]);
+      pairs.push([pkg.name, entryFile]);
     }
   }
   return Object.fromEntries(pairs);
@@ -31,18 +37,27 @@ const alias = async (): Promise<Record<string, string>> => {
 const nav = {
   'zh-CN': [
     { text: '组件', link: '/components/' },
-    { text: 'GitHub', link: 'https://github.com/UiloOrg/ui' },
+    { text: 'GitHub', link: 'https://github.com/UiloOrg/kit' },
   ],
   'en-US': [
     { text: 'Components', link: '/en/components/' },
-    { text: 'GitHub', link: 'https://github.com/UiloOrg/ui' },
+    { text: 'GitHub', link: 'https://github.com/UiloOrg/kit' },
   ],
 };
 
 export default defineConfig({
-  title: 'Uilo base-vue',
-  description: 'Uilo 平台基础组件库',
+  title: 'Uilo Kit',
+  description: 'Uilo 基础组件库：对象访问、设计 token 与可访问性',
   srcExclude: ['agents/**', 'agents.local/**'],
+  markdown: {
+    theme: { light: 'github-light', dark: 'github-dark' },
+    lineNumbers: true,
+  },
+  themeConfig: {
+    outline: { level: [2, 3], label: '本页目录' },
+    search: { provider: 'local' },
+    socialLinks: [{ icon: 'github', link: 'https://github.com/UiloOrg/kit' }],
+  },
   locales: {
     root: {
       label: '简体中文',
