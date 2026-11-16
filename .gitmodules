@@ -13,9 +13,6 @@
 [submodule "packages/basic/link"]
 	path = packages/basic/link
 	url = git@github.com:UiloOrg/kit-link.git
-[submodule "packages/basic/icon-button"]
-	path = packages/basic/icon-button
-	url = git@github.com:UiloOrg/kit-icon-button.git
 [submodule "packages/basic/badge"]
 	path = packages/basic/badge
 	url = git@github.com:UiloOrg/kit-badge.git
@@ -130,3 +127,30 @@
 [submodule "packages/data/tree"]
 	path = packages/data/tree
 	url = git@github.com:UiloOrg/kit-tree.git
+[submodule "packages/basic/icon"]
+	path = packages/basic/icon
+	url = git@github.com:UiloOrg/kit-icon.git
+[submodule "packages/basic/button-group"]
+	path = packages/basic/button-group
+	url = git@github.com:UiloOrg/kit-button-group.git
+[submodule "packages/overlay/popup"]
+	path = packages/overlay/popup
+	url = git@github.com:UiloOrg/kit-popup.git
+[submodule "packages/overlay/action-sheet"]
+	path = packages/overlay/action-sheet
+	url = git@github.com:UiloOrg/kit-action-sheet.git
+[submodule "packages/commons/tokens"]
+	path = packages/commons/tokens
+	url = git@github.com:UiloOrg/kit-tokens.git
+[submodule "packages/commons/config"]
+	path = packages/commons/config
+	url = git@github.com:UiloOrg/kit-config.git
+[submodule "packages/commons/overlay"]
+	path = packages/commons/overlay
+	url = git@github.com:UiloOrg/kit-overlay.git
+[submodule "packages/hooks/use-id"]
+	path = packages/hooks/use-id
+	url = git@github.com:UiloOrg/kit-use-id.git
+[submodule "packages/hooks/use-controllable-state"]
+	path = packages/hooks/use-controllable-state
+	url = git@github.com:UiloOrg/kit-use-controllable-state.git

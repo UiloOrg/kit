@@ -9,9 +9,11 @@ import {
   describeError,
   formatArgs,
   loadModules,
+  type CompileResult,
   type ConsoleEntry,
 } from '../playground/compile';
 import { createEditor, type EditorHandle } from '../playground/editor';
+import { AUTO_RUN_DELAY, isIncompleteError, isLikelyIncomplete } from '../playground/guard';
 
 const { lang } = useData();
 
@@ -67,6 +69,7 @@ const labels = computed(() =>
   locale.value === 'en'
     ? {
         example: 'Example',
+        run: 'Run',
         reset: 'Reset',
         copy: 'Copy',
         copied: 'Copied',
@@ -74,13 +77,16 @@ const labels = computed(() =>
         clear: 'Clear',
         empty: 'No logs yet.',
         compiling: 'Compiling…',
+        waiting: 'Waiting for complete code',
         ready: 'Live',
         error: 'Error',
         preview: 'Preview',
         editor: 'Editor',
+        shortcut: '⌘/Ctrl + Enter',
       }
     : {
         example: '示例',
+        run: '运行',
         reset: '重置',
         copy: '复制',
         copied: '已复制',
@@ -88,17 +94,19 @@ const labels = computed(() =>
         clear: '清空',
         empty: '暂无输出。',
         compiling: '编译中…',
+        waiting: '等待补全',
         ready: '实时',
         error: '错误',
         preview: '预览',
         editor: '编辑',
+        shortcut: '⌘/Ctrl + Enter',
       },
 );
 
 const selected = ref('');
 const source = ref('');
 const original = ref('');
-const status = ref<'idle' | 'compiling' | 'ready' | 'error'>('idle');
+const status = ref<'idle' | 'compiling' | 'waiting' | 'ready' | 'error'>('idle');
 const logs = ref<ConsoleEntry[]>([]);
 const copied = ref(false);
 const previewHost = ref<HTMLElement | null>(null);
@@ -111,8 +119,22 @@ let revision = 0;
 let timer: ReturnType<typeof setTimeout> | null = null;
 let styleNodes: HTMLStyleElement[] = [];
 let restoreConsole: (() => void) | null = null;
+let detachErrorCapture: (() => void) | null = null;
 
 const current = computed(() => entries.value.find((entry) => entry.key === selected.value));
+
+const statusText = computed(() => {
+  switch (status.value) {
+    case 'compiling':
+      return labels.value.compiling;
+    case 'waiting':
+      return labels.value.waiting;
+    case 'error':
+      return labels.value.error;
+    default:
+      return labels.value.ready;
+  }
+});
 
 const pushLog = (level: ConsoleEntry['level'], text: string): void => {
   logs.value.push({ level, text, time: Date.now() });
@@ -151,19 +173,95 @@ const clearStyles = (): void => {
   styleNodes = [];
 };
 
-const resetPreview = (): void => {
-  app?.unmount();
-  app = null;
-  clearStyles();
-  if (previewHost.value) previewHost.value.innerHTML = '';
+const isPreviewError = (error: unknown): boolean =>
+  error instanceof Error && /\bplayground_\d+\b/.test(error.stack ?? '');
+
+const captureRuntimeErrors = (): void => {
+  if (detachErrorCapture) return;
+  const onError = (event: ErrorEvent): void => {
+    const error = event.error ?? event.message;
+    if (!isPreviewError(error)) return;
+    pushLog('error', describeError(error));
+    event.preventDefault();
+  };
+  const onRejection = (event: PromiseRejectionEvent): void => {
+    if (!isPreviewError(event.reason)) return;
+    pushLog('error', describeError(event.reason));
+    event.preventDefault();
+  };
+  window.addEventListener('error', onError);
+  window.addEventListener('unhandledrejection', onRejection);
+  detachErrorCapture = () => {
+    window.removeEventListener('error', onError);
+    window.removeEventListener('unhandledrejection', onRejection);
+    detachErrorCapture = null;
+  };
 };
 
-const run = async (): Promise<void> => {
+const resetPreview = (): void => {
+  if (app) {
+    try {
+      app.unmount();
+    } catch (error) {
+      pushLog('warn', describeError(error));
+    }
+    app = null;
+  }
+  clearStyles();
+  if (previewHost.value) previewHost.value.replaceChildren();
+};
+
+const applyStyles = (id: string, styles: string[]): void => {
+  for (const css of styles) {
+    const node = document.createElement('style');
+    node.dataset.playground = id;
+    node.textContent = css;
+    document.head.appendChild(node);
+    styleNodes.push(node);
+  }
+};
+
+const mountPreview = (result: CompileResult, id: string): boolean => {
+  let failed = false;
+  const nextApp = createApp(result.component);
+  nextApp.config.warnHandler = (message) => pushLog('warn', message);
+  nextApp.config.errorHandler = (error) => {
+    failed = true;
+    pushLog('error', describeError(error));
+  };
+  const staging = document.createElement('div');
+  try {
+    nextApp.mount(staging);
+  } catch (error) {
+    try {
+      nextApp.unmount();
+    } catch {
+      // 挂载失败的实例可能已部分销毁，忽略清理异常
+    }
+    throw error;
+  }
+  if (failed || !previewHost.value) {
+    nextApp.unmount();
+    return false;
+  }
+  resetPreview();
+  applyStyles(id, result.styles);
+  previewHost.value.replaceChildren(...staging.childNodes);
+  app = nextApp;
+  return true;
+};
+
+const run = async (auto = false): Promise<void> => {
   if (!source.value.trim()) {
     status.value = 'idle';
     return;
   }
-  const id = `playground-${++revision}`;
+  if (auto && isLikelyIncomplete(source.value)) {
+    status.value = 'waiting';
+    return;
+  }
+  const currentRevision = ++revision;
+  const id = `playground-${currentRevision}`;
   status.value = 'compiling';
   try {
     const loaded = await loadModules(source.value, {
@@ -176,31 +274,32 @@ const run = async (): Promise<void> => {
       },
     });
     const result = await compileSfc(source.value, id, loaded);
-    resetPreview();
-    for (const css of result.styles) {
-      const node = document.createElement('style');
-      node.dataset.playground = id;
-      node.textContent = css;
-      document.head.appendChild(node);
-      styleNodes.push(node);
-    }
-    if (previewHost.value) {
-      previewHost.value.innerHTML = '';
-      app = createApp(result.component);
-      app.config.warnHandler = (message) => pushLog('warn', message);
-      app.config.errorHandler = (error) => pushLog('error', describeError(error));
-      app.mount(previewHost.value);
-    }
-    status.value = 'ready';
+    if (currentRevision !== revision) return;
+    status.value = mountPreview(result, id) ? 'ready' : 'error';
   } catch (error) {
+    if (currentRevision !== revision) return;
+    if (auto && isIncompleteError(error)) {
+      status.value = 'waiting';
+      return;
+    }
     status.value = 'error';
     pushLog('error', describeError(error));
   }
 };
 
 const schedule = (): void => {
-  if (timer) clearTimeout(timer);
-  timer = setTimeout(() => void run(), 400);
+  if (timer) {
+    clearTimeout(timer);
+    timer = null;
+  }
+  if (editor?.isComposing() || isLikelyIncomplete(source.value)) {
+    status.value = 'waiting';
+    return;
+  }
+  timer = setTimeout(() => {
+    timer = null;
+    void run(true);
+  }, AUTO_RUN_DELAY);
 };
 
 const loadExample = async (entry: Entry | undefined): Promise<void> => {
@@ -237,6 +336,7 @@ watch(source, (value) => {
 
 onMounted(async () => {
   captureConsole();
+  captureRuntimeErrors();
   const params = new URLSearchParams(window.location.search);
   const component = params.get('component') ?? '';
   const example = params.get('example') ?? '';
@@ -247,16 +347,23 @@ onMounted(async () => {
   selected.value = target?.key ?? entries.value[0]?.key ?? '';
   await loadExample(current.value);
   if (editorHost.value) {
-    editor = createEditor(editorHost.value, source.value, (value) => {
-      source.value = value;
-      schedule();
+    editor = createEditor(editorHost.value, source.value, {
+      onChange: (value) => {
+        source.value = value;
+        schedule();
+      },
+      onRun: () => void run(),
     });
     editor.focus();
   }
 });
 
 onBeforeUnmount(() => {
-  if (timer) clearTimeout(timer);
+  if (timer) {
+    clearTimeout(timer);
+    timer = null;
+  }
+  detachErrorCapture?.();
   resetPreview();
   editor?.destroy();
   restoreConsole?.();
@@ -281,15 +388,8 @@ onBeforeUnmount(() => {
         </select>
       </label>
       <div class="pg__actions">
-        <span class="pg__status" :data-state="status">
-          {{
-            status === 'compiling'
-              ? labels.compiling
-              : status === 'error'
-                ? labels.error
-                : labels.ready
-          }}
-        </span>
+        <span class="pg__status" :data-state="status">{{ statusText }}</span>
+        <button type="button" :title="labels.shortcut" @click="run()">{{ labels.run }}</button>
         <button type="button" @click="reset">{{ labels.reset }}</button>
         <button type="button" @click="copy">{{ copied ? labels.copied : labels.copy }}</button>
       </div>
@@ -409,6 +509,10 @@ onBeforeUnmount(() => {
   background: var(--uilo-color-success, #16a34a);
 }
 
+.pg__status[data-state='waiting']::before {
+  background: var(--uilo-color-state-warning, #b45309);
+}
+
 .pg__status[data-state='error']::before {
   background: var(--uilo-color-danger, #dc2626);
 }
@@ -524,11 +628,31 @@ onBeforeUnmount(() => {
 
 @media (max-width: 960px) {
   .pg__body {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .pg__editor-host {
     height: 380px;
+  }
+}
+
+@media (max-width: 640px) {
+  .pg__toolbar {
+    flex-wrap: wrap;
+    align-items: stretch;
+  }
+
+  .pg__field {
+    flex: 1 1 100%;
+  }
+
+  .pg__field select {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .pg__actions {
+    flex-wrap: wrap;
   }
 }
 </style>

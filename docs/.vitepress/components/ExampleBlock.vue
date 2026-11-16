@@ -3,6 +3,8 @@ import { codeToHtml } from 'shiki';
 import { useData } from 'vitepress';
 import { computed, ref, watchEffect } from 'vue';
 
+import { shikiTheme } from '../shiki';
+
 const props = defineProps<{ source: string; component?: string; example?: string }>();
 const open = ref(false);
 const { lang, isDark } = useData();
@@ -29,7 +31,7 @@ watchEffect(async () => {
   const current = ++revision;
   const html = await codeToHtml(props.source, {
     lang: 'vue',
-    theme: isDark.value ? 'github-dark' : 'github-light',
+    theme: isDark.value ? shikiTheme.dark : shikiTheme.light,
   });
   if (current === revision) highlighted.value = html;
 });
@@ -52,9 +54,11 @@ watchEffect(async () => {
 <style scoped>
 .example {
   margin: var(--uilo-space-3) 0 var(--uilo-space-6);
-  border: 1px solid var(--uilo-color-border-default);
-  border-radius: var(--uilo-radius-lg);
   overflow: hidden;
+  border: 1px solid var(--uilo-color-border-subtle);
+  border-radius: var(--uilo-radius-xl);
+  background: var(--uilo-color-bg-surface);
+  box-shadow: var(--uilo-shadow-sm);
 }
 
 .example__preview {
@@ -64,11 +68,11 @@ watchEffect(async () => {
 
 .example__bar {
   display: flex;
-  min-height: 32px;
+  min-height: 34px;
   align-items: center;
   justify-content: space-between;
-  border-top: 1px solid var(--uilo-color-border-default);
-  background: var(--uilo-color-bg-subtle);
+  border-top: 1px solid var(--uilo-color-border-subtle);
+  background: var(--uilo-color-bg-surface);
 }
 
 .example__toggle {
@@ -93,9 +97,9 @@ watchEffect(async () => {
 }
 
 .example__code {
-  border-top: 1px solid var(--uilo-color-border-default);
-  background: var(--uilo-color-bg-canvas);
   overflow: auto;
+  border-top: 1px solid var(--uilo-color-border-subtle);
+  background: var(--uilo-color-bg-canvas);
 }
 
 .example__code :deep(pre) {
@@ -103,7 +107,7 @@ watchEffect(async () => {
   padding: var(--uilo-space-4);
   background: transparent !important;
   font-family: var(--uilo-font-mono);
-  font-size: var(--uilo-font-size-12);
-  line-height: 1.65;
+  font-size: var(--uilo-font-size-13);
+  line-height: 1.7;
 }
 </style>

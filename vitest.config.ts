@@ -3,8 +3,23 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   plugins: [vue()],
+  optimizeDeps: {
+    include: ['@vue/test-utils', 'vue'],
+  },
   test: {
-    environment: 'jsdom',
-    include: ['packages/*/*/tests/**/*.test.ts'],
+    include: ['packages/*/*/tests/**/*.test.ts', 'tests/**/*.test.ts'],
+    fileParallelism: false,
+    browser: {
+      enabled: true,
+      provider: 'playwright',
+      name: 'chromium',
+      headless: true,
+      screenshotFailures: false,
+    },
+    server: {
+      deps: {
+        inline: [/@uilo\/kit-/],
+      },
+    },
   },
 });

@@ -55,106 +55,183 @@ const completionSource = (context: CompletionContext): CompletionResult | null =
   return { from: word ? word.from : context.pos, options };
 };
 
+const TEXT_PRIMARY = 'var(--uilo-color-text-primary)';
+
 const theme = EditorView.theme({
   '&': {
     height: '100%',
     backgroundColor: 'var(--uilo-color-bg-canvas)',
-    color: 'var(--uilo-color-text-primary)',
-    fontSize: '12px',
+    color: TEXT_PRIMARY,
+    fontSize: '13px',
   },
   '.cm-scroller': {
     overflow: 'auto',
     fontFamily: 'var(--uilo-font-mono)',
-    lineHeight: '20px',
+    lineHeight: '21px',
   },
   '.cm-content': {
-    padding: '12px 0',
-    caretColor: 'var(--uilo-color-text-primary)',
+    padding: '14px 0',
+    caretColor: 'var(--uilo-color-action-primary)',
+  },
+  '.cm-line': {
+    padding: '0 16px',
   },
   '.cm-gutters': {
     borderRight: '1px solid var(--uilo-color-border-subtle)',
     backgroundColor: 'var(--uilo-color-bg-canvas)',
     color: 'var(--uilo-color-text-muted)',
   },
+  '.cm-lineNumbers .cm-gutterElement': {
+    minWidth: '34px',
+    padding: '0 10px 0 14px',
+  },
   '.cm-activeLine': {
-    backgroundColor: 'color-mix(in oklch, var(--uilo-color-action-primary) 5%, transparent)',
+    backgroundColor: 'color-mix(in oklch, var(--uilo-color-action-primary) 6%, transparent)',
   },
   '.cm-activeLineGutter': {
     backgroundColor: 'transparent',
     color: 'var(--uilo-color-text-secondary)',
   },
   '&.cm-focused': { outline: 'none' },
+  '.cm-cursor, .cm-dropCursor': {
+    borderLeftColor: 'var(--uilo-color-action-primary)',
+    borderLeftWidth: '2px',
+  },
   '.cm-selectionBackground, ::selection': {
-    backgroundColor: 'color-mix(in oklch, var(--uilo-color-action-primary) 18%, transparent)',
+    backgroundColor: 'color-mix(in oklch, var(--uilo-color-action-primary) 20%, transparent)',
+  },
+  '&.cm-focused .cm-selectionBackground': {
+    backgroundColor: 'color-mix(in oklch, var(--uilo-color-action-primary) 24%, transparent)',
+  },
+  '.cm-matchingBracket, .cm-nonmatchingBracket': {
+    borderRadius: '3px',
+    backgroundColor: 'color-mix(in oklch, var(--uilo-color-action-primary) 14%, transparent)',
+    outline: '1px solid color-mix(in oklch, var(--uilo-color-action-primary) 35%, transparent)',
+  },
+  '.cm-selectionMatch': {
+    backgroundColor: 'color-mix(in oklch, var(--uilo-color-action-primary) 10%, transparent)',
   },
   '.cm-tooltip': {
     border: '1px solid var(--uilo-color-border-default)',
     borderRadius: 'var(--uilo-radius-md)',
     backgroundColor: 'var(--uilo-color-bg-surface)',
-    color: 'var(--uilo-color-text-primary)',
+    color: TEXT_PRIMARY,
     boxShadow: 'var(--uilo-shadow-lg)',
   },
-  '.cm-tooltip-autocomplete > ul > li[aria-selected]': {
-    backgroundColor: 'var(--uilo-color-bg-subtle)',
-    color: 'var(--uilo-color-text-primary)',
+  '.cm-tooltip-autocomplete': {
+    overflow: 'hidden',
+  },
+  '.cm-tooltip-autocomplete > ul': {
+    padding: '4px',
+    maxHeight: '240px',
   },
   '.cm-tooltip-autocomplete > ul > li': {
-    padding: '4px 8px',
+    padding: '5px 8px',
+    borderRadius: 'var(--uilo-radius-sm)',
     fontSize: '12px',
+  },
+  '.cm-tooltip-autocomplete > ul > li[aria-selected]': {
+    backgroundColor: 'color-mix(in oklch, var(--uilo-color-action-primary) 12%, transparent)',
+    color: TEXT_PRIMARY,
+  },
+  '.cm-completionIcon': {
+    paddingRight: '6px',
+    opacity: '0.7',
   },
   '.cm-completionDetail': {
     marginLeft: '8px',
     color: 'var(--uilo-color-text-muted)',
     fontStyle: 'normal',
   },
+  '.cm-panels': {
+    borderColor: 'var(--uilo-color-border-subtle)',
+    backgroundColor: 'var(--uilo-color-bg-surface)',
+    color: TEXT_PRIMARY,
+  },
+  '.cm-searchMatch': {
+    backgroundColor: 'color-mix(in oklch, var(--uilo-color-state-warning) 28%, transparent)',
+  },
+  '.cm-searchMatch.cm-searchMatch-selected': {
+    backgroundColor: 'color-mix(in oklch, var(--uilo-color-state-warning) 48%, transparent)',
+  },
 });
 
 const highlightStyle = HighlightStyle.define([
-  { tag: tags.keyword, color: 'var(--uilo-color-action-primary)' },
   {
-    tag: [tags.name, tags.deleted, tags.character, tags.propertyName, tags.macroName],
-    color: 'var(--uilo-color-text-primary)',
+    tag: [tags.keyword, tags.modifier, tags.controlKeyword, tags.definitionKeyword],
+    color: 'var(--doc-syntax-keyword)',
   },
   {
-    tag: [tags.function(tags.variableName), tags.labelName],
-    color: 'var(--uilo-color-text-primary)',
+    tag: [tags.string, tags.special(tags.string), tags.inserted],
+    color: 'var(--doc-syntax-string)',
   },
   {
-    tag: [tags.typeName, tags.className, tags.number, tags.bool, tags.atom],
-    color: 'var(--uilo-color-action-primary)',
+    tag: [tags.number, tags.bool, tags.null, tags.atom, tags.unit],
+    color: 'var(--doc-syntax-number)',
   },
   {
-    tag: [tags.operator, tags.operatorKeyword, tags.url, tags.escape, tags.regexp],
-    color: 'var(--uilo-color-text-secondary)',
+    tag: [
+      tags.function(tags.variableName),
+      tags.definition(tags.function(tags.variableName)),
+      tags.labelName,
+    ],
+    color: 'var(--doc-syntax-function)',
   },
   {
-    tag: [tags.meta, tags.comment],
-    color: 'var(--uilo-color-text-muted)',
+    tag: [tags.typeName, tags.className, tags.namespace],
+    color: 'var(--doc-syntax-type)',
+  },
+  {
+    tag: [tags.tagName, tags.angleBracket],
+    color: 'var(--doc-syntax-tag)',
+  },
+  {
+    tag: [tags.attributeName],
+    color: 'var(--doc-syntax-attribute)',
+  },
+  {
+    tag: [tags.comment, tags.meta, tags.documentMeta, tags.annotation],
+    color: 'var(--doc-syntax-comment)',
     fontStyle: 'italic',
   },
   {
-    tag: [tags.string, tags.inserted, tags.special(tags.string)],
-    color: 'var(--uilo-color-text-secondary)',
+    tag: [tags.operator, tags.operatorKeyword, tags.regexp, tags.escape, tags.url],
+    color: 'var(--doc-syntax-operator)',
+  },
+  {
+    tag: [tags.variableName, tags.propertyName, tags.name],
+    color: 'var(--doc-syntax-text)',
+  },
+  {
+    tag: [tags.punctuation, tags.separator, tags.bracket],
+    color: 'var(--doc-syntax-punctuation)',
   },
   { tag: tags.strong, fontWeight: '600' },
   { tag: tags.emphasis, fontStyle: 'italic' },
-  { tag: tags.link, color: 'var(--uilo-color-action-primary)', textDecoration: 'underline' },
+  { tag: tags.link, color: 'var(--doc-syntax-link)', textDecoration: 'underline' },
   { tag: tags.heading, fontWeight: '600' },
-  { tag: tags.invalid, color: 'var(--uilo-color-danger, #dc2626)' },
+  { tag: tags.invalid, color: 'var(--doc-syntax-invalid)' },
 ]);
 
 export interface EditorHandle {
   setDoc: (doc: string) => void;
   destroy: () => void;
   focus: () => void;
+  isComposing: () => boolean;
+}
+
+export interface EditorOptions {
+  onChange: (value: string) => void;
+  onRun: () => void;
 }
 
 export const createEditor = (
   parent: HTMLElement,
   doc: string,
-  onChange: (value: string) => void,
+  options: EditorOptions,
 ): EditorHandle => {
   let syncing = false;
+  let composing = false;
   const view = new EditorView({
     parent,
     state: EditorState.create({
@@ -162,16 +239,36 @@ export const createEditor = (
       extensions: [
         basicSetup,
         vue(),
-        keymap.of([indentWithTab]),
+        keymap.of([
+          indentWithTab,
+          {
+            key: 'Mod-Enter',
+            run: () => {
+              options.onRun();
+              return true;
+            },
+          },
+        ]),
+        EditorState.tabSize.of(2),
         autocompletion({ override: [completionSource], activateOnTyping: true }),
         syntaxHighlighting(highlightStyle),
         theme,
         EditorView.updateListener.of((update) => {
-          if (update.docChanged && !syncing) onChange(update.state.doc.toString());
+          if (update.docChanged && !syncing) options.onChange(update.state.doc.toString());
         }),
       ],
     }),
   });
+
+  const onCompositionStart = (): void => {
+    composing = true;
+  };
+  const onCompositionEnd = (): void => {
+    composing = false;
+    options.onChange(view.state.doc.toString());
+  };
+  view.contentDOM.addEventListener('compositionstart', onCompositionStart);
+  view.contentDOM.addEventListener('compositionend', onCompositionEnd);
 
   return {
     setDoc(next) {
@@ -181,10 +278,13 @@ export const createEditor = (
       syncing = false;
     },
     destroy() {
+      view.contentDOM.removeEventListener('compositionstart', onCompositionStart);
+      view.contentDOM.removeEventListener('compositionend', onCompositionEnd);
       view.destroy();
     },
     focus() {
       view.focus();
     },
+    isComposing: () => composing,
   };
 };

@@ -8,95 +8,24 @@ import { codeToHtml } from 'shiki';
 import { useData } from 'vitepress';
 import { computed, ref, watchEffect } from 'vue';
 
+import kitPackage from '../../../package.json';
+import { shikiTheme } from '../shiki';
+import { homeCopy } from './home-copy';
+
 const { lang, isDark } = useData();
 const isEn = computed(() => lang.value.startsWith('en'));
+const version = kitPackage.version;
 const input = ref('');
 const enabled = ref(true);
 
-const copy = computed(() =>
-  isEn.value
-    ? {
-        eyebrow: 'UILO KIT',
-        title: 'Desktop components,\nquiet by default.',
-        lead: 'Neutral surfaces, compact density, and one accent color. 40 packages, design-token driven, dark mode included.',
-        primary: 'Get started',
-        secondary: 'Browse components',
-        playground: 'Open playground',
-        meta: ['Vue 3.5+', 'TypeScript', 'Dark mode'],
-        features: [
-          {
-            index: '01',
-            title: 'Desktop density',
-            body: '13px body and 28/32/36 controls for dense desktop workflows.',
-          },
-          {
-            index: '02',
-            title: 'Token driven',
-            body: 'Colors, spacing, radii, and shadows exposed as --uilo-* variables.',
-          },
-          {
-            index: '03',
-            title: 'Independent packages',
-            body: 'Install only what you use; @uilo/kit re-exports everything.',
-          },
-          {
-            index: '04',
-            title: 'Accessible',
-            body: 'Visible focus, keyboard paths, and sufficient contrast by default.',
-          },
-        ],
-        quick: 'Quick start',
-        quickBody: 'Install a component or the aggregate package.',
-        cardTitle: 'Install app',
-        cardBody: 'Choose a version and install it into your library.',
-        cardInput: 'Application name',
-        cardSwitch: 'Auto update',
-        cardAction: 'Install',
-        cardBadge: 'Stable',
-      }
-    : {
-        eyebrow: 'UILO KIT',
-        title: '桌面端基础组件库，\n安静而克制。',
-        lead: '中性表面、紧凑密度、单一强调色。40 个独立组件，design token 驱动，内置深色模式。',
-        primary: '快速开始',
-        secondary: '浏览组件',
-        playground: '打开演练场',
-        meta: ['Vue 3.5+', 'TypeScript', '深色模式'],
-        features: [
-          {
-            index: '01',
-            title: '桌面紧凑',
-            body: '13px 正文与 28/32/36 控件高度，面向高密度桌面工作流。',
-          },
-          {
-            index: '02',
-            title: 'Token 驱动',
-            body: '颜色、间距、圆角与阴影统一走 --uilo-* 变量。',
-          },
-          {
-            index: '03',
-            title: '独立组件',
-            body: '每个组件独立成包按需安装，@uilo/kit 统一聚合。',
-          },
-          { index: '04', title: '可访问', body: '焦点可见、键盘可达、对比度达标，尊重减少动效。' },
-        ],
-        quick: '快速开始',
-        quickBody: '安装单个组件或聚合包。',
-        cardTitle: '安装应用',
-        cardBody: '选择版本并安装到你的应用库。',
-        cardInput: '应用名称',
-        cardSwitch: '自动更新',
-        cardAction: '安装',
-        cardBadge: '稳定版',
-      },
-);
+const copy = computed(() => (isEn.value ? homeCopy.en : homeCopy.zh));
 
 const snippet = 'pnpm add @uilo/kit';
 const codeHtml = ref('');
 watchEffect(async () => {
   codeHtml.value = await codeToHtml(snippet, {
     lang: 'bash',
-    theme: isDark.value ? 'github-dark' : 'github-light',
+    theme: isDark.value ? shikiTheme.dark : shikiTheme.light,
   });
 });
 </script>
@@ -105,7 +34,10 @@ watchEffect(async () => {
   <div class="home">
     <section class="home-hero">
       <div class="home-hero__copy">
-        <p class="home-eyebrow">{{ copy.eyebrow }}</p>
+        <div class="home-eyebrow-row">
+          <p class="home-eyebrow">{{ copy.eyebrow }}</p>
+          <span class="home-version">v{{ version }}</span>
+        </div>
         <h1 class="home-title">{{ copy.title }}</h1>
         <p class="home-lead">{{ copy.lead }}</p>
         <div class="home-actions">
@@ -120,6 +52,13 @@ watchEffect(async () => {
           }}</a>
           <a class="home-link" :href="isEn ? '/en/playground' : '/playground'"
             >{{ copy.playground }} →</a
+          >
+          <a
+            class="home-link"
+            href="https://github.com/UiloOrg/kit"
+            target="_blank"
+            rel="noreferrer"
+            >{{ copy.github }} ↗</a
           >
         </div>
         <ul class="home-meta">
@@ -170,9 +109,26 @@ watchEffect(async () => {
 
 <style scoped>
 .home {
+  position: relative;
   max-width: 1152px;
   margin: 0 auto;
   padding: 0 24px 72px;
+}
+
+.home::before {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 420px;
+  background: radial-gradient(
+    60% 60% at 50% 0%,
+    color-mix(in oklch, var(--uilo-color-action-primary) 8%, transparent),
+    transparent 70%
+  );
+  content: '';
+  pointer-events: none;
 }
 
 .home-hero {
@@ -183,21 +139,37 @@ watchEffect(async () => {
   padding: 72px 0 64px;
 }
 
+.home-eyebrow-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
 .home-eyebrow {
-  margin: 0 0 14px;
+  margin: 0;
   color: var(--uilo-color-action-primary);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.14em;
 }
 
+.home-version {
+  padding: 2px 7px;
+  border: 1px solid var(--uilo-color-border-default);
+  border-radius: var(--uilo-radius-full);
+  color: var(--uilo-color-text-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
 .home-title {
   margin: 0;
   color: var(--uilo-color-text-primary);
-  font-size: 42px;
+  font-size: 48px;
   font-weight: 650;
-  letter-spacing: -0.03em;
-  line-height: 1.18;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
   white-space: pre-line;
 }
 
@@ -220,10 +192,10 @@ watchEffect(async () => {
 .home-action {
   display: inline-flex;
   align-items: center;
-  height: 36px;
-  padding: 0 18px;
+  height: 40px;
+  padding: 0 20px;
   border: 1px solid var(--uilo-color-border-default);
-  border-radius: var(--uilo-radius-md);
+  border-radius: var(--uilo-radius-lg);
   background: var(--uilo-color-bg-surface);
   color: var(--uilo-color-text-primary);
   font-size: 13px;
@@ -238,6 +210,7 @@ watchEffect(async () => {
 .home-action--primary {
   border-color: transparent;
   background: var(--uilo-color-action-primary);
+  box-shadow: var(--uilo-shadow-sm);
   color: var(--uilo-color-action-primary-fg);
 }
 
@@ -278,8 +251,9 @@ watchEffect(async () => {
 .home-hero__preview {
   padding: 24px;
   border: 1px solid var(--uilo-color-border-subtle);
-  border-radius: var(--uilo-radius-xl);
-  background: var(--uilo-color-bg-canvas);
+  border-radius: var(--uilo-radius-2xl);
+  background: var(--uilo-color-bg-surface);
+  box-shadow: var(--uilo-shadow-md);
 }
 
 .preview-header {
@@ -324,9 +298,10 @@ watchEffect(async () => {
   justify-content: space-between;
   gap: 32px;
   padding: 20px 24px;
-  border: 1px solid var(--uilo-color-border-default);
-  border-radius: var(--uilo-radius-lg);
-  background: var(--uilo-color-bg-canvas);
+  border: 1px solid var(--uilo-color-border-subtle);
+  border-radius: var(--uilo-radius-xl);
+  background: var(--uilo-color-bg-surface);
+  box-shadow: var(--uilo-shadow-sm);
 }
 
 .home-quick h2 {
@@ -359,15 +334,25 @@ watchEffect(async () => {
 .home-features {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+  gap: 14px;
   margin-top: 24px;
 }
 
 .home-feature {
   padding: 20px;
-  border: 1px solid var(--uilo-color-border-default);
-  border-radius: var(--uilo-radius-lg);
+  border: 1px solid var(--uilo-color-border-subtle);
+  border-radius: var(--uilo-radius-xl);
   background: var(--uilo-color-bg-surface);
+  transition:
+    border-color var(--uilo-duration-normal) var(--uilo-ease-out),
+    box-shadow var(--uilo-duration-normal) var(--uilo-ease-out),
+    transform var(--uilo-duration-normal) var(--uilo-ease-out);
+}
+
+.home-feature:hover {
+  border-color: var(--uilo-color-border-default);
+  box-shadow: var(--uilo-shadow-md);
+  transform: translateY(-2px);
 }
 
 .home-feature__index {
@@ -400,7 +385,7 @@ watchEffect(async () => {
   }
 
   .home-title {
-    font-size: 32px;
+    font-size: 36px;
   }
 
   .home-features {
@@ -415,12 +400,29 @@ watchEffect(async () => {
 }
 
 @media (max-width: 640px) {
+  .home {
+    padding: 0 16px 48px;
+  }
+
   .home-features {
     grid-template-columns: 1fr;
   }
 
   .home-title {
-    font-size: 28px;
+    font-size: 30px;
+  }
+
+  .home-quick {
+    padding: 16px;
+  }
+
+  .home-quick__code {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .home-quick__code :deep(pre) {
+    overflow-x: auto;
   }
 }
 </style>

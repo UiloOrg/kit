@@ -36,6 +36,9 @@ import { UBadge } from '@uilo/kit-badge';
 ## 下一步
 
 - [快速开始](/guide/getting-started)
+- [设计原则](/guide/design)
 - [主题定制](/guide/theme)
+- [全局配置](/guide/config)
+- [国际化](/guide/i18n)
 - [组件总览](/components/)
 - [演练场](/playground)

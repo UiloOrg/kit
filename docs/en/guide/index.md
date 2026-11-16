@@ -36,6 +36,9 @@ import { UBadge } from '@uilo/kit-badge';
 ## Next
 
 - [Getting started](/en/guide/getting-started)
+- [Design principles](/en/guide/design)
 - [Themes](/en/guide/theme)
+- [Configuration](/en/guide/config)
+- [Internationalization](/en/guide/i18n)
 - [Components](/en/components/)
 - [Playground](/en/playground)

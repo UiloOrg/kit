@@ -9,6 +9,9 @@ export default [
       'packages/business/**',
       'packages/utils/**',
       'packages/*/dist/**',
+      'docs/.vitepress/cache/**',
+      'docs/.vitepress/dist/**',
+      'docs/.vitepress/playground/meta.ts',
     ],
   },
 ];

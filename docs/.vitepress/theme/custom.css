@@ -31,10 +31,25 @@
   --vp-code-font-size: 13px;
   --vp-code-line-height: 1.65;
   --vp-code-block-bg: var(--uilo-color-bg-subtle);
-  --vp-code-block-radius: var(--uilo-radius-lg);
+  --vp-code-block-radius: var(--uilo-radius-xl);
   --vp-code-inline-bg: var(--uilo-color-bg-subtle);
   --vp-code-copy-code-bg: var(--uilo-color-bg-surface);
   --vp-code-copy-code-hover-bg: var(--uilo-color-bg-subtle);
+
+  /* 代码语法配色：文档站与演练场共用，暗色在 [data-theme='dark'] 覆盖 */
+  --doc-syntax-text: var(--uilo-color-text-primary);
+  --doc-syntax-keyword: var(--uilo-color-blue-600);
+  --doc-syntax-string: var(--uilo-color-green-700);
+  --doc-syntax-number: var(--uilo-color-amber-700);
+  --doc-syntax-function: var(--uilo-color-blue-700);
+  --doc-syntax-type: var(--uilo-color-amber-600);
+  --doc-syntax-tag: var(--uilo-color-red-600);
+  --doc-syntax-attribute: var(--uilo-color-amber-700);
+  --doc-syntax-comment: var(--uilo-color-text-muted);
+  --doc-syntax-operator: var(--uilo-color-text-secondary);
+  --doc-syntax-punctuation: var(--uilo-color-text-muted);
+  --doc-syntax-link: var(--uilo-color-action-primary);
+  --doc-syntax-invalid: var(--uilo-color-state-danger);
 
   --vp-layout-max-width: 1320px;
   --vp-sidebar-width: 248px;
@@ -49,6 +64,21 @@
   --vp-shadow-3: var(--uilo-shadow-lg);
   --vp-shadow-4: var(--uilo-shadow-lg);
   --vp-shadow-5: var(--uilo-shadow-lg);
+}
+
+[data-theme='dark'] {
+  --doc-syntax-keyword: var(--uilo-color-blue-300);
+  --doc-syntax-string: var(--uilo-color-green-300);
+  --doc-syntax-number: var(--uilo-color-amber-300);
+  --doc-syntax-function: var(--uilo-color-blue-200);
+  --doc-syntax-type: var(--uilo-color-amber-300);
+  --doc-syntax-tag: var(--uilo-color-red-300);
+  --doc-syntax-attribute: var(--uilo-color-amber-300);
+  --doc-syntax-comment: var(--uilo-color-text-muted);
+  --doc-syntax-operator: var(--uilo-color-text-secondary);
+  --doc-syntax-punctuation: var(--uilo-color-text-muted);
+  --doc-syntax-link: var(--uilo-color-action-primary);
+  --doc-syntax-invalid: var(--uilo-color-state-danger);
 }
 
 html {
@@ -366,8 +396,9 @@ body {
 
 /* 表格：紧凑、表头 subtle */
 .vp-doc table {
-  display: table;
+  display: block;
   width: 100%;
+  overflow-x: auto;
   margin: 12px 0;
   border-collapse: collapse;
   border: 1px solid var(--uilo-color-border-subtle);
@@ -601,6 +632,15 @@ body {
   margin: 0 0 24px;
   color: var(--uilo-color-text-muted);
   font-size: 12px;
+}
+
+.component-source {
+  color: var(--uilo-color-action-primary);
+  text-decoration: none;
+}
+
+.component-source:hover {
+  text-decoration: underline;
 }
 
 @media (max-width: 768px) {
@@ -840,4 +880,146 @@ body {
 .VPLocalSearchBox .result .text {
   color: var(--uilo-color-text-muted);
   font-size: 12px;
+}
+
+/* 组件总览：示意卡片网格 */
+.component-overview__hint {
+  margin: -8px 0 24px;
+  color: var(--uilo-color-text-muted);
+  font-size: 13px;
+}
+
+.component-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 0 0 32px;
+}
+
+.component-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--uilo-color-border-subtle);
+  border-radius: var(--uilo-radius-xl);
+  background: var(--uilo-color-bg-surface);
+  text-decoration: none;
+  transition: border-color var(--uilo-duration-fast) var(--uilo-ease-out);
+}
+
+.component-card:hover {
+  border-color: var(--uilo-color-border-strong);
+}
+
+.vp-doc a.component-card,
+.vp-doc a.component-card:hover {
+  text-decoration: none;
+}
+
+.component-card:hover .component-card__title {
+  color: var(--uilo-color-action-primary);
+}
+
+.component-card__preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: 152px;
+  padding: 16px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--uilo-color-border-subtle);
+  background: var(--uilo-color-bg-canvas);
+  pointer-events: none;
+}
+
+.component-card__preview > * {
+  max-width: 100%;
+}
+
+.component-card__preview--empty {
+  background: var(--uilo-color-bg-canvas);
+}
+
+.component-card__initial {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--uilo-color-border-default);
+  border-radius: var(--uilo-radius-md);
+  background: var(--uilo-color-bg-surface);
+  color: var(--uilo-color-text-secondary);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.component-card__body {
+  padding: 12px 14px 14px;
+}
+
+.component-card__title {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  color: var(--uilo-color-text-primary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.component-card__title code {
+  color: var(--uilo-color-text-muted);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.component-card__desc {
+  display: -webkit-box;
+  margin: 6px 0 0;
+  overflow: hidden;
+  color: var(--uilo-color-text-secondary);
+  font-size: 12px;
+  line-height: 1.55;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+@media (max-width: 768px) {
+  .component-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .component-card__preview {
+    height: 120px;
+    padding: 12px;
+  }
+}
+
+/* 移动端：搜索收成图标，避免导航溢出 */
+@media (max-width: 768px) {
+  .VPNavBarSearch .DocSearch-Button {
+    width: 32px;
+    justify-content: center;
+    padding: 0;
+    border-color: transparent;
+    background: transparent;
+  }
+
+  .DocSearch-Button .DocSearch-Button-Placeholder,
+  .DocSearch-Button .DocSearch-Button-Keys {
+    display: none;
+  }
+}
+
+/* 组件总览：函数式标签与工具包 API 示意 */
+.component-card__tag {
+  margin-left: auto;
+  padding: 1px 6px;
+  border: 1px solid var(--uilo-color-border-subtle);
+  border-radius: var(--uilo-radius-full);
+  color: var(--uilo-color-text-muted);
+  font-size: 10px;
+  font-weight: 500;
 }

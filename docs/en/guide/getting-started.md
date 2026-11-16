@@ -32,11 +32,11 @@ import { UCard } from '@uilo/kit-card';
 Set locale, density, and the overlay mount point once at the app entry:
 
 ```ts
-import { UiloConfigProvider } from '@uilo/kit-config';
+import { UiloConfigProvider, enUS } from '@uilo/kit-config';
 import { createApp } from 'vue';
 
 createApp(App)
-  .use(UiloConfigProvider, { config: { locale: 'en-US', size: 'md' } })
+  .use(UiloConfigProvider, { config: { locale: enUS, localeName: 'en-US', size: 'md' } })
   .mount('#app');
 ```
 

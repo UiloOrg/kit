@@ -27,6 +27,26 @@ export const components: ComponentMeta[] = [
         name: 'label',
         type: 'string',
       },
+      {
+        name: 'value',
+        type: 'number | string',
+      },
+      {
+        name: 'max',
+        type: 'number',
+      },
+      {
+        name: 'showZero',
+        type: 'boolean',
+      },
+      {
+        name: 'hidden',
+        type: 'boolean',
+      },
+      {
+        name: 'color',
+        type: 'string',
+      },
     ],
   },
   {
@@ -47,7 +67,7 @@ export const components: ComponentMeta[] = [
       },
       {
         name: 'type',
-        type: "'button' | 'submit'",
+        type: "'button' | 'submit' | 'reset'",
       },
       {
         name: 'variant',
@@ -57,35 +77,97 @@ export const components: ComponentMeta[] = [
         name: 'size',
         type: 'ButtonSize',
       },
-    ],
-  },
-  {
-    name: 'UIconButton',
-    package: '@uilo/kit-icon-button',
-    props: [
+      {
+        name: 'plain',
+        type: 'boolean',
+      },
+      {
+        name: 'link',
+        type: 'boolean',
+      },
+      {
+        name: 'text',
+        type: 'boolean',
+      },
+      {
+        name: 'round',
+        type: 'boolean',
+      },
+      {
+        name: 'circle',
+        type: 'boolean',
+      },
+      {
+        name: 'dashed',
+        type: 'boolean',
+      },
+      {
+        name: 'autofocus',
+        type: 'boolean',
+      },
+      {
+        name: 'tag',
+        type: 'string',
+      },
       {
         name: 'label',
         type: 'string',
       },
       {
+        name: 'loadingLabel',
+        type: 'string',
+      },
+      {
+        name: 'icon',
+        type: 'Component',
+      },
+      {
+        name: 'iconRight',
+        type: 'Component',
+      },
+      {
+        name: 'loadingIcon',
+        type: 'Component',
+      },
+    ],
+  },
+  {
+    name: 'UButtonGroup',
+    package: '@uilo/kit-button-group',
+    props: [
+      {
         name: 'size',
-        type: 'IconButtonSize',
+        type: 'ButtonSize',
       },
       {
         name: 'variant',
-        type: 'IconButtonVariant',
+        type: 'ButtonVariant',
       },
       {
-        name: 'disabled',
+        name: 'vertical',
         type: 'boolean',
       },
       {
-        name: 'loading',
-        type: 'boolean',
+        name: 'label',
+        type: 'string',
+      },
+    ],
+  },
+  {
+    name: 'UIcon',
+    package: '@uilo/kit-icon',
+    props: [
+      {
+        name: 'size',
+        type: 'IconSize | number',
       },
       {
-        name: 'type',
-        type: "'button' | 'submit'",
+        name: 'label',
+        type: 'string',
+      },
+      {
+        name: 'spin',
+        type: 'boolean',
       },
     ],
   },
@@ -588,12 +670,20 @@ export const components: ComponentMeta[] = [
         type: 'OverlayTarget',
       },
       {
+        name: 'inline',
+        type: 'boolean',
+      },
+      {
         name: 'open',
         type: 'boolean',
       },
       {
         name: 'message',
         type: 'string',
+      },
+      {
+        name: 'position',
+        type: 'ToastPosition',
       },
       {
         name: 'type',
@@ -830,16 +920,62 @@ export const components: ComponentMeta[] = [
     ],
   },
   {
-    name: 'UDialog',
-    package: '@uilo/kit-dialog',
+    name: 'UActionSheet',
+    package: '@uilo/kit-action-sheet',
     props: [
+      {
+        name: 'open',
+        type: 'boolean',
+      },
+      {
+        name: 'actions',
+        type: 'ActionSheetAction[]',
+      },
+      {
+        name: 'title',
+        type: 'string',
+      },
+      {
+        name: 'cancelText',
+        type: 'string',
+      },
+      {
+        name: 'closeOnSelect',
+        type: 'boolean',
+      },
       {
         name: 'appendTo',
         type: 'OverlayTarget',
       },
       {
+        name: 'closeOnBackdrop',
+        type: 'boolean',
+      },
+      {
+        name: 'lockScroll',
+        type: 'boolean',
+      },
+      {
+        name: 'beforeClose',
+        type: '() => boolean | Promise<boolean>',
+      },
+      {
+        name: 'inline',
+        type: 'boolean',
+      },
+    ],
+  },
+  {
+    name: 'UDialog',
+    package: '@uilo/kit-dialog',
+    props: [
+      {
         name: 'open',
         type: 'boolean',
+      },
+      {
+        name: 'appendTo',
+        type: 'OverlayTarget',
       },
       {
         name: 'title',
@@ -861,6 +997,26 @@ export const components: ComponentMeta[] = [
         name: 'closeOnEscape',
         type: 'boolean',
       },
+      {
+        name: 'closable',
+        type: 'boolean',
+      },
+      {
+        name: 'lockScroll',
+        type: 'boolean',
+      },
+      {
+        name: 'trapFocus',
+        type: 'boolean',
+      },
+      {
+        name: 'beforeClose',
+        type: '() => boolean | Promise<boolean>',
+      },
+      {
+        name: 'inline',
+        type: 'boolean',
+      },
     ],
   },
   {
@@ -868,12 +1024,12 @@ export const components: ComponentMeta[] = [
     package: '@uilo/kit-drawer',
     props: [
       {
-        name: 'appendTo',
-        type: 'OverlayTarget',
-      },
-      {
         name: 'open',
         type: 'boolean',
+      },
+      {
+        name: 'appendTo',
+        type: 'OverlayTarget',
       },
       {
         name: 'title',
@@ -899,6 +1055,26 @@ export const components: ComponentMeta[] = [
         name: 'closeOnEscape',
         type: 'boolean',
       },
+      {
+        name: 'closable',
+        type: 'boolean',
+      },
+      {
+        name: 'lockScroll',
+        type: 'boolean',
+      },
+      {
+        name: 'trapFocus',
+        type: 'boolean',
+      },
+      {
+        name: 'beforeClose',
+        type: '() => boolean | Promise<boolean>',
+      },
+      {
+        name: 'inline',
+        type: 'boolean',
+      },
     ],
   },
   {
@@ -908,6 +1084,10 @@ export const components: ComponentMeta[] = [
       {
         name: 'appendTo',
         type: 'OverlayTarget',
+      },
+      {
+        name: 'inline',
+        type: 'boolean',
       },
       {
         name: 'items',
@@ -936,6 +1116,10 @@ export const components: ComponentMeta[] = [
         type: 'OverlayTarget',
       },
       {
+        name: 'inline',
+        type: 'boolean',
+      },
+      {
         name: 'open',
         type: 'boolean',
       },
@@ -954,12 +1138,90 @@ export const components: ComponentMeta[] = [
     ],
   },
   {
+    name: 'UPopup',
+    package: '@uilo/kit-popup',
+    props: [
+      {
+        name: 'open',
+        type: 'boolean',
+      },
+      {
+        name: 'appendTo',
+        type: 'OverlayTarget | undefined',
+      },
+      {
+        name: 'position',
+        type: 'PopupPosition | undefined',
+      },
+      {
+        name: 'size',
+        type: 'PopupSize | undefined',
+      },
+      {
+        name: 'width',
+        type: 'string | number | undefined',
+      },
+      {
+        name: 'mask',
+        type: 'boolean | undefined',
+      },
+      {
+        name: 'closeOnBackdrop',
+        type: 'boolean | undefined',
+      },
+      {
+        name: 'closeOnEscape',
+        type: 'boolean | undefined',
+      },
+      {
+        name: 'lockScroll',
+        type: 'boolean | undefined',
+      },
+      {
+        name: 'trapFocus',
+        type: 'boolean | undefined',
+      },
+      {
+        name: 'beforeClose',
+        type: '(() => boolean | Promise<boolean>) | undefined',
+      },
+      {
+        name: 'inline',
+        type: 'boolean | undefined',
+      },
+      {
+        name: 'label',
+        type: 'string | undefined',
+      },
+      {
+        name: 'labelledby',
+        type: 'string | undefined',
+      },
+      {
+        name: 'role',
+        type: "'dialog' | 'alertdialog' | 'status' | 'presentation' | undefined",
+      },
+      {
+        name: 'ariaLive',
+        type: "'off' | 'polite' | 'assertive' | undefined",
+      },
+      {
+        name: 'panelClass',
+        type: 'string | undefined',
+      },
+    ],
+  },
+  {
     name: 'UTooltip',
     package: '@uilo/kit-tooltip',
     props: [
       {
         name: 'appendTo',
         type: 'OverlayTarget',
+      },
+      {
+        name: 'inline',
+        type: 'boolean',
       },
       {
         name: 'content',
@@ -1162,10 +1424,12 @@ export const functions: { name: string; package: string }[] = [
 ];
 
 export const packages: string[] = [
+  '@uilo/kit-action-sheet',
   '@uilo/kit-alert',
   '@uilo/kit-badge',
   '@uilo/kit-breadcrumb',
   '@uilo/kit-button',
+  '@uilo/kit-button-group',
   '@uilo/kit-card',
   '@uilo/kit-checkbox',
   '@uilo/kit-config',
@@ -1178,7 +1442,7 @@ export const packages: string[] = [
   '@uilo/kit-error-state',
   '@uilo/kit-form-field',
   '@uilo/kit-grid',
-  '@uilo/kit-icon-button',
+  '@uilo/kit-icon',
   '@uilo/kit-input',
   '@uilo/kit-label',
   '@uilo/kit-link',
@@ -1187,6 +1451,7 @@ export const packages: string[] = [
   '@uilo/kit-overlay',
   '@uilo/kit-pagination',
   '@uilo/kit-popover',
+  '@uilo/kit-popup',
   '@uilo/kit-progress',
   '@uilo/kit-radio',
   '@uilo/kit-radio-group',

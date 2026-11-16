@@ -94,14 +94,16 @@ export const compileSfc = async (
   if (errors.length) throw new Error(errors.map((error) => String(error)).join('\n'));
 
   const scopeId = `data-v-${id}`;
+  const factoryName = id.replace(/[^a-zA-Z0-9_]/g, '_');
   const script = compileScript(descriptor, { id: scopeId, inlineTemplate: true });
   let code = transform(script.content, { transforms: ['typescript'] }).code;
   code = rewriteImports(code).replace(/export\s+default\s+/, 'return ');
   code = code.replace(/export\s*\{[^}]*\};?/g, '');
 
-  const factory = new Function('__modules', code) as (
-    modules: Record<string, Record<string, unknown>>,
-  ) => Record<string, unknown>;
+  const factory = new Function(
+    '__modules',
+    `return (function ${factoryName}() {\n${code}\n})();`,
+  ) as (modules: Record<string, Record<string, unknown>>) => Record<string, unknown>;
   const component = factory(modules);
   (component as { __scopeId?: string }).__scopeId = scopeId;
 

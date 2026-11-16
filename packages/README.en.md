@@ -2,7 +2,8 @@
 
 - [Badge](https://github.com/UiloOrg/kit-badge) — `@uilo/kit-badge`
 - [Button](https://github.com/UiloOrg/kit-button) — `@uilo/kit-button`
-- [Icon Button](https://github.com/UiloOrg/kit-icon-button) — `@uilo/kit-icon-button`
+- [Button Group](https://github.com/UiloOrg/kit-button-group) — `@uilo/kit-button-group`
+- [Icon](https://github.com/UiloOrg/kit-icon) — `@uilo/kit-icon`
 - [Link](https://github.com/UiloOrg/kit-link) — `@uilo/kit-link`
 - [Checkbox](https://github.com/UiloOrg/kit-checkbox) — `@uilo/kit-checkbox`
 - [Form field](https://github.com/UiloOrg/kit-form-field) — `@uilo/kit-form-field`
@@ -31,10 +32,12 @@
 - [Menu](https://github.com/UiloOrg/kit-menu) — `@uilo/kit-menu`
 - [Pagination](https://github.com/UiloOrg/kit-pagination) — `@uilo/kit-pagination`
 - [Sidebar](https://github.com/UiloOrg/kit-sidebar) — `@uilo/kit-sidebar`
+- [Action Sheet](https://github.com/UiloOrg/kit-action-sheet) — `@uilo/kit-action-sheet`
 - [Dialog](https://github.com/UiloOrg/kit-dialog) — `@uilo/kit-dialog`
 - [Drawer](https://github.com/UiloOrg/kit-drawer) — `@uilo/kit-drawer`
 - [Dropdown](https://github.com/UiloOrg/kit-dropdown) — `@uilo/kit-dropdown`
 - [Popover](https://github.com/UiloOrg/kit-popover) — `@uilo/kit-popover`
+- [Popup](https://github.com/UiloOrg/kit-popup) — `@uilo/kit-popup`
 - [Tooltip](https://github.com/UiloOrg/kit-tooltip) — `@uilo/kit-tooltip`
 - [Data Grid](https://github.com/UiloOrg/kit-data-grid) — `@uilo/kit-data-grid`
 - [List](https://github.com/UiloOrg/kit-list) — `@uilo/kit-list`

@@ -32,11 +32,11 @@ import { UCard } from '@uilo/kit-card';
 应用入口可统一设置语言、密度与浮层挂载点：
 
 ```ts
-import { UiloConfigProvider } from '@uilo/kit-config';
+import { UiloConfigProvider, zhCN } from '@uilo/kit-config';
 import { createApp } from 'vue';
 
 createApp(App)
-  .use(UiloConfigProvider, { config: { locale: 'zh-CN', size: 'md' } })
+  .use(UiloConfigProvider, { config: { locale: zhCN, localeName: 'zh-CN', size: 'md' } })
   .mount('#app');
 ```
 
