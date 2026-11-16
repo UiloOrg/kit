@@ -1,5 +1,6 @@
 # Base component subprojects
 
+- [Avatar](https://github.com/UiloOrg/kit-avatar) — `@uilo/kit-avatar`
 - [Badge](https://github.com/UiloOrg/kit-badge) — `@uilo/kit-badge`
 - [Button](https://github.com/UiloOrg/kit-button) — `@uilo/kit-button`
 - [Button Group](https://github.com/UiloOrg/kit-button-group) — `@uilo/kit-button-group`

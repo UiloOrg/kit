@@ -37,6 +37,7 @@
   "dependencies": {
     "@uilo/kit-action-sheet": "^0.1.0",
     "@uilo/kit-alert": "^0.1.0",
+    "@uilo/kit-avatar": "^0.1.0",
     "@uilo/kit-badge": "^0.1.0",
     "@uilo/kit-breadcrumb": "^0.1.0",
     "@uilo/kit-button": "^0.1.0",

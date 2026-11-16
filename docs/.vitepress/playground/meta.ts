@@ -12,6 +12,40 @@ export interface ComponentMeta {
 
 export const components: ComponentMeta[] = [
   {
+    name: 'UAvatar',
+    package: '@uilo/kit-avatar',
+    props: [
+      {
+        name: 'src',
+        type: 'string',
+      },
+      {
+        name: 'alt',
+        type: 'string',
+      },
+      {
+        name: 'name',
+        type: 'string',
+      },
+      {
+        name: 'size',
+        type: 'AvatarSize | number',
+      },
+      {
+        name: 'shape',
+        type: 'AvatarShape',
+      },
+      {
+        name: 'fit',
+        type: 'AvatarFit',
+      },
+      {
+        name: 'status',
+        type: 'AvatarStatus',
+      },
+    ],
+  },
+  {
     name: 'UBadge',
     package: '@uilo/kit-badge',
     props: [
@@ -1426,6 +1460,7 @@ export const functions: { name: string; package: string }[] = [
 export const packages: string[] = [
   '@uilo/kit-action-sheet',
   '@uilo/kit-alert',
+  '@uilo/kit-avatar',
   '@uilo/kit-badge',
   '@uilo/kit-breadcrumb',
   '@uilo/kit-button',

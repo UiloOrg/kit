@@ -15,6 +15,7 @@ export * from '@uilo/kit-switch';
 export * from '@uilo/kit-form-field';
 export * from '@uilo/kit-card';
 export * from '@uilo/kit-alert';
+export * from '@uilo/kit-avatar';
 export * from '@uilo/kit-badge';
 export * from '@uilo/kit-icon';
 export * from '@uilo/kit-spinner';

@@ -1,5 +1,6 @@
 # 基础组件子项目
 
+- [头像](https://github.com/UiloOrg/kit-avatar) — `@uilo/kit-avatar`
 - [徽标](https://github.com/UiloOrg/kit-badge) — `@uilo/kit-badge`
 - [按钮](https://github.com/UiloOrg/kit-button) — `@uilo/kit-button`
 - [按钮组](https://github.com/UiloOrg/kit-button-group) — `@uilo/kit-button-group`

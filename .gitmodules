@@ -154,3 +154,7 @@
 [submodule "packages/hooks/use-controllable-state"]
 	path = packages/hooks/use-controllable-state
 	url = git@github.com:UiloOrg/kit-use-controllable-state.git
+
+[submodule "packages/basic/avatar"]
+	path = packages/basic/avatar
+	url = git@github.com:UiloOrg/kit-avatar.git
