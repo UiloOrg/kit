@@ -52,7 +52,7 @@ import '@uilo/kit-badge/style.css';
 }
 ```
 
-完整的 token 与主题能力见[主题定制](/guide/theme)与 [@uilo/kit-tokens](/components/kit-tokens)。
+完整的 token 与主题能力见[主题定制](/guide/theme)与 @uilo/kit-tokens。
 
 ## 演练场
 

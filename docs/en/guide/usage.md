@@ -52,7 +52,7 @@ Or scope overrides to a container:
 }
 ```
 
-See [Themes](/en/guide/theme) and [@uilo/kit-tokens](/en/components/kit-tokens).
+See [Themes](/en/guide/theme) and @uilo/kit-tokens.
 
 ## Playground
 

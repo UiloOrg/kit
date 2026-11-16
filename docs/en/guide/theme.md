@@ -52,4 +52,4 @@ Override variables on a container to affect only that subtree:
 
 ## More
 
-See [@uilo/kit-tokens](/en/components/kit-tokens) for the full token list, `applyTokens`, and naming rules.
+See @uilo/kit-tokens for the full token list, `applyTokens`, and naming rules.

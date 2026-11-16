@@ -55,4 +55,4 @@ setBrand('acme');
 
 ## 更多
 
-完整的 token 列表、`applyTokens` 与命名约定见 [@uilo/kit-tokens](/components/kit-tokens)。
+完整的 token 列表、`applyTokens` 与命名约定见 @uilo/kit-tokens。
