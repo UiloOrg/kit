@@ -33,6 +33,7 @@
 - [菜单](https://github.com/UiloOrg/kit-menu) — `@uilo/kit-menu`
 - [分页](https://github.com/UiloOrg/kit-pagination) — `@uilo/kit-pagination`
 - [侧边栏](https://github.com/UiloOrg/kit-sidebar) — `@uilo/kit-sidebar`
+- [步骤条](https://github.com/UiloOrg/kit-steps) — `@uilo/kit-steps`
 - [动作面板](https://github.com/UiloOrg/kit-action-sheet) — `@uilo/kit-action-sheet`
 - [对话框](https://github.com/UiloOrg/kit-dialog) — `@uilo/kit-dialog`
 - [抽屉](https://github.com/UiloOrg/kit-drawer) — `@uilo/kit-drawer`

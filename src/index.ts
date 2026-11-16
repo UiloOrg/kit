@@ -22,6 +22,7 @@ export * from '@uilo/kit-spinner';
 export * from '@uilo/kit-empty';
 export * from '@uilo/kit-table';
 export * from '@uilo/kit-tabs';
+export * from '@uilo/kit-steps';
 export * from '@uilo/kit-pagination';
 export * from '@uilo/kit-dialog';
 export * from '@uilo/kit-action-sheet';

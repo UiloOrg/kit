@@ -954,6 +954,16 @@ export const components: ComponentMeta[] = [
     ],
   },
   {
+    name: 'USteps',
+    package: '@uilo/kit-steps',
+    props: [],
+  },
+  {
+    name: 'UStep',
+    package: '@uilo/kit-steps',
+    props: [],
+  },
+  {
     name: 'UActionSheet',
     package: '@uilo/kit-action-sheet',
     props: [
@@ -1496,6 +1506,7 @@ export const packages: string[] = [
   '@uilo/kit-slider',
   '@uilo/kit-spinner',
   '@uilo/kit-stack',
+  '@uilo/kit-steps',
   '@uilo/kit-switch',
   '@uilo/kit-table',
   '@uilo/kit-tabs',
