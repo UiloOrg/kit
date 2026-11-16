@@ -14,6 +14,7 @@
 - [Radio Group](https://github.com/UiloOrg/kit-radio-group) — `@uilo/kit-radio-group`
 - [Select](https://github.com/UiloOrg/kit-select) — `@uilo/kit-select`
 - [Slider](https://github.com/UiloOrg/kit-slider) — `@uilo/kit-slider`
+- [Stepper](https://github.com/UiloOrg/kit-stepper) — `@uilo/kit-stepper`
 - [Switch](https://github.com/UiloOrg/kit-switch) — `@uilo/kit-switch`
 - [Textarea](https://github.com/UiloOrg/kit-textarea) — `@uilo/kit-textarea`
 - [Alert](https://github.com/UiloOrg/kit-alert) — `@uilo/kit-alert`

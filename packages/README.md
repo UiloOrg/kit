@@ -14,6 +14,7 @@
 - [单选组](https://github.com/UiloOrg/kit-radio-group) — `@uilo/kit-radio-group`
 - [选择器](https://github.com/UiloOrg/kit-select) — `@uilo/kit-select`
 - [滑块](https://github.com/UiloOrg/kit-slider) — `@uilo/kit-slider`
+- [步进器](https://github.com/UiloOrg/kit-stepper) — `@uilo/kit-stepper`
 - [开关](https://github.com/UiloOrg/kit-switch) — `@uilo/kit-switch`
 - [多行输入](https://github.com/UiloOrg/kit-textarea) — `@uilo/kit-textarea`
 - [提示条](https://github.com/UiloOrg/kit-alert) — `@uilo/kit-alert`

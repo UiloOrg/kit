@@ -496,6 +496,56 @@ export const components: ComponentMeta[] = [
     ],
   },
   {
+    name: 'UStepper',
+    package: '@uilo/kit-stepper',
+    props: [
+      {
+        name: 'modelValue',
+        type: 'number',
+      },
+      {
+        name: 'min',
+        type: 'number',
+      },
+      {
+        name: 'max',
+        type: 'number',
+      },
+      {
+        name: 'step',
+        type: 'number',
+      },
+      {
+        name: 'precision',
+        type: 'number',
+      },
+      {
+        name: 'disabled',
+        type: 'boolean',
+      },
+      {
+        name: 'readonly',
+        type: 'boolean',
+      },
+      {
+        name: 'size',
+        type: 'StepperSize',
+      },
+      {
+        name: 'controls',
+        type: 'boolean',
+      },
+      {
+        name: 'increaseLabel',
+        type: 'string',
+      },
+      {
+        name: 'decreaseLabel',
+        type: 'string',
+      },
+    ],
+  },
+  {
     name: 'USwitch',
     package: '@uilo/kit-switch',
     props: [
@@ -1506,6 +1556,7 @@ export const packages: string[] = [
   '@uilo/kit-slider',
   '@uilo/kit-spinner',
   '@uilo/kit-stack',
+  '@uilo/kit-stepper',
   '@uilo/kit-steps',
   '@uilo/kit-switch',
   '@uilo/kit-table',

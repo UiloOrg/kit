@@ -32,6 +32,7 @@ export * from '@uilo/kit-link';
 export * from '@uilo/kit-radio';
 export * from '@uilo/kit-radio-group';
 export * from '@uilo/kit-slider';
+export * from '@uilo/kit-stepper';
 export * from '@uilo/kit-label';
 export * from '@uilo/kit-toast';
 export * from '@uilo/kit-progress';

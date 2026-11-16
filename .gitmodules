@@ -162,3 +162,7 @@
 [submodule "packages/navigation/steps"]
 	path = packages/navigation/steps
 	url = git@github.com:UiloOrg/kit-steps.git
+
+[submodule "packages/form/stepper"]
+	path = packages/form/stepper
+	url = git@github.com:UiloOrg/kit-stepper.git
