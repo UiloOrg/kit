@@ -166,3 +166,7 @@
 [submodule "packages/form/stepper"]
 	path = packages/form/stepper
 	url = git@github.com:UiloOrg/kit-stepper.git
+
+[submodule "packages/navigation/router-link"]
+	path = packages/navigation/router-link
+	url = git@github.com:UiloOrg/kit-router-link.git

@@ -226,6 +226,10 @@ export const components: ComponentMeta[] = [
         type: 'boolean',
       },
       {
+        name: 'rel',
+        type: 'string',
+      },
+      {
         name: 'disabled',
         type: 'boolean',
       },
@@ -982,6 +986,68 @@ export const components: ComponentMeta[] = [
     ],
   },
   {
+    name: 'URouterLink',
+    package: '@uilo/kit-router-link',
+    props: [
+      {
+        name: 'to',
+        type: 'RouteLocationRaw',
+      },
+      {
+        name: 'href',
+        type: 'string',
+      },
+      {
+        name: 'replace',
+        type: 'boolean',
+      },
+      {
+        name: 'target',
+        type: "'_self' | '_blank'",
+      },
+      {
+        name: 'rel',
+        type: 'string',
+      },
+      {
+        name: 'variant',
+        type: 'LinkVariant',
+      },
+      {
+        name: 'underline',
+        type: 'boolean',
+      },
+      {
+        name: 'disabled',
+        type: 'boolean',
+      },
+      {
+        name: 'activeClass',
+        type: 'string',
+      },
+      {
+        name: 'exactActiveClass',
+        type: 'string',
+      },
+      {
+        name: 'ariaCurrentValue',
+        type: "'page' | 'step' | 'location' | 'date' | 'time' | 'true'",
+      },
+      {
+        name: 'router',
+        type: 'Router',
+      },
+      {
+        name: 'openExternal',
+        type: "(url: string, target?: '_self' | '_blank') => void",
+      },
+      {
+        name: 'custom',
+        type: 'boolean',
+      },
+    ],
+  },
+  {
     name: 'USidebar',
     package: '@uilo/kit-sidebar',
     props: [
@@ -1550,6 +1616,7 @@ export const packages: string[] = [
   '@uilo/kit-progress',
   '@uilo/kit-radio',
   '@uilo/kit-radio-group',
+  '@uilo/kit-router-link',
   '@uilo/kit-select',
   '@uilo/kit-sidebar',
   '@uilo/kit-skeleton',

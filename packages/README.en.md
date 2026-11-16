@@ -33,6 +33,7 @@
 - [Breadcrumb](https://github.com/UiloOrg/kit-breadcrumb) — `@uilo/kit-breadcrumb`
 - [Menu](https://github.com/UiloOrg/kit-menu) — `@uilo/kit-menu`
 - [Pagination](https://github.com/UiloOrg/kit-pagination) — `@uilo/kit-pagination`
+- [Router Link](https://github.com/UiloOrg/kit-router-link) — `@uilo/kit-router-link`
 - [Sidebar](https://github.com/UiloOrg/kit-sidebar) — `@uilo/kit-sidebar`
 - [Steps](https://github.com/UiloOrg/kit-steps) — `@uilo/kit-steps`
 - [Action Sheet](https://github.com/UiloOrg/kit-action-sheet) — `@uilo/kit-action-sheet`

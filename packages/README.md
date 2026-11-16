@@ -33,6 +33,7 @@
 - [面包屑](https://github.com/UiloOrg/kit-breadcrumb) — `@uilo/kit-breadcrumb`
 - [菜单](https://github.com/UiloOrg/kit-menu) — `@uilo/kit-menu`
 - [分页](https://github.com/UiloOrg/kit-pagination) — `@uilo/kit-pagination`
+- [路由链接](https://github.com/UiloOrg/kit-router-link) — `@uilo/kit-router-link`
 - [侧边栏](https://github.com/UiloOrg/kit-sidebar) — `@uilo/kit-sidebar`
 - [步骤条](https://github.com/UiloOrg/kit-steps) — `@uilo/kit-steps`
 - [动作面板](https://github.com/UiloOrg/kit-action-sheet) — `@uilo/kit-action-sheet`

@@ -62,6 +62,7 @@
     "@uilo/kit-menu": "^0.1.0",
     "@uilo/kit-overlay": "^0.1.0",
     "@uilo/kit-pagination": "^0.1.0",
+    "@uilo/kit-router-link": "^0.1.0",
     "@uilo/kit-popover": "^0.1.0",
     "@uilo/kit-popup": "^0.1.0",
     "@uilo/kit-progress": "^0.1.0",
@@ -118,7 +119,8 @@
     "typescript": "^5.7.2",
     "vitepress": "^1.6.4",
     "vitest": "^2.1.8",
-    "vue": "3.5.13"
+    "vue": "3.5.13",
+    "vue-router": "^4.5.0"
   },
   "simple-git-hooks": {
     "pre-commit": "pnpm exec lint-staged"

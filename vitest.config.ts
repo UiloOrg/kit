@@ -4,7 +4,7 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
   plugins: [vue()],
   optimizeDeps: {
-    include: ['@vue/test-utils', 'vue'],
+    include: ['@vue/test-utils', 'vue', 'vue-router'],
   },
   test: {
     include: ['packages/*/*/tests/**/*.test.ts', 'tests/**/*.test.ts'],
