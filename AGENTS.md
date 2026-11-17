@@ -5,7 +5,8 @@
 
 ## 差异
 
-- 定位：前端基础库聚合仓（base-vue）；`packages/<分类>/<子库>` 为独立子库，分类包含 components / hooks / functions / commons。
+- 定位：前端能力套件聚合仓（base-vue 对应物），不是纯组件库；`packages/<分类>/<子库>` 为独立子库，分类包含 components（UI）、hooks（组合式）、functions（浏览器工具）、commons（tokens/config/overlay 等基础库）。
+- functions 与组件一致：每个功能库一个独立 Git 仓 + 独立 npm 包 + submodule（如 `packages/functions/clipboard` → `@uilo/kit-clipboard`、`functions/canvas` → `@uilo/kit-canvas`、`functions/script` → `@uilo/kit-script`、`functions/env` → `@uilo/kit-env`）；禁止做聚合包。
 - 命令：`pnpm install`、`pnpm build`、`pnpm test`、`pnpm typecheck`、`pnpm lint`
 
 ## 强制读取

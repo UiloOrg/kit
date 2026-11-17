@@ -11,11 +11,7 @@ const measure = (): void => {
   const width = stage.value.scrollWidth;
   const height = stage.value.scrollHeight;
   if (!width || !height) return;
-  scale.value = Math.min(
-    1,
-    host.value.clientWidth / width,
-    host.value.clientHeight / height,
-  );
+  scale.value = Math.min(1, host.value.clientWidth / width, host.value.clientHeight / height);
 };
 
 const stageStyle = computed(() => ({

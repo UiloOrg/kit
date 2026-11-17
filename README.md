@@ -1,3 +1,44 @@
-# 基础组件子项目
+# @uilo/kit 前端能力套件
 
+Uilo 前端能力套件的聚合入口，覆盖组件（components）、组合式函数（hooks）、浏览器工具（functions）与基础库（commons）。每个子库都是独立的 Git 仓与 npm 包（`@uilo/kit-*`），可单独安装，也可通过本包一次性引入。
 
+- 组件分类：basic、form、feedback、layout、navigation、overlay、data
+- 基础库：`@uilo/kit-tokens`（设计令牌）、`@uilo/kit-config`（默认值）、`@uilo/kit-overlay`（浮层运行时）
+- 组合式函数：`@uilo/kit-use-id`、`@uilo/kit-use-controllable-state`
+
+## 安装
+
+```bash
+pnpm add @uilo/kit
+```
+
+只用一个组件时按需安装对应子库：
+
+```bash
+pnpm add @uilo/kit-button
+```
+
+## 使用
+
+聚合入口：
+
+```ts
+import { UButton, UInput } from '@uilo/kit';
+import '@uilo/kit-button/style.css';
+import '@uilo/kit-input/style.css';
+```
+
+按需引入：
+
+```ts
+import { UButton } from '@uilo/kit-button';
+import '@uilo/kit-button/style.css';
+```
+
+```vue
+<template>
+  <UButton variant="primary">保存</UButton>
+</template>
+```
+
+组件的属性、事件、插槽与示例见各子库 `README.md`，或运行 `pnpm docs:dev` 查看文档站。

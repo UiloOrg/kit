@@ -3,5 +3,7 @@ dist
 out
 coverage
 pnpm-lock.yaml
-docs/agents
+**/docs/agents
+**/docs/agents.local
+**/tests/artifacts
 tests/artifacts
