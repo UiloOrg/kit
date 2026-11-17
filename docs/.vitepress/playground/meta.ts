@@ -96,6 +96,14 @@ export const components: ComponentMeta[] = [
         type: 'boolean',
       },
       {
+        name: 'loadingSize',
+        type: "'sm' | 'md' | 'lg'",
+      },
+      {
+        name: 'loadingColor',
+        type: 'string',
+      },
+      {
         name: 'block',
         type: 'boolean',
       },
@@ -563,7 +571,15 @@ export const components: ComponentMeta[] = [
       },
       {
         name: 'size',
-        type: "'sm' | 'md'",
+        type: "'sm' | 'md' | 'lg'",
+      },
+      {
+        name: 'onColor',
+        type: 'string',
+      },
+      {
+        name: 'offColor',
+        type: 'string',
       },
       {
         name: 'disabled',
@@ -622,6 +638,44 @@ export const components: ComponentMeta[] = [
     ],
   },
   {
+    name: 'UUpload',
+    package: '@uilo/kit-upload',
+    props: [
+      {
+        name: 'accept',
+        type: 'string',
+      },
+      {
+        name: 'multiple',
+        type: 'boolean',
+      },
+      {
+        name: 'maxCount',
+        type: 'number',
+      },
+      {
+        name: 'maxSize',
+        type: 'number',
+      },
+      {
+        name: 'disabled',
+        type: 'boolean',
+      },
+      {
+        name: 'autoUpload',
+        type: 'boolean',
+      },
+      {
+        name: 'fileList',
+        type: 'UploadFile[]',
+      },
+      {
+        name: 'drag',
+        type: 'boolean',
+      },
+    ],
+  },
+  {
     name: 'UAlert',
     package: '@uilo/kit-alert',
     props: [
@@ -659,6 +713,22 @@ export const components: ComponentMeta[] = [
         name: 'size',
         type: "'sm' | 'md'",
       },
+      {
+        name: 'loading',
+        type: 'boolean',
+      },
+      {
+        name: 'image',
+        type: 'string',
+      },
+      {
+        name: 'actionText',
+        type: 'string',
+      },
+      {
+        name: 'onAction',
+        type: '() => void',
+      },
     ],
   },
   {
@@ -682,6 +752,16 @@ export const components: ComponentMeta[] = [
         type: 'ErrorStateSize',
       },
     ],
+  },
+  {
+    name: 'ULoadingBlock',
+    package: '@uilo/kit-loading',
+    props: [],
+  },
+  {
+    name: 'ULoadingOverlay',
+    package: '@uilo/kit-loading',
+    props: [],
   },
   {
     name: 'UProgress',
@@ -741,7 +821,15 @@ export const components: ComponentMeta[] = [
     props: [
       {
         name: 'size',
-        type: "'sm' | 'md' | 'lg'",
+        type: "'sm' | 'md' | 'lg' | number",
+      },
+      {
+        name: 'variant',
+        type: "'line' | 'point'",
+      },
+      {
+        name: 'color',
+        type: 'string',
       },
       {
         name: 'label',
@@ -872,6 +960,28 @@ export const components: ComponentMeta[] = [
       {
         name: 'wrap',
         type: 'boolean',
+      },
+    ],
+  },
+  {
+    name: 'USticky',
+    package: '@uilo/kit-sticky',
+    props: [
+      {
+        name: 'offsetTop',
+        type: 'number | string',
+      },
+      {
+        name: 'zIndex',
+        type: 'number',
+      },
+      {
+        name: 'disabled',
+        type: 'boolean',
+      },
+      {
+        name: 'target',
+        type: 'string | HTMLElement',
       },
     ],
   },
@@ -1304,6 +1414,40 @@ export const components: ComponentMeta[] = [
     ],
   },
   {
+    name: 'UImageViewer',
+    package: '@uilo/kit-image-viewer',
+    props: [
+      {
+        name: 'images',
+        type: 'ViewerImage[]',
+      },
+      {
+        name: 'index',
+        type: 'number',
+      },
+      {
+        name: 'open',
+        type: 'boolean',
+      },
+      {
+        name: 'zoom',
+        type: 'boolean',
+      },
+      {
+        name: 'rotate',
+        type: 'boolean',
+      },
+      {
+        name: 'indicators',
+        type: 'ImageViewerIndicators',
+      },
+      {
+        name: 'closeOnBackdrop',
+        type: 'boolean',
+      },
+    ],
+  },
+  {
     name: 'UPopover',
     package: '@uilo/kit-popover',
     props: [
@@ -1434,6 +1578,66 @@ export const components: ComponentMeta[] = [
     ],
   },
   {
+    name: 'UCarousel',
+    package: '@uilo/kit-carousel',
+    props: [
+      {
+        name: 'items',
+        type: 'CarouselItem[]',
+      },
+      {
+        name: 'index',
+        type: 'number',
+      },
+      {
+        name: 'autoplay',
+        type: 'boolean',
+      },
+      {
+        name: 'interval',
+        type: 'number',
+      },
+      {
+        name: 'loop',
+        type: 'boolean',
+      },
+      {
+        name: 'indicators',
+        type: 'CarouselIndicators',
+      },
+      {
+        name: 'arrows',
+        type: 'boolean',
+      },
+      {
+        name: 'pauseOnHover',
+        type: 'boolean',
+      },
+    ],
+  },
+  {
+    name: 'UCountdown',
+    package: '@uilo/kit-countdown',
+    props: [
+      {
+        name: 'target',
+        type: 'number | Date | string',
+      },
+      {
+        name: 'format',
+        type: 'string',
+      },
+      {
+        name: 'interval',
+        type: 'number',
+      },
+      {
+        name: 'autoStart',
+        type: 'boolean',
+      },
+    ],
+  },
+  {
     name: 'UDataGrid',
     package: '@uilo/kit-data-grid',
     props: [
@@ -1460,6 +1664,48 @@ export const components: ComponentMeta[] = [
       {
         name: 'size',
         type: "'sm' | 'md'",
+      },
+    ],
+  },
+  {
+    name: 'UImage',
+    package: '@uilo/kit-image',
+    props: [
+      {
+        name: 'src',
+        type: 'string',
+      },
+      {
+        name: 'alt',
+        type: 'string',
+      },
+      {
+        name: 'fit',
+        type: 'ImageFit',
+      },
+      {
+        name: 'lazy',
+        type: 'boolean',
+      },
+      {
+        name: 'placeholder',
+        type: 'string',
+      },
+      {
+        name: 'error',
+        type: 'string',
+      },
+      {
+        name: 'preview',
+        type: 'boolean',
+      },
+      {
+        name: 'width',
+        type: 'number | string',
+      },
+      {
+        name: 'height',
+        type: 'number | string',
       },
     ],
   },
@@ -1628,8 +1874,10 @@ export const packages: string[] = [
   '@uilo/kit-button',
   '@uilo/kit-button-group',
   '@uilo/kit-card',
+  '@uilo/kit-carousel',
   '@uilo/kit-checkbox',
   '@uilo/kit-config',
+  '@uilo/kit-countdown',
   '@uilo/kit-data-grid',
   '@uilo/kit-dialog',
   '@uilo/kit-divider',
@@ -1640,10 +1888,13 @@ export const packages: string[] = [
   '@uilo/kit-form-field',
   '@uilo/kit-grid',
   '@uilo/kit-icon',
+  '@uilo/kit-image',
+  '@uilo/kit-image-viewer',
   '@uilo/kit-input',
   '@uilo/kit-label',
   '@uilo/kit-link',
   '@uilo/kit-list',
+  '@uilo/kit-loading',
   '@uilo/kit-menu',
   '@uilo/kit-overlay',
   '@uilo/kit-pagination',
@@ -1661,6 +1912,7 @@ export const packages: string[] = [
   '@uilo/kit-stack',
   '@uilo/kit-stepper',
   '@uilo/kit-steps',
+  '@uilo/kit-sticky',
   '@uilo/kit-switch',
   '@uilo/kit-table',
   '@uilo/kit-tabs',
@@ -1670,6 +1922,7 @@ export const packages: string[] = [
   '@uilo/kit-toolbar',
   '@uilo/kit-tooltip',
   '@uilo/kit-tree',
+  '@uilo/kit-upload',
   '@uilo/kit-use-controllable-state',
   '@uilo/kit-use-id',
 ];

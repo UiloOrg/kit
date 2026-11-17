@@ -17,9 +17,11 @@
 - [Stepper](https://github.com/UiloOrg/kit-stepper) — `@uilo/kit-stepper`
 - [Switch](https://github.com/UiloOrg/kit-switch) — `@uilo/kit-switch`
 - [Textarea](https://github.com/UiloOrg/kit-textarea) — `@uilo/kit-textarea`
+- [Upload](https://github.com/UiloOrg/kit-upload) — `@uilo/kit-upload`
 - [Alert](https://github.com/UiloOrg/kit-alert) — `@uilo/kit-alert`
 - [Empty](https://github.com/UiloOrg/kit-empty) — `@uilo/kit-empty`
 - [Error State](https://github.com/UiloOrg/kit-error-state) — `@uilo/kit-error-state`
+- [Loading](https://github.com/UiloOrg/kit-loading) — `@uilo/kit-loading`
 - [Progress](https://github.com/UiloOrg/kit-progress) — `@uilo/kit-progress`
 - [Skeleton](https://github.com/UiloOrg/kit-skeleton) — `@uilo/kit-skeleton`
 - [Spinner](https://github.com/UiloOrg/kit-spinner) — `@uilo/kit-spinner`
@@ -28,6 +30,7 @@
 - [Divider](https://github.com/UiloOrg/kit-divider) — `@uilo/kit-divider`
 - [Grid](https://github.com/UiloOrg/kit-grid) — `@uilo/kit-grid`
 - [Stack](https://github.com/UiloOrg/kit-stack) — `@uilo/kit-stack`
+- [Sticky](https://github.com/UiloOrg/kit-sticky) — `@uilo/kit-sticky`
 - [Tabs](https://github.com/UiloOrg/kit-tabs) — `@uilo/kit-tabs`
 - [Toolbar](https://github.com/UiloOrg/kit-toolbar) — `@uilo/kit-toolbar`
 - [Breadcrumb](https://github.com/UiloOrg/kit-breadcrumb) — `@uilo/kit-breadcrumb`
@@ -40,10 +43,14 @@
 - [Dialog](https://github.com/UiloOrg/kit-dialog) — `@uilo/kit-dialog`
 - [Drawer](https://github.com/UiloOrg/kit-drawer) — `@uilo/kit-drawer`
 - [Dropdown](https://github.com/UiloOrg/kit-dropdown) — `@uilo/kit-dropdown`
+- [Image viewer](https://github.com/UiloOrg/kit-image-viewer) — `@uilo/kit-image-viewer`
 - [Popover](https://github.com/UiloOrg/kit-popover) — `@uilo/kit-popover`
 - [Popup](https://github.com/UiloOrg/kit-popup) — `@uilo/kit-popup`
 - [Tooltip](https://github.com/UiloOrg/kit-tooltip) — `@uilo/kit-tooltip`
+- [Carousel](https://github.com/UiloOrg/kit-carousel) — `@uilo/kit-carousel`
+- [Countdown](https://github.com/UiloOrg/kit-countdown) — `@uilo/kit-countdown`
 - [Data Grid](https://github.com/UiloOrg/kit-data-grid) — `@uilo/kit-data-grid`
+- [Image](https://github.com/UiloOrg/kit-image) — `@uilo/kit-image`
 - [List](https://github.com/UiloOrg/kit-list) — `@uilo/kit-list`
 - [Table](https://github.com/UiloOrg/kit-table) — `@uilo/kit-table`
 - [Tree](https://github.com/UiloOrg/kit-tree) — `@uilo/kit-tree`
