@@ -171,11 +171,11 @@ export const components: ComponentMeta[] = [
     props: [
       {
         name: 'size',
-        type: 'ButtonSize',
+        type: 'ButtonGroupSize',
       },
       {
         name: 'variant',
-        type: 'ButtonVariant',
+        type: 'ButtonGroupVariant',
       },
       {
         name: 'vertical',
@@ -890,6 +890,42 @@ export const components: ComponentMeta[] = [
       {
         name: 'size',
         type: "'sm' | 'md'",
+      },
+      {
+        name: 'type',
+        type: 'TabsType',
+      },
+      {
+        name: 'sticky',
+        type: 'boolean',
+      },
+      {
+        name: 'stickyOffset',
+        type: 'number | string',
+      },
+      {
+        name: 'showAll',
+        type: 'boolean',
+      },
+      {
+        name: 'animated',
+        type: 'boolean',
+      },
+      {
+        name: 'fillScreen',
+        type: 'boolean',
+      },
+      {
+        name: 'tabAutoWidth',
+        type: 'boolean',
+      },
+      {
+        name: 'scrollspy',
+        type: 'boolean',
+      },
+      {
+        name: 'duration',
+        type: 'number',
       },
     ],
   },
