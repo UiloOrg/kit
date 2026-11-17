@@ -176,3 +176,6 @@
 [submodule "packages/data/image"]
 	path = packages/data/image
 	url = git@github.com:UiloOrg/kit-image.git
+[submodule "packages/overlay/image-viewer"]
+	path = packages/overlay/image-viewer
+	url = git@github.com:UiloOrg/kit-image-viewer.git
