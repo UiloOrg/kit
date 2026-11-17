@@ -182,3 +182,12 @@
 [submodule "packages/feedback/loading"]
 	path = packages/feedback/loading
 	url = git@github.com:UiloOrg/kit-loading.git
+[submodule "packages/data/carousel"]
+	path = packages/data/carousel
+	url = git@github.com:UiloOrg/kit-carousel.git
+[submodule "packages/data/countdown"]
+	path = packages/data/countdown
+	url = git@github.com:UiloOrg/kit-countdown.git
+[submodule "packages/layout/sticky"]
+	path = packages/layout/sticky
+	url = git@github.com:UiloOrg/kit-sticky.git
