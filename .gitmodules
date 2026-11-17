@@ -173,3 +173,6 @@
 [submodule "packages/form/upload"]
 	path = packages/form/upload
 	url = git@github.com:UiloOrg/kit-upload.git
+[submodule "packages/data/image"]
+	path = packages/data/image
+	url = git@github.com:UiloOrg/kit-image.git
