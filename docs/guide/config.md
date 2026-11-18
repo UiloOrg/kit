@@ -52,7 +52,7 @@ const custom = {
 };
 ```
 
-组件内置文案覆盖 `common`（关闭/清除/空数据）、`pagination`（上一页/下一页）与 `tree`（展开/收起）。应用自身文案请使用 [@uilo/i18n](/guide/i18n)。
+组件内置文案覆盖 `common`（关闭/清除/空数据）、`pagination`（上一页/下一页）与 `tree`（展开/收起）。应用自身文案请使用 [@uilo/kit-i18n](/guide/i18n)。
 
 ## 读取配置
 

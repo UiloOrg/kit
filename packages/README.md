@@ -19,6 +19,7 @@
 - [多行输入](https://github.com/UiloOrg/kit-textarea) — `@uilo/kit-textarea`
 - [上传](https://github.com/UiloOrg/kit-upload) — `@uilo/kit-upload`
 - [提示条](https://github.com/UiloOrg/kit-alert) — `@uilo/kit-alert`
+- [异步内容](https://github.com/UiloOrg/kit-async-content) — `@uilo/kit-async-content`
 - [空状态](https://github.com/UiloOrg/kit-empty) — `@uilo/kit-empty`
 - [错误态](https://github.com/UiloOrg/kit-error-state) — `@uilo/kit-error-state`
 - [加载](https://github.com/UiloOrg/kit-loading) — `@uilo/kit-loading`

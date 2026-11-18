@@ -191,3 +191,27 @@
 [submodule "packages/layout/sticky"]
 	path = packages/layout/sticky
 	url = git@github.com:UiloOrg/kit-sticky.git
+[submodule "packages/functions/location"]
+	path = packages/functions/location
+	url = git@github.com:UiloOrg/kit-location.git
+[submodule "packages/functions/i18n"]
+	path = packages/functions/i18n
+	url = git@github.com:UiloOrg/kit-i18n.git
+[submodule "packages/feedback/async-content"]
+	path = packages/feedback/async-content
+	url = git@github.com:UiloOrg/kit-async-content.git
+[submodule "packages/hooks/use-async-action"]
+	path = packages/hooks/use-async-action
+	url = git@github.com:UiloOrg/kit-use-async-action.git
+[submodule "packages/functions/canvas"]
+	path = packages/functions/canvas
+	url = git@github.com:UiloOrg/kit-canvas.git
+[submodule "packages/functions/clipboard"]
+	path = packages/functions/clipboard
+	url = git@github.com:UiloOrg/kit-clipboard.git
+[submodule "packages/functions/env"]
+	path = packages/functions/env
+	url = git@github.com:UiloOrg/kit-env.git
+[submodule "packages/functions/script"]
+	path = packages/functions/script
+	url = git@github.com:UiloOrg/kit-script.git

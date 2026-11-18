@@ -19,6 +19,7 @@
 - [Textarea](https://github.com/UiloOrg/kit-textarea) — `@uilo/kit-textarea`
 - [Upload](https://github.com/UiloOrg/kit-upload) — `@uilo/kit-upload`
 - [Alert](https://github.com/UiloOrg/kit-alert) — `@uilo/kit-alert`
+- [Async Content](https://github.com/UiloOrg/kit-async-content) — `@uilo/kit-async-content`
 - [Empty](https://github.com/UiloOrg/kit-empty) — `@uilo/kit-empty`
 - [Error State](https://github.com/UiloOrg/kit-error-state) — `@uilo/kit-error-state`
 - [Loading](https://github.com/UiloOrg/kit-loading) — `@uilo/kit-loading`

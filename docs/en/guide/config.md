@@ -52,7 +52,7 @@ const custom = {
 };
 ```
 
-Built-in copy covers `common` (close / clear / empty), `pagination` (previous / next), and `tree` (expand / collapse). Use [@uilo/i18n](/en/guide/i18n) for application copy.
+Built-in copy covers `common` (close / clear / empty), `pagination` (previous / next), and `tree` (expand / collapse). Use [@uilo/kit-i18n](/en/guide/i18n) for application copy.
 
 ## Reading config
 

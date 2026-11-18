@@ -204,6 +204,10 @@ export const components: ComponentMeta[] = [
         type: 'IconSize | number',
       },
       {
+        name: 'name',
+        type: 'IconName',
+      },
+      {
         name: 'label',
         type: 'string',
       },
@@ -696,6 +700,11 @@ export const components: ComponentMeta[] = [
         type: 'string',
       },
     ],
+  },
+  {
+    name: 'UAsyncContent',
+    package: '@uilo/kit-async-content',
+    props: [],
   },
   {
     name: 'UEmpty',
@@ -1868,6 +1877,7 @@ export const functions: { name: string; package: string }[] = [
 export const packages: string[] = [
   '@uilo/kit-action-sheet',
   '@uilo/kit-alert',
+  '@uilo/kit-async-content',
   '@uilo/kit-avatar',
   '@uilo/kit-badge',
   '@uilo/kit-breadcrumb',
