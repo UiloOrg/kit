@@ -53,6 +53,42 @@ setBrand('acme');
 }
 ```
 
+## 逐项统一定制
+
+运行时统一调整任意单个 token，键可写完整变量名或省略 `--uilo-` 前缀；值为 `null` 时移除覆盖：
+
+```ts
+import { setTokens } from '@uilo/kit-tokens';
+
+setTokens({
+  'color-action-primary': '#2563eb',
+  'radius-md': '6px',
+});
+
+// 只影响某个容器
+setTokens({ 'color-action-primary': '#0ea5e9' }, { root: panelElement });
+
+// 移除覆盖
+setTokens({ 'color-action-primary': null });
+```
+
+声明式统一配置通过 Provider 的 `config.tokens`：
+
+```vue
+<UiloConfigProvider :config="{ tokens: { 'color-action-primary': '#2563eb' } }">
+  <App />
+</UiloConfigProvider>
+```
+
 ## 更多
 
-完整的 token 列表、`applyTokens` 与命名约定见 @uilo/kit-tokens。
+完整的 token 列表（每个键的中文说明、浅色默认值与深色覆盖）、`applyTokens` / `setTokens` 与命名约定见 @uilo/kit-tokens 的 `docs/tokens.md`。
+
+在 token 配置文件中挂载 JSON Schema，可获得逐键说明与补全：
+
+```json
+{
+  "$schema": "./node_modules/@uilo/kit-tokens/schema/tokens.schema.json",
+  "color-action-primary": "#2563eb"
+}
+```

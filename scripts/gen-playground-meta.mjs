@@ -8,6 +8,26 @@ const categories = ['basic', 'form', 'feedback', 'layout', 'navigation', 'overla
 
 const read = (file) => readFile(file, 'utf8');
 
+const parseMembers = (source, name) => {
+  const match = source.match(new RegExp(`export interface ${name} \\{([\\s\\S]*?)\\n\\}`));
+  if (!match) return [];
+  return [...match[1].matchAll(/^\s{2}(?:['"]([^'"]+)['"]|(\w+))\??:/gm)].map(
+    (item) => item[1] ?? item[2],
+  );
+};
+
+const parseTypeValues = (source, type) => {
+  const literals = [...type.matchAll(/'([^']+)'|"([^"]+)"/g)].map((item) => item[1] ?? item[2]);
+  if (literals.length) return [...new Set(literals)];
+  if (type === 'boolean') return ['true', 'false'];
+  if (!/^[A-Za-z_$][\w$]*$/.test(type)) return [];
+  const alias = source.match(new RegExp(`export type ${type} = ([^;]+);`));
+  const values = [...(alias?.[1] ?? '').matchAll(/'([^']+)'|"([^"]+)"/g)].map(
+    (item) => item[1] ?? item[2],
+  );
+  return [...new Set(values)];
+};
+
 const parseProps = (source) => {
   const match = source.match(/export interface Props \{([\s\S]*?)\n\}/);
   if (!match) return [];
@@ -15,7 +35,9 @@ const parseProps = (source) => {
   for (const line of match[1].split('\n')) {
     const member = line.match(/^\s{2}(\w+)\??:\s*([^;]+);/);
     if (!member) continue;
-    props.push({ name: member[1], type: member[2].trim().replace(/\s+/g, ' ') });
+    const type = member[2].trim().replace(/\s+/g, ' ');
+    const values = parseTypeValues(source, type);
+    props.push(values.length ? { name: member[1], type, values } : { name: member[1], type });
   }
   return props;
 };
@@ -43,15 +65,21 @@ const collect = async (dir) => {
     const pkg = JSON.parse(await read(join(pkgDir, 'package.json')));
     const { components, functions } = parseExports(index);
     let props = [];
+    let typesSource = '';
     try {
       const typesFile = (await readdir(join(pkgDir, 'src'))).find((file) =>
         file.endsWith('.types.ts'),
       );
-      if (typesFile) props = parseProps(await read(join(pkgDir, 'src', typesFile)));
+      if (typesFile) {
+        typesSource = await read(join(pkgDir, 'src', typesFile));
+        props = parseProps(typesSource);
+      }
     } catch {
       props = [];
     }
-    result.push({ package: pkg.name, components, functions, props });
+    const events = parseMembers(typesSource, 'Emits');
+    const slots = parseMembers(typesSource, 'Slots');
+    result.push({ package: pkg.name, components, functions, props, events, slots });
   }
   return result;
 };
@@ -64,7 +92,7 @@ const collectFlat = async (dir, names) => {
       const pkg = JSON.parse(await read(join(pkgDir, 'package.json')));
       const index = await read(join(pkgDir, 'src', 'index.ts'));
       const { components, functions } = parseExports(index);
-      result.push({ package: pkg.name, components, functions, props: [] });
+      result.push({ package: pkg.name, components, functions, props: [], events: [], slots: [] });
     } catch {
       continue;
     }
@@ -87,7 +115,13 @@ const main = async () => {
   );
 
   const components = groups.flatMap((group) =>
-    group.components.map((name) => ({ name, package: group.package, props: group.props })),
+    group.components.map((name) => ({
+      name,
+      package: group.package,
+      props: group.props,
+      events: group.events,
+      slots: group.slots,
+    })),
   );
   const functions = groups.flatMap((group) =>
     group.functions.map((name) => ({ name, package: group.package })),
@@ -99,12 +133,15 @@ const main = async () => {
     'export interface PropMeta {',
     '  name: string;',
     '  type: string;',
+    '  values?: string[];',
     '}',
     '',
     'export interface ComponentMeta {',
     '  name: string;',
     '  package: string;',
     '  props: PropMeta[];',
+    '  events: string[];',
+    '  slots: string[];',
     '}',
     '',
     `export const components: ComponentMeta[] = ${JSON.stringify(components, null, 2)};`,

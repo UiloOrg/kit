@@ -2,12 +2,15 @@
 export interface PropMeta {
   name: string;
   type: string;
+  values?: string[];
 }
 
 export interface ComponentMeta {
   name: string;
   package: string;
   props: PropMeta[];
+  events: string[];
+  slots: string[];
 }
 
 export const components: ComponentMeta[] = [
@@ -34,16 +37,21 @@ export const components: ComponentMeta[] = [
       {
         name: 'shape',
         type: 'AvatarShape',
+        values: ['circle', 'square'],
       },
       {
         name: 'fit',
         type: 'AvatarFit',
+        values: ['cover', 'contain', 'fill', 'none'],
       },
       {
         name: 'status',
         type: 'AvatarStatus',
+        values: ['online', 'offline', 'busy'],
       },
     ],
+    events: [],
+    slots: ['default', 'fallback', 'status'],
   },
   {
     name: 'UBadge',
@@ -52,10 +60,12 @@ export const components: ComponentMeta[] = [
       {
         name: 'variant',
         type: 'BadgeVariant',
+        values: ['neutral', 'info', 'success', 'warning', 'danger'],
       },
       {
         name: 'dot',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'label',
@@ -72,16 +82,20 @@ export const components: ComponentMeta[] = [
       {
         name: 'showZero',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'hidden',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'color',
         type: 'string',
       },
     ],
+    events: [],
+    slots: ['default'],
   },
   {
     name: 'UButton',
@@ -90,14 +104,17 @@ export const components: ComponentMeta[] = [
       {
         name: 'disabled',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'loading',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'loadingSize',
         type: "'sm' | 'md' | 'lg'",
+        values: ['sm', 'md', 'lg'],
       },
       {
         name: 'loadingColor',
@@ -106,46 +123,57 @@ export const components: ComponentMeta[] = [
       {
         name: 'block',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'type',
         type: "'button' | 'submit' | 'reset'",
+        values: ['button', 'submit', 'reset'],
       },
       {
         name: 'variant',
         type: 'ButtonVariant',
+        values: ['primary', 'secondary', 'ghost', 'danger'],
       },
       {
         name: 'size',
         type: 'ButtonSize',
+        values: ['sm', 'md', 'lg'],
       },
       {
         name: 'plain',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'link',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'text',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'round',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'circle',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'dashed',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'autofocus',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'tag',
@@ -172,6 +200,8 @@ export const components: ComponentMeta[] = [
         type: 'Component',
       },
     ],
+    events: ['click'],
+    slots: ['default', 'icon', 'icon-right', 'loading'],
   },
   {
     name: 'UButtonGroup',
@@ -188,12 +218,15 @@ export const components: ComponentMeta[] = [
       {
         name: 'vertical',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'label',
         type: 'string',
       },
     ],
+    events: [],
+    slots: ['default'],
   },
   {
     name: 'UIcon',
@@ -214,8 +247,11 @@ export const components: ComponentMeta[] = [
       {
         name: 'spin',
         type: 'boolean',
+        values: ['true', 'false'],
       },
     ],
+    events: [],
+    slots: ['default'],
   },
   {
     name: 'ULink',
@@ -228,14 +264,17 @@ export const components: ComponentMeta[] = [
       {
         name: 'target',
         type: "'_self' | '_blank'",
+        values: ['_self', '_blank'],
       },
       {
         name: 'variant',
         type: 'LinkVariant',
+        values: ['primary', 'muted', 'danger'],
       },
       {
         name: 'underline',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'rel',
@@ -244,8 +283,11 @@ export const components: ComponentMeta[] = [
       {
         name: 'disabled',
         type: 'boolean',
+        values: ['true', 'false'],
       },
     ],
+    events: ['click'],
+    slots: ['default', 'icon', 'icon-right'],
   },
   {
     name: 'UCheckbox',
@@ -254,6 +296,7 @@ export const components: ComponentMeta[] = [
       {
         name: 'modelValue',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'label',
@@ -262,10 +305,12 @@ export const components: ComponentMeta[] = [
       {
         name: 'indeterminate',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'disabled',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'id',
@@ -276,6 +321,28 @@ export const components: ComponentMeta[] = [
         type: 'string',
       },
     ],
+    events: ['update:modelValue', 'change'],
+    slots: ['default'],
+  },
+  {
+    name: 'UForm',
+    package: '@uilo/kit-form',
+    props: [
+      {
+        name: 'labelPosition',
+        type: 'FormLabelPosition',
+      },
+      {
+        name: 'labelWidth',
+        type: 'string | number',
+      },
+      {
+        name: 'labelAlign',
+        type: 'FormLabelAlign',
+      },
+    ],
+    events: ['submit'],
+    slots: ['default'],
   },
   {
     name: 'UFormField',
@@ -296,6 +363,7 @@ export const components: ComponentMeta[] = [
       {
         name: 'required',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'htmlFor',
@@ -305,7 +373,13 @@ export const components: ComponentMeta[] = [
         name: 'id',
         type: 'string',
       },
+      {
+        name: 'labelPosition',
+        type: 'FormLabelPosition',
+      },
     ],
+    events: [],
+    slots: ['default', 'label', 'message'],
   },
   {
     name: 'UInput',
@@ -318,10 +392,12 @@ export const components: ComponentMeta[] = [
       {
         name: 'type',
         type: "'text' | 'password' | 'email' | 'search' | 'number' | 'url' | 'tel'",
+        values: ['text', 'password', 'email', 'search', 'number', 'url', 'tel'],
       },
       {
         name: 'size',
         type: 'InputSize',
+        values: ['sm', 'md', 'lg'],
       },
       {
         name: 'placeholder',
@@ -330,18 +406,22 @@ export const components: ComponentMeta[] = [
       {
         name: 'disabled',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'readonly',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'invalid',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'clearable',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'id',
@@ -360,6 +440,104 @@ export const components: ComponentMeta[] = [
         type: 'string',
       },
     ],
+    events: ['update:modelValue', 'input', 'change', 'clear', 'focus', 'blur', 'prepend', 'append'],
+    slots: ['prepend', 'prefix', 'suffix', 'append'],
+  },
+  {
+    name: 'UInputNumber',
+    package: '@uilo/kit-input-number',
+    props: [
+      {
+        name: 'modelValue',
+        type: 'number | null',
+      },
+      {
+        name: 'min',
+        type: 'number',
+      },
+      {
+        name: 'max',
+        type: 'number',
+      },
+      {
+        name: 'step',
+        type: 'number',
+      },
+      {
+        name: 'stepStrictly',
+        type: 'boolean',
+        values: ['true', 'false'],
+      },
+      {
+        name: 'precision',
+        type: 'number',
+      },
+      {
+        name: 'disabled',
+        type: 'boolean',
+        values: ['true', 'false'],
+      },
+      {
+        name: 'readonly',
+        type: 'boolean',
+        values: ['true', 'false'],
+      },
+      {
+        name: 'clearable',
+        type: 'boolean',
+        values: ['true', 'false'],
+      },
+      {
+        name: 'clearLabel',
+        type: 'string',
+      },
+      {
+        name: 'size',
+        type: 'InputNumberSize',
+        values: ['sm', 'md', 'lg'],
+      },
+      {
+        name: 'controls',
+        type: 'boolean',
+        values: ['true', 'false'],
+      },
+      {
+        name: 'controlsPosition',
+        type: 'InputNumberControlsPosition',
+        values: ['both', 'right'],
+      },
+      {
+        name: 'placeholder',
+        type: 'string',
+      },
+      {
+        name: 'valueOnClear',
+        type: 'InputNumberValueOnClear',
+        values: ['min', 'max'],
+      },
+      {
+        name: 'id',
+        type: 'string',
+      },
+      {
+        name: 'name',
+        type: 'string',
+      },
+      {
+        name: 'ariaLabel',
+        type: 'string',
+      },
+      {
+        name: 'increaseLabel',
+        type: 'string',
+      },
+      {
+        name: 'decreaseLabel',
+        type: 'string',
+      },
+    ],
+    events: ['update:modelValue', 'change', 'overlimit', 'focus', 'blur'],
+    slots: ['suffix'],
   },
   {
     name: 'ULabel',
@@ -376,12 +554,16 @@ export const components: ComponentMeta[] = [
       {
         name: 'required',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'size',
         type: 'LabelSize',
+        values: ['sm', 'md', 'lg'],
       },
     ],
+    events: [],
+    slots: ['default'],
   },
   {
     name: 'URadio',
@@ -406,12 +588,15 @@ export const components: ComponentMeta[] = [
       {
         name: 'disabled',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'id',
         type: 'string',
       },
     ],
+    events: ['update:modelValue', 'change'],
+    slots: [],
   },
   {
     name: 'URadioGroup',
@@ -428,16 +613,20 @@ export const components: ComponentMeta[] = [
       {
         name: 'direction',
         type: "'horizontal' | 'vertical'",
+        values: ['horizontal', 'vertical'],
       },
       {
         name: 'disabled',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'name',
         type: 'string',
       },
     ],
+    events: ['update:modelValue', 'change'],
+    slots: [],
   },
   {
     name: 'USelect',
@@ -445,7 +634,7 @@ export const components: ComponentMeta[] = [
     props: [
       {
         name: 'modelValue',
-        type: 'string | number',
+        type: 'SelectValue | SelectValue[]',
       },
       {
         name: 'options',
@@ -454,6 +643,7 @@ export const components: ComponentMeta[] = [
       {
         name: 'size',
         type: "'sm' | 'md' | 'lg'",
+        values: ['sm', 'md', 'lg'],
       },
       {
         name: 'placeholder',
@@ -462,10 +652,43 @@ export const components: ComponentMeta[] = [
       {
         name: 'disabled',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'invalid',
         type: 'boolean',
+        values: ['true', 'false'],
+      },
+      {
+        name: 'multiple',
+        type: 'boolean',
+        values: ['true', 'false'],
+      },
+      {
+        name: 'filterable',
+        type: 'boolean',
+        values: ['true', 'false'],
+      },
+      {
+        name: 'remote',
+        type: 'boolean',
+        values: ['true', 'false'],
+      },
+      {
+        name: 'remoteMethod',
+        type: '(query: string) => Promise<SelectOption[]>',
+      },
+      {
+        name: 'debounce',
+        type: 'number',
+      },
+      {
+        name: 'emptyText',
+        type: 'string',
+      },
+      {
+        name: 'loadingText',
+        type: 'string',
       },
       {
         name: 'id',
@@ -475,7 +698,68 @@ export const components: ComponentMeta[] = [
         name: 'name',
         type: 'string',
       },
+      {
+        name: 'clearable',
+        type: 'boolean',
+        values: ['true', 'false'],
+      },
+      {
+        name: 'multipleLimit',
+        type: 'number',
+      },
+      {
+        name: 'collapseTags',
+        type: 'boolean',
+        values: ['true', 'false'],
+      },
+      {
+        name: 'maxCollapseTags',
+        type: 'number',
+      },
+      {
+        name: 'filterMethod',
+        type: '(query: string, option: SelectOption) => boolean',
+      },
+      {
+        name: 'loading',
+        type: 'boolean',
+        values: ['true', 'false'],
+      },
+      {
+        name: 'noDataText',
+        type: 'string',
+      },
+      {
+        name: 'noMatchText',
+        type: 'string',
+      },
+      {
+        name: 'allowCreate',
+        type: 'boolean',
+        values: ['true', 'false'],
+      },
+      {
+        name: 'defaultFirstOption',
+        type: 'boolean',
+        values: ['true', 'false'],
+      },
+      {
+        name: 'placement',
+        type: "'bottom' | 'top'",
+        values: ['bottom', 'top'],
+      },
+      {
+        name: 'adaptive',
+        type: 'boolean',
+        values: ['true', 'false'],
+      },
+      {
+        name: 'subComponents',
+        type: 'SubComponents',
+      },
     ],
+    events: ['update:modelValue', 'change', 'search', 'clear', 'removeTag', 'visibleChange'],
+    slots: ['prefix', 'suffix', 'option'],
   },
   {
     name: 'USlider',
@@ -500,66 +784,20 @@ export const components: ComponentMeta[] = [
       {
         name: 'disabled',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'showValue',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'id',
         type: 'string',
       },
     ],
-  },
-  {
-    name: 'UStepper',
-    package: '@uilo/kit-stepper',
-    props: [
-      {
-        name: 'modelValue',
-        type: 'number',
-      },
-      {
-        name: 'min',
-        type: 'number',
-      },
-      {
-        name: 'max',
-        type: 'number',
-      },
-      {
-        name: 'step',
-        type: 'number',
-      },
-      {
-        name: 'precision',
-        type: 'number',
-      },
-      {
-        name: 'disabled',
-        type: 'boolean',
-      },
-      {
-        name: 'readonly',
-        type: 'boolean',
-      },
-      {
-        name: 'size',
-        type: 'StepperSize',
-      },
-      {
-        name: 'controls',
-        type: 'boolean',
-      },
-      {
-        name: 'increaseLabel',
-        type: 'string',
-      },
-      {
-        name: 'decreaseLabel',
-        type: 'string',
-      },
-    ],
+    events: ['update:modelValue', 'change'],
+    slots: [],
   },
   {
     name: 'USwitch',
@@ -568,6 +806,7 @@ export const components: ComponentMeta[] = [
       {
         name: 'modelValue',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'label',
@@ -576,6 +815,7 @@ export const components: ComponentMeta[] = [
       {
         name: 'size',
         type: "'sm' | 'md' | 'lg'",
+        values: ['sm', 'md', 'lg'],
       },
       {
         name: 'onColor',
@@ -588,12 +828,15 @@ export const components: ComponentMeta[] = [
       {
         name: 'disabled',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'id',
         type: 'string',
       },
     ],
+    events: ['update:modelValue', 'change'],
+    slots: [],
   },
   {
     name: 'UTextarea',
@@ -614,18 +857,22 @@ export const components: ComponentMeta[] = [
       {
         name: 'disabled',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'readonly',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'invalid',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'resize',
         type: "'none' | 'vertical' | 'horizontal' | 'both'",
+        values: ['none', 'vertical', 'horizontal', 'both'],
       },
       {
         name: 'maxlength',
@@ -640,6 +887,8 @@ export const components: ComponentMeta[] = [
         type: 'string',
       },
     ],
+    events: ['update:modelValue', 'input', 'change'],
+    slots: ['suffix'],
   },
   {
     name: 'UUpload',
@@ -652,6 +901,7 @@ export const components: ComponentMeta[] = [
       {
         name: 'multiple',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'maxCount',
@@ -664,10 +914,12 @@ export const components: ComponentMeta[] = [
       {
         name: 'disabled',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'autoUpload',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'fileList',
@@ -676,8 +928,11 @@ export const components: ComponentMeta[] = [
       {
         name: 'drag',
         type: 'boolean',
+        values: ['true', 'false'],
       },
     ],
+    events: ['select', 'remove', 'exceed', 'change', 'update:fileList'],
+    slots: ['default', 'trigger', 'file', 'tip'],
   },
   {
     name: 'UAlert',
@@ -686,6 +941,7 @@ export const components: ComponentMeta[] = [
       {
         name: 'variant',
         type: 'AlertVariant',
+        values: ['info', 'success', 'warning', 'danger'],
       },
       {
         name: 'title',
@@ -694,83 +950,97 @@ export const components: ComponentMeta[] = [
       {
         name: 'closable',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'closeLabel',
         type: 'string',
       },
     ],
+    events: ['close'],
+    slots: ['default', 'title'],
   },
   {
     name: 'UAsyncContent',
     package: '@uilo/kit-async-content',
     props: [],
-  },
-  {
-    name: 'UEmpty',
-    package: '@uilo/kit-empty',
-    props: [
-      {
-        name: 'title',
-        type: 'string',
-      },
-      {
-        name: 'description',
-        type: 'string',
-      },
-      {
-        name: 'size',
-        type: "'sm' | 'md'",
-      },
-      {
-        name: 'loading',
-        type: 'boolean',
-      },
-      {
-        name: 'image',
-        type: 'string',
-      },
-      {
-        name: 'actionText',
-        type: 'string',
-      },
-      {
-        name: 'onAction',
-        type: '() => void',
-      },
-    ],
-  },
-  {
-    name: 'UErrorState',
-    package: '@uilo/kit-error-state',
-    props: [
-      {
-        name: 'title',
-        type: 'string',
-      },
-      {
-        name: 'description',
-        type: 'string',
-      },
-      {
-        name: 'retryText',
-        type: 'string',
-      },
-      {
-        name: 'size',
-        type: 'ErrorStateSize',
-      },
-    ],
+    events: [],
+    slots: ['default', 'loading', 'error', 'sub-component-result-action'],
   },
   {
     name: 'ULoadingBlock',
-    package: '@uilo/kit-loading',
-    props: [],
+    package: '@uilo/kit-loading-block',
+    props: [
+      {
+        name: 'open',
+        type: 'boolean',
+        values: ['true', 'false'],
+      },
+      {
+        name: 'text',
+        type: 'string',
+      },
+      {
+        name: 'spinnerSize',
+        type: "'sm' | 'md' | 'lg'",
+        values: ['sm', 'md', 'lg'],
+      },
+    ],
+    events: ['update:open', 'closed'],
+    slots: [],
   },
   {
     name: 'ULoadingOverlay',
-    package: '@uilo/kit-loading',
-    props: [],
+    package: '@uilo/kit-loading-overlay',
+    props: [
+      {
+        name: 'open',
+        type: 'boolean',
+        values: ['true', 'false'],
+      },
+      {
+        name: 'text',
+        type: 'string',
+      },
+      {
+        name: 'spinnerType',
+        type: 'LoadingSpinnerType',
+        values: ['line', 'point'],
+      },
+      {
+        name: 'spinnerSize',
+        type: "'sm' | 'md' | 'lg'",
+        values: ['sm', 'md', 'lg'],
+      },
+      {
+        name: 'background',
+        type: 'string',
+      },
+      {
+        name: 'delay',
+        type: 'number',
+      },
+      {
+        name: 'minDuration',
+        type: 'number',
+      },
+      {
+        name: 'mask',
+        type: 'boolean',
+        values: ['true', 'false'],
+      },
+      {
+        name: 'inline',
+        type: 'boolean',
+        values: ['true', 'false'],
+      },
+      {
+        name: 'subComponents',
+        type: 'SubComponents',
+      },
+    ],
+    events: ['update:open', 'closed'],
+    slots: [],
   },
   {
     name: 'UProgress',
@@ -787,20 +1057,73 @@ export const components: ComponentMeta[] = [
       {
         name: 'size',
         type: 'ProgressSize',
+        values: ['sm', 'md', 'lg'],
       },
       {
         name: 'variant',
         type: 'ProgressVariant',
+        values: ['primary', 'success', 'warning', 'danger'],
       },
       {
         name: 'showLabel',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'label',
         type: 'string',
       },
     ],
+    events: [],
+    slots: [],
+  },
+  {
+    name: 'UResult',
+    package: '@uilo/kit-result',
+    props: [
+      {
+        name: 'status',
+        type: 'ResultStatus',
+        values: ['empty', 'error', 'success', 'loading'],
+      },
+      {
+        name: 'title',
+        type: 'string',
+      },
+      {
+        name: 'description',
+        type: 'string',
+      },
+      {
+        name: 'size',
+        type: 'ResultSize',
+        values: ['sm', 'md', 'lg'],
+      },
+      {
+        name: 'image',
+        type: 'string',
+      },
+      {
+        name: 'imageAlt',
+        type: 'string',
+      },
+      {
+        name: 'showIcon',
+        type: 'boolean',
+        values: ['true', 'false'],
+      },
+      {
+        name: 'actionText',
+        type: 'string',
+      },
+      {
+        name: 'actionVariant',
+        type: 'ResultActionVariant',
+        values: ['primary', 'secondary', 'danger'],
+      },
+    ],
+    events: ['action'],
+    slots: ['icon', 'default', 'action'],
   },
   {
     name: 'USkeleton',
@@ -813,6 +1136,7 @@ export const components: ComponentMeta[] = [
       {
         name: 'animated',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'width',
@@ -822,7 +1146,18 @@ export const components: ComponentMeta[] = [
         name: 'height',
         type: 'string',
       },
+      {
+        name: 'shapes',
+        type: 'SkeletonShape[]',
+      },
+      {
+        name: 'fullscreen',
+        type: 'boolean',
+        values: ['true', 'false'],
+      },
     ],
+    events: [],
+    slots: [],
   },
   {
     name: 'USpinner',
@@ -831,10 +1166,12 @@ export const components: ComponentMeta[] = [
       {
         name: 'size',
         type: "'sm' | 'md' | 'lg' | number",
+        values: ['sm', 'md', 'lg'],
       },
       {
         name: 'variant',
         type: "'line' | 'point'",
+        values: ['line', 'point'],
       },
       {
         name: 'color',
@@ -845,6 +1182,8 @@ export const components: ComponentMeta[] = [
         type: 'string',
       },
     ],
+    events: [],
+    slots: [],
   },
   {
     name: 'UToast',
@@ -857,10 +1196,12 @@ export const components: ComponentMeta[] = [
       {
         name: 'inline',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'open',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'message',
@@ -869,24 +1210,42 @@ export const components: ComponentMeta[] = [
       {
         name: 'position',
         type: 'ToastPosition',
+        values: ['top', 'bottom', 'center'],
       },
       {
         name: 'type',
         type: 'ToastType',
+        values: ['info', 'success', 'warning', 'danger'],
       },
       {
         name: 'duration',
         type: 'number',
       },
       {
+        name: 'pauseOnHover',
+        type: 'boolean',
+        values: ['true', 'false'],
+      },
+      {
         name: 'closable',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'closeLabel',
         type: 'string',
       },
+      {
+        name: 'offset',
+        type: 'number',
+      },
+      {
+        name: 'subComponents',
+        type: 'SubComponents',
+      },
     ],
+    events: ['update:open', 'close', 'closed'],
+    slots: ['default'],
   },
   {
     name: 'UCard',
@@ -903,12 +1262,16 @@ export const components: ComponentMeta[] = [
       {
         name: 'variant',
         type: "'outlined' | 'plain' | 'raised'",
+        values: ['outlined', 'plain', 'raised'],
       },
       {
         name: 'padding',
         type: "'none' | 'sm' | 'md' | 'lg'",
+        values: ['none', 'sm', 'md', 'lg'],
       },
     ],
+    events: [],
+    slots: ['header', 'extra', 'default', 'footer'],
   },
   {
     name: 'UDivider',
@@ -917,6 +1280,7 @@ export const components: ComponentMeta[] = [
       {
         name: 'orientation',
         type: 'DividerOrientation',
+        values: ['horizontal', 'vertical'],
       },
       {
         name: 'text',
@@ -925,26 +1289,25 @@ export const components: ComponentMeta[] = [
       {
         name: 'dashed',
         type: 'boolean',
+        values: ['true', 'false'],
       },
     ],
+    events: [],
+    slots: ['default'],
   },
   {
     name: 'UGrid',
     package: '@uilo/kit-grid',
-    props: [
-      {
-        name: 'columns',
-        type: 'number',
-      },
-      {
-        name: 'gap',
-        type: 'GridGap',
-      },
-      {
-        name: 'minItemWidth',
-        type: 'string',
-      },
-    ],
+    props: [],
+    events: [],
+    slots: ['default'],
+  },
+  {
+    name: 'UGridCol',
+    package: '@uilo/kit-grid',
+    props: [],
+    events: [],
+    slots: ['default'],
   },
   {
     name: 'UStack',
@@ -953,24 +1316,31 @@ export const components: ComponentMeta[] = [
       {
         name: 'direction',
         type: 'StackDirection',
+        values: ['row', 'column'],
       },
       {
         name: 'gap',
         type: 'StackGap',
+        values: ['none', 'sm', 'md', 'lg'],
       },
       {
         name: 'align',
         type: 'StackAlign',
+        values: ['start', 'center', 'end', 'stretch'],
       },
       {
         name: 'justify',
         type: 'StackJustify',
+        values: ['start', 'center', 'end', 'between'],
       },
       {
         name: 'wrap',
         type: 'boolean',
+        values: ['true', 'false'],
       },
     ],
+    events: [],
+    slots: ['default'],
   },
   {
     name: 'USticky',
@@ -987,12 +1357,15 @@ export const components: ComponentMeta[] = [
       {
         name: 'disabled',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'target',
         type: 'string | HTMLElement',
       },
     ],
+    events: ['change'],
+    slots: ['default'],
   },
   {
     name: 'UTabs',
@@ -1009,14 +1382,17 @@ export const components: ComponentMeta[] = [
       {
         name: 'size',
         type: "'sm' | 'md'",
+        values: ['sm', 'md'],
       },
       {
         name: 'type',
         type: 'TabsType',
+        values: ['line', 'card', 'icon'],
       },
       {
         name: 'sticky',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'stickyOffset',
@@ -1025,28 +1401,35 @@ export const components: ComponentMeta[] = [
       {
         name: 'showAll',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'animated',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'fillScreen',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'tabAutoWidth',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'scrollspy',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'duration',
         type: 'number',
       },
     ],
+    events: ['update:modelValue', 'change', 'scroll', 'show-all-change'],
+    slots: ['default', 'line', 'icon', 'show-all'],
   },
   {
     name: 'UToolbar',
@@ -1059,8 +1442,11 @@ export const components: ComponentMeta[] = [
       {
         name: 'sticky',
         type: 'boolean',
+        values: ['true', 'false'],
       },
     ],
+    events: [],
+    slots: ['start', 'default', 'end'],
   },
   {
     name: 'UBreadcrumb',
@@ -1079,6 +1465,8 @@ export const components: ComponentMeta[] = [
         type: 'string',
       },
     ],
+    events: ['navigate'],
+    slots: ['item'],
   },
   {
     name: 'UMenu',
@@ -1095,12 +1483,15 @@ export const components: ComponentMeta[] = [
       {
         name: 'orientation',
         type: 'MenuOrientation',
+        values: ['vertical', 'horizontal'],
       },
       {
         name: 'label',
         type: 'string',
       },
     ],
+    events: ['update:modelValue', 'select'],
+    slots: [],
   },
   {
     name: 'UPagination',
@@ -1125,6 +1516,7 @@ export const components: ComponentMeta[] = [
       {
         name: 'disabled',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'label',
@@ -1139,6 +1531,8 @@ export const components: ComponentMeta[] = [
         type: 'string',
       },
     ],
+    events: ['update:modelValue', 'change'],
+    slots: ['prev', 'next'],
   },
   {
     name: 'URouterLink',
@@ -1155,10 +1549,12 @@ export const components: ComponentMeta[] = [
       {
         name: 'replace',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'target',
         type: "'_self' | '_blank'",
+        values: ['_self', '_blank'],
       },
       {
         name: 'rel',
@@ -1171,10 +1567,12 @@ export const components: ComponentMeta[] = [
       {
         name: 'underline',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'disabled',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'activeClass',
@@ -1187,6 +1585,7 @@ export const components: ComponentMeta[] = [
       {
         name: 'ariaCurrentValue',
         type: "'page' | 'step' | 'location' | 'date' | 'time' | 'true'",
+        values: ['page', 'step', 'location', 'date', 'time', 'true'],
       },
       {
         name: 'router',
@@ -1195,12 +1594,20 @@ export const components: ComponentMeta[] = [
       {
         name: 'openExternal',
         type: "(url: string, target?: '_self' | '_blank') => void",
+        values: ['_self', '_blank'],
       },
       {
         name: 'custom',
         type: 'boolean',
+        values: ['true', 'false'],
+      },
+      {
+        name: 'subComponents',
+        type: 'SubComponents',
       },
     ],
+    events: [],
+    slots: ['default', 'sub-component-link-icon', 'sub-component-link-icon-right', 'custom'],
   },
   {
     name: 'USidebar',
@@ -1213,6 +1620,7 @@ export const components: ComponentMeta[] = [
       {
         name: 'collapsed',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'label',
@@ -1223,16 +1631,22 @@ export const components: ComponentMeta[] = [
         type: 'string',
       },
     ],
+    events: ['update:collapsed'],
+    slots: ['header', 'default', 'footer'],
   },
   {
     name: 'USteps',
     package: '@uilo/kit-steps',
     props: [],
+    events: [],
+    slots: [],
   },
   {
     name: 'UStep',
     package: '@uilo/kit-steps',
     props: [],
+    events: [],
+    slots: [],
   },
   {
     name: 'UActionSheet',
@@ -1241,6 +1655,7 @@ export const components: ComponentMeta[] = [
       {
         name: 'open',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'actions',
@@ -1257,6 +1672,7 @@ export const components: ComponentMeta[] = [
       {
         name: 'closeOnSelect',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'appendTo',
@@ -1265,10 +1681,12 @@ export const components: ComponentMeta[] = [
       {
         name: 'closeOnBackdrop',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'lockScroll',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'beforeClose',
@@ -1277,8 +1695,15 @@ export const components: ComponentMeta[] = [
       {
         name: 'inline',
         type: 'boolean',
+        values: ['true', 'false'],
+      },
+      {
+        name: 'subComponents',
+        type: 'SubComponents',
       },
     ],
+    events: ['update:open', 'close', 'closed', 'select', 'cancel'],
+    slots: ['default'],
   },
   {
     name: 'UDialog',
@@ -1287,6 +1712,7 @@ export const components: ComponentMeta[] = [
       {
         name: 'open',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'appendTo',
@@ -1303,26 +1729,32 @@ export const components: ComponentMeta[] = [
       {
         name: 'size',
         type: "'sm' | 'md' | 'lg'",
+        values: ['sm', 'md', 'lg'],
       },
       {
         name: 'closeOnBackdrop',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'closeOnEscape',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'closable',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'lockScroll',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'trapFocus',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'beforeClose',
@@ -1331,8 +1763,15 @@ export const components: ComponentMeta[] = [
       {
         name: 'inline',
         type: 'boolean',
+        values: ['true', 'false'],
+      },
+      {
+        name: 'subComponents',
+        type: 'SubComponents',
       },
     ],
+    events: ['update:open', 'close', 'closed'],
+    slots: ['header', 'default', 'footer'],
   },
   {
     name: 'UDrawer',
@@ -1341,6 +1780,7 @@ export const components: ComponentMeta[] = [
       {
         name: 'open',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'appendTo',
@@ -1357,30 +1797,37 @@ export const components: ComponentMeta[] = [
       {
         name: 'side',
         type: "'left' | 'right'",
+        values: ['left', 'right'],
       },
       {
         name: 'size',
         type: "'sm' | 'md' | 'lg'",
+        values: ['sm', 'md', 'lg'],
       },
       {
         name: 'closeOnBackdrop',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'closeOnEscape',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'closable',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'lockScroll',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'trapFocus',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'beforeClose',
@@ -1389,8 +1836,15 @@ export const components: ComponentMeta[] = [
       {
         name: 'inline',
         type: 'boolean',
+        values: ['true', 'false'],
+      },
+      {
+        name: 'subComponents',
+        type: 'SubComponents',
       },
     ],
+    events: ['update:open', 'close', 'closed'],
+    slots: ['header', 'default', 'footer'],
   },
   {
     name: 'UDropdown',
@@ -1403,6 +1857,7 @@ export const components: ComponentMeta[] = [
       {
         name: 'inline',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'items',
@@ -1411,16 +1866,53 @@ export const components: ComponentMeta[] = [
       {
         name: 'open',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'placement',
-        type: "'bottom-start' | 'bottom-end'",
+        type: "'bottom-start' | 'bottom-end' | 'top-start' | 'top-end'",
+        values: ['bottom-start', 'bottom-end', 'top-start', 'top-end'],
       },
       {
         name: 'label',
         type: 'string',
       },
+      {
+        name: 'manual',
+        type: 'boolean',
+        values: ['true', 'false'],
+      },
+      {
+        name: 'matchWidth',
+        type: 'boolean',
+        values: ['true', 'false'],
+      },
+      {
+        name: 'block',
+        type: 'boolean',
+        values: ['true', 'false'],
+      },
+      {
+        name: 'panelClass',
+        type: 'string',
+      },
+      {
+        name: 'panelId',
+        type: 'string',
+      },
+      {
+        name: 'contentRole',
+        type: "'menu' | 'listbox'",
+        values: ['menu', 'listbox'],
+      },
+      {
+        name: 'ariaMultiselectable',
+        type: 'boolean',
+        values: ['true', 'false'],
+      },
     ],
+    events: ['update:open', 'select'],
+    slots: ['default', 'content', 'item'],
   },
   {
     name: 'UImageViewer',
@@ -1437,24 +1929,31 @@ export const components: ComponentMeta[] = [
       {
         name: 'open',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'zoom',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'rotate',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'indicators',
         type: 'ImageViewerIndicators',
+        values: ['point', 'number', 'none'],
       },
       {
         name: 'closeOnBackdrop',
         type: 'boolean',
+        values: ['true', 'false'],
       },
     ],
+    events: ['update:open', 'update:index', 'close', 'change'],
+    slots: [],
   },
   {
     name: 'UPopover',
@@ -1467,10 +1966,12 @@ export const components: ComponentMeta[] = [
       {
         name: 'inline',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'open',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'placement',
@@ -1479,12 +1980,15 @@ export const components: ComponentMeta[] = [
       {
         name: 'trigger',
         type: 'PopoverTrigger',
+        values: ['click', 'hover'],
       },
       {
         name: 'label',
         type: 'string',
       },
     ],
+    events: ['update:open'],
+    slots: ['default', 'content'],
   },
   {
     name: 'UPopup',
@@ -1493,6 +1997,7 @@ export const components: ComponentMeta[] = [
       {
         name: 'open',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'appendTo',
@@ -1549,16 +2054,28 @@ export const components: ComponentMeta[] = [
       {
         name: 'role',
         type: "'dialog' | 'alertdialog' | 'status' | 'presentation' | undefined",
+        values: ['dialog', 'alertdialog', 'status', 'presentation'],
       },
       {
         name: 'ariaLive',
         type: "'off' | 'polite' | 'assertive' | undefined",
+        values: ['off', 'polite', 'assertive'],
       },
       {
         name: 'panelClass',
         type: 'string | undefined',
       },
+      {
+        name: 'panelStyle',
+        type: 'Record<string, string | number> | undefined',
+      },
+      {
+        name: 'zIndex',
+        type: 'number | string | undefined',
+      },
     ],
+    events: ['update:open', 'close', 'opened', 'closed'],
+    slots: ['default'],
   },
   {
     name: 'UTooltip',
@@ -1571,6 +2088,7 @@ export const components: ComponentMeta[] = [
       {
         name: 'inline',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'content',
@@ -1579,12 +2097,16 @@ export const components: ComponentMeta[] = [
       {
         name: 'placement',
         type: "'top' | 'bottom'",
+        values: ['top', 'bottom'],
       },
       {
         name: 'disabled',
         type: 'boolean',
+        values: ['true', 'false'],
       },
     ],
+    events: [],
+    slots: ['default', 'content'],
   },
   {
     name: 'UCarousel',
@@ -1601,6 +2123,7 @@ export const components: ComponentMeta[] = [
       {
         name: 'autoplay',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'interval',
@@ -1609,20 +2132,26 @@ export const components: ComponentMeta[] = [
       {
         name: 'loop',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'indicators',
         type: 'CarouselIndicators',
+        values: ['point', 'number', 'none'],
       },
       {
         name: 'arrows',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'pauseOnHover',
         type: 'boolean',
+        values: ['true', 'false'],
       },
     ],
+    events: ['update:index', 'change'],
+    slots: ['item'],
   },
   {
     name: 'UCountdown',
@@ -1643,8 +2172,11 @@ export const components: ComponentMeta[] = [
       {
         name: 'autoStart',
         type: 'boolean',
+        values: ['true', 'false'],
       },
     ],
+    events: ['change', 'finish'],
+    slots: ['default'],
   },
   {
     name: 'UDataGrid',
@@ -1665,6 +2197,7 @@ export const components: ComponentMeta[] = [
       {
         name: 'loading',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'emptyText',
@@ -1673,8 +2206,11 @@ export const components: ComponentMeta[] = [
       {
         name: 'size',
         type: "'sm' | 'md'",
+        values: ['sm', 'md'],
       },
     ],
+    events: ['sort'],
+    slots: ['empty'],
   },
   {
     name: 'UImage',
@@ -1691,10 +2227,12 @@ export const components: ComponentMeta[] = [
       {
         name: 'fit',
         type: 'ImageFit',
+        values: ['cover', 'contain', 'fill', 'none'],
       },
       {
         name: 'lazy',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'placeholder',
@@ -1707,6 +2245,7 @@ export const components: ComponentMeta[] = [
       {
         name: 'preview',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'width',
@@ -1717,6 +2256,8 @@ export const components: ComponentMeta[] = [
         type: 'number | string',
       },
     ],
+    events: ['load', 'error', 'preview'],
+    slots: ['placeholder', 'error'],
   },
   {
     name: 'UList',
@@ -1729,12 +2270,16 @@ export const components: ComponentMeta[] = [
       {
         name: 'bordered',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'size',
         type: "'sm' | 'md'",
+        values: ['sm', 'md'],
       },
     ],
+    events: ['select', 'click'],
+    slots: ['item', 'prefix', 'suffix', 'value'],
   },
   {
     name: 'UTable',
@@ -1755,24 +2300,30 @@ export const components: ComponentMeta[] = [
       {
         name: 'size',
         type: "'sm' | 'md'",
+        values: ['sm', 'md'],
       },
       {
         name: 'striped',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'bordered',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'loading',
         type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'emptyText',
         type: 'string',
       },
     ],
+    events: [],
+    slots: ['cell', 'empty'],
   },
   {
     name: 'UTree',
@@ -1795,11 +2346,15 @@ export const components: ComponentMeta[] = [
         type: 'string',
       },
     ],
+    events: ['update:expandedKeys', 'select'],
+    slots: [],
   },
   {
     name: 'UiloConfigProvider',
     package: '@uilo/kit-config',
     props: [],
+    events: [],
+    slots: [],
   },
 ];
 
@@ -1893,18 +2448,19 @@ export const packages: string[] = [
   '@uilo/kit-divider',
   '@uilo/kit-drawer',
   '@uilo/kit-dropdown',
-  '@uilo/kit-empty',
-  '@uilo/kit-error-state',
+  '@uilo/kit-form',
   '@uilo/kit-form-field',
   '@uilo/kit-grid',
   '@uilo/kit-icon',
   '@uilo/kit-image',
   '@uilo/kit-image-viewer',
   '@uilo/kit-input',
+  '@uilo/kit-input-number',
   '@uilo/kit-label',
   '@uilo/kit-link',
   '@uilo/kit-list',
-  '@uilo/kit-loading',
+  '@uilo/kit-loading-block',
+  '@uilo/kit-loading-overlay',
   '@uilo/kit-menu',
   '@uilo/kit-overlay',
   '@uilo/kit-pagination',
@@ -1913,6 +2469,7 @@ export const packages: string[] = [
   '@uilo/kit-progress',
   '@uilo/kit-radio',
   '@uilo/kit-radio-group',
+  '@uilo/kit-result',
   '@uilo/kit-router-link',
   '@uilo/kit-select',
   '@uilo/kit-sidebar',
@@ -1920,7 +2477,6 @@ export const packages: string[] = [
   '@uilo/kit-slider',
   '@uilo/kit-spinner',
   '@uilo/kit-stack',
-  '@uilo/kit-stepper',
   '@uilo/kit-steps',
   '@uilo/kit-sticky',
   '@uilo/kit-switch',

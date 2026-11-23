@@ -1,37 +1,51 @@
 <script setup lang="ts">
-/* eslint-disable no-console -- 演练场需要劫持控制台输出 */
+import { UButton } from '@uilo/kit-button';
+import { UDropdown } from '@uilo/kit-dropdown';
+import { USelect } from '@uilo/kit-select';
+import { USwitch } from '@uilo/kit-switch';
+import { Repl } from '@vue/repl';
 import { useData } from 'vitepress';
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
-import { createApp, type App } from 'vue';
+import { computed, defineAsyncComponent, onMounted, ref, watch } from 'vue';
 
 import {
-  compileSfc,
-  describeError,
-  formatArgs,
-  loadModules,
-  type CompileResult,
-  type ConsoleEntry,
-} from '../playground/compile';
-import { createEditor, type EditorHandle } from '../playground/editor';
-import { AUTO_RUN_DELAY, isIncompleteError, isLikelyIncomplete } from '../playground/guard';
+  applyPlaygroundConfig,
+  createPlaygroundStore,
+  playgroundHeadHTML,
+} from '../playground/repl';
 
-const { lang } = useData();
+const Monaco = defineAsyncComponent(() => import('@vue/repl/monaco-editor'));
+
+const { lang, isDark } = useData();
 
 const modules = import.meta.glob('../../../packages/*/*/examples/*.vue');
 const sources = import.meta.glob('../../../packages/*/*/examples/*.vue', {
   query: '?raw',
   import: 'default',
 }) as Record<string, () => Promise<string>>;
-const componentLoaders = import.meta.glob('../../../packages/*/*/src/index.ts') as Record<
-  string,
-  () => Promise<Record<string, unknown>>
->;
-
-const componentModules: Record<string, () => Promise<Record<string, unknown>>> = {};
-for (const [path, loader] of Object.entries(componentLoaders)) {
-  const match = path.match(/packages\/[^/]+\/([^/]+)\/src\/index\.ts$/);
-  if (match) componentModules[`@uilo/kit-${match[1]}`] = loader;
-}
+const i18nMessages = import.meta.glob('../../../packages/*/*/src/i18n/*.json', {
+  import: 'default',
+  eager: true,
+}) as Record<string, Record<string, string>>;
+const docsZh = import.meta.glob('../../components/*.md', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+}) as Record<string, string>;
+const docsEn = import.meta.glob('../../en/components/*.md', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+}) as Record<string, string>;
+const readmeZh = import.meta.glob('../../../packages/*/*/README.md', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+}) as Record<string, string>;
+const readmeEn = import.meta.glob('../../../packages/*/*/README.en.md', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+}) as Record<string, string>;
 
 const locale = computed(() => (lang.value.startsWith('en') ? 'en' : 'zh'));
 
@@ -58,8 +72,6 @@ const entries = computed<Entry[]>(() => {
   return [...groups.values()].sort((left, right) => left.key.localeCompare(right.key));
 });
 
-const groups = computed(() => [...new Set(entries.value.map((entry) => entry.group))]);
-
 const pick = (entry: Entry): string | undefined =>
   locale.value === 'en'
     ? (entry.files.en ?? entry.files.default)
@@ -69,274 +81,174 @@ const labels = computed(() =>
   locale.value === 'en'
     ? {
         example: 'Example',
-        run: 'Run',
+        run: 'Reload',
         reset: 'Reset',
         copy: 'Copy',
         copied: 'Copied',
-        console: 'Console',
-        clear: 'Clear',
-        empty: 'No logs yet.',
-        compiling: 'Compiling…',
-        waiting: 'Waiting for complete code',
         ready: 'Live',
         error: 'Error',
-        preview: 'Preview',
-        editor: 'Editor',
-        shortcut: '⌘/Ctrl + Enter',
+        shortcut: 'Reload preview',
+        showError: 'Show error',
+        autoSave: 'Auto save',
+        actions: 'Actions',
       }
     : {
         example: '示例',
-        run: '运行',
+        run: '重新加载',
         reset: '重置',
         copy: '复制',
         copied: '已复制',
-        console: '控制台',
-        clear: '清空',
-        empty: '暂无输出。',
-        compiling: '编译中…',
-        waiting: '等待补全',
         ready: '实时',
         error: '错误',
-        preview: '预览',
-        editor: '编辑',
-        shortcut: '⌘/Ctrl + Enter',
+        shortcut: '重新加载预览',
+        showError: '显示错误',
+        autoSave: '自动保存',
+        actions: '操作',
       },
 );
 
+const store = createPlaygroundStore();
+const previewOptions = { headHTML: playgroundHeadHTML };
+const showError = ref(
+  typeof localStorage === 'undefined' || localStorage.getItem('repl_show_error') !== 'false',
+);
+const autoSave = ref(true);
+const replKey = ref(0);
+const editorOptions = computed(() => ({
+  showErrorText: false as const,
+  autoSaveText: false as const,
+}));
 const selected = ref('');
 const source = ref('');
 const original = ref('');
-const status = ref<'idle' | 'compiling' | 'waiting' | 'ready' | 'error'>('idle');
-const logs = ref<ConsoleEntry[]>([]);
+const status = ref<'idle' | 'ready' | 'error'>('idle');
 const copied = ref(false);
-const previewHost = ref<HTMLElement | null>(null);
-const editorHost = ref<HTMLElement | null>(null);
-const consoleList = ref<HTMLElement | null>(null);
+interface ReplHandle {
+  reload: () => void;
+}
 
-let app: App | null = null;
-let editor: EditorHandle | null = null;
-let revision = 0;
-let timer: ReturnType<typeof setTimeout> | null = null;
-let styleNodes: HTMLStyleElement[] = [];
-let restoreConsole: (() => void) | null = null;
-let detachErrorCapture: (() => void) | null = null;
+const replRef = ref<ReplHandle | null>(null);
+const menuOpen = ref(false);
 
 const current = computed(() => entries.value.find((entry) => entry.key === selected.value));
 
-const statusText = computed(() => {
-  switch (status.value) {
-    case 'compiling':
-      return labels.value.compiling;
-    case 'waiting':
-      return labels.value.waiting;
-    case 'error':
-      return labels.value.error;
-    default:
-      return labels.value.ready;
-  }
-});
-
-const pushLog = (level: ConsoleEntry['level'], text: string): void => {
-  logs.value.push({ level, text, time: Date.now() });
-  if (logs.value.length > 200) logs.value.splice(0, logs.value.length - 200);
-  void nextTick(() => {
-    if (consoleList.value) consoleList.value.scrollTop = consoleList.value.scrollHeight;
-  });
+const i18nFor = (entry: Entry): Record<string, string> => {
+  const [category, name] = entry.group.split('/');
+  const file = locale.value === 'en' ? 'en-US.json' : 'zh-CN.json';
+  return i18nMessages[`../../../packages/${category}/${name}/src/i18n/${file}`] ?? {};
 };
 
-const captureConsole = (): void => {
-  if (restoreConsole) return;
-  const raw = {
-    log: console.log.bind(console),
-    info: console.info.bind(console),
-    warn: console.warn.bind(console),
-    error: console.error.bind(console),
-  };
-  const levels: ConsoleEntry['level'][] = ['log', 'info', 'warn', 'error'];
-  for (const level of levels) {
-    console[level] = (...args: unknown[]) => {
-      pushLog(level, formatArgs(args));
-      raw[level](...args);
-    };
-  }
-  restoreConsole = () => {
-    console.log = raw.log;
-    console.info = raw.info;
-    console.warn = raw.warn;
-    console.error = raw.error;
-    restoreConsole = null;
-  };
+const docSource = (entry: Entry): string | undefined => {
+  const [, name] = entry.group.split('/');
+  return locale.value === 'en'
+    ? docsEn[`../../en/components/${name}.md`]
+    : docsZh[`../../components/${name}.md`];
 };
 
-const clearStyles = (): void => {
-  for (const node of styleNodes) node.remove();
-  styleNodes = [];
+const docTitle = (entry: Entry): string | undefined =>
+  docSource(entry)
+    ?.match(/^---[\s\S]*?^title:\s*(.+)$/m)?.[1]
+    ?.trim();
+const docExampleTitles = (entry: Entry): Record<string, string> => {
+  const source = docSource(entry);
+  if (!source) return {};
+  const titles: Record<string, string> = {};
+  for (const section of source.split(/\n###\s+/).slice(1)) {
+    const title = section.split('\n')[0]?.trim();
+    const example = section.match(/<ExampleBlock[^>]*example="([^"]+)"/)?.[1];
+    if (title && example) titles[example] = title;
+  }
+  return titles;
 };
 
-const isPreviewError = (error: unknown): boolean =>
-  error instanceof Error && /\bplayground_\d+\b/.test(error.stack ?? '');
-
-const captureRuntimeErrors = (): void => {
-  if (detachErrorCapture) return;
-  const onError = (event: ErrorEvent): void => {
-    const error = event.error ?? event.message;
-    if (!isPreviewError(error)) return;
-    pushLog('error', describeError(error));
-    event.preventDefault();
-  };
-  const onRejection = (event: PromiseRejectionEvent): void => {
-    if (!isPreviewError(event.reason)) return;
-    pushLog('error', describeError(event.reason));
-    event.preventDefault();
-  };
-  window.addEventListener('error', onError);
-  window.addEventListener('unhandledrejection', onRejection);
-  detachErrorCapture = () => {
-    window.removeEventListener('error', onError);
-    window.removeEventListener('unhandledrejection', onRejection);
-    detachErrorCapture = null;
-  };
+const readmeExampleTitles = (entry: Entry): Record<string, string> => {
+  const [category, name] = entry.group.split('/');
+  const source =
+    locale.value === 'en'
+      ? readmeEn[`../../../packages/${category}/${name}/README.en.md`]
+      : readmeZh[`../../../packages/${category}/${name}/README.md`];
+  const titles: Record<string, string> = {};
+  for (const line of source?.split('\n') ?? []) {
+    const match = line.match(/^- `([^`]+)\.vue`[：:]\s*(.+)$/);
+    if (!match) continue;
+    titles[match[1].replace(/\.en-US$/, '')] = match[2].trim();
+  }
+  return titles;
 };
 
-const resetPreview = (): void => {
-  if (app) {
-    try {
-      app.unmount();
-    } catch (error) {
-      pushLog('warn', describeError(error));
-    }
-    app = null;
-  }
-  clearStyles();
-  if (previewHost.value) previewHost.value.replaceChildren();
-};
+const exampleLabel = (entry: Entry): string =>
+  i18nFor(entry)[`examples.${entry.base}`] ??
+  docExampleTitles(entry)[entry.base] ??
+  readmeExampleTitles(entry)[entry.base] ??
+  entry.base;
+const selectOptions = computed(() =>
+  entries.value.map((entry) => ({
+    label: exampleLabel(entry),
+    value: entry.key,
+    group: docTitle(entry) ?? entry.name,
+  })),
+);
 
-const applyStyles = (id: string, styles: string[]): void => {
-  for (const css of styles) {
-    const node = document.createElement('style');
-    node.dataset.playground = id;
-    node.textContent = css;
-    document.head.appendChild(node);
-    styleNodes.push(node);
-  }
-};
+const statusText = computed(() =>
+  status.value === 'error' ? labels.value.error : labels.value.ready,
+);
 
-const mountPreview = (result: CompileResult, id: string): boolean => {
-  let failed = false;
-  const nextApp = createApp(result.component);
-  nextApp.config.warnHandler = (message) => pushLog('warn', message);
-  nextApp.config.errorHandler = (error) => {
-    failed = true;
-    pushLog('error', describeError(error));
-  };
-  const staging = document.createElement('div');
-  try {
-    nextApp.mount(staging);
-  } catch (error) {
-    try {
-      nextApp.unmount();
-    } catch {
-      // 挂载失败的实例可能已部分销毁，忽略清理异常
-    }
-    throw error;
-  }
-  if (failed || !previewHost.value) {
-    nextApp.unmount();
-    return false;
-  }
-  resetPreview();
-  applyStyles(id, result.styles);
-  previewHost.value.replaceChildren(...staging.childNodes);
-  app = nextApp;
-  return true;
-};
-
-const run = async (auto = false): Promise<void> => {
-  if (!source.value.trim()) {
-    status.value = 'idle';
-    return;
-  }
-  if (auto && isLikelyIncomplete(source.value)) {
-    status.value = 'waiting';
-    return;
-  }
-  const currentRevision = ++revision;
-  const id = `playground-${currentRevision}`;
-  status.value = 'compiling';
-  try {
-    const loaded = await loadModules(source.value, {
-      load: async (pkg) => {
-        if (pkg === '@uilo/kit') {
-          return (await import('@uilo/kit')) as unknown as Record<string, unknown>;
-        }
-        const loader = componentModules[pkg];
-        return loader ? loader() : undefined;
-      },
-    });
-    const result = await compileSfc(source.value, id, loaded);
-    if (currentRevision !== revision) return;
-    status.value = mountPreview(result, id) ? 'ready' : 'error';
-  } catch (error) {
-    if (currentRevision !== revision) return;
-    if (auto && isIncompleteError(error)) {
-      status.value = 'waiting';
-      return;
-    }
-    status.value = 'error';
-    pushLog('error', describeError(error));
-  }
-};
-
-const schedule = (): void => {
-  if (timer) {
-    clearTimeout(timer);
-    timer = null;
-  }
-  if (editor?.isComposing() || isLikelyIncomplete(source.value)) {
-    status.value = 'waiting';
-    return;
-  }
-  timer = setTimeout(() => {
-    timer = null;
-    void run(true);
-  }, AUTO_RUN_DELAY);
+const syncStatus = (): void => {
+  status.value = store.errors.length ? 'error' : 'ready';
 };
 
 const loadExample = async (entry: Entry | undefined): Promise<void> => {
   if (!entry) return;
   const file = pick(entry);
   const loader = file ? sources[file] : undefined;
-  source.value = loader ? await loader() : '';
-  original.value = source.value;
-  logs.value = [];
-  await run();
+  const code = loader ? await loader() : '';
+  source.value = code;
+  original.value = code;
+  await store.setFiles({ 'src/App.vue': code }, 'src/App.vue');
+  applyPlaygroundConfig(store);
+  syncStatus();
 };
 
 const onSelect = async (): Promise<void> => {
   await loadExample(current.value);
+  replRef.value?.reload();
+};
+
+const run = (): void => {
+  store.activeFile.code = source.value;
+  replRef.value?.reload();
 };
 
 const reset = async (): Promise<void> => {
   source.value = original.value;
-  logs.value = [];
-  await run();
+  await store.setFiles({ 'src/App.vue': original.value }, 'src/App.vue');
+  applyPlaygroundConfig(store);
+  syncStatus();
+  replRef.value?.reload();
 };
 
 const copy = async (): Promise<void> => {
-  await navigator.clipboard?.writeText(source.value);
+  await navigator.clipboard?.writeText(store.activeFile.code);
   copied.value = true;
   setTimeout(() => {
     copied.value = false;
   }, 1500);
 };
 
-watch(source, (value) => {
-  editor?.setDoc(value);
-});
+const toggleShowError = (): void => {
+  localStorage.setItem('repl_show_error', String(showError.value));
+  replKey.value += 1;
+};
 
+watch(
+  () => store.activeFile.code,
+  (code) => {
+    source.value = code;
+    syncStatus();
+  },
+);
+watch(() => store.errors.length, syncStatus);
 onMounted(async () => {
-  captureConsole();
-  captureRuntimeErrors();
   const params = new URLSearchParams(window.location.search);
   const component = params.get('component') ?? '';
   const example = params.get('example') ?? '';
@@ -346,155 +258,221 @@ onMounted(async () => {
   );
   selected.value = target?.key ?? entries.value[0]?.key ?? '';
   await loadExample(current.value);
-  if (editorHost.value) {
-    editor = createEditor(editorHost.value, source.value, {
-      onChange: (value) => {
-        source.value = value;
-        schedule();
-      },
-      onRun: () => void run(),
-    });
-    editor.focus();
-  }
-});
-
-onBeforeUnmount(() => {
-  if (timer) {
-    clearTimeout(timer);
-    timer = null;
-  }
-  detachErrorCapture?.();
-  resetPreview();
-  editor?.destroy();
-  restoreConsole?.();
 });
 </script>
 
 <template>
   <div class="pg">
-    <header class="pg__toolbar">
-      <label class="pg__field">
-        <span>{{ labels.example }}</span>
-        <select v-model="selected" @change="onSelect">
-          <optgroup v-for="group in groups" :key="group" :label="group">
-            <option
-              v-for="entry in entries.filter((item) => item.group === group)"
-              :key="entry.key"
-              :value="entry.key"
+    <ClientOnly>
+      <Teleport to="#pg-nav-slot">
+        <header class="pg__toolbar">
+          <label class="pg__field">
+            <span class="pg__field-label">{{ labels.example }}</span>
+            <span class="pg__select">
+              <USelect
+                v-model="selected"
+                :options="selectOptions"
+                size="md"
+                filterable
+                @change="onSelect"
+              />
+            </span>
+          </label>
+          <div class="pg__actions">
+            <span class="pg__status" :data-state="status">
+              <span class="pg__status-text">{{ statusText }}</span>
+            </span>
+            <UDropdown
+              v-model:open="menuOpen"
+              placement="bottom-start"
+              panel-class="pg__menu-panel"
             >
-              {{ entry.name }} · {{ entry.base }}
-            </option>
-          </optgroup>
-        </select>
-      </label>
-      <div class="pg__actions">
-        <span class="pg__status" :data-state="status">{{ statusText }}</span>
-        <button type="button" :title="labels.shortcut" @click="run()">{{ labels.run }}</button>
-        <button type="button" @click="reset">{{ labels.reset }}</button>
-        <button type="button" @click="copy">{{ copied ? labels.copied : labels.copy }}</button>
-      </div>
-    </header>
+              <UButton
+                class="pg__menu-trigger"
+                variant="secondary"
+                size="md"
+                :aria-label="labels.actions"
+              >
+                <span class="pg__menu-label">{{ labels.actions }}</span>
+                <span class="pg__chevron" aria-hidden="true" />
+              </UButton>
+              <template #content>
+                <div class="pg__menu">
+                  <div class="pg__menu-row">
+                    <span>{{ labels.showError }}</span>
+                    <USwitch
+                      v-model="showError"
+                      size="sm"
+                      :label="labels.showError"
+                      @change="toggleShowError"
+                    />
+                  </div>
+                  <div class="pg__menu-row">
+                    <span>{{ labels.autoSave }}</span>
+                    <USwitch v-model="autoSave" size="sm" :label="labels.autoSave" />
+                  </div>
+                  <div class="pg__menu-divider" role="separator" />
+                  <UButton
+                    variant="ghost"
+                    size="sm"
+                    block
+                    @click="
+                      run();
+                      menuOpen = false;
+                    "
+                  >
+                    {{ labels.run }}
+                  </UButton>
+                  <UButton
+                    variant="ghost"
+                    size="sm"
+                    block
+                    @click="
+                      reset();
+                      menuOpen = false;
+                    "
+                  >
+                    {{ labels.reset }}
+                  </UButton>
+                  <UButton
+                    variant="ghost"
+                    size="sm"
+                    block
+                    @click="
+                      copy();
+                      menuOpen = false;
+                    "
+                  >
+                    {{ copied ? labels.copied : labels.copy }}
+                  </UButton>
+                </div>
+              </template>
+            </UDropdown>
+          </div>
+        </header>
+      </Teleport>
+    </ClientOnly>
 
     <div class="pg__body">
-      <section class="pg__left">
-        <div class="pg__panel">
-          <header class="pg__panel-head">{{ labels.preview }}</header>
-          <div ref="previewHost" class="pg__preview" />
+      <ClientOnly>
+        <div class="pg__repl">
+          <Repl
+            :key="replKey"
+            ref="replRef"
+            v-model="autoSave"
+            :store="store"
+            :editor="Monaco"
+            :editor-options="editorOptions"
+            :theme="'dark'"
+            :preview-theme="isDark"
+            :preview-options="previewOptions"
+            :show-compile-output="true"
+            :show-import-map="true"
+            :show-ts-config="true"
+          />
         </div>
-        <div class="pg__console">
-          <header class="pg__panel-head">
-            <span>{{ labels.console }}</span>
-            <button type="button" @click="logs = []">{{ labels.clear }}</button>
-          </header>
-          <ul ref="consoleList" class="pg__logs">
-            <li v-if="!logs.length" class="pg__log pg__log--empty">{{ labels.empty }}</li>
-            <li
-              v-for="(entry, index) in logs"
-              :key="index"
-              class="pg__log"
-              :data-level="entry.level"
-            >
-              <span class="pg__log-level">{{ entry.level }}</span>
-              <span class="pg__log-text">{{ entry.text }}</span>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="pg__editor-wrap">
-        <header class="pg__panel-head">
-          <span>{{ labels.editor }}</span>
-        </header>
-        <div ref="editorHost" class="pg__editor-host" />
-      </section>
+      </ClientOnly>
     </div>
   </div>
 </template>
 
 <style scoped>
 .pg {
-  margin-top: var(--uilo-space-4);
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
 }
 
 .pg__toolbar {
   display: flex;
+  flex: 1;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 10px 12px;
-  border: 1px solid var(--uilo-color-border-default);
-  border-radius: var(--uilo-radius-lg);
-  background: var(--uilo-color-bg-surface);
+  justify-content: flex-end;
+  gap: var(--uilo-space-2);
+  width: 100%;
+  min-width: 0;
 }
 
 .pg__field {
   display: flex;
+  min-width: 0;
   align-items: center;
-  gap: 8px;
+  gap: var(--uilo-space-2);
   color: var(--uilo-color-text-muted);
-  font-size: 12px;
+  font-size: var(--uilo-font-size-12);
 }
 
-.pg__field select {
-  height: 32px;
-  padding: 0 8px;
-  border: 1px solid var(--uilo-color-border-default);
-  border-radius: var(--uilo-radius-md);
-  background: var(--uilo-color-bg-surface);
-  color: var(--uilo-color-text-primary);
-  font-size: 13px;
+.pg__select {
+  width: clamp(140px, 15vw, 220px);
+  max-width: 100%;
+  min-width: 0;
 }
 
 .pg__actions {
   display: flex;
+  flex: none;
   align-items: center;
-  gap: 8px;
+  gap: var(--uilo-space-3);
 }
 
-.pg__actions button,
-.pg__panel-head button {
-  height: 28px;
-  padding: 0 10px;
-  border: 1px solid var(--uilo-color-border-default);
-  border-radius: var(--uilo-radius-sm);
-  background: var(--uilo-color-bg-surface);
+.pg__menu-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--uilo-space-2);
+}
+
+.pg__chevron {
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-1px) rotate(45deg);
+}
+
+.pg__menu-panel {
+  min-width: 208px;
+}
+
+.pg__menu {
+  display: flex;
+  flex-direction: column;
+  min-width: 196px;
+}
+
+.pg__menu :deep(.u-button) {
+  justify-content: flex-start;
+}
+
+.pg__menu-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--uilo-space-3);
+  height: 34px;
+  padding: 0 var(--uilo-space-2);
   color: var(--uilo-color-text-secondary);
-  font-size: 12px;
-  cursor: pointer;
+  font-size: var(--uilo-font-size-13);
 }
 
-.pg__actions button:hover,
-.pg__panel-head button:hover {
-  border-color: var(--uilo-color-border-strong);
-  color: var(--uilo-color-text-primary);
+.pg__menu-divider {
+  height: 1px;
+  margin: 6px 4px;
+  background: var(--uilo-color-border-subtle);
 }
 
 .pg__status {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--uilo-space-2);
   color: var(--uilo-color-text-muted);
-  font-size: 12px;
+  font-size: var(--uilo-font-size-12);
+}
+
+.pg__status-text {
+  white-space: nowrap;
 }
 
 .pg__status::before {
@@ -506,153 +484,95 @@ onBeforeUnmount(() => {
 }
 
 .pg__status[data-state='ready']::before {
-  background: var(--uilo-color-success, #16a34a);
-}
-
-.pg__status[data-state='waiting']::before {
-  background: var(--uilo-color-state-warning, #b45309);
+  background: var(--uilo-color-state-success);
 }
 
 .pg__status[data-state='error']::before {
-  background: var(--uilo-color-danger, #dc2626);
+  background: var(--uilo-color-state-danger);
 }
 
 .pg__body {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 12px;
-  margin-top: 12px;
+  flex: 1;
+  min-height: 0;
+  padding: 12px var(--uilo-space-4) var(--uilo-space-4);
 }
 
-.pg__left {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  min-width: 0;
-}
-
-.pg__panel,
-.pg__console,
-.pg__editor-wrap {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
+.pg__repl {
+  height: 100%;
   border: 1px solid var(--uilo-color-border-default);
   border-radius: var(--uilo-radius-lg);
   overflow: hidden;
   background: var(--uilo-color-bg-surface);
 }
 
-.pg__panel-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  min-height: 34px;
-  padding: 0 10px;
-  border-bottom: 1px solid var(--uilo-color-border-subtle);
-  background: var(--uilo-color-bg-subtle);
-  color: var(--uilo-color-text-muted);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.pg__preview {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  justify-content: center;
-  min-height: 280px;
-  padding: 24px;
-  background: var(--uilo-color-bg-canvas);
-}
-
-.pg__console {
-  height: 180px;
-}
-
-.pg__logs {
-  flex: 1;
-  margin: 0;
-  padding: 8px 10px;
-  overflow: auto;
-  background: var(--uilo-color-bg-canvas);
-  font-family: var(--uilo-font-mono);
-  font-size: 12px;
-  line-height: 1.6;
-  list-style: none;
-}
-
-.pg__log {
-  display: flex;
-  gap: 8px;
-  color: var(--uilo-color-text-secondary);
-  white-space: pre-wrap;
-  word-break: break-word;
-}
-
-.pg__log--empty {
-  color: var(--uilo-color-text-muted);
-}
-
-.pg__log-level {
-  flex: 0 0 auto;
-  width: 40px;
-  color: var(--uilo-color-text-muted);
-  text-transform: uppercase;
-}
-
-.pg__log[data-level='warn'] .pg__log-text {
-  color: var(--uilo-color-warning, #b45309);
-}
-
-.pg__log[data-level='error'] .pg__log-text {
-  color: var(--uilo-color-danger, #dc2626);
-}
-
-.pg__editor-wrap {
+.pg__repl :deep(.vue-repl) {
+  --bg: var(--uilo-color-bg-surface);
+  --bg-soft: var(--uilo-color-bg-canvas);
+  --border: var(--uilo-color-border-subtle);
+  --text-light: var(--uilo-color-text-muted);
+  --font-code: var(--uilo-font-mono);
+  --color-branding: var(--uilo-color-action-primary);
+  --color-branding-dark: var(--uilo-color-action-primary);
   height: 100%;
+  color: var(--uilo-color-text-primary);
+  font-family: var(--uilo-font-sans);
 }
 
-.pg__editor-host {
-  flex: 1;
-  height: 516px;
-  overflow: hidden;
+/* 工具栏已接管 Show Error / Auto Save；Repl 关闭这两个按钮后仍会渲染 16px 背景浮层。 */
+.pg__repl :deep(.editor-floating) {
+  display: none;
 }
 
-.pg__editor-host :deep(.cm-editor) {
-  height: 100%;
-}
-
-@media (max-width: 960px) {
-  .pg__body {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .pg__editor-host {
-    height: 380px;
+@media (max-width: 1200px) {
+  .pg__select {
+    width: clamp(140px, 13vw, 200px);
   }
 }
 
-@media (max-width: 640px) {
-  .pg__toolbar {
-    flex-wrap: wrap;
-    align-items: stretch;
+@media (max-width: 1024px) {
+  .pg__field-label,
+  .pg__status {
+    display: none;
   }
 
-  .pg__field {
-    flex: 1 1 100%;
+  .pg__select {
+    width: clamp(120px, 16vw, 180px);
   }
+}
 
-  .pg__field select {
-    flex: 1;
-    min-width: 0;
+@media (max-width: 860px) {
+  .pg__select {
+    width: 132px;
   }
 
   .pg__actions {
-    flex-wrap: wrap;
+    gap: var(--uilo-space-2);
+  }
+}
+
+@media (max-width: 720px) {
+  .pg__field-label {
+    display: none;
+  }
+
+  .pg__select {
+    width: min(132px, 34vw);
+  }
+
+  .pg__menu-label {
+    display: none;
+  }
+
+  .pg__menu-trigger {
+    padding-inline: var(--uilo-space-2);
+  }
+
+  .pg__status-text {
+    display: none;
+  }
+
+  .pg__body {
+    padding: 8px var(--uilo-space-3) var(--uilo-space-3);
   }
 }
 </style>

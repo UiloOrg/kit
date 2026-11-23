@@ -2,13 +2,23 @@
 import { useData } from 'vitepress';
 import { computed } from 'vue';
 
+import TypeText from './TypeText.vue';
+
 defineProps<{
   props: { name: string; type: string; default: string; required: boolean; description: string }[];
   events: { name: string; type: string; required: boolean; description: string }[];
-  slots: { name: string; type: string; required: boolean; description: string }[];
+  slots: {
+    name: string;
+    type: string;
+    required: boolean;
+    description: string;
+    params?: { name: string; type: string }[];
+  }[];
+  typeLinks?: Record<string, string> | undefined;
 }>();
 
 const { lang } = useData();
+const plain = (value: string): string => value.replace(/`/g, '');
 const labels = computed(() =>
   lang.value.startsWith('en')
     ? {
@@ -22,6 +32,7 @@ const labels = computed(() =>
         payload: 'Payload',
         slots: 'Slots',
         slot: 'Slot',
+        params: 'Parameters',
       }
     : {
         props: '属性',
@@ -34,13 +45,14 @@ const labels = computed(() =>
         payload: '参数',
         slots: '插槽',
         slot: '插槽',
+        params: '参数',
       },
 );
 </script>
 
 <template>
   <section class="api">
-    <h3>{{ labels.props }}</h3>
+    <h3 id="props">{{ labels.props }}</h3>
     <table>
       <thead>
         <tr>
@@ -56,18 +68,18 @@ const labels = computed(() =>
             <code>{{ item.name }}{{ item.required ? '' : '?' }}</code>
           </td>
           <td>
-            <code>{{ item.type }}</code>
+            <TypeText :text="item.type" :links="typeLinks" />
           </td>
           <td>
             <code>{{ item.default || '—' }}</code>
           </td>
-          <td>{{ item.description }}</td>
+          <td>{{ plain(item.description) }}</td>
         </tr>
       </tbody>
     </table>
 
     <template v-if="events.length">
-      <h3>{{ labels.events }}</h3>
+      <h3 id="events">{{ labels.events }}</h3>
       <table>
         <thead>
           <tr>
@@ -82,20 +94,21 @@ const labels = computed(() =>
               <code>{{ item.name }}</code>
             </td>
             <td>
-              <code>{{ item.type }}</code>
+              <TypeText :text="item.type" :links="typeLinks" />
             </td>
-            <td>{{ item.description }}</td>
+            <td>{{ plain(item.description) }}</td>
           </tr>
         </tbody>
       </table>
     </template>
 
     <template v-if="slots.length">
-      <h3>{{ labels.slots }}</h3>
+      <h3 id="slots">{{ labels.slots }}</h3>
       <table>
         <thead>
           <tr>
             <th>{{ labels.slot }}</th>
+            <th>{{ labels.params }}</th>
             <th>{{ labels.description }}</th>
           </tr>
         </thead>
@@ -104,7 +117,13 @@ const labels = computed(() =>
             <td>
               <code>{{ item.name }}</code>
             </td>
-            <td>{{ item.description }}</td>
+            <td>
+              <div v-for="param in item.params" :key="param.name" class="slot-param">
+                <TypeText :text="`${param.name}: ${param.type}`" :links="typeLinks" />
+              </div>
+              <span v-if="!item.params?.length">—</span>
+            </td>
+            <td>{{ plain(item.description) }}</td>
           </tr>
         </tbody>
       </table>
@@ -118,6 +137,7 @@ const labels = computed(() =>
 }
 
 .api h3 {
+  scroll-margin-top: calc(var(--vp-nav-height, 64px) + var(--uilo-space-4));
   margin: var(--uilo-space-4) 0 var(--uilo-space-2);
   color: var(--uilo-color-text-secondary);
   font-size: var(--uilo-font-size-13);
@@ -150,5 +170,9 @@ const labels = computed(() =>
 
 .api tr:last-child td {
   border-bottom: 0;
+}
+
+.slot-param + .slot-param {
+  margin-top: calc(var(--uilo-space-1) / 2);
 }
 </style>

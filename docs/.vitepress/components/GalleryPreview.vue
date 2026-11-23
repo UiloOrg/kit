@@ -50,7 +50,7 @@ onBeforeUnmount(() => observer?.disconnect());
   top: 50%;
   left: 50%;
   width: max-content;
-  min-width: min(180px, 100%);
+  min-width: min(160px, 100%);
   max-width: none;
   pointer-events: none;
   transform-origin: center;

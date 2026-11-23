@@ -50,6 +50,42 @@ Override variables on a container to affect only that subtree:
 }
 ```
 
+## Per-token customization
+
+Adjust any single token at runtime; keys may be full variable names or omit the `--uilo-` prefix. A `null` value removes the override:
+
+```ts
+import { setTokens } from '@uilo/kit-tokens';
+
+setTokens({
+  'color-action-primary': '#2563eb',
+  'radius-md': '6px',
+});
+
+// Scoped to one container
+setTokens({ 'color-action-primary': '#0ea5e9' }, { root: panelElement });
+
+// Remove the override
+setTokens({ 'color-action-primary': null });
+```
+
+Declarative configuration through the provider's `config.tokens`:
+
+```vue
+<UiloConfigProvider :config="{ tokens: { 'color-action-primary': '#2563eb' } }">
+  <App />
+</UiloConfigProvider>
+```
+
 ## More
 
-See @uilo/kit-tokens for the full token list, `applyTokens`, and naming rules.
+See `docs/tokens.md` in @uilo/kit-tokens for the full token list (per-key Chinese description, light default, and dark override), `applyTokens` / `setTokens`, and naming rules.
+
+Attach the JSON Schema to a token config file for per-key descriptions and completion:
+
+```json
+{
+  "$schema": "./node_modules/@uilo/kit-tokens/schema/tokens.schema.json",
+  "color-action-primary": "#2563eb"
+}
+```

@@ -18,15 +18,16 @@ Single packages include only their component and dependencies; the aggregate pac
 
 ## Styles are injected automatically
 
-Each package entry already imports its own CSS:
+Each package entry keeps runtime dependencies external and automatically injects `@uilo/kit-style/style.css`:
 
 ```ts
 import { UBadge } from '@uilo/kit-badge';
 ```
 
-The import above is enough; no separate CSS import is required. Manual CSS is only needed for non-standard build setups:
+The import above is enough; tokens, global reset, and component styles are loaded without a separate CSS import. Manual CSS is only needed for non-standard build setups:
 
 ```ts
+import '@uilo/kit-style/style.css';
 import '@uilo/kit-badge/style.css';
 ```
 

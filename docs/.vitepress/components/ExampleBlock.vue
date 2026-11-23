@@ -40,14 +40,14 @@ watchEffect(async () => {
 <template>
   <div class="example">
     <div class="example__preview"><slot /></div>
+    <!-- eslint-disable-next-line vue/no-v-html -- 内容来自本地示例源码，非用户输入 -->
+    <div v-if="open" class="example__code" v-html="highlighted" />
     <div class="example__bar">
       <button type="button" class="example__toggle" @click="open = !open">
         {{ open ? labels.hide : labels.show }}
       </button>
       <a class="example__playground" :href="playground">{{ labels.playground }}</a>
     </div>
-    <!-- eslint-disable-next-line vue/no-v-html -- 内容来自本地示例源码，非用户输入 -->
-    <div v-if="open" class="example__code" v-html="highlighted" />
   </div>
 </template>
 
@@ -99,7 +99,8 @@ watchEffect(async () => {
 .example__code {
   overflow: auto;
   border-top: 1px solid var(--uilo-color-border-subtle);
-  background: var(--uilo-color-bg-canvas);
+  background: var(--uilo-color-code-bg);
+  color: var(--uilo-color-neutral-100);
 }
 
 .example__code :deep(pre) {

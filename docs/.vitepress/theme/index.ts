@@ -1,6 +1,7 @@
 import DefaultTheme from 'vitepress/theme';
 
 import '../../../packages/commons/tokens/src/styles/tokens.css';
+import Layout from './UiloLayout.vue';
 import './custom.css';
 
 const syncTheme = (): void => {
@@ -16,4 +17,7 @@ if (typeof document !== 'undefined') {
   });
 }
 
-export default DefaultTheme;
+export default {
+  extends: DefaultTheme,
+  Layout,
+};

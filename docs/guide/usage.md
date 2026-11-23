@@ -18,15 +18,16 @@ pnpm add @uilo/kit
 
 ## 样式自动注入
 
-每个组件包的产物入口已包含自身样式：
+每个组件包的产物入口会保留外部依赖导入，并自动注入 `@uilo/kit-style/style.css`：
 
 ```ts
 import { UBadge } from '@uilo/kit-badge';
 ```
 
-上述导入即可获得徽标样式，无需额外引入 CSS。只有在非标准构建流程中才需要手动引入：
+上述导入即可获得 tokens、全局 reset 与组件自身样式，无需额外引入 CSS。只有在非标准构建流程中才需要手动引入：
 
 ```ts
+import '@uilo/kit-style/style.css';
 import '@uilo/kit-badge/style.css';
 ```
 
