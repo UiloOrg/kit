@@ -7,3 +7,5 @@ pnpm-lock.yaml
 **/docs/agents.local
 **/tests/artifacts
 tests/artifacts
+packages/commons/tokens/docs/tokens.md
+packages/commons/tokens/schema/tokens.schema.json
