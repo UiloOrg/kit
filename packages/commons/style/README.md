@@ -1,0 +1,28 @@
+# @uilo/kit-style
+
+Uilo 初始化样式：引入 design tokens，并提供最小的全局 reset 与基础排版。
+
+## 安装
+
+```bash
+pnpm add @uilo/kit-style
+```
+
+## 使用
+
+应用入口引入一次：
+
+```ts
+import '@uilo/kit-style/style.css';
+```
+
+使用组件库时无需手动引入：统一构建配置会把该样式作为外部依赖自动注入组件入口。
+
+## 内容
+
+- `@uilo/kit-tokens` 的主题变量
+- `box-sizing`、`body` 排版、表单控件字体继承
+- 默认滚动条：细轨道、圆角滑块与 token 化尺寸/颜色
+- 链接、媒体元素与 `[hidden]` 基础处理
+
+不在本包中加入业务样式或组件选择器。

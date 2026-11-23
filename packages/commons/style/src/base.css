@@ -1,0 +1,71 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--uilo-color-text-primary);
+  background: var(--uilo-color-bg-canvas);
+  font-family: var(--uilo-font-sans);
+  font-size: var(--uilo-font-size-body);
+  line-height: var(--uilo-line-height-body);
+}
+
+button,
+input,
+optgroup,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+[hidden] {
+  display: none;
+}
+
+* {
+  scrollbar-color: var(--uilo-color-scrollbar-thumb) var(--uilo-color-scrollbar-track);
+  scrollbar-width: thin;
+}
+
+*::-webkit-scrollbar {
+  width: var(--uilo-scrollbar-size);
+  height: var(--uilo-scrollbar-size);
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--uilo-color-scrollbar-track);
+}
+
+*::-webkit-scrollbar-thumb {
+  border-radius: var(--uilo-scrollbar-radius);
+  background: var(--uilo-color-scrollbar-thumb);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--uilo-color-scrollbar-thumb-hover);
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}

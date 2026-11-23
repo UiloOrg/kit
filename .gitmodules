@@ -64,12 +64,9 @@
 [submodule "packages/feedback/skeleton"]
 	path = packages/feedback/skeleton
 	url = git@github.com:UiloOrg/kit-skeleton.git
-[submodule "packages/feedback/empty"]
-	path = packages/feedback/empty
-	url = git@github.com:UiloOrg/kit-empty.git
-[submodule "packages/feedback/error-state"]
-	path = packages/feedback/error-state
-	url = git@github.com:UiloOrg/kit-error-state.git
+[submodule "packages/feedback/result"]
+	path = packages/feedback/result
+	url = git@github.com:UiloOrg/kit-result.git
 [submodule "packages/layout/card"]
 	path = packages/layout/card
 	url = git@github.com:UiloOrg/kit-card.git
@@ -142,6 +139,9 @@
 [submodule "packages/commons/tokens"]
 	path = packages/commons/tokens
 	url = git@github.com:UiloOrg/kit-tokens.git
+[submodule "packages/commons/style"]
+	path = packages/commons/style
+	url = git@github.com:UiloOrg/kit-style.git
 [submodule "packages/commons/config"]
 	path = packages/commons/config
 	url = git@github.com:UiloOrg/kit-config.git
@@ -163,9 +163,9 @@
 	path = packages/navigation/steps
 	url = git@github.com:UiloOrg/kit-steps.git
 
-[submodule "packages/form/stepper"]
-	path = packages/form/stepper
-	url = git@github.com:UiloOrg/kit-stepper.git
+[submodule "packages/form/input-number"]
+	path = packages/form/input-number
+	url = git@github.com:UiloOrg/kit-input-number.git
 
 [submodule "packages/navigation/router-link"]
 	path = packages/navigation/router-link
@@ -179,9 +179,6 @@
 [submodule "packages/overlay/image-viewer"]
 	path = packages/overlay/image-viewer
 	url = git@github.com:UiloOrg/kit-image-viewer.git
-[submodule "packages/feedback/loading"]
-	path = packages/feedback/loading
-	url = git@github.com:UiloOrg/kit-loading.git
 [submodule "packages/data/carousel"]
 	path = packages/data/carousel
 	url = git@github.com:UiloOrg/kit-carousel.git
@@ -215,3 +212,12 @@
 [submodule "packages/functions/script"]
 	path = packages/functions/script
 	url = git@github.com:UiloOrg/kit-script.git
+[submodule "packages/feedback/loading-overlay"]
+	path = packages/feedback/loading-overlay
+	url = git@github.com:UiloOrg/kit-loading-overlay.git
+[submodule "packages/feedback/loading-block"]
+	path = packages/feedback/loading-block
+	url = git@github.com:UiloOrg/kit-loading-block.git
+[submodule "packages/form/form"]
+	path = packages/form/form
+	url = git@github.com:UiloOrg/kit-form.git
