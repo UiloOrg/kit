@@ -1563,6 +1563,10 @@ export const components: ComponentMeta[] = [
         type: 'number',
       },
       {
+        name: 'pageCount',
+        type: 'number',
+      },
+      {
         name: 'pageSize',
         type: 'number',
       },
@@ -1571,13 +1575,58 @@ export const components: ComponentMeta[] = [
         type: 'number',
       },
       {
+        name: 'pagerCount',
+        type: 'number',
+      },
+      {
         name: 'siblingCount',
         type: 'number',
+      },
+      {
+        name: 'layout',
+        type: 'string',
+      },
+      {
+        name: 'pageSizes',
+        type: 'number[]',
+      },
+      {
+        name: 'size',
+        type: 'PaginationSize',
+        values: ['sm', 'md'],
+      },
+      {
+        name: 'variant',
+        type: 'PaginationVariant',
+        values: ['plain', 'background', 'outline'],
+      },
+      {
+        name: 'shape',
+        type: 'PaginationShape',
+        values: ['rounded', 'circle'],
+      },
+      {
+        name: 'simple',
+        type: 'boolean',
+        values: ['true', 'false'],
       },
       {
         name: 'disabled',
         type: 'boolean',
         values: ['true', 'false'],
+      },
+      {
+        name: 'hideOnSinglePage',
+        type: 'boolean',
+        values: ['true', 'false'],
+      },
+      {
+        name: 'prevText',
+        type: 'string',
+      },
+      {
+        name: 'nextText',
+        type: 'string',
       },
       {
         name: 'label',
@@ -1592,8 +1641,8 @@ export const components: ComponentMeta[] = [
         type: 'string',
       },
     ],
-    events: ['update:modelValue', 'change'],
-    slots: ['prev', 'next'],
+    events: ['update:modelValue', 'change', 'currentChange', 'update:pageSize', 'sizeChange'],
+    slots: ['prev', 'next', 'default'],
   },
   {
     name: 'URouterLink',
