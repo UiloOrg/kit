@@ -167,6 +167,7 @@ const labels = computed(() =>
 }
 
 .types-api table {
+  display: table;
   width: 100%;
   border: 1px solid var(--uilo-color-border-subtle);
   border-radius: var(--uilo-radius-lg);

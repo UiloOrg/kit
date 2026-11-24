@@ -14,6 +14,7 @@ defineProps<{
     description: string;
     params?: { name: string; type: string }[];
   }[];
+  expose?: { name: string; type: string; required: boolean; description: string }[];
   typeLinks?: Record<string, string> | undefined;
 }>();
 
@@ -33,6 +34,8 @@ const labels = computed(() =>
         slots: 'Slots',
         slot: 'Slot',
         params: 'Parameters',
+        expose: 'Exposed API',
+        method: 'Method',
       }
     : {
         props: '属性',
@@ -46,6 +49,8 @@ const labels = computed(() =>
         slots: '插槽',
         slot: '插槽',
         params: '参数',
+        expose: '实例方法',
+        method: '方法',
       },
 );
 </script>
@@ -102,6 +107,30 @@ const labels = computed(() =>
       </table>
     </template>
 
+    <template v-if="expose?.length">
+      <h3 id="expose">{{ labels.expose }}</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>{{ labels.method }}</th>
+            <th>{{ labels.type }}</th>
+            <th>{{ labels.description }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="item in expose" :key="item.name">
+            <td>
+              <code>{{ item.name }}</code>
+            </td>
+            <td>
+              <TypeText :text="item.type" :links="typeLinks" />
+            </td>
+            <td>{{ plain(item.description) }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </template>
+
     <template v-if="slots.length">
       <h3 id="slots">{{ labels.slots }}</h3>
       <table>
@@ -145,6 +174,7 @@ const labels = computed(() =>
 }
 
 .api table {
+  display: table;
   width: 100%;
   border: 1px solid var(--uilo-color-border-subtle);
   border-radius: var(--uilo-radius-lg);

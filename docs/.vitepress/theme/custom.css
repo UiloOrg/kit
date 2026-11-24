@@ -778,6 +778,9 @@ body {
   background: var(--uilo-color-bg-canvas);
 }
 
+/* VitePress 通过 postcssIsolateStyles 给 vp-doc/custom 的正文样式加了
+   :not(:where(.vp-raw, .vp-raw *)) 前缀,示例区(.vp-raw)不再被文档排版穿透 */
+
 .example__bar {
   background: var(--uilo-color-bg-surface);
 }

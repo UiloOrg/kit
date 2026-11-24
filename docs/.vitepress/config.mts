@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 import githubDark from '@shikijs/themes/github-dark';
 import ts from 'typescript';
-import { defineConfig } from 'vitepress';
+import { defineConfig, postcssIsolateStyles } from 'vitepress';
 
 import { shikiTheme } from './shiki';
 import sidebar from './sidebar.json' with { type: 'json' };
@@ -55,6 +55,30 @@ const replThemePlugin = () => ({
     return `${code.slice(0, start)}var dark_plus_default = Object.freeze(${JSON.stringify(
       theme,
     )});${code.slice(end)}`;
+  },
+});
+
+const devNoCachePlugin = () => ({
+  name: 'uilo-dev-no-cache',
+  apply: 'serve' as const,
+  configureServer(server: {
+    middlewares: {
+      use: (
+        fn: (
+          req: { headers: Record<string, string | string[] | undefined> },
+          res: { setHeader: (name: string, value: string) => void },
+          next: () => void,
+        ) => void,
+      ) => void;
+    };
+  }) {
+    server.middlewares.use((req, res, next) => {
+      if (String(req.headers.accept ?? '').includes('text/html')) {
+        res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+        res.setHeader('Pragma', 'no-cache');
+      }
+      next();
+    });
   },
 });
 
@@ -280,14 +304,26 @@ export default defineConfig({
     },
   },
   vite: {
+    css: {
+      postcss: {
+        plugins: [
+          postcssIsolateStyles({
+            includeFiles: [/base\.css/, /vp-doc\.css/, /custom\.css/],
+            exclude: [/^\.example/],
+          }),
+        ],
+      },
+    },
     resolve: { alias: aliases },
     define: {
       __UILO_DEV_PACKAGES__: JSON.stringify(devPackages),
       __UILO_TYPE_DECLARATIONS__: JSON.stringify(typeDeclarations),
     },
-    plugins: [replThemePlugin()],
+    plugins: [replThemePlugin(), devNoCachePlugin()],
     optimizeDeps: { exclude: ['@vue/repl'] },
-    server: { fs: { allow: [repoRoot] } },
+    server: {
+      fs: { allow: [repoRoot] },
+    },
     ssr: { noExternal: ['@vue/repl'] },
   },
 });

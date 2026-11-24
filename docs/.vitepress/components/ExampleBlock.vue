@@ -39,7 +39,7 @@ watchEffect(async () => {
 
 <template>
   <div class="example">
-    <div class="example__preview"><slot /></div>
+    <div class="example__preview vp-raw"><slot /></div>
     <!-- eslint-disable-next-line vue/no-v-html -- 内容来自本地示例源码，非用户输入 -->
     <div v-if="open" class="example__code" v-html="highlighted" />
     <div class="example__bar">
