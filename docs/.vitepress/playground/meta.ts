@@ -1647,77 +1647,9 @@ export const components: ComponentMeta[] = [
   {
     name: 'URouterLink',
     package: '@uilo/kit-router-link',
-    props: [
-      {
-        name: 'to',
-        type: 'RouteLocationRaw',
-      },
-      {
-        name: 'href',
-        type: 'string',
-      },
-      {
-        name: 'replace',
-        type: 'boolean',
-        values: ['true', 'false'],
-      },
-      {
-        name: 'target',
-        type: "'_self' | '_blank'",
-        values: ['_self', '_blank'],
-      },
-      {
-        name: 'rel',
-        type: 'string',
-      },
-      {
-        name: 'variant',
-        type: 'LinkVariant',
-      },
-      {
-        name: 'underline',
-        type: 'boolean',
-        values: ['true', 'false'],
-      },
-      {
-        name: 'disabled',
-        type: 'boolean',
-        values: ['true', 'false'],
-      },
-      {
-        name: 'activeClass',
-        type: 'string',
-      },
-      {
-        name: 'exactActiveClass',
-        type: 'string',
-      },
-      {
-        name: 'ariaCurrentValue',
-        type: "'page' | 'step' | 'location' | 'date' | 'time' | 'true'",
-        values: ['page', 'step', 'location', 'date', 'time', 'true'],
-      },
-      {
-        name: 'router',
-        type: 'Router',
-      },
-      {
-        name: 'openExternal',
-        type: "(url: string, target?: '_self' | '_blank') => void",
-        values: ['_self', '_blank'],
-      },
-      {
-        name: 'custom',
-        type: 'boolean',
-        values: ['true', 'false'],
-      },
-      {
-        name: 'subComponents',
-        type: 'SubComponents',
-      },
-    ],
+    props: [],
     events: [],
-    slots: ['default', 'sub-component-link-icon', 'sub-component-link-icon-right', 'custom'],
+    slots: [],
   },
   {
     name: 'USidebar',
