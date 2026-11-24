@@ -221,3 +221,12 @@
 [submodule "packages/form/form"]
 	path = packages/form/form
 	url = git@github.com:UiloOrg/kit-form.git
+[submodule "packages/layout/app-shell"]
+	path = packages/layout/app-shell
+	url = git@github.com:UiloOrg/kit-app-shell.git
+[submodule "packages/layout/splitter"]
+	path = packages/layout/splitter
+	url = git@github.com:UiloOrg/kit-splitter.git
+[submodule "packages/layout/aspect-ratio"]
+	path = packages/layout/aspect-ratio
+	url = git@github.com:UiloOrg/kit-aspect-ratio.git
