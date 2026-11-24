@@ -1248,6 +1248,48 @@ export const components: ComponentMeta[] = [
     slots: ['default'],
   },
   {
+    name: 'UAppShell',
+    package: '@uilo/kit-app-shell',
+    props: [],
+    events: [],
+    slots: ['default'],
+  },
+  {
+    name: 'UAppHeader',
+    package: '@uilo/kit-app-shell',
+    props: [],
+    events: [],
+    slots: ['default'],
+  },
+  {
+    name: 'UAppAside',
+    package: '@uilo/kit-app-shell',
+    props: [],
+    events: [],
+    slots: ['default'],
+  },
+  {
+    name: 'UAppMain',
+    package: '@uilo/kit-app-shell',
+    props: [],
+    events: [],
+    slots: ['default'],
+  },
+  {
+    name: 'UAppFooter',
+    package: '@uilo/kit-app-shell',
+    props: [],
+    events: [],
+    slots: ['default'],
+  },
+  {
+    name: 'UAspectRatio',
+    package: '@uilo/kit-aspect-ratio',
+    props: [],
+    events: [],
+    slots: ['default'],
+  },
+  {
     name: 'UCard',
     package: '@uilo/kit-card',
     props: [
@@ -1310,6 +1352,20 @@ export const components: ComponentMeta[] = [
     slots: ['default'],
   },
   {
+    name: 'USplitter',
+    package: '@uilo/kit-splitter',
+    props: [],
+    events: ['resize'],
+    slots: ['default'],
+  },
+  {
+    name: 'USplitterPanel',
+    package: '@uilo/kit-splitter',
+    props: [],
+    events: ['resize'],
+    slots: ['default'],
+  },
+  {
     name: 'UStack',
     package: '@uilo/kit-stack',
     props: [
@@ -1363,6 +1419,11 @@ export const components: ComponentMeta[] = [
         name: 'target',
         type: 'string | HTMLElement',
       },
+      {
+        name: 'mode',
+        type: 'StickyMode',
+        values: ['auto', 'sticky', 'fixed'],
+      },
     ],
     events: ['change'],
     slots: ['default'],
@@ -1387,7 +1448,7 @@ export const components: ComponentMeta[] = [
       {
         name: 'type',
         type: 'TabsType',
-        values: ['line', 'card', 'icon'],
+        values: ['line', 'card', 'card-border', 'icon'],
       },
       {
         name: 'sticky',
@@ -2432,6 +2493,8 @@ export const functions: { name: string; package: string }[] = [
 export const packages: string[] = [
   '@uilo/kit-action-sheet',
   '@uilo/kit-alert',
+  '@uilo/kit-app-shell',
+  '@uilo/kit-aspect-ratio',
   '@uilo/kit-async-content',
   '@uilo/kit-avatar',
   '@uilo/kit-badge',
@@ -2476,6 +2539,7 @@ export const packages: string[] = [
   '@uilo/kit-skeleton',
   '@uilo/kit-slider',
   '@uilo/kit-spinner',
+  '@uilo/kit-splitter',
   '@uilo/kit-stack',
   '@uilo/kit-steps',
   '@uilo/kit-sticky',

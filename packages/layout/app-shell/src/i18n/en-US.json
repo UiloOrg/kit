@@ -1,0 +1,11 @@
+{
+  "meta.title": "App shell",
+  "meta.description": "Page-level skeleton composed of header, aside, main and footer; stacks vertically when a header or footer is present, otherwise lays out horizontally.",
+  "props.direction": "Layout direction; auto infers from children.",
+  "props.tag": "Root element tag.",
+  "props.height": "Height as any CSS length.",
+  "props.width": "Width as any CSS length.",
+  "slots.default": "Children.",
+  "examples.BasicDemo": "Basic app shell",
+  "examples.MenuLayoutDemo": "Sidebar menu layout"
+}
