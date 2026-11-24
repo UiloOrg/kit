@@ -1,5 +1,7 @@
 # @uilo/kit-style
 
+简体中文 | [English](https://github.com/UiloOrg/kit-style/blob/main/README.en.md)
+
 Uilo 初始化样式：引入 design tokens，并提供最小的全局 reset 与基础排版。
 
 ## 安装
