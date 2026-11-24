@@ -1598,7 +1598,7 @@ export const components: ComponentMeta[] = [
       {
         name: 'variant',
         type: 'PaginationVariant',
-        values: ['plain', 'background', 'outline'],
+        values: ['plain', 'text', 'background', 'outline'],
       },
       {
         name: 'shape',
