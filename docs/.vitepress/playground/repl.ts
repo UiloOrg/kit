@@ -41,6 +41,19 @@ const declarationType = (values?: string[]): string =>
   values?.length ? values.map((value) => JSON.stringify(value)).join(' | ') : 'unknown';
 
 const globalShim = [
+  'type InstanceType<T extends abstract new (...args: any) => any> = T extends abstract new (...args: any) => infer R ? R : any;',
+  'type ReturnType<T extends (...args: any) => any> = T extends (...args: any) => infer R ? R : any;',
+  'type Parameters<T extends (...args: any) => any> = T extends (...args: any) => infer P ? P : never;',
+  'type ConstructorParameters<T extends abstract new (...args: any) => any> = T extends abstract new (...args: infer P) => any ? P : never;',
+  'type NonNullable<T> = T extends null | undefined ? never : T;',
+  'type Partial<T> = { [P in keyof T]?: T[P] };',
+  'type Required<T> = { [P in keyof T]-?: T[P] };',
+  'type Readonly<T> = { readonly [P in keyof T]: T[P] };',
+  'type Record<K extends keyof any, T> = { [P in K]: T };',
+  'type Pick<T, K extends keyof T> = { [P in K]: T[P] };',
+  'type Omit<T, K extends keyof any> = Pick<T, Exclude<keyof T, K>>;',
+  'type Exclude<T, U> = T extends U ? never : T;',
+  'type Extract<T, U> = T extends U ? T : never;',
   'type UiloComponent<Props> = {',
   '  (props: Props): unknown;',
   '  new (): { $props: Props };',
@@ -98,6 +111,21 @@ const globalShim = [
   'declare const Promise: PromiseConstructor;',
   'interface HTMLElement {',
   '  setAttribute(name: string, value: string): void;',
+  '  offsetHeight: number;',
+  '  offsetWidth: number;',
+  '  offsetTop: number;',
+  '  offsetLeft: number;',
+  '  clientHeight: number;',
+  '  clientWidth: number;',
+  '  getBoundingClientRect(): DOMRect;',
+  '}',
+  'interface DOMRect {',
+  '  top: number;',
+  '  left: number;',
+  '  bottom: number;',
+  '  right: number;',
+  '  width: number;',
+  '  height: number;',
   '}',
   'interface HTMLDetailsElement extends HTMLElement {',
   '  open: boolean;',
@@ -132,11 +160,17 @@ const typeFiles = (): Record<string, string> => {
 
   const propsType = (props: (typeof components)[number]['props']): string =>
     props.map((prop) => `${prop.name}?: ${declarationType(prop.values)};`).join(' ');
-  const componentType = (component: (typeof components)[number]): string =>
-    `import('vue').DefineComponent<{ ${propsType(component.props)} }>`;
+
+  const hasExpose = (pkg: string): boolean =>
+    (__UILO_TYPE_DECLARATIONS__[pkg] ?? []).some((text) => /interface\s+\w*Expose\b/.test(text));
 
   for (const component of components) {
-    add(component.package, `  export const ${component.name}: ${componentType(component)};`);
+    const props = `{ ${propsType(component.props)} }`;
+    const expose = hasExpose(component.package) ? ' & Expose' : '';
+    add(
+      component.package,
+      `  export const ${component.name}: { (props: ${props}): unknown; new (): { $props: ${props} }${expose}; };`,
+    );
   }
   for (const [pkg, declarations] of Object.entries(__UILO_TYPE_DECLARATIONS__)) {
     for (const declaration of declarations) {
@@ -157,7 +191,10 @@ const typeFiles = (): Record<string, string> => {
     files[`src/types/${pkg.slice('@uilo/'.length)}.d.ts`] = lines.join('\n');
   }
   files['src/types/kit.d.ts'] = components
-    .map((component) => `export const ${component.name}: ${componentType(component)};`)
+    .map(
+      (component) =>
+        `export const ${component.name}: import('vue').DefineComponent<{ ${propsType(component.props)} }>;`,
+    )
     .join('\n');
   return files;
 };
