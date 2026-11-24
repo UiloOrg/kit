@@ -93,6 +93,7 @@
     "@uilo/kit-steps": "^0.1.1",
     "@uilo/kit-sticky": "^0.1.1",
     "@uilo/kit-style": "^0.1.0",
+    "@uilo/kit-sub-components": "^0.1.0",
     "@uilo/kit-switch": "^0.1.1",
     "@uilo/kit-table": "^0.1.1",
     "@uilo/kit-tabs": "^0.1.1",

@@ -2,6 +2,7 @@ export * from '@uilo/kit-config';
 export * from '@uilo/kit-overlay';
 export * from '@uilo/kit-popup';
 export * from '@uilo/kit-tokens';
+export * from '@uilo/kit-sub-components';
 
 export * from '@uilo/kit-use-controllable-state';
 export * from '@uilo/kit-use-id';

@@ -230,3 +230,6 @@
 [submodule "packages/layout/aspect-ratio"]
 	path = packages/layout/aspect-ratio
 	url = git@github.com:UiloOrg/kit-aspect-ratio.git
+[submodule "packages/commons/sub-components"]
+	path = packages/commons/sub-components
+	url = git@github.com:UiloOrg/kit-sub-components.git
