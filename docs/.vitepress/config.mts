@@ -82,6 +82,10 @@ const devNoCachePlugin = () => ({
   },
 });
 
+/** 组件类型既可写在 `src/*.types.ts`，也可写在 SFC 的 `<script>` 块。 */
+const scriptBlocks = (text: string): string[] =>
+  [...text.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].map((match) => match[1] ?? '');
+
 const collectTypeDeclarations = async (): Promise<Record<string, string[]>> => {
   const result: Record<string, string[]> = {};
   for (const category of [...CATEGORIES, 'commons', 'hooks']) {
@@ -100,10 +104,21 @@ const collectTypeDeclarations = async (): Promise<Record<string, string[]>> => {
       } catch {
         continue;
       }
+      const sources: [string, string][] = [];
       for (const file of files.filter((name) => name.endsWith('.types.ts'))) {
-        const path = join(dir, 'src', file);
-        const source = await readFile(path, 'utf8');
-        const ast = ts.createSourceFile(path, source, ts.ScriptTarget.Latest, true);
+        const filePath = join(dir, 'src', file);
+        sources.push([filePath, await readFile(filePath, 'utf8')]);
+      }
+      if (sources.length === 0) {
+        for (const file of files.filter((name) => name.endsWith('.vue'))) {
+          const filePath = join(dir, 'src', file);
+          for (const block of scriptBlocks(await readFile(filePath, 'utf8'))) {
+            sources.push([`${filePath}.ts`, block]);
+          }
+        }
+      }
+      for (const [filePath, source] of sources) {
+        const ast = ts.createSourceFile(filePath, source, ts.ScriptTarget.Latest, true);
         for (const statement of ast.statements) {
           if (!ts.isInterfaceDeclaration(statement) && !ts.isTypeAliasDeclaration(statement)) {
             continue;
