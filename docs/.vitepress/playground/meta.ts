@@ -262,6 +262,15 @@ export const components: ComponentMeta[] = [
         type: 'string',
       },
       {
+        name: 'to',
+        type: 'RouteLocationRaw',
+      },
+      {
+        name: 'replace',
+        type: 'boolean',
+        values: ['true', 'false'],
+      },
+      {
         name: 'target',
         type: "'_self' | '_blank'",
         values: ['_self', '_blank'],
@@ -285,9 +294,27 @@ export const components: ComponentMeta[] = [
         type: 'boolean',
         values: ['true', 'false'],
       },
+      {
+        name: 'activeClass',
+        type: 'string',
+      },
+      {
+        name: 'exactActiveClass',
+        type: 'string',
+      },
+      {
+        name: 'ariaCurrentValue',
+        type: "'page' | 'step' | 'location' | 'date' | 'time' | 'true' | 'false'",
+        values: ['page', 'step', 'location', 'date', 'time', 'true', 'false'],
+      },
+      {
+        name: 'custom',
+        type: 'boolean',
+        values: ['true', 'false'],
+      },
     ],
     events: ['click'],
-    slots: ['default', 'icon', 'icon-right'],
+    slots: ['default', 'icon', 'icon-right', 'custom'],
   },
   {
     name: 'UCheckbox',
@@ -1645,13 +1672,6 @@ export const components: ComponentMeta[] = [
     slots: ['prev', 'next', 'default'],
   },
   {
-    name: 'URouterLink',
-    package: '@uilo/kit-router-link',
-    props: [],
-    events: [],
-    slots: [],
-  },
-  {
     name: 'USidebar',
     package: '@uilo/kit-sidebar',
     props: [
@@ -2514,7 +2534,6 @@ export const packages: string[] = [
   '@uilo/kit-radio',
   '@uilo/kit-radio-group',
   '@uilo/kit-result',
-  '@uilo/kit-router-link',
   '@uilo/kit-select',
   '@uilo/kit-sidebar',
   '@uilo/kit-skeleton',

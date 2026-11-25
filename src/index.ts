@@ -33,7 +33,6 @@ export * from '@uilo/kit-table';
 export * from '@uilo/kit-tabs';
 export * from '@uilo/kit-steps';
 export * from '@uilo/kit-pagination';
-export * from '@uilo/kit-router-link';
 export * from '@uilo/kit-dialog';
 export * from '@uilo/kit-action-sheet';
 export * from '@uilo/kit-drawer';

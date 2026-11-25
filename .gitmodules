@@ -167,9 +167,6 @@
 	path = packages/form/input-number
 	url = git@github.com:UiloOrg/kit-input-number.git
 
-[submodule "packages/navigation/router-link"]
-	path = packages/navigation/router-link
-	url = git@github.com:UiloOrg/kit-router-link.git
 [submodule "packages/form/upload"]
 	path = packages/form/upload
 	url = git@github.com:UiloOrg/kit-upload.git

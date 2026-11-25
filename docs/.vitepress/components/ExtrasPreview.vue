@@ -10,7 +10,6 @@ const PREVIEW: Record<string, string[]> = {
   'button-group': ['btn', 'btn', 'btn'],
   icon: ['icon'],
   link: ['link'],
-  'router-link': ['link', 'arrow'],
   input: ['input'],
   'input-number': ['input', 'minus', 'plus'],
   select: ['select'],
