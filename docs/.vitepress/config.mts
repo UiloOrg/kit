@@ -145,76 +145,76 @@ const devPackages = Object.fromEntries(
 devPackages['@uilo/kit'] = `/@fs${join(root, 'src', 'index.ts')}`;
 
 const nav = {
-  'zh-CN': [
-    { text: '指南', link: '/guide/' },
-    { text: '组件', link: '/components/' },
-    { text: '演练场', link: '/playground' },
-    { text: '更新日志', link: '/guide/changelog' },
-  ],
   'en-US': [
-    { text: 'Guide', link: '/en/guide/' },
-    { text: 'Components', link: '/en/components/' },
-    { text: 'Playground', link: '/en/playground' },
-    { text: 'Changelog', link: '/en/guide/changelog' },
+    { text: 'Guide', link: '/guide/' },
+    { text: 'Components', link: '/components/' },
+    { text: 'Playground', link: '/playground' },
+    { text: 'Changelog', link: '/guide/changelog' },
+  ],
+  'zh-CN': [
+    { text: '指南', link: '/zh-CN/guide/' },
+    { text: '组件', link: '/zh-CN/components/' },
+    { text: '演练场', link: '/zh-CN/playground' },
+    { text: '更新日志', link: '/zh-CN/guide/changelog' },
   ],
 };
 
 const guideSidebar = {
-  'zh-CN': [
-    {
-      text: '开始',
-      items: [
-        { text: '总览', link: '/guide/' },
-        { text: '快速开始', link: '/guide/getting-started' },
-      ],
-    },
-    {
-      text: '基础',
-      items: [
-        { text: '设计原则', link: '/guide/design' },
-        { text: '主题定制', link: '/guide/theme' },
-        { text: '全局配置', link: '/guide/config' },
-        { text: '国际化', link: '/guide/i18n' },
-        { text: '按需加载', link: '/guide/usage' },
-        { text: '可访问性', link: '/guide/accessibility' },
-      ],
-    },
-    {
-      text: '其他',
-      items: [
-        { text: '版本与兼容', link: '/guide/versioning' },
-        { text: '常见问题', link: '/guide/faq' },
-        { text: '更新日志', link: '/guide/changelog' },
-        { text: '贡献与支持', link: '/guide/contributing' },
-      ],
-    },
-  ],
   'en-US': [
     {
       text: 'Start',
       items: [
-        { text: 'Overview', link: '/en/guide/' },
-        { text: 'Getting started', link: '/en/guide/getting-started' },
+        { text: 'Overview', link: '/guide/' },
+        { text: 'Getting started', link: '/guide/getting-started' },
       ],
     },
     {
       text: 'Fundamentals',
       items: [
-        { text: 'Design principles', link: '/en/guide/design' },
-        { text: 'Themes', link: '/en/guide/theme' },
-        { text: 'Configuration', link: '/en/guide/config' },
-        { text: 'Internationalization', link: '/en/guide/i18n' },
-        { text: 'Imports and styles', link: '/en/guide/usage' },
-        { text: 'Accessibility', link: '/en/guide/accessibility' },
+        { text: 'Design principles', link: '/guide/design' },
+        { text: 'Themes', link: '/guide/theme' },
+        { text: 'Configuration', link: '/guide/config' },
+        { text: 'Internationalization', link: '/guide/i18n' },
+        { text: 'Imports and styles', link: '/guide/usage' },
+        { text: 'Accessibility', link: '/guide/accessibility' },
       ],
     },
     {
       text: 'More',
       items: [
-        { text: 'Versions', link: '/en/guide/versioning' },
-        { text: 'FAQ', link: '/en/guide/faq' },
-        { text: 'Changelog', link: '/en/guide/changelog' },
-        { text: 'Contributing', link: '/en/guide/contributing' },
+        { text: 'Versions', link: '/guide/versioning' },
+        { text: 'FAQ', link: '/guide/faq' },
+        { text: 'Changelog', link: '/guide/changelog' },
+        { text: 'Contributing', link: '/guide/contributing' },
+      ],
+    },
+  ],
+  'zh-CN': [
+    {
+      text: '开始',
+      items: [
+        { text: '总览', link: '/zh-CN/guide/' },
+        { text: '快速开始', link: '/zh-CN/guide/getting-started' },
+      ],
+    },
+    {
+      text: '基础',
+      items: [
+        { text: '设计原则', link: '/zh-CN/guide/design' },
+        { text: '主题定制', link: '/zh-CN/guide/theme' },
+        { text: '全局配置', link: '/zh-CN/guide/config' },
+        { text: '国际化', link: '/zh-CN/guide/i18n' },
+        { text: '按需加载', link: '/zh-CN/guide/usage' },
+        { text: '可访问性', link: '/zh-CN/guide/accessibility' },
+      ],
+    },
+    {
+      text: '其他',
+      items: [
+        { text: '版本与兼容', link: '/zh-CN/guide/versioning' },
+        { text: '常见问题', link: '/zh-CN/guide/faq' },
+        { text: '更新日志', link: '/zh-CN/guide/changelog' },
+        { text: '贡献与支持', link: '/zh-CN/guide/contributing' },
       ],
     },
   ],
@@ -222,7 +222,7 @@ const guideSidebar = {
 
 export default defineConfig({
   title: 'Uilo Kit',
-  description: 'Uilo 基础组件库：对象访问、设计 token 与可访问性',
+  description: 'Uilo component library: design tokens, composition and accessibility',
   srcExclude: ['agents/**', 'agents.local/**'],
   markdown: {
     theme: shikiTheme,
@@ -235,12 +235,12 @@ export default defineConfig({
         locales: {
           root: {
             translations: {
-              button: { buttonText: '搜索', buttonAriaLabel: '搜索' },
+              button: { buttonText: 'Search', buttonAriaLabel: 'Search' },
             },
           },
-          en: {
+          'zh-CN': {
             translations: {
-              button: { buttonText: 'Search', buttonAriaLabel: 'Search' },
+              button: { buttonText: '搜索', buttonAriaLabel: '搜索' },
             },
           },
         },
@@ -250,47 +250,14 @@ export default defineConfig({
   },
   locales: {
     root: {
-      label: '简体中文',
-      lang: 'zh-CN',
-      themeConfig: {
-        nav: nav['zh-CN'],
-        sidebar: {
-          '/guide/': guideSidebar['zh-CN'],
-          '/components/': sidebar['zh-CN'],
-        },
-        outline: { level: [2, 3], label: '本页目录' },
-        darkModeSwitchLabel: '外观',
-        darkModeSwitchTitle: '切换到深色模式',
-        lightModeSwitchTitle: '切换到浅色模式',
-        sidebarMenuLabel: '菜单',
-        returnToTopLabel: '回到顶部',
-        docFooter: { prev: '上一页', next: '下一页' },
-        lastUpdated: { text: '最后更新于' },
-        editLink: {
-          pattern: 'https://github.com/UiloOrg/kit/edit/main/docs/:path',
-          text: '在 GitHub 编辑此页',
-        },
-        footer: {
-          message: '桌面端基础组件库，基于 Vue 3 与 TypeScript。',
-          copyright: '© 2026 UiloOrg',
-        },
-        notFound: {
-          title: '页面不存在',
-          quote: '如果方向不变、继续寻找，你可能会回到出发的地方。',
-          linkLabel: '返回首页',
-          linkText: '回到首页',
-        },
-      },
-    },
-    en: {
       label: 'English',
       lang: 'en-US',
-      link: '/en/',
+      description: 'Uilo component library: design tokens, composition and accessibility',
       themeConfig: {
         nav: nav['en-US'],
         sidebar: {
-          '/en/guide/': guideSidebar['en-US'],
-          '/en/components/': sidebar['en-US'],
+          '/guide/': guideSidebar['en-US'],
+          '/components/': sidebar['en-US'],
         },
         outline: { level: [2, 3], label: 'On this page' },
         darkModeSwitchLabel: 'Appearance',
@@ -314,6 +281,41 @@ export default defineConfig({
             "But if you don't change your direction, and if you keep looking, you may end up where you are heading.",
           linkLabel: 'Go to home',
           linkText: 'Take me home',
+        },
+      },
+    },
+    'zh-CN': {
+      label: '简体中文',
+      lang: 'zh-CN',
+      link: '/zh-CN/',
+      description: 'Uilo 基础组件库：设计 token、组件组合与可访问性',
+      themeConfig: {
+        nav: nav['zh-CN'],
+        sidebar: {
+          '/zh-CN/guide/': guideSidebar['zh-CN'],
+          '/zh-CN/components/': sidebar['zh-CN'],
+        },
+        outline: { level: [2, 3], label: '本页目录' },
+        darkModeSwitchLabel: '外观',
+        darkModeSwitchTitle: '切换到深色模式',
+        lightModeSwitchTitle: '切换到浅色模式',
+        sidebarMenuLabel: '菜单',
+        returnToTopLabel: '回到顶部',
+        docFooter: { prev: '上一页', next: '下一页' },
+        lastUpdated: { text: '最后更新于' },
+        editLink: {
+          pattern: 'https://github.com/UiloOrg/kit/edit/main/docs/:path',
+          text: '在 GitHub 编辑此页',
+        },
+        footer: {
+          message: '桌面端基础组件库，基于 Vue 3 与 TypeScript。',
+          copyright: '© 2026 UiloOrg',
+        },
+        notFound: {
+          title: '页面不存在',
+          quote: '如果方向不变、继续寻找，你可能会回到出发的地方。',
+          linkLabel: '返回首页',
+          linkText: '回到首页',
         },
       },
     },

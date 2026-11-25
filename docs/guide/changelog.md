@@ -1,15 +1,15 @@
-# 更新日志
+# Changelog
 
 ## 0.1.0
 
-首个版本：
+First release:
 
-- 40 个组件，按类别独立成包，`@uilo/kit` 聚合导出；
-- `--uilo-*` design token、深浅色与品牌主题；
-- 中文/英文组件内置文案，应用侧可传入语言包；
-- 组件文档、在线示例与演练场；
-- 内置可访问性默认值：焦点环、键盘路径与状态语义。
+- 40 components, each an independent package, re-exported by `@uilo/kit`;
+- `--uilo-*` design tokens, light/dark themes, and brand themes;
+- Chinese/English built-in component copy with app-provided locale packages;
+- Component docs, live examples, and an online playground;
+- Accessibility defaults: focus rings, keyboard paths, and state semantics.
 
-完整变更与发布说明见 [GitHub Releases](https://github.com/UiloOrg/kit/releases)。
+See [GitHub Releases](https://github.com/UiloOrg/kit/releases) for full notes.
 
-同一版本可能覆盖重发修复，更新判定请结合包内容指纹与发布说明，不要只比较版本号。
+A version may be re-published with fixes; combine the installed content fingerprint with release notes rather than comparing version numbers alone.

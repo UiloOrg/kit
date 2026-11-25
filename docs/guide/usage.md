@@ -1,43 +1,43 @@
-# 按需加载与样式
+# Imports and styles
 
-## 安装方式
+## Install
 
-独立包（推荐）：
+Single packages (recommended):
 
 ```bash
 pnpm add @uilo/kit-badge @uilo/kit-button
 ```
 
-聚合包：
+Aggregate package:
 
 ```bash
 pnpm add @uilo/kit
 ```
 
-独立包只包含自身组件与依赖；聚合包统一重导出全部组件。
+Single packages include only their component and dependencies; the aggregate package re-exports everything.
 
-## 样式自动注入
+## Styles are injected automatically
 
-每个组件包的产物入口会保留外部依赖导入，并自动注入 `@uilo/kit-style/style.css`：
+Each package entry keeps runtime dependencies external and automatically injects `@uilo/kit-style/style.css`:
 
 ```ts
 import { UBadge } from '@uilo/kit-badge';
 ```
 
-上述导入即可获得 tokens、全局 reset 与组件自身样式，无需额外引入 CSS。只有在非标准构建流程中才需要手动引入：
+The import above is enough; tokens, global reset, and component styles are loaded without a separate CSS import. Manual CSS is only needed for non-standard build setups:
 
 ```ts
 import '@uilo/kit-style/style.css';
 import '@uilo/kit-badge/style.css';
 ```
 
-## 打包与裁剪
+## Bundling
 
-组件包使用 ESM 入口与独立样式文件，支持 Vite、Rollup、webpack 等现代打包器。未使用的组件不会被应用入口引用；聚合包内部按组件重导出，具体裁剪由打包器决定。
+Packages ship ESM entries and separate style files, compatible with Vite, Rollup, webpack, and other modern bundlers. Unused components are not referenced by your entry; the exact tree-shaking result depends on the bundler.
 
-## 样式覆盖
+## Overriding styles
 
-不要覆盖组件内部选择器。优先在 token 层调整：
+Do not target internal component selectors. Adjust tokens instead:
 
 ```css
 [data-brand='acme'] {
@@ -45,7 +45,7 @@ import '@uilo/kit-badge/style.css';
 }
 ```
 
-局部区域可以只覆盖容器变量：
+Or scope overrides to a container:
 
 ```css
 .sidebar-accent {
@@ -53,8 +53,8 @@ import '@uilo/kit-badge/style.css';
 }
 ```
 
-完整的 token 与主题能力见[主题定制](/guide/theme)与 @uilo/kit-tokens。
+See [Themes](/guide/theme) and @uilo/kit-tokens.
 
-## 演练场
+## Playground
 
-组件页的每个示例都可以在[演练场](/playground)中编辑运行；演练场只用于演示，不替代生产构建。
+Every example on a component page can be edited in the [playground](/playground). It is for demos, not a replacement for a production build.

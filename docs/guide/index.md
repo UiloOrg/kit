@@ -1,27 +1,27 @@
-# 指南
+# Guide
 
-Uilo Kit 是面向桌面端的基础组件库：中性表面、紧凑密度、单一强调色，所有视觉由 `--uilo-*` token 驱动。
+Uilo Kit is a desktop-first component library: neutral surfaces, compact density, and a single accent color. All visuals are driven by `--uilo-*` tokens.
 
-## 开始之前
+## Requirements
 
 - Vue 3.5+
-- 现代浏览器（Chromium / WebKit 最近两个大版本）
+- A modern browser (recent Chromium / WebKit)
 
-## 安装
+## Install
 
-按需安装单个组件：
+Install a single component:
 
 ```bash
 pnpm add @uilo/kit-badge
 ```
 
-或安装聚合包：
+Or install the aggregate package:
 
 ```bash
 pnpm add @uilo/kit
 ```
 
-## 使用
+## Usage
 
 ```vue
 <script setup lang="ts">
@@ -29,16 +29,16 @@ import { UBadge } from '@uilo/kit-badge';
 </script>
 
 <template>
-  <UBadge variant="success" label="已发布" />
+  <UBadge variant="success" label="Published" />
 </template>
 ```
 
-## 下一步
+## Next
 
-- [快速开始](/guide/getting-started)
-- [设计原则](/guide/design)
-- [主题定制](/guide/theme)
-- [全局配置](/guide/config)
-- [国际化](/guide/i18n)
-- [组件总览](/components/)
-- [演练场](/playground)
+- [Getting started](/guide/getting-started)
+- [Design principles](/guide/design)
+- [Themes](/guide/theme)
+- [Configuration](/guide/config)
+- [Internationalization](/guide/i18n)
+- [Components](/components/)
+- [Playground](/playground)

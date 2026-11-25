@@ -1,49 +1,49 @@
-# 可访问性
+# Accessibility
 
-可访问性是组件的默认行为，但页面语义与文案仍由业务侧负责。
+Accessibility is a component default, but page semantics and copy remain the app's responsibility.
 
-## 焦点与键盘
+## Focus and keyboard
 
-- 所有可交互元素都有可见焦点环：`--uilo-focus-ring-width` + `--uilo-color-focus-ring`。
-- 浮层支持 `Esc` 关闭与焦点恢复；触发元素在关闭后重新获得焦点。
-- 分页、树、菜单等复合组件使用原生 `button`，保证 Tab 顺序与回车/空格触发。
+- Every interactive element has a visible focus ring: `--uilo-focus-ring-width` + `--uilo-color-focus-ring`.
+- Overlays close on `Esc` and restore focus to the trigger.
+- Composite widgets (pagination, tree, menu) use native `button`, preserving tab order and Enter/Space activation.
 
-## 语义与名称
+## Semantics and names
 
-组件按场景输出 `role` 与 ARIA 属性：
+Components emit roles and ARIA attributes for their context:
 
-| 场景     | 行为                                                |
-| -------- | --------------------------------------------------- |
-| 对话框   | `role="dialog"` + `aria-modal` + 标题关联或 `label` |
-| 状态提示 | `role="alert"` / `role="status"` + `aria-live`      |
-| 导航区域 | `nav` / `role="tree"` + `aria-label`                |
-| 当前页码 | `aria-current="page"`                               |
-| 加载中   | `aria-busy`                                         |
+| Context      | Behavior                                          |
+| ------------ | ------------------------------------------------- |
+| Dialog       | `role="dialog"` + `aria-modal` + title or `label` |
+| Status       | `role="alert"` / `role="status"` + `aria-live`    |
+| Navigation   | `nav` / `role="tree"` + `aria-label`              |
+| Current page | `aria-current="page"`                             |
+| Busy         | `aria-busy`                                       |
 
-业务侧需要补充：
+Apps must also:
 
-- 图标按钮必须传 `label`；
-- 对话框没有可见标题时传 `label`；
-- 表单控件与 `label` 建立关联（`id` + `for`）；
-- 不要只用颜色表达状态，同时提供文本或图标。
+- pass `label` for icon-only buttons;
+- pass `label` for dialogs without a visible title;
+- associate inputs with a `label` (`id` + `for`);
+- avoid color-only state; add text or an icon.
 
-## 内置文案
+## Built-in copy
 
-关闭、清除、空数据、分页与树展开/收起名称随语言包切换，默认中文：
+Close, clear, empty text, pagination, and tree expand/collapse follow the locale package, Chinese by default:
 
 ```ts
 app.use(UiloConfigProvider, { config: { locale: enUS, localeName: 'en-US' } });
 ```
 
-显式 props（如 `clear-label`、`prev-label`）始终优先。
+Explicit props such as `clear-label` and `prev-label` always win.
 
-## 动效与对比度
+## Motion and contrast
 
-时间 token 在 `prefers-reduced-motion: reduce` 下自动归零；语义色与文本色来自同一套 token，默认满足正文对比度要求。自定义品牌色时请自行验证对比度。
+Duration tokens collapse under `prefers-reduced-motion: reduce`; semantic colors and text colors come from the same token set, meeting default body contrast. Verify contrast when you replace brand colors.
 
-## 验证建议
+## Verification
 
-- 只用键盘走完关键流程；
-- 用屏幕阅读器检查名称与状态播报；
-- 用 axe 等工具扫描页面；
-- 在深色模式与 200% 缩放下检查溢出与焦点可见性。
+- Walk key flows with the keyboard only;
+- check names and state announcements with a screen reader;
+- scan pages with axe or similar;
+- test dark mode and 200% zoom for overflow and focus visibility.

@@ -1,34 +1,34 @@
-# 常见问题
+# FAQ
 
-## 样式没有生效
+## Styles are missing
 
-组件样式随包入口自动注入：
+Styles are injected by the package entry:
 
 ```ts
 import { UBadge } from '@uilo/kit-badge';
 ```
 
-请确认从包名导入，而不是从 `src` 或内部路径导入；只有非标准构建流程才需要手动引入 `@uilo/kit-badge/style.css`。
+Import from the package name, not from `src` or internal paths. Only non-standard build setups need `@uilo/kit-badge/style.css`.
 
-## 语言包没有生效
+## Locale package is not applied
 
-- 组件需要被 `UiloConfigProvider` 包裹；
-- 切换语言时传完整语言包（`locale: enUS`）或只改 `localeName`；
-- 显式 props（`clear-label`、`prev-label` 等）优先级高于语言包。
+- Components must be wrapped by `UiloConfigProvider`;
+- switch by passing a full package (`locale: enUS`) or only `localeName`;
+- explicit props (`clear-label`, `prev-label`, …) win over the locale package.
 
-详见[国际化](/guide/i18n)。
+See [Internationalization](/guide/i18n).
 
-## 全局 size 不生效
+## Global `size` is ignored
 
-只有支持尺寸的组件会读取全局 `size`；组件显式传入的 `size` 优先。确认已注册 Provider 且组件支持该尺寸集合。
+Only components that support size read the global `size`; explicit props win. Make sure the provider is registered and the component supports that size set.
 
-## 浮层被父容器裁剪
+## Overlays are clipped
 
-Dialog、Drawer、Toast、Tooltip 等浮层默认挂载到自动维护的 overlay 根节点。若页面有特殊层级需求，通过 `overlayContainer` 指定挂载点，不要把浮层放进 `overflow: hidden` 的容器。
+Dialog, Drawer, Toast, and Tooltip mount to an automatically managed overlay root. For special stacking needs, set `overlayContainer`; do not put overlays inside `overflow: hidden` containers.
 
-## 深色模式首屏闪烁
+## Dark mode flashes on first paint
 
-在应用脚本前内联设置主题：
+Set the theme inline before app scripts:
 
 ```html
 <script>
@@ -39,16 +39,16 @@ Dialog、Drawer、Toast、Tooltip 等浮层默认挂载到自动维护的 overla
 </script>
 ```
 
-详见[主题定制](/guide/theme)。
+See [Themes](/guide/theme).
 
-## 演练场能用于生产吗
+## Can I use the playground in production?
 
-不能。演练场用于在线编辑与预览示例，编译与运行都在浏览器内完成，不替代生产构建与测试。
+No. The playground compiles and runs examples in the browser; it does not replace a production build or tests.
 
-## 只安装一个组件可以吗
+## Can I install a single component?
 
-可以。每个组件独立成包，例如 `pnpm add @uilo/kit-badge`；聚合包 `@uilo/kit` 仅用于统一引入。
+Yes. Each component is its own package, e.g. `pnpm add @uilo/kit-badge`. `@uilo/kit` is only for aggregate imports.
 
-## 如何反馈问题
+## How do I report a problem?
 
-请附版本、浏览器、复现步骤与最小示例，提交到 [GitHub Issues](https://github.com/UiloOrg/kit/issues)。
+Include version, browser, reproduction steps, and a minimal example in [GitHub Issues](https://github.com/UiloOrg/kit/issues).

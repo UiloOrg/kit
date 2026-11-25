@@ -8,9 +8,14 @@ const MIN_COMPONENTS = 50;
 const index = read('docs/components/index.md');
 const cards = (index.match(/class="component-card"/g) ?? []).length;
 const sidebar = JSON.parse(read('docs/.vitepress/sidebar.json'));
-const links = sidebar['zh-CN']
-  .flatMap((group) => group.items)
-  .filter((item) => item.link?.startsWith('/components/') && item.link !== '/components/').length;
+const componentLinks = (locale, prefix) =>
+  sidebar[locale]
+    .flatMap((group) => group.items)
+    .filter((item) => item.link?.startsWith(prefix) && item.link !== prefix).length;
+const links = Math.max(
+  componentLinks('en-US', '/components/'),
+  componentLinks('zh-CN', '/zh-CN/components/'),
+);
 
 const failures = [];
 if (!index.includes('component-gallery') || cards < MIN_COMPONENTS) {

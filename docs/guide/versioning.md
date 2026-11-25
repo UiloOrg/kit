@@ -1,31 +1,31 @@
-# 版本与兼容
+# Versions and compatibility
 
-## 当前版本
+## Current version
 
-组件库处于 `0.x` 阶段（当前 `0.1.0`）。`0.x` 允许在次版本中包含破坏性调整，但会在更新说明中标注迁移方式。
+The library is at `0.x` (currently `0.1.0`). Minor releases in `0.x` may contain breaking changes; migration notes are included in release notes.
 
-## 版本策略
+## Versioning
 
-- 补丁版本：修复缺陷、文案与样式微调，不改变公开 API；
-- 次版本：新增组件、属性或能力；`0.x` 阶段可能包含破坏性变更；
-- 主版本：`1.0` 之后用于不兼容的 API 调整。
+- Patch: bug fixes, copy and style tweaks, no public API changes;
+- Minor: new components, props, or capabilities; `0.x` may include breaking changes;
+- Major: incompatible API changes after `1.0`.
 
-独立组件包与聚合包使用同一版本号。升级时建议同时更新两者，避免类型与运行时不一致。
+Component packages and the aggregate package share one version. Update both together to avoid type/runtime mismatches.
 
-## 环境要求
+## Requirements
 
-- Vue `3.5+`；
-- TypeScript `5.7+`（类型声明随包发布）；
-- Chromium 与 WebKit 最近两个大版本（Safari 17+ 量级）；其他现代浏览器未做专项验证。
+- Vue `3.5+`;
+- TypeScript `5.7+` (declarations ship with each package);
+- Recent two major versions of Chromium and WebKit (Safari 17+ class); other modern browsers are not specifically verified.
 
-## 弃用流程
+## Deprecation
 
-弃用的属性或组件会先在文档与类型注释中标注，并在更新说明中给出替代方案；不会在同一版本内静默移除。
+Deprecated props or components are marked in docs and type comments first, with a replacement in the release notes. They are not removed silently within the same version.
 
-## 更新与内容指纹
+## Updates and content fingerprints
 
-发布说明记录版本变更。同一版本可能因修复而覆盖重发，应用侧不要只比较版本号；以实际安装包的内容指纹与发布说明判断是否需要更新。
+Release notes describe each version. A version may be re-published with fixes, so do not rely on the version number alone; use the installed package content fingerprint together with release notes.
 
-## 反馈
+## Feedback
 
-发现兼容性问题时，请附上版本、浏览器、复现步骤与最小示例，提交到 [GitHub Issues](https://github.com/UiloOrg/kit/issues)。
+Include version, browser, reproduction steps, and a minimal example in [GitHub Issues](https://github.com/UiloOrg/kit/issues).

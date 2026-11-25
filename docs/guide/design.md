@@ -1,18 +1,18 @@
-# 设计原则
+# Design principles
 
-Uilo Kit 面向桌面端高密度界面。所有组件遵循同一组取舍，避免风格漂移。
+Uilo Kit targets dense desktop interfaces. Every component follows the same trade-offs so the product keeps one visual language.
 
-## 桌面优先
+## Desktop first
 
-正文 13px，控件高度 28 / 32 / 36px，间距以 4px 为基准。信息密度优先于视觉留白，但不牺牲点击区域与可读性。
+13px body text, 28 / 32 / 36px controls, and a 4px spacing base. Density comes before decorative whitespace, without sacrificing hit areas or readability.
 
-## 中性表面与单一强调色
+## Neutral surfaces, one accent
 
-界面以中性色表面构成层级，只保留一个强调色 `--uilo-color-action-primary`。语义色仅用于状态（成功、警告、危险、信息），不作为装饰。
+Surfaces are neutral; `--uilo-color-action-primary` is the only accent. Semantic colors are reserved for state (success, warning, danger, info), never decoration.
 
-## Token 分层
+## Layered tokens
 
-视觉值分三层：primitive → semantic → component。组件只消费 semantic token，主题、品牌与局部覆盖都在 token 层完成，不写组件选择器。
+Values flow from primitive to semantic to component. Components consume semantic tokens only; themes, brands, and scoped overrides happen at the token layer, not through component selectors.
 
 ```css
 [data-brand='acme'] {
@@ -20,16 +20,16 @@ Uilo Kit 面向桌面端高密度界面。所有组件遵循同一组取舍，�
 }
 ```
 
-## 可访问是默认值
+## Accessible by default
 
-焦点可见、键盘可达、语义 ARIA、对比度达标、尊重 `prefers-reduced-motion`。组件提供结构与默认密度，业务侧负责提供文案与页面语义。
+Visible focus, keyboard paths, semantic ARIA, contrast, and `prefers-reduced-motion`. Components provide structure and density; apps provide copy and page semantics.
 
-## 独立组件包
+## Independent packages
 
-每个组件独立成包，可按需安装与升级；`@uilo/kit` 只做聚合导出。组件的类型、样式与内置文案随包发布。
+Each component ships as its own package and can be installed and upgraded separately. `@uilo/kit` only re-exports.
 
-## 下一步
+## Next
 
-- [主题定制](/guide/theme)
-- [全局配置](/guide/config)
-- [可访问性](/guide/accessibility)
+- [Themes](/guide/theme)
+- [Configuration](/guide/config)
+- [Accessibility](/guide/accessibility)

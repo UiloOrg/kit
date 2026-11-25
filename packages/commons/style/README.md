@@ -1,30 +1,30 @@
 # @uilo/kit-style
 
-简体中文 | [English](https://github.com/UiloOrg/kit-style/blob/main/README.en.md)
+English | [简体中文](https://github.com/UiloOrg/kit-style/blob/main/README.zh-CN.md)
 
-Uilo 初始化样式：引入 design tokens，并提供最小的全局 reset 与基础排版。
+Uilo base styles: loads design tokens and provides a minimal global reset and typography baseline.
 
-## 安装
+## Install
 
 ```bash
 pnpm add @uilo/kit-style
 ```
 
-## 使用
+## Usage
 
-应用入口引入一次：
+Import once in your application entry:
 
 ```ts
 import '@uilo/kit-style/style.css';
 ```
 
-使用组件库时无需手动引入：统一构建配置会把该样式作为外部依赖自动注入组件入口。
+No manual import is needed when using Uilo components: the shared build config injects this stylesheet as an external dependency into every component entry.
 
-## 内容
+## Contents
 
-- `@uilo/kit-tokens` 的主题变量
-- `box-sizing`、`body` 排版、表单控件字体继承
-- 默认滚动条：细轨道、圆角滑块与 token 化尺寸/颜色
-- 链接、媒体元素与 `[hidden]` 基础处理
+- Theme variables from `@uilo/kit-tokens`
+- `box-sizing`, `body` typography, form-control font inheritance
+- Default scrollbars: thin track, rounded thumb, tokenized size and colors
+- Base handling for links, media elements, and `[hidden]`
 
-不在本包中加入业务样式或组件选择器。
+Business styles and component selectors do not belong in this package.

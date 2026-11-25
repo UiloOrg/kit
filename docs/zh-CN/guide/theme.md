@@ -1,18 +1,21 @@
-# Themes
+# 主题定制
 
-Visuals are driven by CSS variables (`--uilo-*`), split into system themes (light/dark), brand themes, and scoped overrides.
+Uilo 的视觉由 CSS 变量 `--uilo-*` 驱动，主题分为系统主题（浅/深）、品牌主题与局部覆盖三层。
 
-## Light and dark
+## 深浅色
 
 ```ts
 import { setTheme } from '@uilo/kit-tokens';
 
+// 跟随系统，并记住用户选择
 const dispose = setTheme('system', { persistKey: 'uilo-theme' });
+// 固定深色
 setTheme('dark');
+// 取消系统监听
 dispose();
 ```
 
-Prevent the first-paint flash by setting the theme inline before the app script:
+首屏防闪烁可在应用脚本前内联设置：
 
 ```html
 <script>
@@ -23,9 +26,9 @@ Prevent the first-paint flash by setting the theme inline before the app script:
 </script>
 ```
 
-## Brand themes
+## 品牌主题
 
-Brands override semantic tokens only; never touch primitives or component selectors:
+品牌只覆盖 semantic token，不改 primitive、不写组件选择器：
 
 ```css
 [data-brand='acme'] {
@@ -40,9 +43,9 @@ import { setBrand } from '@uilo/kit-tokens';
 setBrand('acme');
 ```
 
-## Scoped overrides
+## 局部覆盖
 
-Override variables on a container to affect only that subtree:
+只影响某个容器时，直接在该容器上覆盖变量：
 
 ```css
 .sidebar-accent {
@@ -50,9 +53,9 @@ Override variables on a container to affect only that subtree:
 }
 ```
 
-## Per-token customization
+## 逐项统一定制
 
-Adjust any single token at runtime; keys may be full variable names or omit the `--uilo-` prefix. A `null` value removes the override:
+运行时统一调整任意单个 token，键可写完整变量名或省略 `--uilo-` 前缀；值为 `null` 时移除覆盖：
 
 ```ts
 import { setTokens } from '@uilo/kit-tokens';
@@ -62,14 +65,14 @@ setTokens({
   'radius-md': '6px',
 });
 
-// Scoped to one container
+// 只影响某个容器
 setTokens({ 'color-action-primary': '#0ea5e9' }, { root: panelElement });
 
-// Remove the override
+// 移除覆盖
 setTokens({ 'color-action-primary': null });
 ```
 
-Declarative configuration through the provider's `config.tokens`:
+声明式统一配置通过 Provider 的 `config.tokens`：
 
 ```vue
 <UiloConfigProvider :config="{ tokens: { 'color-action-primary': '#2563eb' } }">
@@ -77,11 +80,11 @@ Declarative configuration through the provider's `config.tokens`:
 </UiloConfigProvider>
 ```
 
-## More
+## 更多
 
-See `docs/tokens.md` in @uilo/kit-tokens for the full token list (per-key Chinese description, light default, and dark override), `applyTokens` / `setTokens`, and naming rules.
+完整的 token 列表（每个键的中文说明、浅色默认值与深色覆盖）、`applyTokens` / `setTokens` 与命名约定见 @uilo/kit-tokens 的 `docs/tokens.md`。
 
-Attach the JSON Schema to a token config file for per-key descriptions and completion:
+在 token 配置文件中挂载 JSON Schema，可获得逐键说明与补全：
 
 ```json
 {

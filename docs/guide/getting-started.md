@@ -1,18 +1,18 @@
-# 快速开始
+# Getting started
 
-## 安装
+## Install
 
 ```bash
 pnpm add @uilo/kit
 ```
 
-也可以只安装用到的组件，包名与组件目录一致：
+Or install only the components you use:
 
 ```bash
 pnpm add @uilo/kit-badge @uilo/kit-button
 ```
 
-## 使用组件
+## Use a component
 
 ```vue
 <script setup lang="ts">
@@ -22,25 +22,25 @@ import { UCard } from '@uilo/kit-card';
 
 <template>
   <UCard>
-    <UButton variant="primary">安装应用</UButton>
+    <UButton variant="primary">Install app</UButton>
   </UCard>
 </template>
 ```
 
-## 组件配置
+## Configuration
 
-应用入口可统一设置语言、密度与浮层挂载点：
+Set locale, density, and the overlay mount point once at the app entry:
 
 ```ts
-import { UiloConfigProvider, zhCN } from '@uilo/kit-config';
+import { UiloConfigProvider, enUS } from '@uilo/kit-config';
 import { createApp } from 'vue';
 
 createApp(App)
-  .use(UiloConfigProvider, { config: { locale: zhCN, localeName: 'zh-CN', size: 'md' } })
+  .use(UiloConfigProvider, { config: { locale: enUS, localeName: 'en-US', size: 'md' } })
   .mount('#app');
 ```
 
-## 主题
+## Theme
 
 ```ts
 import { setTheme } from '@uilo/kit-tokens';
@@ -48,14 +48,14 @@ import { setTheme } from '@uilo/kit-tokens';
 setTheme('system', { persistKey: 'uilo-theme' });
 ```
 
-完整的主题与品牌定制见[主题定制](/guide/theme)。
+See [Themes](/guide/theme) for brand and scoped overrides.
 
-## 类型
+## Types
 
-组件包自带类型声明；`vue-tsc` 下直接获得 props、事件与插槽提示。
+Component packages ship type declarations, so props, events, and slots are typed under `vue-tsc`.
 
-## 下一步
+## Next
 
-- [主题定制](/guide/theme)
-- [组件总览](/components/)
-- [演练场](/playground)
+- [Themes](/guide/theme)
+- [Components](/components/)
+- [Playground](/playground)
