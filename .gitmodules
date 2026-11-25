@@ -94,9 +94,6 @@
 [submodule "packages/navigation/menu"]
 	path = packages/navigation/menu
 	url = git@github.com:UiloOrg/kit-menu.git
-[submodule "packages/navigation/sidebar"]
-	path = packages/navigation/sidebar
-	url = git@github.com:UiloOrg/kit-sidebar.git
 [submodule "packages/overlay/dialog"]
 	path = packages/overlay/dialog
 	url = git@github.com:UiloOrg/kit-dialog.git

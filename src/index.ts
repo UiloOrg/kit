@@ -55,7 +55,6 @@ export * from '@uilo/kit-divider';
 export * from '@uilo/kit-toolbar';
 export * from '@uilo/kit-breadcrumb';
 export * from '@uilo/kit-menu';
-export * from '@uilo/kit-sidebar';
 export * from '@uilo/kit-popover';
 export * from '@uilo/kit-dropdown';
 export * from '@uilo/kit-data-grid';

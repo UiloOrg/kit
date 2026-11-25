@@ -344,13 +344,6 @@ export const components: ComponentMeta[] = [
     slots: [],
   },
   {
-    name: 'USidebar',
-    package: '@uilo/kit-sidebar',
-    props: [],
-    events: [],
-    slots: [],
-  },
-  {
     name: 'USteps',
     package: '@uilo/kit-steps',
     props: [],
@@ -593,7 +586,6 @@ export const packages: string[] = [
   '@uilo/kit-radio-group',
   '@uilo/kit-result',
   '@uilo/kit-select',
-  '@uilo/kit-sidebar',
   '@uilo/kit-skeleton',
   '@uilo/kit-slider',
   '@uilo/kit-spinner',
