@@ -130,9 +130,6 @@
 [submodule "packages/overlay/popup"]
 	path = packages/overlay/popup
 	url = git@github.com:UiloOrg/kit-popup.git
-[submodule "packages/overlay/action-sheet"]
-	path = packages/overlay/action-sheet
-	url = git@github.com:UiloOrg/kit-action-sheet.git
 [submodule "packages/commons/tokens"]
 	path = packages/commons/tokens
 	url = git@github.com:UiloOrg/kit-tokens.git

@@ -9,11 +9,14 @@ import { useData } from 'vitepress';
 import { computed, ref, watchEffect } from 'vue';
 
 import kitPackage from '../../../package.json';
+import { useLocalePath } from '../locale-path';
 import { shikiTheme } from '../shiki';
+
 import { homeCopy } from './home-copy';
 
 const { lang, isDark } = useData();
 const isEn = computed(() => lang.value.startsWith('en'));
+const localePath = useLocalePath();
 const version = kitPackage.version;
 const input = ref('');
 const enabled = ref(true);
@@ -41,18 +44,11 @@ watchEffect(async () => {
         <h1 class="home-title">{{ copy.title }}</h1>
         <p class="home-lead">{{ copy.lead }}</p>
         <div class="home-actions">
-          <a
-            class="home-action home-action--primary"
-            :href="isEn ? '/en/guide/getting-started' : '/guide/getting-started'"
-          >
+          <a class="home-action home-action--primary" :href="localePath('/guide/getting-started')">
             {{ copy.primary }}
           </a>
-          <a class="home-action" :href="isEn ? '/en/components/' : '/components/'">{{
-            copy.secondary
-          }}</a>
-          <a class="home-link" :href="isEn ? '/en/playground' : '/playground'"
-            >{{ copy.playground }} →</a
-          >
+          <a class="home-action" :href="localePath('/components/')">{{ copy.secondary }}</a>
+          <a class="home-link" :href="localePath('/playground')">{{ copy.playground }} →</a>
           <a
             class="home-link"
             href="https://github.com/UiloOrg/kit"

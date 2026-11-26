@@ -26,22 +26,22 @@ const i18nMessages = import.meta.glob('../../../packages/*/*/src/i18n/*.json', {
   import: 'default',
   eager: true,
 }) as Record<string, Record<string, string>>;
-const docsZh = import.meta.glob('../../components/*.md', {
+const docsZh = import.meta.glob('../../zh-CN/components/*.md', {
   query: '?raw',
   import: 'default',
   eager: true,
 }) as Record<string, string>;
-const docsEn = import.meta.glob('../../en/components/*.md', {
+const docsEn = import.meta.glob('../../components/*.md', {
   query: '?raw',
   import: 'default',
   eager: true,
 }) as Record<string, string>;
-const readmeZh = import.meta.glob('../../../packages/*/*/README.md', {
+const readmeZh = import.meta.glob('../../../packages/*/*/README.zh-CN.md', {
   query: '?raw',
   import: 'default',
   eager: true,
 }) as Record<string, string>;
-const readmeEn = import.meta.glob('../../../packages/*/*/README.en.md', {
+const readmeEn = import.meta.glob('../../../packages/*/*/README.md', {
   query: '?raw',
   import: 'default',
   eager: true,
@@ -141,8 +141,8 @@ const i18nFor = (entry: Entry): Record<string, string> => {
 const docSource = (entry: Entry): string | undefined => {
   const [, name] = entry.group.split('/');
   return locale.value === 'en'
-    ? docsEn[`../../en/components/${name}.md`]
-    : docsZh[`../../components/${name}.md`];
+    ? docsEn[`../../components/${name}.md`]
+    : docsZh[`../../zh-CN/components/${name}.md`];
 };
 
 const docTitle = (entry: Entry): string | undefined =>
@@ -165,8 +165,8 @@ const readmeExampleTitles = (entry: Entry): Record<string, string> => {
   const [category, name] = entry.group.split('/');
   const source =
     locale.value === 'en'
-      ? readmeEn[`../../../packages/${category}/${name}/README.en.md`]
-      : readmeZh[`../../../packages/${category}/${name}/README.md`];
+      ? readmeEn[`../../../packages/${category}/${name}/README.md`]
+      : readmeZh[`../../../packages/${category}/${name}/README.zh-CN.md`];
   const titles: Record<string, string> = {};
   for (const line of source?.split('\n') ?? []) {
     const match = line.match(/^- `([^`]+)\.vue`[：:]\s*(.+)$/);

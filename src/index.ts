@@ -34,7 +34,6 @@ export * from '@uilo/kit-tabs';
 export * from '@uilo/kit-steps';
 export * from '@uilo/kit-pagination';
 export * from '@uilo/kit-dialog';
-export * from '@uilo/kit-action-sheet';
 export * from '@uilo/kit-drawer';
 export * from '@uilo/kit-tooltip';
 export * from '@uilo/kit-link';

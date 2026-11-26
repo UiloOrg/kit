@@ -86,50 +86,82 @@ const devNoCachePlugin = () => ({
 const scriptBlocks = (text: string): string[] =>
   [...text.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].map((match) => match[1] ?? '');
 
+const readOptionalDir = async (dir: string) => {
+  try {
+    return await readdir(dir, { withFileTypes: true });
+  } catch {
+    return null;
+  }
+};
+
+const readOptionalText = async (file: string): Promise<string | null> => {
+  try {
+    return await readFile(file, 'utf8');
+  } catch {
+    return null;
+  }
+};
+
+const packageDirs = async (category: string): Promise<string[]> => {
+  const entries = await readOptionalDir(join(packagesDir, category));
+  if (!entries) return [];
+  return entries
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => join(packagesDir, category, entry.name));
+};
+
+const loadTypeSources = async (dir: string): Promise<[string, string][]> => {
+  const srcDir = join(dir, 'src');
+  const entries = await readOptionalDir(srcDir);
+  if (!entries) return [];
+  const names = entries.map((entry) => entry.name);
+  const typeFiles = names.filter((name) => name.endsWith('.types.ts'));
+  if (typeFiles.length > 0) {
+    return Promise.all(
+      typeFiles.map(async (file) => {
+        const filePath = join(srcDir, file);
+        return [filePath, await readFile(filePath, 'utf8')] as [string, string];
+      }),
+    );
+  }
+  const sources: [string, string][] = [];
+  for (const file of names.filter((name) => name.endsWith('.vue'))) {
+    const filePath = join(srcDir, file);
+    for (const block of scriptBlocks(await readFile(filePath, 'utf8'))) {
+      sources.push([`${filePath}.ts`, block]);
+    }
+  }
+  return sources;
+};
+
+const exportedTypeTexts = (filePath: string, source: string): string[] => {
+  const ast = ts.createSourceFile(filePath, source, ts.ScriptTarget.Latest, true);
+  return ast.statements
+    .filter(
+      (statement) => ts.isInterfaceDeclaration(statement) || ts.isTypeAliasDeclaration(statement),
+    )
+    .filter((statement) =>
+      statement.modifiers?.some((modifier) => modifier.kind === ts.SyntaxKind.ExportKeyword),
+    )
+    .map((statement) => statement.getText(ast));
+};
+
+const collectFromPackage = async (dir: string, result: Record<string, string[]>): Promise<void> => {
+  const pkgJson = await readOptionalText(join(dir, 'package.json'));
+  if (!pkgJson) return;
+  const { name } = JSON.parse(pkgJson) as { name: string };
+  for (const [filePath, source] of await loadTypeSources(dir)) {
+    for (const text of exportedTypeTexts(filePath, source)) {
+      (result[name] ??= []).push(text);
+    }
+  }
+};
+
 const collectTypeDeclarations = async (): Promise<Record<string, string[]>> => {
   const result: Record<string, string[]> = {};
   for (const category of [...CATEGORIES, 'commons', 'hooks']) {
-    let entries;
-    try {
-      entries = await readdir(join(packagesDir, category), { withFileTypes: true });
-    } catch {
-      continue;
-    }
-    for (const entry of entries.filter((item) => item.isDirectory())) {
-      const dir = join(packagesDir, category, entry.name);
-      const pkg = JSON.parse(await readFile(join(dir, 'package.json'), 'utf8')) as { name: string };
-      let files;
-      try {
-        files = await readdir(join(dir, 'src'));
-      } catch {
-        continue;
-      }
-      const sources: [string, string][] = [];
-      for (const file of files.filter((name) => name.endsWith('.types.ts'))) {
-        const filePath = join(dir, 'src', file);
-        sources.push([filePath, await readFile(filePath, 'utf8')]);
-      }
-      if (sources.length === 0) {
-        for (const file of files.filter((name) => name.endsWith('.vue'))) {
-          const filePath = join(dir, 'src', file);
-          for (const block of scriptBlocks(await readFile(filePath, 'utf8'))) {
-            sources.push([`${filePath}.ts`, block]);
-          }
-        }
-      }
-      for (const [filePath, source] of sources) {
-        const ast = ts.createSourceFile(filePath, source, ts.ScriptTarget.Latest, true);
-        for (const statement of ast.statements) {
-          if (!ts.isInterfaceDeclaration(statement) && !ts.isTypeAliasDeclaration(statement)) {
-            continue;
-          }
-          const exported = statement.modifiers?.some(
-            (modifier) => modifier.kind === ts.SyntaxKind.ExportKeyword,
-          );
-          if (!exported) continue;
-          (result[pkg.name] ??= []).push(statement.getText(ast));
-        }
-      }
+    for (const dir of await packageDirs(category)) {
+      await collectFromPackage(dir, result);
     }
   }
   return result;

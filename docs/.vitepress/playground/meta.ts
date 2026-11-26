@@ -358,13 +358,6 @@ export const components: ComponentMeta[] = [
     slots: [],
   },
   {
-    name: 'UActionSheet',
-    package: '@uilo/kit-action-sheet',
-    props: [],
-    events: [],
-    slots: [],
-  },
-  {
     name: 'UDialog',
     package: '@uilo/kit-dialog',
     props: [],
@@ -543,7 +536,6 @@ export const functions: { name: string; package: string }[] = [
 ];
 
 export const packages: string[] = [
-  '@uilo/kit-action-sheet',
   '@uilo/kit-alert',
   '@uilo/kit-app-shell',
   '@uilo/kit-aspect-ratio',

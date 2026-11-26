@@ -3,9 +3,15 @@ import { codeToHtml } from 'shiki';
 import { useData } from 'vitepress';
 import { computed, ref, watchEffect } from 'vue';
 
+import { withLocale } from '../locale-path';
 import { shikiTheme } from '../shiki';
 
-const props = defineProps<{ source: string; component?: string; example?: string }>();
+const props = defineProps<{
+  source: string;
+  component?: string;
+  example?: string;
+  flush?: boolean;
+}>();
 const open = ref(false);
 const { lang, isDark } = useData();
 const highlighted = ref('');
@@ -18,7 +24,7 @@ const labels = computed(() =>
 );
 
 const playground = computed(() => {
-  const prefix = lang.value.startsWith('en') ? '/en/playground' : '/playground';
+  const prefix = withLocale('/playground', lang.value);
   const params = new URLSearchParams();
   if (props.component) params.set('component', props.component);
   if (props.example) params.set('example', props.example);
@@ -38,7 +44,7 @@ watchEffect(async () => {
 </script>
 
 <template>
-  <div class="example">
+  <div class="example" :class="{ 'example--flush': flush }">
     <div class="example__preview vp-raw"><slot /></div>
     <!-- eslint-disable-next-line vue/no-v-html -- 内容来自本地示例源码，非用户输入 -->
     <div v-if="open" class="example__code" v-html="highlighted" />
@@ -64,6 +70,11 @@ watchEffect(async () => {
 .example__preview {
   padding: var(--uilo-space-6);
   background: var(--uilo-color-bg-canvas);
+}
+
+/* 页面骨架类示例贴边展示，避免预览内边距掩盖侧栏/页头的贴边效果 */
+.example--flush .example__preview {
+  padding: 0;
 }
 
 .example__bar {
