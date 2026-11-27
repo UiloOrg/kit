@@ -4,6 +4,8 @@ English | [简体中文](https://github.com/UiloOrg/kit-style/blob/main/README.z
 
 Uilo base styles: loads design tokens and provides a minimal global reset and typography baseline.
 
+- Documentation: [uilo.dev/components/kit-style](https://uilo.dev/components/kit-style)
+
 ## Install
 
 ```bash

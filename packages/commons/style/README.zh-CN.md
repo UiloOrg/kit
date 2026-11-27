@@ -4,6 +4,8 @@
 
 Uilo 初始化样式：引入 design tokens，并提供最小的全局 reset 与基础排版。
 
+- 文档：[uilo.dev/zh-CN/components/kit-style](https://uilo.dev/zh-CN/components/kit-style)
+
 ## 安装
 
 ```bash

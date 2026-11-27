@@ -54,7 +54,6 @@
     "url": "https://github.com/UiloOrg/kit-style.git"
   },
   "publishConfig": {
-    "registry": "http://localhost:4873",
     "access": "restricted"
   },
   "uilo": {

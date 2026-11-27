@@ -24,8 +24,8 @@
     "prepare": "simple-git-hooks",
     "format:check": "prettier --check .",
     "ci": "uilo-ci",
-    "test:rules": "uilo-rules check --components basic,form,feedback,layout,navigation,overlay,data",
-    "docs:gen": "node scripts/gen-playground-meta.mjs && uilo-docs --root packages --docs docs && node scripts/verify-docs.mjs && prettier --write \"docs/**/*.{md,json}\" \"docs/.vitepress/playground/meta.ts\"",
+    "test:rules": "uilo-rules validate && uilo-rules check-rules && uilo-rules index --check && uilo-rules check --components basic,form,feedback,layout,navigation,overlay,data",
+    "docs:gen": "node scripts/gen-playground-meta.mjs && uilo-docs --root packages --docs docs && node scripts/verify-docs.mjs && node scripts/sync-readmes.mjs && prettier --write \"docs/**/*.{md,json}\" \"docs/.vitepress/playground/meta.ts\"",
     "docs:dev": "pnpm docs:gen && vitepress dev docs --port 5173 --strictPort --host 0.0.0.0",
     "docs:build": "pnpm docs:gen && vitepress build docs",
     "components:build": "pnpm --filter @uilo/kit-overlay build && pnpm --filter @uilo/kit-tokens build && pnpm --filter @uilo/kit-style build && pnpm --filter @uilo/kit-config build && pnpm --filter @uilo/kit-popup build && pnpm --filter @uilo/kit-button build && pnpm --filter @uilo/kit-button-group build && pnpm -r --filter \"./packages/*/*\" --filter \"!./packages/commons/*\" --filter \"!@uilo/kit-button\" --filter \"!@uilo/kit-button-group\" --filter \"!@uilo/kit-popup\" build",
@@ -34,7 +34,8 @@
     "docs:translate": "uilo-docs translate --docs docs && pnpm docs:gen",
     "test:e2e": "pnpm -r --workspace-concurrency=1 --if-present run test:e2e",
     "skeleton": "node scripts/skeleton.mjs",
-    "test:scripts": "node --test tests/scripts/*.test.mjs"
+    "test:scripts": "node --test tests/scripts/*.test.mjs",
+    "docs:readmes": "node scripts/sync-readmes.mjs"
   },
   "dependencies": {
     "@uilo/kit-alert": "^0.2.0",
@@ -147,7 +148,6 @@
     "url": "https://github.com/UiloOrg/kit.git"
   },
   "publishConfig": {
-    "registry": "http://localhost:4873",
     "access": "restricted"
   }
 }
