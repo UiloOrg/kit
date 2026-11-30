@@ -56,7 +56,6 @@ export * from '@uilo/kit-breadcrumb';
 export * from '@uilo/kit-menu';
 export * from '@uilo/kit-popover';
 export * from '@uilo/kit-dropdown';
-export * from '@uilo/kit-data-grid';
 export * from '@uilo/kit-list';
 export * from '@uilo/kit-tree';
 export * from '@uilo/kit-image';

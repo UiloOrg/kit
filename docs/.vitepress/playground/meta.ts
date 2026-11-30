@@ -421,13 +421,6 @@ export const components: ComponentMeta[] = [
     slots: [],
   },
   {
-    name: 'UDataGrid',
-    package: '@uilo/kit-data-grid',
-    props: [],
-    events: [],
-    slots: [],
-  },
-  {
     name: 'UImage',
     package: '@uilo/kit-image',
     props: [],
@@ -550,7 +543,6 @@ export const packages: string[] = [
   '@uilo/kit-checkbox',
   '@uilo/kit-config',
   '@uilo/kit-countdown',
-  '@uilo/kit-data-grid',
   '@uilo/kit-dialog',
   '@uilo/kit-divider',
   '@uilo/kit-drawer',

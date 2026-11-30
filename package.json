@@ -52,7 +52,6 @@
     "@uilo/kit-clipboard": "^0.1.1",
     "@uilo/kit-config": "^0.1.1",
     "@uilo/kit-countdown": "^0.2.0",
-    "@uilo/kit-data-grid": "^0.2.0",
     "@uilo/kit-dialog": "^0.2.0",
     "@uilo/kit-divider": "^0.2.0",
     "@uilo/kit-drawer": "^0.2.0",

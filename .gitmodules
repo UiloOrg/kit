@@ -112,9 +112,6 @@
 [submodule "packages/data/table"]
 	path = packages/data/table
 	url = git@github.com:UiloOrg/kit-table.git
-[submodule "packages/data/data-grid"]
-	path = packages/data/data-grid
-	url = git@github.com:UiloOrg/kit-data-grid.git
 [submodule "packages/data/list"]
 	path = packages/data/list
 	url = git@github.com:UiloOrg/kit-list.git

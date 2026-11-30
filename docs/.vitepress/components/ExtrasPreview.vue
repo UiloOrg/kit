@@ -52,7 +52,6 @@ const PREVIEW: Record<string, string[]> = {
   image: ['image'],
   'image-viewer': ['image', 'zoom'],
   table: ['table'],
-  'data-grid': ['table', 'grid'],
   grid: ['grid'],
   stack: ['stack'],
   divider: ['divider'],
