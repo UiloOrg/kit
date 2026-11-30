@@ -3,7 +3,7 @@
 ## 仓库结构
 
 - `UiloOrg/kit`：聚合仓，负责聚合导出、文档站与命令编排；
-- `packages/<类别>/<组件>`：40 个组件独立仓，以 submodule 引入；
+- `packages/<类别>/<组件>`：组件/功能子仓按类别独立成仓，以 submodule 引入（数量以 `.gitmodules` 为准）；
 - `packages/commons/*`：tokens、config、overlay；
 - `packages/hooks/*`：组合式函数。
 

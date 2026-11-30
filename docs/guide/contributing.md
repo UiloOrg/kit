@@ -3,7 +3,7 @@
 ## Repository layout
 
 - `UiloOrg/kit`: aggregate repo for re-exports, the docs site, and command orchestration;
-- `packages/<category>/<component>`: 40 component repos, included as submodules;
+- `packages/<category>/<component>`: component/feature repos by category, included as submodules (counts follow `.gitmodules`);
 - `packages/commons/*`: tokens, config, overlay;
 - `packages/hooks/*`: composables.
 
