@@ -53,6 +53,7 @@ importers:
       '@uilo/kit-countdown':
         specifier: ^0.1.1
         version: link:packages/data/countdown
+      '@uilo/kit-dialog':
         specifier: ^0.1.1
         version: link:packages/overlay/dialog
       '@uilo/kit-divider':
@@ -1567,6 +1568,9 @@ importers:
       '@uilo/kit-overlay':
         specifier: ^0.1.1
         version: link:../../commons/overlay
+      '@uilo/kit-spinner':
+        specifier: ^0.2.0
+        version: link:../spinner
       '@uilo/kit-style':
         specifier: ^0.1.0
         version: link:../../commons/style
