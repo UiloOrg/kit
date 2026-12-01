@@ -569,6 +569,10 @@ export const functions: { name: string; package: string }[] = [
     package: '@uilo/kit-overlay',
   },
   {
+    name: 'useOverlayContainer',
+    package: '@uilo/kit-overlay',
+  },
+  {
     name: 'getOverlayContainer',
     package: '@uilo/kit-overlay',
   },
