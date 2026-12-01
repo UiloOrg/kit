@@ -85,6 +85,13 @@ export const components: ComponentMeta[] = [
     slots: [],
   },
   {
+    name: 'UColorPicker',
+    package: '@uilo/kit-color-picker',
+    props: [],
+    events: [],
+    slots: [],
+  },
+  {
     name: 'UForm',
     package: '@uilo/kit-form',
     props: [],
@@ -617,6 +624,7 @@ export const packages: string[] = [
   '@uilo/kit-checkbox',
   '@uilo/kit-checkbox-group',
   '@uilo/kit-collapse',
+  '@uilo/kit-color-picker',
   '@uilo/kit-config',
   '@uilo/kit-countdown',
   '@uilo/kit-descriptions',
