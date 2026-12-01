@@ -221,3 +221,33 @@
 [submodule "packages/commons/sub-components"]
 	path = packages/commons/sub-components
 	url = git@github.com:UiloOrg/kit-sub-components.git
+[submodule "packages/basic/tag"]
+	path = packages/basic/tag
+	url = git@github.com:UiloOrg/kit-tag.git
+[submodule "packages/basic/typography"]
+	path = packages/basic/typography
+	url = git@github.com:UiloOrg/kit-typography.git
+[submodule "packages/layout/collapse"]
+	path = packages/layout/collapse
+	url = git@github.com:UiloOrg/kit-collapse.git
+[submodule "packages/form/checkbox-group"]
+	path = packages/form/checkbox-group
+	url = git@github.com:UiloOrg/kit-checkbox-group.git
+[submodule "packages/form/rate"]
+	path = packages/form/rate
+	url = git@github.com:UiloOrg/kit-rate.git
+[submodule "packages/overlay/popconfirm"]
+	path = packages/overlay/popconfirm
+	url = git@github.com:UiloOrg/kit-popconfirm.git
+[submodule "packages/data/descriptions"]
+	path = packages/data/descriptions
+	url = git@github.com:UiloOrg/kit-descriptions.git
+[submodule "packages/data/statistic"]
+	path = packages/data/statistic
+	url = git@github.com:UiloOrg/kit-statistic.git
+[submodule "packages/data/timeline"]
+	path = packages/data/timeline
+	url = git@github.com:UiloOrg/kit-timeline.git
+[submodule "packages/navigation/segmented"]
+	path = packages/navigation/segmented
+	url = git@github.com:UiloOrg/kit-segmented.git
