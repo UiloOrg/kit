@@ -3,6 +3,8 @@ import { useData } from 'vitepress';
 import DefaultTheme from 'vitepress/theme';
 import { computed } from 'vue';
 
+import ThemeCustomizerDock from '../components/ThemeCustomizerDock.vue';
+
 const { Layout } = DefaultTheme;
 const { frontmatter } = useData();
 const isPlayground = computed(() => frontmatter.value.pageClass === 'playground-page');
@@ -12,6 +14,9 @@ const isPlayground = computed(() => frontmatter.value.pageClass === 'playground-
   <Layout>
     <template #nav-bar-content-before>
       <div v-if="isPlayground" id="pg-nav-slot" class="pg-nav-slot" />
+    </template>
+    <template #layout-bottom>
+      <ThemeCustomizerDock />
     </template>
   </Layout>
 </template>
