@@ -39,7 +39,7 @@ app.use(UiloConfigProvider, { config: { locale: enUS, localeName: 'en-US' } });
 
 ## 动效与对比度
 
-时间 token 在 `prefers-reduced-motion: reduce` 下自动归零；语义色与文本色来自同一套 token，默认满足正文对比度要求。自定义品牌色时请自行验证对比度。
+时间 token 在 `prefers-reduced-motion: reduce` 下自动归零；语义色与文本色来自同一套 token，默认满足正文对比度要求。主操作前景与背景按 4.5:1 选取（浅色 `action-primary` 取 `brand-700`，白字 5.26:1）。自定义品牌色时请自行验证对比度。
 
 ## 验证建议
 

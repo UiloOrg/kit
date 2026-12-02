@@ -30,6 +30,18 @@ export interface RelationSettings {
   brandAction: RelationMode;
 }
 
+const ACTION_FAMILY = 'color-action';
+const BRAND_LIGHTNESS: Record<number, number> = {
+  100: 0.95,
+  200: 0.9,
+  300: 0.82,
+  400: 0.73,
+  500: 0.67,
+  600: 0.62,
+  700: 0.54,
+  800: 0.46,
+  900: 0.33,
+};
 const ACTION_LINK_BY_CHILD = new Map<string, (typeof actionColorLinks)[number]>(
   actionColorLinks.map((link) => [link.child, link]),
 );
@@ -217,40 +229,77 @@ const colorCandidatesOf = (
     })
     .filter((candidate): candidate is SyncCandidate => candidate !== null);
 
-const brandFamilyCandidates = (
+const brandStepOf = (name: string): number => {
+  const match = /-(\d+)$/.exec(name);
+  return match ? Number(match[1]) : 700;
+};
+
+const BRAND_LIGHTNESS_TOP = 0.98;
+const BRAND_LIGHTNESS_BOTTOM = 0.1;
+
+/** 以锚点档的目标亮度为基准，把整条 L 曲线分段映射到上下界，保证严格单调。 */
+const buildBrandLightness = (
+  anchorStep: number,
+  anchorLightness: number,
+): Record<number, number> => {
+  const steps = Object.keys(BRAND_LIGHTNESS)
+    .map(Number)
+    .sort((a, b) => a - b);
+  const anchorDefault = BRAND_LIGHTNESS[anchorStep];
+  const lightest = BRAND_LIGHTNESS[steps[0] ?? 100] ?? 0.95;
+  const darkest = BRAND_LIGHTNESS[steps[steps.length - 1] ?? 900] ?? 0.33;
+  if (anchorDefault === undefined) return { ...BRAND_LIGHTNESS };
+  const lightness: Record<number, number> = {};
+  for (const step of steps) {
+    const defaultLightness = BRAND_LIGHTNESS[step] ?? anchorDefault;
+    if (step <= anchorStep) {
+      const span = Math.max(lightest - anchorDefault, 0.001);
+      const ratio = Math.min(1, Math.max(0, (lightest - defaultLightness) / span));
+      lightness[step] = BRAND_LIGHTNESS_TOP - (BRAND_LIGHTNESS_TOP - anchorLightness) * ratio;
+    } else {
+      const span = Math.max(anchorDefault - darkest, 0.001);
+      const ratio = Math.min(1, Math.max(0, (anchorDefault - defaultLightness) / span));
+      lightness[step] = anchorLightness - (anchorLightness - BRAND_LIGHTNESS_BOTTOM) * ratio;
+    }
+  }
+  lightness[anchorStep] = anchorLightness;
+  return lightness;
+};
+
+/**
+ * 以当前编辑档为锚点推导整条品牌色阶：
+ * 锚点保留用户输入，其他档沿用各自饱和度曲线，亮度按锚点重新分布。
+ */
+const recolorBrandFamily = (
   source: string,
   sourceHsl: Hsl,
   context: SyncContext,
 ): SyncCandidate[] => {
-  const parent = ACTION_LINK_BY_CHILD.get(source)?.parent;
+  const lightness = buildBrandLightness(brandStepOf(source), sourceHsl.l);
   return context.all
     .filter((token) => colorFamilyOf(token.name) === 'color-brand')
     .map((token) => {
-      if (token.name === parent) {
-        return { name: token.name, value: hslToHex(sourceHsl) };
-      }
-      const targetRgb = hexToRgb(context.resolveHex(token.name));
-      if (!targetRgb) return null;
+      const targetLightness = lightness[brandStepOf(token.name)];
+      if (targetLightness === undefined) return null;
       return {
         name: token.name,
-        value: hslToHex({ h: sourceHsl.h, s: sourceHsl.s, l: rgbToHsl(targetRgb).l }),
+        value: hslToHex({ h: sourceHsl.h, s: sourceHsl.s, l: targetLightness }),
       };
     })
     .filter((candidate): candidate is SyncCandidate => candidate !== null);
 };
 
+const INFO_HUE_OFFSET = 20;
+
 const hueLinkedCandidates = (
   family: string,
   sourceHsl: Hsl,
   context: SyncContext,
+  hueOffset = 0,
 ): SyncCandidate[] => {
   if (sourceHsl.s <= 0.02) return [];
-  return colorCandidatesOf(
-    '',
-    family,
-    (target) => ({ h: sourceHsl.h, s: target.s, l: target.l }),
-    context,
-  );
+  const hue = (sourceHsl.h + hueOffset + 360) % 360;
+  return colorCandidatesOf('', family, (target) => ({ h: hue, s: target.s, l: target.l }), context);
 };
 
 const ACTION_NAMES = new Set<string>(actionColorLinks.map((link) => link.child));
@@ -295,7 +344,7 @@ const addAliasClears = (
   const clears = aliasClearCandidates(family, changed, context);
   add(
     clears.filter((candidate) => ACTION_NAMES.has(candidate.name)),
-    'color-action',
+    ACTION_FAMILY,
   );
   add(
     clears.filter((candidate) => !ACTION_NAMES.has(candidate.name)),
@@ -361,17 +410,22 @@ const colorProposal = (
   const own =
     context.relations.colorScale === 'none'
       ? []
-      : colorCandidatesOf(
-          source,
-          family,
-          (target) => ({ h: sourceHsl.h, s: sourceHsl.s, l: target.l }),
-          context,
-        );
+      : family === 'color-brand'
+        ? recolorBrandFamily(source, sourceHsl, context)
+        : colorCandidatesOf(
+            source,
+            family,
+            (target) => ({ h: sourceHsl.h, s: target.s, l: target.l }),
+            context,
+          );
   add(own, family);
+  if (family === 'color-brand' && context.relations.brandAction !== 'none') {
+    families.push(ACTION_FAMILY);
+  }
   addAliasClears(family, changedSet(source, own), context, add);
 
   if (family === 'color-brand' && context.relations.brandInfo !== 'none') {
-    const linked = hueLinkedCandidates('color-blue', sourceHsl, context);
+    const linked = hueLinkedCandidates('color-blue', sourceHsl, context, -INFO_HUE_OFFSET);
     add(linked, 'color-blue');
     addAliasClears('color-blue', changedSet('', linked), context, add);
   }
@@ -388,10 +442,10 @@ const actionProposal = (source: string, value: string, context: SyncContext): Sy
   const rgb = hexToRgb(value);
   if (!rgb) return null;
   const sourceHsl = rgbToHsl(rgb);
-  const candidates = brandFamilyCandidates(source, sourceHsl, context);
+  const candidates = recolorBrandFamily(source, sourceHsl, context);
   const families = ['color-brand'];
   if (context.relations.brandInfo !== 'none') {
-    const linked = hueLinkedCandidates('color-blue', sourceHsl, context);
+    const linked = hueLinkedCandidates('color-blue', sourceHsl, context, -INFO_HUE_OFFSET);
     if (linked.length > 0) {
       candidates.push(...linked);
       families.push('color-blue');
@@ -402,7 +456,7 @@ const actionProposal = (source: string, value: string, context: SyncContext): Sy
   const otherClears = clears.filter((candidate) => !ACTION_NAMES.has(candidate.name));
   if (actionClears.length > 0) {
     candidates.push(...actionClears);
-    families.push('color-action');
+    families.push(ACTION_FAMILY);
   }
   if (otherClears.length > 0) {
     candidates.push(...otherClears);
@@ -445,7 +499,9 @@ export const buildSyncProposal = (
   return {
     source,
     sourceLabel: sourceLabelOf(source, context),
-    familyLabel: result.families.map((key) => labelForFamily(key, context.locale)).join(' + '),
+    familyLabel: [...new Set(result.families)]
+      .map((key) => labelForFamily(key, context.locale))
+      .join(' + '),
     candidates: result.candidates,
   };
 };

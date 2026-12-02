@@ -15,8 +15,8 @@ import {
   applyOverrides,
   applySync,
   clearOverride,
-  defaultHexValue,
   dismissSync,
+  effectiveHexValue,
   exportPayload,
   filteredGroups,
   modifiedCount,
@@ -25,6 +25,7 @@ import {
   pendingSync,
   proposeSync,
   resetOverrides,
+  resolveEffectiveValue,
   search,
   setOverride,
   type TokenEntry,
@@ -62,7 +63,8 @@ watch(search, (value) => {
 });
 
 const valueOf = (token: TokenEntry): string =>
-  overrides[token.name] ?? (token.isColor ? defaultHexValue(token.name) : token.defaultValue);
+  overrides[token.name] ??
+  (token.isColor ? effectiveHexValue(token.name) : resolveEffectiveValue(token.name));
 
 const onValue = (name: string, value: string | number): void => setOverride(name, String(value));
 
@@ -381,7 +383,7 @@ const onFile = async (event: Event): Promise<void> => {
   gap: var(--uilo-space-2);
   margin: var(--uilo-space-3) var(--uilo-space-4) 0;
   padding: var(--uilo-space-3);
-  background: color-mix(in oklch, var(--uilo-color-action-subtle) 40%, transparent);
+  background: color-mix(in oklch, var(--uilo-color-action-primary) 8%, transparent);
   border-left: 2px solid var(--uilo-color-action-primary);
   border-radius: var(--uilo-radius-sm);
 }
@@ -460,7 +462,7 @@ const onFile = async (event: Event): Promise<void> => {
 .page-theme-form__row.is-overridden {
   margin-inline: calc(var(--uilo-space-2) * -1);
   padding-inline: var(--uilo-space-2);
-  background: color-mix(in oklch, var(--uilo-color-action-subtle) 40%, transparent);
+  background: color-mix(in oklch, var(--uilo-color-action-primary) 8%, transparent);
   border-left: 2px solid var(--uilo-color-action-primary);
   border-radius: var(--uilo-radius-sm);
 }

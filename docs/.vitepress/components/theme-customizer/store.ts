@@ -7,7 +7,8 @@ import {
   type TokenMeta,
 } from '../../../../packages/commons/tokens/src/token-meta';
 
-import { buildSyncProposal, type RelationSettings, type SyncProposal } from './sync';
+import { themeRelations } from './relations';
+import { buildSyncProposal, type SyncProposal } from './sync';
 
 export type TokenEntry = TokenMeta;
 
@@ -22,17 +23,27 @@ const tokenMap = new Map<string, TokenMeta>(tokens.map((token) => [token.name, t
 
 export const isColorToken = (name: string): boolean => tokenMap.get(name)?.isColor ?? false;
 
-export const resolveDefaultValue = (name: string): string => {
-  let value = tokenMap.get(name)?.defaultValue ?? '';
+export const overrides = reactive<Record<string, string>>({});
+export const pendingSync = ref<SyncProposal | null>(null);
+
+const resolveValue = (name: string, useOverrides: boolean): string => {
+  const lookup = (target: string): string =>
+    (useOverrides ? overrides[target] : undefined) ?? tokenMap.get(target)?.defaultValue ?? '';
+  let value = lookup(name);
   const seen = new Set<string>();
   while (/^var\(--[\w-]+\)$/.test(value)) {
     const target = value.slice(4, -1).trim();
     if (seen.has(target)) break;
     seen.add(target);
-    value = tokenMap.get(target)?.defaultValue ?? '';
+    value = lookup(target);
   }
   return value;
 };
+
+export const resolveDefaultValue = (name: string): string => resolveValue(name, false);
+
+/** 解析当前表单中的有效值：显式覆盖优先，其次沿 var 引用继续查找覆盖。 */
+export const resolveEffectiveValue = (name: string): string => resolveValue(name, true);
 
 const hexCache = new Map<string, string>();
 
@@ -46,14 +57,22 @@ const cssToHex = (value: string): string => {
   return `#${[red, green, blue].map((channel) => channel.toString(16).padStart(2, '0')).join('')}`;
 };
 
+const hexOf = (value: string): string => {
+  const cached = hexCache.get(value);
+  if (cached) return cached;
+  const next = cssToHex(value);
+  hexCache.set(value, next);
+  return next;
+};
+
 export const defaultHexValue = (name: string): string => {
   if (typeof document === 'undefined') return '#000000';
-  const resolved = resolveDefaultValue(name);
-  const cached = hexCache.get(resolved);
-  if (cached) return cached;
-  const next = cssToHex(resolved);
-  hexCache.set(resolved, next);
-  return next;
+  return hexOf(resolveDefaultValue(name));
+};
+
+export const effectiveHexValue = (name: string): string => {
+  if (typeof document === 'undefined') return '#000000';
+  return hexOf(resolveEffectiveValue(name));
 };
 
 export const groups = computed<TokenGroup[]>(() => {
@@ -74,17 +93,7 @@ export const groups = computed<TokenGroup[]>(() => {
 export const search = ref('');
 export const panelOpen = ref(false);
 export const globalMode = ref(false);
-export const overrides = reactive<Record<string, string>>({});
 export const modifiedCount = computed(() => Object.keys(overrides).length);
-export const pendingSync = ref<SyncProposal | null>(null);
-// 内部联动关系：down 为上级影响下级，peer 为平级互影响，none 为不关联。
-// 品牌是信息色与操作色的上级；同色阶、同尺寸档位默认平级。
-export const relations: RelationSettings = {
-  colorScale: 'peer',
-  sizeScale: 'peer',
-  brandInfo: 'down',
-  brandAction: 'down',
-};
 
 export const filteredGroups = computed<TokenGroup[]>(() => {
   const keyword = search.value.trim().toLowerCase();
@@ -139,7 +148,7 @@ export const proposeSync = (name: string, value: string, locale: string): void =
     resolve: resolveDefaultValue,
     resolveHex: defaultHexValue,
     isOverridden: (token) => Boolean(overrides[token]),
-    relations,
+    relations: themeRelations,
     locale,
   });
 };
