@@ -13,7 +13,7 @@ test('color-picker：打开、预设、十六进制与内联面板', async ({ pa
   await captureStep(page, testInfo, '01-entry');
 
   await trigger.click();
-  const panel = page.locator('.u-color-panel');
+  const panel = page.getByRole('dialog');
   await expect(panel).toBeVisible();
   await captureStep(page, testInfo, '02-open');
 

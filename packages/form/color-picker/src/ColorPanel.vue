@@ -243,6 +243,8 @@ const pickPreset = (value: string): void => {
   width: 12px;
   height: 12px;
   background: transparent;
+
+  /* 选中环固定白色，保证在任意色板上可见 */
   border: 2px solid var(--uilo-color-white);
   border-radius: var(--uilo-radius-full);
   box-shadow: var(--uilo-shadow-sm);
