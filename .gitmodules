@@ -137,7 +137,7 @@
 	path = packages/commons/config
 	url = git@github.com:UiloOrg/kit-config.git
 [submodule "packages/commons/overlay"]
-	path = packages/commons/overlay
+	path = packages/functions/overlay
 	url = git@github.com:UiloOrg/kit-overlay.git
 [submodule "packages/hooks/use-id"]
 	path = packages/hooks/use-id

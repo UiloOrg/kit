@@ -110,7 +110,8 @@ const main = async () => {
     }
   }
   groups.push(
-    ...(await collectFlat(join(packagesDir, 'commons'), ['tokens', 'config', 'overlay'])),
+    ...(await collectFlat(join(packagesDir, 'commons'), ['tokens', 'config'])),
+    ...(await collectFlat(join(packagesDir, 'functions'), ['overlay'])),
     ...(await collectFlat(join(packagesDir, 'hooks'), ['use-controllable-state', 'use-id'])),
   );
 

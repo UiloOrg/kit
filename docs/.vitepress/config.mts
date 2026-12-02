@@ -16,7 +16,7 @@ const CATEGORIES = ['basic', 'form', 'feedback', 'layout', 'navigation', 'overla
 
 const alias = async (): Promise<Record<string, string>> => {
   const pairs: [string, string][] = [];
-  for (const category of [...CATEGORIES, 'commons', 'hooks']) {
+  for (const category of [...CATEGORIES, 'commons', 'hooks', 'functions']) {
     let entries;
     try {
       entries = await readdir(join(packagesDir, category), { withFileTypes: true });
@@ -159,7 +159,7 @@ const collectFromPackage = async (dir: string, result: Record<string, string[]>)
 
 const collectTypeDeclarations = async (): Promise<Record<string, string[]>> => {
   const result: Record<string, string[]> = {};
-  for (const category of [...CATEGORIES, 'commons', 'hooks']) {
+  for (const category of [...CATEGORIES, 'commons', 'hooks', 'functions']) {
     for (const dir of await packageDirs(category)) {
       await collectFromPackage(dir, result);
     }

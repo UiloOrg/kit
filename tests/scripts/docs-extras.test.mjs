@@ -12,7 +12,7 @@ const packageRoot = join(kitRoot, 'packages');
 const EXTRAS = [
   ['commons/style', 'kit-style'],
   ['commons/config', 'kit-config'],
-  ['commons/overlay', 'kit-overlay'],
+  ['functions/overlay', 'kit-overlay'],
   ['hooks/use-controllable-state', 'kit-use-controllable-state'],
   ['hooks/use-id', 'kit-use-id'],
   ['hooks/use-async-action', 'kit-use-async-action'],

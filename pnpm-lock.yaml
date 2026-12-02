@@ -118,7 +118,7 @@ importers:
         version: link:packages/navigation/menu
       '@uilo/kit-overlay':
         specifier: ^0.1.1
-        version: link:packages/commons/overlay
+        version: link:packages/functions/overlay
       '@uilo/kit-pagination':
         specifier: ^0.1.1
         version: link:packages/navigation/pagination
@@ -815,7 +815,7 @@ importers:
         specifier: ^2.2.0
         version: 2.2.12(typescript@5.9.3)
 
-  packages/commons/overlay:
+  packages/functions/overlay:
     dependencies:
       '@uilo/kit-style':
         specifier: ^0.1.0
@@ -1567,7 +1567,7 @@ importers:
     dependencies:
       '@uilo/kit-overlay':
         specifier: ^0.1.1
-        version: link:../../commons/overlay
+        version: link:../../functions/overlay
       '@uilo/kit-spinner':
         specifier: ^0.2.0
         version: link:../spinner
@@ -1649,7 +1649,7 @@ importers:
     dependencies:
       '@uilo/kit-overlay':
         specifier: ^0.1.1
-        version: link:../../commons/overlay
+        version: link:../../functions/overlay
       '@uilo/kit-spinner':
         specifier: ^0.1.1
         version: link:../spinner
@@ -2041,7 +2041,7 @@ importers:
         version: link:../../commons/config
       '@uilo/kit-overlay':
         specifier: ^0.1.0
-        version: link:../../commons/overlay
+        version: link:../../functions/overlay
       '@uilo/kit-popup':
         specifier: ^0.1.0
         version: link:../../overlay/popup
@@ -2797,7 +2797,7 @@ importers:
         version: link:../../overlay/dropdown
       '@uilo/kit-overlay':
         specifier: ^0.1.1
-        version: link:../../commons/overlay
+        version: link:../../functions/overlay
       '@uilo/kit-style':
         specifier: ^0.1.0
         version: link:../../commons/style
@@ -4603,7 +4603,7 @@ importers:
         version: link:../../commons/config
       '@uilo/kit-overlay':
         specifier: ^0.1.0
-        version: link:../../commons/overlay
+        version: link:../../functions/overlay
       '@uilo/kit-popup':
         specifier: ^0.1.0
         version: link:../popup
@@ -4691,7 +4691,7 @@ importers:
         version: link:../../commons/config
       '@uilo/kit-overlay':
         specifier: ^0.1.0
-        version: link:../../commons/overlay
+        version: link:../../functions/overlay
       '@uilo/kit-popup':
         specifier: ^0.1.0
         version: link:../popup
@@ -4782,7 +4782,7 @@ importers:
         version: link:../../commons/config
       '@uilo/kit-overlay':
         specifier: ^0.1.0
-        version: link:../../commons/overlay
+        version: link:../../functions/overlay
       '@uilo/kit-popup':
         specifier: ^0.1.0
         version: link:../popup
@@ -4870,7 +4870,7 @@ importers:
     dependencies:
       '@uilo/kit-overlay':
         specifier: ^0.1.0
-        version: link:../../commons/overlay
+        version: link:../../functions/overlay
       '@uilo/kit-style':
         specifier: ^0.1.0
         version: link:../../commons/style
@@ -4952,7 +4952,7 @@ importers:
         version: link:../../commons/config
       '@uilo/kit-overlay':
         specifier: ^0.1.1
-        version: link:../../commons/overlay
+        version: link:../../functions/overlay
       '@uilo/kit-style':
         specifier: ^0.1.0
         version: link:../../commons/style
@@ -5034,7 +5034,7 @@ importers:
     dependencies:
       '@uilo/kit-overlay':
         specifier: ^0.1.0
-        version: link:../../commons/overlay
+        version: link:../../functions/overlay
       '@uilo/kit-style':
         specifier: ^0.1.0
         version: link:../../commons/style
@@ -5113,7 +5113,7 @@ importers:
     dependencies:
       '@uilo/kit-overlay':
         specifier: ^0.1.0
-        version: link:../../commons/overlay
+        version: link:../../functions/overlay
       '@uilo/kit-style':
         specifier: ^0.1.0
         version: link:../../commons/style
@@ -5195,7 +5195,7 @@ importers:
     dependencies:
       '@uilo/kit-overlay':
         specifier: ^0.1.0
-        version: link:../../commons/overlay
+        version: link:../../functions/overlay
       '@uilo/kit-style':
         specifier: ^0.1.0
         version: link:../../commons/style
