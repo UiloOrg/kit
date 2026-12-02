@@ -564,6 +564,22 @@ export const functions: { name: string; package: string }[] = [
     package: '@uilo/kit-config',
   },
   {
+    name: 'useComponentDefaults',
+    package: '@uilo/kit-config',
+  },
+  {
+    name: 'useComponentProps',
+    package: '@uilo/kit-config',
+  },
+  {
+    name: 'useComponentEvents',
+    package: '@uilo/kit-config',
+  },
+  {
+    name: 'useComponentSlots',
+    package: '@uilo/kit-config',
+  },
+  {
     name: 'setDefaultOverlayContainer',
     package: '@uilo/kit-overlay',
   },

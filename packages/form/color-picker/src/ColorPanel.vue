@@ -26,7 +26,9 @@ export interface Emits {
 </script>
 
 <script setup lang="ts">
+import { useComponentProps } from '@uilo/kit-config';
 import { computed, reactive, ref, watch } from 'vue';
+
 
 import { clampChannel, hexToRgb, normalizeHex, rgbToHex } from './color';
 
@@ -36,14 +38,14 @@ interface Hsv {
   v: number;
 }
 
-const props = withDefaults(defineProps<Props>(), {
+const rawProps = withDefaults(defineProps<Props>(), {
   presets: () => [],
   disabled: false,
   hexLabel: 'Hex color',
   hueLabel: 'Hue',
 });
 const emit = defineEmits<Emits>();
-
+const props = useComponentProps('ColorPanel', rawProps);
 const rgbToHsv = ({ r, g, b }: { r: number; g: number; b: number }): Hsv => {
   const red = r / 255;
   const green = g / 255;

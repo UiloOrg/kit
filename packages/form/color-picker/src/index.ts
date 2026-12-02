@@ -1,3 +1,5 @@
+import './components-default';
+
 export { default as UColorPicker } from './UColorPicker.vue';
 export type {
   ColorPickerSize,

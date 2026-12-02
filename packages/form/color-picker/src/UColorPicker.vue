@@ -72,6 +72,7 @@ export interface Expose {
 </script>
 
 <script setup lang="ts">
+import { useComponentProps, useComponentSize } from '@uilo/kit-config';
 import { UPopover } from '@uilo/kit-popover';
 import { computed, ref, watch } from 'vue';
 
@@ -80,7 +81,7 @@ import { normalizeHex } from './color';
 
 import type { OverlayTarget, Placement } from '@uilo/kit-overlay';
 
-const props = withDefaults(defineProps<Props>(), {
+const rawProps = withDefaults(defineProps<Props>(), {
   defaultValue: '#5e6ad2',
   size: 'md',
   disabled: false,
@@ -100,7 +101,8 @@ const props = withDefaults(defineProps<Props>(), {
   placement: 'bottom',
 });
 const emit = defineEmits<Emits>();
-
+const props = useComponentProps('UColorPicker', rawProps);
+const resolvedSize = useComponentSize(props, ['sm', 'md', 'lg'], 'UColorPicker');
 const open = ref(false);
 const inner = ref(normalizeHex(props.defaultValue));
 const current = computed(() => normalizeHex(props.modelValue ?? inner.value));
@@ -148,7 +150,7 @@ defineExpose<Expose>({
     <button
       type="button"
       class="u-color-picker__trigger"
-      :class="[`u-color-picker__trigger--${size}`, { 'is-disabled': disabled, 'is-open': open }]"
+      :class="[`u-color-picker__trigger--${resolvedSize}`, { 'is-disabled': disabled, 'is-open': open }]"
       :disabled="disabled"
       :aria-label="label || current"
       :aria-expanded="open"

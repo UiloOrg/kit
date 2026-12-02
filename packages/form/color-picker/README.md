@@ -78,18 +78,18 @@ const color = ref('#0ea5e9');
 
 ### Props
 
-| Prop            | Type              | Default                            | Description |
-| --------------- | ----------------- | ---------------------------------- | ----------- |
-| `modelValue?`   | `string`          | `undefined`                        | —           |
-| `defaultValue?` | `string`          | `'#5e6ad2'`                        | —           |
-| `size?`         | `ColorPickerSize` | `'md'`                             | —           |
-| `disabled?`     | `boolean`         | `false`                            | —           |
-| `inline?`       | `boolean`         | `false`                            | —           |
-| `showValue?`    | `boolean`         | `true`                             | —           |
-| `presets?`      | `string[]`        | `Brand and common semantic colors` | —           |
-| `label?`        | `string`          | `—`                                | —           |
-| `placement?`    | `Placement`       | `'bottom'`                         | —           |
-| `appendTo?`     | `OverlayTarget`   | `—`                                | —           |
+| Prop            | Type              | Default                                                                                    | Description |
+| --------------- | ----------------- | ------------------------------------------------------------------------------------------ | ----------- |
+| `modelValue?`   | `string`          | `undefined`                                                                                | —           |
+| `defaultValue?` | `string`          | `'#5e6ad2'`                                                                                | —           |
+| `size?`         | `ColorPickerSize` | `'md'`                                                                                     | —           |
+| `disabled?`     | `boolean`         | `false`                                                                                    | —           |
+| `inline?`       | `boolean`         | `false`                                                                                    | —           |
+| `showValue?`    | `boolean`         | `true`                                                                                     | —           |
+| `presets?`      | `string[]`        | `['#5e6ad2', '#0ea5e9', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#64748b', '#0f172a']` | —           |
+| `label?`        | `string`          | `''`                                                                                       | —           |
+| `placement?`    | `Placement`       | `'bottom'`                                                                                 | —           |
+| `appendTo?`     | `OverlayTarget`   | `—`                                                                                        | —           |
 
 ### Events
 
