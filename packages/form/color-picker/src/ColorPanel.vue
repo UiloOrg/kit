@@ -29,7 +29,6 @@ export interface Emits {
 import { useComponentProps } from '@uilo/kit-config';
 import { computed, reactive, ref, watch } from 'vue';
 
-
 import { clampChannel, hexToRgb, normalizeHex, rgbToHex } from './color';
 
 interface Hsv {

@@ -150,7 +150,10 @@ defineExpose<Expose>({
     <button
       type="button"
       class="u-color-picker__trigger"
-      :class="[`u-color-picker__trigger--${resolvedSize}`, { 'is-disabled': disabled, 'is-open': open }]"
+      :class="[
+        `u-color-picker__trigger--${resolvedSize}`,
+        { 'is-disabled': disabled, 'is-open': open },
+      ]"
       :disabled="disabled"
       :aria-label="label || current"
       :aria-expanded="open"
