@@ -251,3 +251,7 @@
 [submodule "packages/navigation/segmented"]
 	path = packages/navigation/segmented
 	url = git@github.com:UiloOrg/kit-segmented.git
+[submodule "docs/agents/workspace"]
+	path = docs/agents/workspace
+	url = git@github.com:UiloOrg/agent-rules-workspace.git
+	branch = main
