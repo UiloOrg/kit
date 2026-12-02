@@ -49,6 +49,18 @@ Dialog、Drawer、Toast、Tooltip 等浮层默认挂载到自动维护的 overla
 
 可以。每个组件独立成包，例如 `pnpm add @uilo/kit-badge`；聚合包 `@uilo/kit` 仅用于统一引入。
 
+## 组件包版本不一致怎么办
+
+把所有 `@uilo/kit-*` 与 `@uilo/kit` 对齐到同一版本后重新安装。版本混用会出现重复依赖、类型报错或样式重复注入。
+
+## 自动导入不生效
+
+先确认组件名与包的映射正确，再执行一次生产构建。未解析的组件只会在运行时失败；例外包请手动导入。详见[按需与自动导入](/zh-CN/guide/auto-import)。
+
+## 支持 SSR 吗
+
+支持。首屏主题用内联脚本写入 `data-theme`，服务端与客户端保持相同 `localeName`，浮层在 hydration 后挂载。详见[框架集成](/zh-CN/guide/integrations)。
+
 ## 如何反馈问题
 
 请附版本、浏览器、复现步骤与最小示例，提交到 [GitHub Issues](https://github.com/UiloOrg/kit/issues)。

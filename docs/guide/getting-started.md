@@ -56,6 +56,8 @@ Component packages ship type declarations, so props, events, and slots are typed
 
 ## Next
 
-- [Themes](/guide/theme)
+- [Installation](/guide/installation)
+- [Integrations](/guide/integrations)
+- [Design tokens](/guide/tokens)
 - [Components](/components/)
 - [Playground](/playground)

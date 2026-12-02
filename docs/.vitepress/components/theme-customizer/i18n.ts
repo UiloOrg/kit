@@ -25,6 +25,10 @@ export interface ThemeMessages {
   syncBody: (count: number) => string;
   syncConfirm: string;
   syncCancel: string;
+  unit: string;
+  numberMode: string;
+  textMode: string;
+  variableHint: string;
 }
 
 const MESSAGES: Record<string, ThemeMessages> = {
@@ -77,9 +81,13 @@ const MESSAGES: Record<string, ThemeMessages> = {
     globalModeHint: '开启后可在其他页面继续编辑主题',
     minimize: '最小化',
     syncTitle: (label, family) => `「${label}」可联动${family}`,
-    syncBody: (count) => `同组还有 ${count} 个可推导项，是否按当前值自动填充？`,
+    syncBody: (count) => `还有 ${count} 个可推导的相关项，是否按当前值自动填充？`,
     syncConfirm: '自动填充',
     syncCancel: '仅修改此项',
+    unit: '单位',
+    numberMode: '切换为数字输入',
+    textMode: '切换为文本输入',
+    variableHint: '文本模式支持变量引用，如 var(--uilo-space-4)',
   },
   'en-US': {
     trigger: 'Customize theme',
@@ -133,6 +141,10 @@ const MESSAGES: Record<string, ThemeMessages> = {
     syncBody: (count) => `${count} related tokens are derivable. Fill them with the same rule?`,
     syncConfirm: 'Auto-fill',
     syncCancel: 'Only this token',
+    unit: 'Unit',
+    numberMode: 'Switch to number input',
+    textMode: 'Switch to text input',
+    variableHint: 'Text mode supports references such as var(--uilo-space-4)',
   },
 };
 

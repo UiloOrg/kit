@@ -92,3 +92,9 @@ setTokens({ 'color-action-primary': null });
   "color-action-primary": "#2563eb"
 }
 ```
+
+## 延伸阅读
+
+- [暗黑模式](/zh-CN/guide/dark-mode)
+- [Design tokens](/zh-CN/guide/tokens)
+- [布局与密度](/zh-CN/guide/layout)

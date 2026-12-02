@@ -29,8 +29,9 @@ import { UColorPicker } from '@uilo/kit-color-picker';
 
 ```vue
 <script setup lang="ts">
-import { UColorPicker } from '@uilo/kit-color-picker';
 import { ref } from 'vue';
+
+import { UColorPicker } from '@uilo/kit-color-picker';
 
 const color = ref('#5e6ad2');
 </script>
@@ -61,8 +62,9 @@ code {
 
 ```vue
 <script setup lang="ts">
-import { UColorPicker } from '@uilo/kit-color-picker';
 import { ref } from 'vue';
+
+import { UColorPicker } from '@uilo/kit-color-picker';
 
 const color = ref('#0ea5e9');
 </script>

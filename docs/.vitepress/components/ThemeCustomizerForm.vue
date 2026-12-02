@@ -4,7 +4,9 @@ import { UButton } from '@uilo/kit-button';
 import { UCollapse, UCollapseItem } from '@uilo/kit-collapse';
 import { UColorPicker } from '@uilo/kit-color-picker';
 import { UInput } from '@uilo/kit-input';
+import { UInputNumber } from '@uilo/kit-input-number';
 import { UPopconfirm } from '@uilo/kit-popconfirm';
+import { USelect } from '@uilo/kit-select';
 import { useData } from 'vitepress';
 import { computed, ref, watch } from 'vue';
 
@@ -28,6 +30,14 @@ import {
   type TokenEntry,
   type TokenGroup,
 } from './theme-customizer/store';
+import {
+  convertSizeUnit,
+  formatSizeValue,
+  isSizeToken,
+  parseSizeValue,
+  SIZE_UNITS,
+  type SizeUnit,
+} from './theme-customizer/sync';
 
 const props = withDefaults(defineProps<{ scrollable?: boolean }>(), { scrollable: false });
 
@@ -38,6 +48,7 @@ const defaultGroups = ['brand', 'action'];
 const activeGroups = ref<string[]>([...defaultGroups]);
 const message = ref('');
 const fileInput = ref<HTMLInputElement | null>(null);
+const textMode = ref<Record<string, boolean>>({});
 
 const groupLabel = (key: string): string => messages.value.groups[key] ?? key;
 const shortName = (name: string): string => name.replace(/^--uilo-/, '');
@@ -65,6 +76,43 @@ const onColor = (name: string, value: string): void => {
 
 const onColorCommit = (name: string, value: string): void => {
   proposeSync(name, value, lang.value);
+};
+
+const unitOptions = SIZE_UNITS.map((unit) => ({ label: unit, value: unit }));
+const sizeValueOf = (token: TokenEntry) => parseSizeValue(valueOf(token));
+const sizeTextMode = (token: TokenEntry): boolean =>
+  textMode.value[token.name] === true || sizeValueOf(token) === null;
+const sizeNumber = (token: TokenEntry): number => sizeValueOf(token)?.number ?? 0;
+const sizeUnit = (token: TokenEntry): SizeUnit => sizeValueOf(token)?.unit ?? 'px';
+const sizePrecision = (token: TokenEntry): number => {
+  if (sizeUnit(token) === 'px' || sizeUnit(token) === '%') return 0;
+  const decimals = String(sizeNumber(token)).split('.')[1]?.length ?? 0;
+  return Math.min(4, decimals);
+};
+const sizeStep = (token: TokenEntry): number => (sizeUnit(token) === 'px' ? 1 : 0.1);
+
+const toggleSizeMode = (token: TokenEntry): void => {
+  if (sizeTextMode(token) && sizeValueOf(token) === null) return;
+  textMode.value = { ...textMode.value, [token.name]: !sizeTextMode(token) };
+};
+
+const onSizeNumber = (token: TokenEntry, value: number | null): void => {
+  if (value === null) {
+    clearToken(token.name);
+    return;
+  }
+  setOverride(token.name, formatSizeValue({ number: value, unit: sizeUnit(token) }));
+};
+
+const onSizeCommit = (token: TokenEntry): void => {
+  proposeSync(token.name, valueOf(token), lang.value);
+};
+
+const onSizeUnit = (token: TokenEntry, value: string | number): void => {
+  const next = convertSizeUnit(valueOf(token), String(value) as SizeUnit);
+  if (!next) return;
+  setOverride(token.name, next);
+  proposeSync(token.name, next, lang.value);
 };
 
 const clearToken = (name: string): void => {
@@ -182,16 +230,72 @@ const onFile = async (event: Event): Promise<void> => {
                 <code class="page-theme-form__name">{{ shortName(token.name) }}</code>
               </div>
               <div class="page-theme-form__control">
-                <UColorPicker
-                  v-if="token.isColor"
-                  :model-value="valueOf(token)"
-                  size="sm"
-                  :label="token.name"
-                  :show-value="false"
-                  @update:model-value="onColor(token.name, $event)"
-                  @change="onColorCommit(token.name, $event)"
-                />
+                <template v-if="token.isColor">
+                  <UColorPicker
+                    :model-value="valueOf(token)"
+                    size="sm"
+                    :label="token.name"
+                    :show-value="false"
+                    @update:model-value="onColor(token.name, $event)"
+                    @change="onColorCommit(token.name, $event)"
+                  />
+                  <UInput
+                    class="page-theme-form__value"
+                    :model-value="valueOf(token)"
+                    size="sm"
+                    :aria-label="`${token.name} value`"
+                    @update:model-value="onValue(token.name, $event)"
+                    @change="onValueCommit(token.name, $event)"
+                  />
+                </template>
+                <template v-else-if="isSizeToken(token.name)">
+                  <template v-if="!sizeTextMode(token)">
+                    <UInputNumber
+                      class="page-theme-form__number"
+                      :model-value="sizeNumber(token)"
+                      size="sm"
+                      :min="0"
+                      :max="9999"
+                      :step="sizeStep(token)"
+                      :precision="sizePrecision(token)"
+                      :aria-label="`${token.name} value`"
+                      @update:model-value="onSizeNumber(token, $event)"
+                      @change="onSizeCommit(token)"
+                    />
+                    <span class="page-theme-form__unit">
+                      <USelect
+                        :model-value="sizeUnit(token)"
+                        :options="unitOptions"
+                        size="sm"
+                        :aria-label="messages.unit"
+                        @update:model-value="onSizeUnit(token, $event)"
+                      />
+                    </span>
+                  </template>
+                  <UInput
+                    v-else
+                    class="page-theme-form__value"
+                    :model-value="valueOf(token)"
+                    size="sm"
+                    :aria-label="`${token.name} value`"
+                    :title="messages.variableHint"
+                    @update:model-value="onValue(token.name, $event)"
+                    @change="onValueCommit(token.name, $event)"
+                  />
+                  <UButton
+                    class="page-theme-form__mode"
+                    size="sm"
+                    variant="ghost"
+                    :aria-label="sizeTextMode(token) ? messages.numberMode : messages.textMode"
+                    :title="sizeTextMode(token) ? messages.numberMode : messages.textMode"
+                    :disabled="sizeTextMode(token) && sizeValueOf(token) === null"
+                    @click="toggleSizeMode(token)"
+                  >
+                    {{ sizeTextMode(token) ? '123' : 'Aa' }}
+                  </UButton>
+                </template>
                 <UInput
+                  v-else
                   class="page-theme-form__value"
                   :model-value="valueOf(token)"
                   size="sm"
@@ -401,9 +505,19 @@ const onFile = async (event: Event): Promise<void> => {
   display: none;
 }
 
-.page-theme-form__value {
+.page-theme-form__value,
+.page-theme-form__number {
   flex: 1;
   min-width: 0;
+}
+
+.page-theme-form__unit {
+  flex: none;
+  width: 72px;
+}
+
+.page-theme-form__mode {
+  flex: none;
 }
 
 .page-theme-form__value :deep(input) {

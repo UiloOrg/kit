@@ -79,6 +79,10 @@ Declarative configuration through the provider's `config.tokens`:
 
 ## More
 
+- [Dark mode](/guide/dark-mode)
+- [Design tokens](/guide/tokens)
+- [Layout and density](/guide/layout)
+
 See `docs/tokens.md` in @uilo/kit-tokens for the full token list (per-key Chinese description, light default, and dark override), `applyTokens` / `setTokens`, and naming rules.
 
 Attach the JSON Schema to a token config file for per-key descriptions and completion:

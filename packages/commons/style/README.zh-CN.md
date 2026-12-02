@@ -1,9 +1,14 @@
-# @uilo/kit-style
+# 初始化样式 @uilo/kit-style
 
 [English](https://github.com/UiloOrg/kit-style/blob/main/README.md) | 简体中文
 
+> 自动生成，请修改包内 `content/zh-CN.md` 后运行 `pnpm docs:gen`。
+
 Uilo 初始化样式：引入 design tokens，并提供最小的全局 reset 与基础排版。
 
+- 分类：基础能力
+- 起始版本：0.1.0
+- 仓库：[UiloOrg/kit-style](https://github.com/UiloOrg/kit-style)
 - 文档：[uilo.dev/zh-CN/components/kit-style](https://uilo.dev/zh-CN/components/kit-style)
 
 ## 安装

@@ -2,20 +2,22 @@
 import { useData } from 'vitepress';
 import { computed } from 'vue';
 
+import DocLink from './DocLink.vue';
 import TypeText from './TypeText.vue';
 
 defineProps<{
   types: {
     name: string;
-    kind: 'interface' | 'type';
+    kind: 'interface' | 'type' | 'enum';
     typeText: string;
     description: string;
     descriptionEn?: string;
     members: {
       name: string;
-      type: string;
-      required: boolean;
-      default: string;
+      type?: string;
+      value?: string;
+      required?: boolean;
+      default?: string;
       description: string;
       descriptionEn?: string;
     }[];
@@ -35,6 +37,9 @@ const labels = computed(() =>
         description: 'Description',
         interface: 'Interface',
         typeAlias: 'Type alias',
+        enum: 'Enum',
+        enumMember: 'Member',
+        value: 'Value',
       }
     : {
         title: '类型定义',
@@ -44,6 +49,9 @@ const labels = computed(() =>
         description: '说明',
         interface: '接口',
         typeAlias: '类型别名',
+        enum: '枚举',
+        enumMember: '枚举成员',
+        value: '值',
       },
 );
 </script>
@@ -58,16 +66,18 @@ const labels = computed(() =>
       class="types-api__item"
     >
       <h4>
-        <a
-          v-if="typeLinks?.[item.name]"
-          :href="typeLinks[item.name]"
-          :target="/^https?:\/\//.test(typeLinks[item.name]) ? '_blank' : undefined"
-          :rel="/^https?:\/\//.test(typeLinks[item.name]) ? 'noreferrer' : undefined"
-          ><code>{{ item.name }}</code></a
+        <DocLink v-if="typeLinks?.[item.name]" :href="typeLinks[item.name]"
+          ><code>{{ item.name }}</code></DocLink
         >
         <code v-else>{{ item.name }}</code>
         <span class="types-api__kind">
-          {{ item.kind === 'type' ? labels.typeAlias : labels.interface }}
+          {{
+            item.kind === 'type'
+              ? labels.typeAlias
+              : item.kind === 'enum'
+                ? labels.enum
+                : labels.interface
+          }}
         </span>
       </h4>
       <p v-if="item.descriptionEn || item.description" class="types-api__desc">
@@ -79,6 +89,31 @@ const labels = computed(() =>
         v-if="item.kind === 'type'"
         class="types-api__code"
       ><code>{{ item.typeText }}</code></pre>
+      <table v-else-if="item.kind === 'enum'">
+        <thead>
+          <tr>
+            <th>{{ labels.enumMember }}</th>
+            <th>{{ labels.value }}</th>
+            <th>{{ labels.description }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="member in item.members" :key="member.name">
+            <td>
+              <code>{{ member.name }}</code>
+            </td>
+            <td>
+              <code>{{ member.value }}</code>
+            </td>
+            <td>
+              {{
+                plain(lang.startsWith('en') ? member.descriptionEn || '' : member.description) ||
+                '—'
+              }}
+            </td>
+          </tr>
+        </tbody>
+      </table>
       <table v-else-if="item.members.length">
         <thead>
           <tr>

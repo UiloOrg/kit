@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 
+import DocLink from './DocLink.vue';
+
 const props = defineProps<{
   text: string;
   links?: Record<string, string> | undefined;
@@ -12,20 +14,12 @@ const parts = computed(() =>
     .filter(Boolean)
     .map((text) => ({ text, href: props.links?.[text] })),
 );
-
-const external = (href: string): boolean => /^https?:\/\//.test(href);
 </script>
 
 <template>
   <code>
     <template v-for="(part, index) in parts" :key="`${part.text}-${index}`">
-      <a
-        v-if="part.href"
-        :href="part.href"
-        :target="external(part.href) ? '_blank' : undefined"
-        :rel="external(part.href) ? 'noreferrer' : undefined"
-        >{{ part.text }}</a
-      >
+      <DocLink v-if="part.href" :href="part.href">{{ part.text }}</DocLink>
       <template v-else>{{ part.text }}</template>
     </template>
   </code>

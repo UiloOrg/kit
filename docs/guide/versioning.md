@@ -2,7 +2,7 @@
 
 ## Current version
 
-The library is at `0.x` (currently `0.1.0`). Minor releases in `0.x` may contain breaking changes; migration notes are included in release notes.
+The library is at `0.x` (currently `0.2.0`; the package `package.json` is the source of truth). Minor releases in `0.x` may contain breaking changes; migration notes are included in release notes.
 
 ## Versioning
 
@@ -17,6 +17,16 @@ Component packages and the aggregate package share one version. Update both toge
 - Vue `3.5+`;
 - TypeScript `5.7+` (declarations ship with each package);
 - Recent two major versions of Chromium and WebKit (Safari 17+ class); other modern browsers are not specifically verified.
+
+## Migrating between versions
+
+1. Read the release notes and the [changelog](/guide/changelog) for breaking changes.
+2. Upgrade every `@uilo/kit-*` package and `@uilo/kit` to the same version.
+3. Run the type check; renamed props and slots fail here first.
+4. Rebuild and check imports, theme tokens, and overlay mounting.
+5. Test light and dark themes plus keyboard paths on the screens you changed.
+
+Keep one version across packages. Mixing versions is the most common source of duplicate dependencies and type/runtime mismatches.
 
 ## Deprecation
 

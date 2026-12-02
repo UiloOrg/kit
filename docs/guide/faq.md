@@ -49,6 +49,18 @@ No. The playground compiles and runs examples in the browser; it does not replac
 
 Yes. Each component is its own package, e.g. `pnpm add @uilo/kit-badge`. `@uilo/kit` is only for aggregate imports.
 
+## Package versions do not match
+
+Align every `@uilo/kit-*` package and `@uilo/kit` to the same version, then reinstall. Mixed versions cause duplicate dependencies, type errors, or duplicated styles.
+
+## Auto import does not resolve
+
+Check the component-to-package mapping, then run a production build. Unresolved components fail only at runtime; import exceptions explicitly. See [Auto import](/guide/auto-import).
+
+## Is SSR supported?
+
+Yes. Write `data-theme` inline before the app, keep the same `localeName` on server and client, and let overlays mount after hydration. See [Integrations](/guide/integrations).
+
 ## How do I report a problem?
 
 Include version, browser, reproduction steps, and a minimal example in [GitHub Issues](https://github.com/UiloOrg/kit/issues).

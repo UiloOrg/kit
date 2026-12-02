@@ -56,6 +56,8 @@ setTheme('system', { persistKey: 'uilo-theme' });
 
 ## 下一步
 
-- [主题定制](/zh-CN/guide/theme)
+- [安装](/zh-CN/guide/installation)
+- [框架集成](/zh-CN/guide/integrations)
+- [Design tokens](/zh-CN/guide/tokens)
 - [组件总览](/zh-CN/components/)
 - [演练场](/zh-CN/playground)

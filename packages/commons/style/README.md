@@ -1,10 +1,15 @@
-# @uilo/kit-style
+# Base style @uilo/kit-style
 
 English | [简体中文](https://github.com/UiloOrg/kit-style/blob/main/README.zh-CN.md)
 
+> Auto-generated. Edit `content/zh-CN.md` in this package, then run `pnpm docs:gen`.
+
 Uilo base styles: loads design tokens and provides a minimal global reset and typography baseline.
 
-- Documentation: [uilo.dev/components/kit-style](https://uilo.dev/components/kit-style)
+- Category：Foundations
+- Since：0.1.0
+- Repository：[UiloOrg/kit-style](https://github.com/UiloOrg/kit-style)
+- Documentation：[uilo.dev/components/kit-style](https://uilo.dev/components/kit-style)
 
 ## Install
 

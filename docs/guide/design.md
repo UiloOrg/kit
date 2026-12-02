@@ -30,6 +30,7 @@ Each component ships as its own package and can be installed and upgraded separa
 
 ## Next
 
+- [Design tokens](/guide/tokens)
 - [Themes](/guide/theme)
-- [Configuration](/guide/config)
+- [Layout and density](/guide/layout)
 - [Accessibility](/guide/accessibility)

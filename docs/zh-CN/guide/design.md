@@ -30,6 +30,7 @@ Uilo Kit 面向桌面端高密度界面。所有组件遵循同一组取舍，�
 
 ## 下一步
 
+- [Design tokens](/zh-CN/guide/tokens)
 - [主题定制](/zh-CN/guide/theme)
-- [全局配置](/zh-CN/guide/config)
+- [布局与密度](/zh-CN/guide/layout)
 - [可访问性](/zh-CN/guide/accessibility)

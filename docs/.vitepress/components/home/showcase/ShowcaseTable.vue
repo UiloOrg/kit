@@ -1,0 +1,35 @@
+<script setup lang="ts">
+import { UBadge } from '@uilo/kit-badge';
+import { UTable, type TableColumn, type TableRow } from '@uilo/kit-table';
+import { computed } from 'vue';
+
+import type { HomeCopy } from '../../home-copy';
+
+const props = defineProps<{
+  labels: HomeCopy['showcase']['preview'];
+}>();
+
+const columns = computed<TableColumn[]>(() => [
+  { key: 'name', title: props.labels.tableName },
+  { key: 'version', title: props.labels.tableVersion, width: '88px' },
+  { key: 'status', title: props.labels.tableStatus, width: '104px' },
+]);
+
+const rows: TableRow[] = [
+  { id: 1, name: 'Uilo Hub', version: '0.2.0', status: 'running' },
+  { id: 2, name: 'Uilo Launcher', version: '0.2.0', status: 'stopped' },
+];
+</script>
+
+<template>
+  <UTable :columns="columns" :rows="rows" row-key="id" size="sm" striped>
+    <template #cell="{ column, value }">
+      <UBadge
+        v-if="column.key === 'status'"
+        :variant="value === 'running' ? 'success' : 'neutral'"
+        :label="value === 'running' ? labels.running : labels.stopped"
+      />
+      <template v-else>{{ value }}</template>
+    </template>
+  </UTable>
+</template>

@@ -3,7 +3,7 @@ import { computed, reactive, ref } from 'vue';
 import { setTokens } from '../../../../packages/commons/tokens/src';
 import tokensCss from '../../../../packages/commons/tokens/src/styles/tokens.css?raw';
 
-import { buildSyncProposal, type SyncProposal } from './sync';
+import { buildSyncProposal, type RelationSettings, type SyncProposal } from './sync';
 
 export interface TokenEntry {
   name: string;
@@ -153,6 +153,14 @@ export const globalMode = ref(false);
 export const overrides = reactive<Record<string, string>>({});
 export const modifiedCount = computed(() => Object.keys(overrides).length);
 export const pendingSync = ref<SyncProposal | null>(null);
+// 内部联动关系：down 为上级影响下级，peer 为平级互影响，none 为不关联。
+// 品牌是信息色与操作色的上级；同色阶、同尺寸档位默认平级。
+export const relations: RelationSettings = {
+  colorScale: 'peer',
+  sizeScale: 'peer',
+  brandInfo: 'down',
+  brandAction: 'down',
+};
 
 export const filteredGroups = computed<TokenGroup[]>(() => {
   const keyword = search.value.trim().toLowerCase();
@@ -206,6 +214,8 @@ export const proposeSync = (name: string, value: string, locale: string): void =
     all: tokens,
     resolve: resolveDefaultValue,
     resolveHex: defaultHexValue,
+    isOverridden: (token) => Boolean(overrides[token]),
+    relations,
     locale,
   });
 };
@@ -217,7 +227,10 @@ export const dismissSync = (): void => {
 export const applySync = (): void => {
   const proposal = pendingSync.value;
   if (!proposal) return;
-  for (const candidate of proposal.candidates) setOverride(candidate.name, candidate.value);
+  for (const candidate of proposal.candidates) {
+    if (candidate.clear) clearOverride(candidate.name);
+    else if (candidate.value) setOverride(candidate.name, candidate.value);
+  }
   pendingSync.value = null;
 };
 
