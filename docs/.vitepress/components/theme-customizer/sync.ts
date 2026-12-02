@@ -49,7 +49,10 @@ const ACTION_LINK_BY_CHILD = new Map<string, (typeof actionColorLinks)[number]>(
 const COLOR_FAMILY = /^--uilo-color-(brand|neutral|blue|green|amber|red)-(\d+)$/;
 const NUMERIC_SIZE_FAMILY = /^--uilo-(space|font-size|icon-size)-(\d+)$/;
 const NAMED_SIZE_FAMILY =
-  /^--uilo-(radius|control-height|row-height|popup-width|drawer-width|drawer-height)-([\w-]+)$/;
+  /^--uilo-(radius|control-height|row-height|popup-width|drawer-width|drawer-height|media-control-size)(?:-([\w-]+))?$/;
+const SIZE_TOKEN_FAMILY =
+  /^--uilo-(space|font-size|icon-size|radius|control-height|row-height|popup-width|drawer-width|drawer-height|scrollbar-size|scrollbar-radius|focus-ring-width|focus-ring-offset|media-control-size|media-dot-size|media-image-max-width|app-header-height|app-footer-height|app-aside-width|app-aside-collapsed-width|letter-spacing)(?:-[\w-]+)?$/;
+const UNITLESS_NUMBER_FAMILY = /^--uilo-(line-height|font-weight)(?:-[\w-]+)?$/;
 const SKIP_SIZE_NAMES = new Set(['--uilo-radius-full']);
 
 const FAMILY_LABEL: Record<string, { 'zh-CN': string; 'en-US': string }> = {
@@ -70,6 +73,7 @@ const FAMILY_LABEL: Record<string, { 'zh-CN': string; 'en-US': string }> = {
   'popup-width': { 'zh-CN': '浮层宽度', 'en-US': 'popup width' },
   'drawer-width': { 'zh-CN': '抽屉宽度', 'en-US': 'drawer width' },
   'drawer-height': { 'zh-CN': '抽屉高度', 'en-US': 'drawer height' },
+  'media-control-size': { 'zh-CN': '媒体控件尺寸', 'en-US': 'media control size' },
 };
 
 interface SyncContext {
@@ -156,8 +160,10 @@ export interface SizeValue {
 
 const UNIT_TO_PX: Record<SizeUnit, number | null> = { px: 1, rem: 16, em: 16, '%': null };
 
+export const isUnitlessNumberToken = (name: string): boolean => UNITLESS_NUMBER_FAMILY.test(name);
+
 export const isSizeToken = (name: string): boolean =>
-  NUMERIC_SIZE_FAMILY.test(name) || NAMED_SIZE_FAMILY.test(name);
+  SIZE_TOKEN_FAMILY.test(name) || UNITLESS_NUMBER_FAMILY.test(name);
 
 export const parseSizeValue = (value: string): SizeValue | null => {
   const match = /^(-?\d+(?:\.\d+)?)(px|rem|em|%)?$/.exec(value.trim());
@@ -223,9 +229,11 @@ const colorCandidatesOf = (
   context.all
     .filter((token) => token.name !== source && colorFamilyOf(token.name) === family)
     .map((token) => {
-      const targetRgb = hexToRgb(context.resolveHex(token.name));
+      const current = context.resolveHex(token.name);
+      const targetRgb = hexToRgb(current);
       if (!targetRgb) return null;
-      return { name: token.name, value: hslToHex(transform(rgbToHsl(targetRgb))) };
+      const value = hslToHex(transform(rgbToHsl(targetRgb)));
+      return value.toLowerCase() === current.toLowerCase() ? null : { name: token.name, value };
     })
     .filter((candidate): candidate is SyncCandidate => candidate !== null);
 
@@ -287,6 +295,54 @@ const recolorBrandFamily = (
       };
     })
     .filter((candidate): candidate is SyncCandidate => candidate !== null);
+};
+
+const NEUTRAL_LIGHTNESS_TOP = 0.995;
+const NEUTRAL_LIGHTNESS_BOTTOM = 0.02;
+
+/** 中性色没有色相，同组联动按亮度锚点重排整条灰阶。 */
+const recolorNeutralFamily = (
+  source: string,
+  sourceHsl: Hsl,
+  context: SyncContext,
+): SyncCandidate[] => {
+  const entries = context.all
+    .filter((token) => colorFamilyOf(token.name) === 'color-neutral')
+    .map((token) => {
+      const match = /-(\d+)$/.exec(token.name);
+      const rgb = hexToRgb(context.resolveHex(token.name));
+      if (!match || !rgb) return null;
+      return { name: token.name, step: Number(match[1]), lightness: rgbToHsl(rgb).l };
+    })
+    .filter((entry): entry is { name: string; step: number; lightness: number } => entry !== null)
+    .sort((a, b) => a.step - b.step);
+  const anchorIndex = entries.findIndex((entry) => entry.name === source);
+  if (anchorIndex < 0) return [];
+  const lightest = entries[0]?.lightness ?? 0.985;
+  const darkest = entries[entries.length - 1]?.lightness ?? 0.145;
+  const anchorDefault = entries[anchorIndex]?.lightness ?? sourceHsl.l;
+  return entries
+    .map((entry, index) => {
+      let lightness: number;
+      if (index <= anchorIndex) {
+        const span = Math.max(lightest - anchorDefault, 0.001);
+        const ratio = Math.min(1, Math.max(0, (lightest - entry.lightness) / span));
+        lightness = NEUTRAL_LIGHTNESS_TOP - (NEUTRAL_LIGHTNESS_TOP - sourceHsl.l) * ratio;
+      } else {
+        const span = Math.max(anchorDefault - darkest, 0.001);
+        const ratio = Math.min(1, Math.max(0, (anchorDefault - entry.lightness) / span));
+        lightness = sourceHsl.l - (sourceHsl.l - NEUTRAL_LIGHTNESS_BOTTOM) * ratio;
+      }
+      if (index === anchorIndex) lightness = sourceHsl.l;
+      return {
+        name: entry.name,
+        value: hslToHex({ h: sourceHsl.h, s: sourceHsl.s, l: lightness }),
+      };
+    })
+    .filter(
+      (candidate) =>
+        candidate.value.toLowerCase() !== context.resolveHex(candidate.name).toLowerCase(),
+    );
 };
 
 const INFO_HUE_OFFSET = 20;
@@ -412,12 +468,14 @@ const colorProposal = (
       ? []
       : family === 'color-brand'
         ? recolorBrandFamily(source, sourceHsl, context)
-        : colorCandidatesOf(
-            source,
-            family,
-            (target) => ({ h: sourceHsl.h, s: target.s, l: target.l }),
-            context,
-          );
+        : family === 'color-neutral'
+          ? recolorNeutralFamily(source, sourceHsl, context)
+          : colorCandidatesOf(
+              source,
+              family,
+              (target) => ({ h: sourceHsl.h, s: target.s, l: target.l }),
+              context,
+            );
   add(own, family);
   if (family === 'color-brand' && context.relations.brandAction !== 'none') {
     families.push(ACTION_FAMILY);

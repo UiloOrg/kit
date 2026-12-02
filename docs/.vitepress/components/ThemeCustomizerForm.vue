@@ -35,6 +35,7 @@ import {
   convertSizeUnit,
   formatSizeValue,
   isSizeToken,
+  isUnitlessNumberToken,
   parseSizeValue,
   SIZE_UNITS,
   type SizeUnit,
@@ -45,7 +46,7 @@ const props = withDefaults(defineProps<{ scrollable?: boolean }>(), { scrollable
 const { lang } = useData();
 const messages = computed(() => themeMessages(lang.value));
 
-const defaultGroups = ['brand', 'action'];
+const defaultGroups = ['brand'];
 const activeGroups = ref<string[]>([...defaultGroups]);
 const message = ref('');
 const fileInput = ref<HTMLInputElement | null>(null);
@@ -66,7 +67,16 @@ const valueOf = (token: TokenEntry): string =>
   overrides[token.name] ??
   (token.isColor ? effectiveHexValue(token.name) : resolveEffectiveValue(token.name));
 
-const onValue = (name: string, value: string | number): void => setOverride(name, String(value));
+const displayValueOf = (token: TokenEntry): string => {
+  if (overrides[token.name]) return overrides[token.name];
+  if (/^var\(/.test(token.defaultValue)) return token.defaultValue;
+  return token.isColor ? effectiveHexValue(token.name) : resolveEffectiveValue(token.name);
+};
+
+const onValue = (name: string, value: string | number): void => {
+  if (isSizeToken(name)) textMode.value = { ...textMode.value, [name]: true };
+  setOverride(name, String(value));
+};
 
 const onValueCommit = (name: string, value: string): void => {
   if (value.trim()) proposeSync(name, value, lang.value);
@@ -82,16 +92,32 @@ const onColorCommit = (name: string, value: string): void => {
 
 const unitOptions = SIZE_UNITS.map((unit) => ({ label: unit, value: unit }));
 const sizeValueOf = (token: TokenEntry) => parseSizeValue(valueOf(token));
-const sizeTextMode = (token: TokenEntry): boolean =>
-  textMode.value[token.name] === true || sizeValueOf(token) === null;
+const sizeTextMode = (token: TokenEntry): boolean => {
+  const explicit = textMode.value[token.name];
+  if (explicit !== undefined) return explicit;
+  if (!overrides[token.name] && /^var\(/.test(token.defaultValue)) return true;
+  return sizeValueOf(token) === null;
+};
 const sizeNumber = (token: TokenEntry): number => sizeValueOf(token)?.number ?? 0;
 const sizeUnit = (token: TokenEntry): SizeUnit => sizeValueOf(token)?.unit ?? 'px';
 const sizePrecision = (token: TokenEntry): number => {
+  if (isUnitlessNumberToken(token.name)) {
+    const decimals = String(sizeNumber(token)).split('.')[1]?.length ?? 0;
+    return Math.min(2, decimals);
+  }
   if (sizeUnit(token) === 'px' || sizeUnit(token) === '%') return 0;
   const decimals = String(sizeNumber(token)).split('.')[1]?.length ?? 0;
   return Math.min(4, decimals);
 };
-const sizeStep = (token: TokenEntry): number => (sizeUnit(token) === 'px' ? 1 : 0.1);
+const sizeStep = (token: TokenEntry): number => {
+  if (isUnitlessNumberToken(token.name)) {
+    return token.name.includes('font-weight') ? 100 : 0.05;
+  }
+  if (token.name.startsWith('--uilo-letter-spacing')) return 0.01;
+  return sizeUnit(token) === 'px' ? 1 : 0.1;
+};
+const sizeMin = (token: TokenEntry): number =>
+  token.name.startsWith('--uilo-letter-spacing') ? -99 : 0;
 
 const toggleSizeMode = (token: TokenEntry): void => {
   if (sizeTextMode(token) && sizeValueOf(token) === null) return;
@@ -101,6 +127,10 @@ const toggleSizeMode = (token: TokenEntry): void => {
 const onSizeNumber = (token: TokenEntry, value: number | null): void => {
   if (value === null) {
     clearToken(token.name);
+    return;
+  }
+  if (isUnitlessNumberToken(token.name)) {
+    setOverride(token.name, String(value));
     return;
   }
   setOverride(token.name, formatSizeValue({ number: value, unit: sizeUnit(token) }));
@@ -120,6 +150,11 @@ const onSizeUnit = (token: TokenEntry, value: string | number): void => {
 const clearToken = (name: string): void => {
   if (pendingSync.value?.source === name) dismissSync();
   clearOverride(name);
+  if (isSizeToken(name)) {
+    textMode.value = Object.fromEntries(
+      Object.entries(textMode.value).filter(([key]) => key !== name),
+    );
+  }
 };
 
 const doReset = (): void => {
@@ -243,7 +278,7 @@ const onFile = async (event: Event): Promise<void> => {
                   />
                   <UInput
                     class="page-theme-form__value"
-                    :model-value="valueOf(token)"
+                    :model-value="displayValueOf(token)"
                     size="sm"
                     :aria-label="`${token.name} value`"
                     @update:model-value="onValue(token.name, $event)"
@@ -256,7 +291,7 @@ const onFile = async (event: Event): Promise<void> => {
                       class="page-theme-form__number"
                       :model-value="sizeNumber(token)"
                       size="sm"
-                      :min="0"
+                      :min="sizeMin(token)"
                       :max="9999"
                       :step="sizeStep(token)"
                       :precision="sizePrecision(token)"
@@ -264,7 +299,7 @@ const onFile = async (event: Event): Promise<void> => {
                       @update:model-value="onSizeNumber(token, $event)"
                       @change="onSizeCommit(token)"
                     />
-                    <span class="page-theme-form__unit">
+                    <span v-if="!isUnitlessNumberToken(token.name)" class="page-theme-form__unit">
                       <USelect
                         :model-value="sizeUnit(token)"
                         :options="unitOptions"
@@ -277,7 +312,7 @@ const onFile = async (event: Event): Promise<void> => {
                   <UInput
                     v-else
                     class="page-theme-form__value"
-                    :model-value="valueOf(token)"
+                    :model-value="displayValueOf(token)"
                     size="sm"
                     :aria-label="`${token.name} value`"
                     :title="messages.variableHint"
@@ -299,7 +334,7 @@ const onFile = async (event: Event): Promise<void> => {
                 <UInput
                   v-else
                   class="page-theme-form__value"
-                  :model-value="valueOf(token)"
+                  :model-value="displayValueOf(token)"
                   size="sm"
                   :aria-label="`${token.name} value`"
                   @update:model-value="onValue(token.name, $event)"
