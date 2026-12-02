@@ -195,7 +195,7 @@ defineExpose<Expose>({
   gap: var(--uilo-space-2);
   box-sizing: border-box;
   height: var(--uilo-control-height-md);
-  padding: 0 var(--uilo-space-2) 0 var(--uilo-space-1);
+  padding: 0 var(--uilo-space-2);
   color: var(--uilo-color-text-primary);
   font: inherit;
   font-size: var(--uilo-font-size-12);

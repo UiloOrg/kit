@@ -12,6 +12,19 @@ test('color-picker：打开、预设、十六进制与内联面板', async ({ pa
   await expect(trigger).toContainText('#5e6ad2');
   await captureStep(page, testInfo, '01-entry');
 
+  const triggerBox = await trigger.boundingBox();
+  const swatchBox = await trigger.locator('.u-color-picker__swatch').boundingBox();
+  const chevronBox = await trigger.locator('.u-color-picker__chevron').boundingBox();
+  expect(triggerBox && swatchBox && chevronBox).toBeTruthy();
+  expect(swatchBox!.x - triggerBox!.x).toBeCloseTo(
+    triggerBox!.x + triggerBox!.width - (chevronBox!.x + chevronBox!.width),
+    0,
+  );
+  expect(swatchBox!.y - triggerBox!.y).toBeCloseTo(
+    triggerBox!.y + triggerBox!.height - (swatchBox!.y + swatchBox!.height),
+    0,
+  );
+
   await trigger.click();
   const panel = page.getByRole('dialog');
   await expect(panel).toBeVisible();
