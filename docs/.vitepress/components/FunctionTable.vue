@@ -1,10 +1,11 @@
 <script setup lang="ts">
+import { UTable, type TableColumn, type TableRow } from '@uilo/kit-table';
 import { useData } from 'vitepress';
 import { computed } from 'vue';
 
 import TypeText from './TypeText.vue';
 
-defineProps<{
+const props = defineProps<{
   params: {
     name: string;
     type: string;
@@ -42,36 +43,41 @@ const labels = computed(() =>
 
 const textOf = (item: { description: string; descriptionEn?: string }): string =>
   (isEn.value ? item.descriptionEn || '' : item.description) || '—';
+
+const columns = computed<TableColumn[]>(() => [
+  { key: 'name', title: labels.value.param },
+  { key: 'type', title: labels.value.type },
+  { key: 'default', title: labels.value.default },
+  { key: 'description', title: labels.value.description },
+]);
+
+const rows = computed<TableRow[]>(() =>
+  props.params.map((item) => ({
+    name: item.name,
+    required: item.required,
+    type: item.type,
+    default: item.default,
+    description: plain(textOf(item)),
+  })),
+);
 </script>
 
 <template>
   <section class="api function-api">
     <template v-if="params.length">
       <h4>{{ labels.params }}</h4>
-      <table>
-        <thead>
-          <tr>
-            <th>{{ labels.param }}</th>
-            <th>{{ labels.type }}</th>
-            <th>{{ labels.default }}</th>
-            <th>{{ labels.description }}</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="item in params" :key="item.name">
-            <td>
-              <code>{{ item.name }}{{ item.required ? '' : '?' }}</code>
-            </td>
-            <td>
-              <TypeText :text="item.type" :links="typeLinks" />
-            </td>
-            <td>
-              <code>{{ item.default || '—' }}</code>
-            </td>
-            <td>{{ plain(textOf(item)) }}</td>
-          </tr>
-        </tbody>
-      </table>
+      <UTable :columns="columns" :rows="rows" size="sm" bordered>
+        <template #cell="{ column, row }">
+          <code v-if="column.key === 'name'">{{ row.name }}{{ row.required ? '' : '?' }}</code>
+          <TypeText
+            v-else-if="column.key === 'type'"
+            :text="String(row.type ?? '')"
+            :links="typeLinks"
+          />
+          <code v-else-if="column.key === 'default'">{{ row.default || '—' }}</code>
+          <template v-else>{{ row.description }}</template>
+        </template>
+      </UTable>
     </template>
     <p class="function-api__returns">
       <strong>{{ labels.returns }}</strong>

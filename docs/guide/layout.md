@@ -2,6 +2,12 @@
 
 Uilo Kit targets dense desktop interfaces. Layout primitives and spacing come from the same token scale as the components.
 
+<PackageDocLink
+  title="App shell structure and API"
+  href="/components/app-shell"
+  description="Full examples, direction, and collapse behavior live in the component docs."
+/>
+
 ## Density
 
 | Element      | Value      |
@@ -28,44 +34,7 @@ The scale is `4 / 8 / 12 / 16 / 24 / 32 / 40 / 48 / 64`. Prefer `gap` over margi
 
 ## Page shell
 
-```vue
-<script setup lang="ts">
-import { UAppAside, UAppHeader, UAppMain, UAppShell } from '@uilo/kit-app-shell';
-</script>
-
-<template>
-  <UAppShell class="shell">
-    <UAppHeader class="shell__header">Workspace</UAppHeader>
-    <UAppShell>
-      <UAppAside class="shell__aside" width="240px">Navigation</UAppAside>
-      <UAppMain class="shell__main">Content</UAppMain>
-    </UAppShell>
-  </UAppShell>
-</template>
-
-<style scoped>
-.shell {
-  height: 320px;
-  border: 1px solid var(--uilo-color-border-subtle);
-  border-radius: var(--uilo-radius-lg);
-  overflow: hidden;
-}
-
-.shell__header {
-  border-bottom: 1px solid var(--uilo-color-border-subtle);
-}
-
-.shell__aside {
-  padding: var(--uilo-space-4);
-  border-right: 1px solid var(--uilo-color-border-subtle);
-}
-
-.shell__main {
-  padding: var(--uilo-space-6);
-  background: var(--uilo-color-bg-canvas);
-}
-</style>
-```
+The app shell is built from `UAppShell`, `UAppHeader`, `UAppAside`, and `UAppMain`. See the [component docs](/components/app-shell) for the full structure, examples, and API.
 
 ## Content width
 
@@ -89,3 +58,7 @@ Sidebars use 240 or 280px. Keep a 24–32px content padding and let the layout c
 - [Design tokens](/guide/tokens)
 - [Icons and typography](/guide/icons-typography)
 - [Composition](/guide/composition)
+
+<script setup>
+import PackageDocLink from '../.vitepress/components/PackageDocLink.vue';
+</script>

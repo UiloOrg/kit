@@ -1,8 +1,16 @@
 # Themes
 
-Visuals are driven by CSS variables (`--uilo-*`), split into system themes (light/dark), brand themes, and scoped overrides.
+Visuals are driven by CSS variables (`--uilo-*`), split into system themes (light/dark), brand themes, and scoped overrides. The full token list, visual editor, and JSON import/export live in the component docs.
+
+<PackageDocLink
+  title="Full token list and visual editor"
+  href="/components/theme-customize"
+  description="Adjust every token live, import or export JSON, and browse the component gallery."
+/>
 
 ## Light and dark
+
+Use `setTheme` to switch between system, light, and dark; `persistKey` remembers the choice and `system` listens for OS changes.
 
 ```ts
 import { setTheme } from '@uilo/kit-tokens';
@@ -12,16 +20,7 @@ setTheme('dark');
 dispose();
 ```
 
-Prevent the first-paint flash by setting the theme inline before the app script:
-
-```html
-<script>
-  const saved = localStorage.getItem('uilo-theme');
-  const dark = matchMedia('(prefers-color-scheme: dark)').matches;
-  document.documentElement.dataset.theme =
-    saved === 'system' || !saved ? (dark ? 'dark' : 'light') : saved;
-</script>
-```
+First-paint handling and the full API are covered in the [component docs](/components/theme-customize).
 
 ## Brand themes
 
@@ -30,7 +29,6 @@ Brands override semantic tokens only; never touch primitives or component select
 ```css
 [data-brand='acme'] {
   --uilo-color-action-primary: oklch(0.55 0.21 262);
-  --uilo-color-action-primary-hover: oklch(0.5 0.21 262);
 }
 ```
 
@@ -42,7 +40,7 @@ setBrand('acme');
 
 ## Scoped overrides
 
-Override variables on a container to affect only that subtree:
+Override variables on a container when only that region should change:
 
 ```css
 .sidebar-accent {
@@ -50,46 +48,25 @@ Override variables on a container to affect only that subtree:
 }
 ```
 
-## Per-token customization
+## Per-token overrides
 
-Adjust any single token at runtime; keys may be full variable names or omit the `--uilo-` prefix. A `null` value removes the override:
+Use `setTokens` at runtime for any token; keys accept the full variable name or the name without `--uilo-`, and `null` removes an override. See the component docs for every key and default.
 
 ```ts
 import { setTokens } from '@uilo/kit-tokens';
 
-setTokens({
-  'color-action-primary': '#2563eb',
-  'radius-md': '6px',
-});
-
-// Scoped to one container
-setTokens({ 'color-action-primary': '#0ea5e9' }, { root: panelElement });
-
-// Remove the override
-setTokens({ 'color-action-primary': null });
+setTokens({ 'color-action-primary': '#2563eb' });
 ```
 
-Declarative configuration through the provider's `config.tokens`:
+Declarative config uses the provider's `config.tokens` and supports the same scoped overrides.
 
-```vue
-<UiloConfigProvider :config="{ tokens: { 'color-action-primary': '#2563eb' } }">
-  <App />
-</UiloConfigProvider>
-```
-
-## More
+## Next
 
 - [Dark mode](/guide/dark-mode)
 - [Design tokens](/guide/tokens)
 - [Layout and density](/guide/layout)
+- [Component docs: themes](/components/theme-customize)
 
-See `docs/tokens.md` in @uilo/kit-tokens for the full token list (per-key Chinese description, light default, and dark override), `applyTokens` / `setTokens`, and naming rules.
-
-Attach the JSON Schema to a token config file for per-key descriptions and completion:
-
-```json
-{
-  "$schema": "./node_modules/@uilo/kit-tokens/schema/tokens.schema.json",
-  "color-action-primary": "#2563eb"
-}
-```
+<script setup>
+import PackageDocLink from '../.vitepress/components/PackageDocLink.vue';
+</script>

@@ -1,5 +1,11 @@
 # Imports and styles
 
+<PackageDocLink
+  title="Base styles and manual imports"
+  href="/components/kit-style"
+  description="Global reset, base typography, and manual imports for non-standard builds live in the component docs."
+/>
+
 ## Install
 
 Single packages (recommended):
@@ -18,18 +24,7 @@ Single packages include only their component and dependencies; the aggregate pac
 
 ## Styles are injected automatically
 
-Each package entry keeps runtime dependencies external and automatically injects `@uilo/kit-style/style.css`:
-
-```ts
-import { UBadge } from '@uilo/kit-badge';
-```
-
-The import above is enough; tokens, global reset, and component styles are loaded without a separate CSS import. Manual CSS is only needed for non-standard build setups:
-
-```ts
-import '@uilo/kit-style/style.css';
-import '@uilo/kit-badge/style.css';
-```
+Each package entry keeps runtime dependencies external and automatically injects `@uilo/kit-style/style.css`; importing a component loads tokens, the global reset, and component styles without a separate CSS import. Manual CSS for non-standard build setups is documented in the [component docs](/components/kit-style).
 
 ## Bundling
 
@@ -58,3 +53,7 @@ See [Themes](/guide/theme) and @uilo/kit-tokens.
 ## Playground
 
 Every example on a component page can be edited in the [playground](/playground). It is for demos, not a replacement for a production build.
+
+<script setup>
+import PackageDocLink from '../.vitepress/components/PackageDocLink.vue';
+</script>

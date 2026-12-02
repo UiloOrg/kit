@@ -1,3 +1,5 @@
+import { actionColorLinks } from '../../../../packages/commons/tokens/src/token-meta';
+
 export interface SyncToken {
   name: string;
   labelZh: string;
@@ -28,20 +30,9 @@ export interface RelationSettings {
   brandAction: RelationMode;
 }
 
-export interface ActionColorLink {
-  child: string;
-  parent: string;
-}
-
-export const ACTION_COLOR_LINKS: ActionColorLink[] = [
-  { child: '--uilo-color-action-primary', parent: '--uilo-color-brand-600' },
-  { child: '--uilo-color-action-primary-hover', parent: '--uilo-color-brand-700' },
-  { child: '--uilo-color-action-primary-pressed', parent: '--uilo-color-brand-800' },
-  { child: '--uilo-color-action-subtle', parent: '--uilo-color-brand-100' },
-  { child: '--uilo-color-focus-ring', parent: '--uilo-color-brand-500' },
-];
-
-const ACTION_LINK_BY_CHILD = new Map(ACTION_COLOR_LINKS.map((link) => [link.child, link]));
+const ACTION_LINK_BY_CHILD = new Map<string, (typeof actionColorLinks)[number]>(
+  actionColorLinks.map((link) => [link.child, link]),
+);
 
 const COLOR_FAMILY = /^--uilo-color-(brand|neutral|blue|green|amber|red)-(\d+)$/;
 const NUMERIC_SIZE_FAMILY = /^--uilo-(space|font-size|icon-size)-(\d+)$/;
@@ -262,7 +253,7 @@ const hueLinkedCandidates = (
   );
 };
 
-const ACTION_NAMES = new Set(ACTION_COLOR_LINKS.map((link) => link.child));
+const ACTION_NAMES = new Set<string>(actionColorLinks.map((link) => link.child));
 
 const aliasClearCandidates = (
   family: string,

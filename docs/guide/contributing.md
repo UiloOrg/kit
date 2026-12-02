@@ -4,7 +4,8 @@
 
 - `UiloOrg/kit`: aggregate repo for re-exports, the docs site, and command orchestration;
 - `packages/<category>/<component>`: component/feature repos by category, included as submodules (counts follow `.gitmodules`);
-- `packages/commons/*`: tokens, config, overlay;
+- `packages/commons/*`: tokens, config;
+- `packages/functions/*`: browser functions and the overlay base;
 - `packages/hooks/*`: composables.
 
 Component source, tests, and types live in their own repos; the aggregate repo only tracks pointers.

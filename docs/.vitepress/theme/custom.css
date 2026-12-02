@@ -365,12 +365,13 @@ body {
 }
 
 .vp-doc div[class*='language-'] code {
-  font-size: var(--uilo-font-size-14);
-  line-height: var(--uilo-line-height-relaxed);
+  padding: 0 var(--uilo-space-4);
+  font-size: var(--uilo-font-size-13);
+  line-height: 1.7;
 }
 
 .vp-doc div[class*='language-'] pre {
-  padding: var(--uilo-space-4) 0;
+  padding: calc(var(--uilo-space-8) + var(--uilo-space-2)) 0 var(--uilo-space-4);
 }
 
 .vp-doc div[class*='language-'] .line-numbers-wrapper {

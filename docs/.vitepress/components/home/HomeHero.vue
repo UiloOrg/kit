@@ -1,45 +1,17 @@
 <script setup lang="ts">
-import { UBadge } from '@uilo/kit-badge';
-import { UButton } from '@uilo/kit-button';
-import { UCard } from '@uilo/kit-card';
-import { copyText } from '@uilo/kit-clipboard';
-import { UIcon } from '@uilo/kit-icon';
-import { UInput } from '@uilo/kit-input';
-import { UProgress } from '@uilo/kit-progress';
-import { USwitch } from '@uilo/kit-switch';
-import { onBeforeUnmount, ref } from 'vue';
-
 import { useLocalePath } from '../../locale-path';
+import DocCode from '../DocCode.vue';
+
+import InstallPreviewCard from './InstallPreviewCard.vue';
 
 import type { HomeCopy } from '../home-copy';
 
-const props = defineProps<{
+defineProps<{
   copy: HomeCopy;
   version: string;
 }>();
 
 const localePath = useLocalePath();
-const input = ref('');
-const enabled = ref(true);
-const copied = ref(false);
-let timer: ReturnType<typeof setTimeout> | null = null;
-
-const copyInstall = async (): Promise<void> => {
-  try {
-    await copyText(props.copy.install);
-  } catch {
-    return;
-  }
-  copied.value = true;
-  if (timer) clearTimeout(timer);
-  timer = setTimeout(() => {
-    copied.value = false;
-  }, 1600);
-};
-
-onBeforeUnmount(() => {
-  if (timer) clearTimeout(timer);
-});
 </script>
 
 <template>
@@ -61,53 +33,20 @@ onBeforeUnmount(() => {
           >{{ copy.github }} ↗</a
         >
       </div>
-      <div class="home-install">
-        <code class="home-install__command">{{ copy.install }}</code>
-        <button
-          type="button"
-          class="home-install__copy"
-          :aria-label="copied ? copy.copiedLabel : copy.copyLabel"
-          :title="copied ? copy.copiedLabel : copy.copyLabel"
-          @click="copyInstall"
-        >
-          <UIcon :name="copied ? 'check' : 'copy'" size="sm" />
-          <span>{{ copied ? copy.copiedLabel : copy.copyLabel }}</span>
-        </button>
-      </div>
+      <DocCode
+        class="home-install"
+        :code="copy.install"
+        language="bash"
+        :copy-label="copy.copyLabel"
+        :copied-label="copy.copiedLabel"
+      />
       <ul class="home-meta">
         <li v-for="item in copy.meta" :key="item">{{ item }}</li>
       </ul>
     </div>
 
     <div class="home-hero__preview">
-      <UCard variant="raised" padding="md">
-        <template #header>
-          <div class="preview-header">
-            <div>
-              <h3 class="preview-title">{{ copy.hero.cardTitle }}</h3>
-              <p class="preview-desc">{{ copy.hero.cardBody }}</p>
-            </div>
-            <UBadge variant="success" :label="copy.hero.cardBadge" />
-          </div>
-        </template>
-        <div class="preview-form">
-          <UInput v-model="input" :placeholder="copy.hero.cardInput" />
-          <div class="preview-row">
-            <span>{{ copy.hero.cardSwitch }}</span>
-            <USwitch v-model="enabled" :label="copy.hero.cardSwitch" />
-          </div>
-          <UProgress :value="72" :label="copy.hero.progressLabel" show-label />
-          <UButton variant="primary" block>{{ copy.hero.cardAction }}</UButton>
-        </div>
-        <div class="preview-list">
-          <p class="preview-list__title">{{ copy.hero.listTitle }}</p>
-          <div v-for="row in copy.hero.listRows" :key="row.name" class="preview-list__row">
-            <span class="preview-list__name">{{ row.name }}</span>
-            <span class="preview-list__version">{{ row.version }}</span>
-            <UBadge variant="success" :label="row.status" />
-          </div>
-        </div>
-      </UCard>
+      <InstallPreviewCard :copy="copy.hero" />
     </div>
   </section>
 </template>
@@ -211,50 +150,8 @@ onBeforeUnmount(() => {
 }
 
 .home-install {
-  display: flex;
-  align-items: center;
-  gap: var(--uilo-space-2);
-  width: fit-content;
-  max-width: 100%;
+  max-width: 520px;
   margin-top: var(--uilo-space-4);
-  padding: var(--uilo-space-1) var(--uilo-space-1) var(--uilo-space-1) var(--uilo-space-3);
-  border: 1px solid var(--uilo-color-border-default);
-  border-radius: var(--uilo-radius-lg);
-  background: var(--uilo-color-bg-subtle);
-}
-
-.home-install__command {
-  overflow: hidden;
-  color: var(--uilo-color-text-primary);
-  font-family: var(--uilo-font-mono);
-  font-size: var(--uilo-font-size-12);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.home-install__copy {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  gap: var(--uilo-space-2);
-  height: 28px;
-  padding: 0 var(--uilo-space-2);
-  border: 0;
-  border-radius: var(--uilo-radius-md);
-  background: var(--uilo-color-bg-surface);
-  color: var(--uilo-color-text-secondary);
-  font-family: inherit;
-  font-size: var(--uilo-font-size-12);
-  cursor: pointer;
-}
-
-.home-install__copy:hover {
-  color: var(--uilo-color-text-primary);
-}
-
-.home-install__copy:focus-visible {
-  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
-  outline-offset: var(--uilo-focus-ring-offset);
 }
 
 .home-meta {
@@ -280,80 +177,9 @@ onBeforeUnmount(() => {
 .home-hero__preview {
   padding: var(--uilo-space-6);
   border: 1px solid var(--uilo-color-border-subtle);
-  border-radius: var(--uilo-radius-2xl);
+  border-radius: var(--uilo-radius-xl);
   background: var(--uilo-color-bg-surface);
   box-shadow: var(--uilo-shadow-md);
-}
-
-.preview-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--uilo-space-4);
-}
-
-.preview-title {
-  margin: 0 0 var(--uilo-space-1);
-  color: var(--uilo-color-text-primary);
-  font-size: var(--uilo-font-size-14);
-  font-weight: var(--uilo-font-weight-semibold);
-}
-
-.preview-desc {
-  margin: 0;
-  color: var(--uilo-color-text-muted);
-  font-size: var(--uilo-font-size-12);
-  line-height: var(--uilo-line-height-normal);
-}
-
-.preview-form {
-  display: flex;
-  flex-direction: column;
-  gap: var(--uilo-space-3);
-  margin-top: var(--uilo-space-1);
-}
-
-.preview-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  color: var(--uilo-color-text-secondary);
-  font-size: var(--uilo-font-size-13);
-}
-
-.preview-list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--uilo-space-2);
-  margin-top: var(--uilo-space-4);
-  padding-top: var(--uilo-space-3);
-  border-top: 1px solid var(--uilo-color-border-subtle);
-}
-
-.preview-list__title {
-  margin: 0;
-  color: var(--uilo-color-text-muted);
-  font-size: var(--uilo-font-size-12);
-}
-
-.preview-list__row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
-  align-items: center;
-  gap: var(--uilo-space-2);
-  font-size: var(--uilo-font-size-12);
-}
-
-.preview-list__name {
-  overflow: hidden;
-  color: var(--uilo-color-text-primary);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.preview-list__version {
-  color: var(--uilo-color-text-muted);
-  font-family: var(--uilo-font-mono);
 }
 
 @media (max-width: 960px) {
@@ -378,8 +204,7 @@ onBeforeUnmount(() => {
   }
 
   .home-install {
-    width: 100%;
-    justify-content: space-between;
+    max-width: none;
   }
 }
 </style>

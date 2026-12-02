@@ -2,6 +2,12 @@
 
 Uilo Kit 面向高密度桌面界面。布局与间距和组件共用同一套 token。
 
+<PackageDocLink
+  title="应用壳结构与 API"
+  href="/zh-CN/components/app-shell"
+  description="完整示例、方向与折叠行为见组件文档。"
+/>
+
 ## 密度
 
 | 元素       | 数值       |
@@ -28,44 +34,7 @@ Uilo Kit 面向高密度桌面界面。布局与间距和组件共用同一套 t
 
 ## 页面骨架
 
-```vue
-<script setup lang="ts">
-import { UAppAside, UAppHeader, UAppMain, UAppShell } from '@uilo/kit-app-shell';
-</script>
-
-<template>
-  <UAppShell class="shell">
-    <UAppHeader class="shell__header">工作区</UAppHeader>
-    <UAppShell>
-      <UAppAside class="shell__aside" width="240px">导航</UAppAside>
-      <UAppMain class="shell__main">内容</UAppMain>
-    </UAppShell>
-  </UAppShell>
-</template>
-
-<style scoped>
-.shell {
-  height: 320px;
-  border: 1px solid var(--uilo-color-border-subtle);
-  border-radius: var(--uilo-radius-lg);
-  overflow: hidden;
-}
-
-.shell__header {
-  border-bottom: 1px solid var(--uilo-color-border-subtle);
-}
-
-.shell__aside {
-  padding: var(--uilo-space-4);
-  border-right: 1px solid var(--uilo-color-border-subtle);
-}
-
-.shell__main {
-  padding: var(--uilo-space-6);
-  background: var(--uilo-color-bg-canvas);
-}
-</style>
-```
+应用壳由 `UAppShell`、`UAppHeader`、`UAppAside`、`UAppMain` 组成。完整结构、示例与 API 见[组件文档](/zh-CN/components/app-shell)。
 
 ## 内容宽度
 
@@ -89,3 +58,7 @@ import { UAppAside, UAppHeader, UAppMain, UAppShell } from '@uilo/kit-app-shell'
 - [Design tokens](/zh-CN/guide/tokens)
 - [图标与排版](/zh-CN/guide/icons-typography)
 - [组件组合](/zh-CN/guide/composition)
+
+<script setup>
+import PackageDocLink from '../../.vitepress/components/PackageDocLink.vue';
+</script>

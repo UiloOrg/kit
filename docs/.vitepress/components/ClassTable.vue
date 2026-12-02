@@ -1,8 +1,25 @@
 <script setup lang="ts">
+import { UTable, type TableColumn, type TableRow } from '@uilo/kit-table';
 import { useData } from 'vitepress';
 import { computed } from 'vue';
 
 import TypeText from './TypeText.vue';
+
+interface ClassParam {
+  name: string;
+  type: string;
+  required: boolean;
+  default: string;
+  description: string;
+  descriptionEn?: string;
+}
+
+interface ClassMember {
+  name: string;
+  type: string;
+  description: string;
+  descriptionEn?: string;
+}
 
 defineProps<{
   classes: {
@@ -13,15 +30,8 @@ defineProps<{
     deprecated?: string;
     deprecatedEn?: string;
     since?: string;
-    params: {
-      name: string;
-      type: string;
-      required: boolean;
-      default: string;
-      description: string;
-      descriptionEn?: string;
-    }[];
-    members: { name: string; type: string; description: string; descriptionEn?: string }[];
+    params: ClassParam[];
+    members: ClassMember[];
   }[];
   typeLinks?: Record<string, string> | undefined;
 }>();
@@ -55,11 +65,40 @@ const labels = computed(() =>
       },
 );
 
+const paramColumns = computed<TableColumn[]>(() => [
+  { key: 'name', title: labels.value.param },
+  { key: 'type', title: labels.value.type },
+  { key: 'default', title: labels.value.default },
+  { key: 'description', title: labels.value.description },
+]);
+
+const memberColumns = computed<TableColumn[]>(() => [
+  { key: 'name', title: labels.value.member },
+  { key: 'type', title: labels.value.type },
+  { key: 'description', title: labels.value.description },
+]);
+
 const descriptionOf = (item: { description: string; descriptionEn?: string }): string =>
   (isEn.value ? item.descriptionEn || '' : item.description) || '—';
 
 const deprecatedOf = (item: { deprecated?: string; deprecatedEn?: string }): string =>
   isEn.value ? item.deprecatedEn || '' : item.deprecated || '';
+
+const paramRowsOf = (item: { params: ClassParam[] }): TableRow[] =>
+  item.params.map((param) => ({
+    name: param.name,
+    required: param.required,
+    type: param.type,
+    default: param.default,
+    description: plain(descriptionOf(param)),
+  }));
+
+const memberRowsOf = (item: { members: ClassMember[] }): TableRow[] =>
+  item.members.map((member) => ({
+    name: member.name,
+    type: member.type,
+    description: plain(descriptionOf(member)),
+  }));
 </script>
 
 <template>
@@ -82,53 +121,32 @@ const deprecatedOf = (item: { deprecated?: string; deprecatedEn?: string }): str
       </p>
       <template v-if="item.params.length">
         <h5>{{ labels.params }}</h5>
-        <table>
-          <thead>
-            <tr>
-              <th>{{ labels.param }}</th>
-              <th>{{ labels.type }}</th>
-              <th>{{ labels.default }}</th>
-              <th>{{ labels.description }}</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="param in item.params" :key="param.name">
-              <td>
-                <code>{{ param.name }}{{ param.required ? '' : '?' }}</code>
-              </td>
-              <td>
-                <TypeText :text="param.type" :links="typeLinks" />
-              </td>
-              <td>
-                <code>{{ param.default || '—' }}</code>
-              </td>
-              <td>{{ plain(descriptionOf(param)) }}</td>
-            </tr>
-          </tbody>
-        </table>
+        <UTable :columns="paramColumns" :rows="paramRowsOf(item)" size="sm" bordered>
+          <template #cell="{ column, row }">
+            <code v-if="column.key === 'name'">{{ row.name }}{{ row.required ? '' : '?' }}</code>
+            <TypeText
+              v-else-if="column.key === 'type'"
+              :text="String(row.type ?? '')"
+              :links="typeLinks"
+            />
+            <code v-else-if="column.key === 'default'">{{ row.default || '—' }}</code>
+            <template v-else>{{ row.description }}</template>
+          </template>
+        </UTable>
       </template>
       <template v-if="item.members.length">
         <h5>{{ labels.members }}</h5>
-        <table>
-          <thead>
-            <tr>
-              <th>{{ labels.member }}</th>
-              <th>{{ labels.type }}</th>
-              <th>{{ labels.description }}</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="member in item.members" :key="member.name">
-              <td>
-                <code>{{ member.name }}</code>
-              </td>
-              <td>
-                <TypeText :text="member.type" :links="typeLinks" />
-              </td>
-              <td>{{ plain(descriptionOf(member)) }}</td>
-            </tr>
-          </tbody>
-        </table>
+        <UTable :columns="memberColumns" :rows="memberRowsOf(item)" size="sm" bordered>
+          <template #cell="{ column, row }">
+            <code v-if="column.key === 'name'">{{ row.name }}</code>
+            <TypeText
+              v-else-if="column.key === 'type'"
+              :text="String(row.type ?? '')"
+              :links="typeLinks"
+            />
+            <template v-else>{{ row.description }}</template>
+          </template>
+        </UTable>
       </template>
     </article>
   </section>

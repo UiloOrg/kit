@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import DocCode from '../DocCode.vue';
+
 import type { HomeCopy } from '../home-copy';
 
 defineProps<{
@@ -18,7 +20,7 @@ defineProps<{
         <span class="quick-step__index">{{ step.index }}</span>
         <h3>{{ step.title }}</h3>
         <p>{{ step.body }}</p>
-        <pre class="quick-step__code"><code>{{ step.code }}</code></pre>
+        <DocCode class="quick-step__code" :code="step.code" :language="step.language" wrap />
       </li>
     </ol>
   </section>
@@ -29,7 +31,7 @@ defineProps<{
   margin-top: var(--uilo-space-16);
   padding: var(--uilo-space-8);
   border: 1px solid var(--uilo-color-border-subtle);
-  border-radius: var(--uilo-radius-2xl);
+  border-radius: var(--uilo-radius-xl);
   background: var(--uilo-color-bg-surface);
 }
 
@@ -97,17 +99,7 @@ defineProps<{
 }
 
 .quick-step__code {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  margin: var(--uilo-space-3) 0 0;
-  padding: var(--uilo-space-3);
-  border: 1px solid var(--uilo-color-border-default);
-  border-radius: var(--uilo-radius-md);
-  background: var(--uilo-color-bg-subtle);
-  color: var(--uilo-color-text-primary);
-  font-family: var(--uilo-font-mono);
-  font-size: var(--uilo-font-size-12);
-  line-height: var(--uilo-line-height-normal);
+  margin-top: var(--uilo-space-3);
 }
 
 @media (max-width: 960px) {

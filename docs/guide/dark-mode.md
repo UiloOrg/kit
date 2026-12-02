@@ -2,6 +2,14 @@
 
 Dark mode is a token remapping, not a second set of component styles. Switching the theme changes `data-theme` on the document root.
 
+## Visual comparison
+
+<ModeCompare
+  light-label="Light mode"
+  dark-label="Dark mode"
+  caption="The same real components rendered in light and dark mode."
+/>
+
 ## Preferences
 
 | Value    | Behavior                                             |
@@ -71,3 +79,7 @@ In SSR, render the same attribute on the server so the first HTML already carrie
 - [Themes](/guide/theme)
 - [Design tokens](/guide/tokens)
 - [Integrations](/guide/integrations)
+
+<script setup>
+import ModeCompare from '../.vitepress/components/ModeCompare.vue';
+</script>

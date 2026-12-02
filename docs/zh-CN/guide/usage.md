@@ -1,5 +1,11 @@
 # 按需加载与样式
 
+<PackageDocLink
+  title="初始化样式与手动引入"
+  href="/zh-CN/components/kit-style"
+  description="全局 reset、基础排版与非标准构建流程的引入方式见组件文档。"
+/>
+
 ## 安装方式
 
 独立包（推荐）：
@@ -18,18 +24,7 @@ pnpm add @uilo/kit
 
 ## 样式自动注入
 
-每个组件包的产物入口会保留外部依赖导入，并自动注入 `@uilo/kit-style/style.css`：
-
-```ts
-import { UBadge } from '@uilo/kit-badge';
-```
-
-上述导入即可获得 tokens、全局 reset 与组件自身样式，无需额外引入 CSS。只有在非标准构建流程中才需要手动引入：
-
-```ts
-import '@uilo/kit-style/style.css';
-import '@uilo/kit-badge/style.css';
-```
+每个组件包的产物入口会保留外部依赖导入，并自动注入 `@uilo/kit-style/style.css`；导入组件即可获得 tokens、全局 reset 与组件自身样式，无需额外引入 CSS。非标准构建流程的手动引入方式见[组件文档](/zh-CN/components/kit-style)。
 
 ## 打包与裁剪
 
@@ -58,3 +53,7 @@ import '@uilo/kit-badge/style.css';
 ## 演练场
 
 组件页的每个示例都可以在[演练场](/zh-CN/playground)中编辑运行；演练场只用于演示，不替代生产构建。
+
+<script setup>
+import PackageDocLink from '../../.vitepress/components/PackageDocLink.vue';
+</script>

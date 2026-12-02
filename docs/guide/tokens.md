@@ -66,6 +66,14 @@ setTokens({
 
 Pass a root element to scope the override, or `null` to remove it. Use the provider's `config.tokens` for declarative overrides; see [Themes](/guide/theme).
 
+## Scoped themes
+
+`data-theme` can be placed on any container; components inside render with that theme without affecting the rest of the page. This is useful for side-by-side comparisons or local regions:
+
+```html
+<section data-theme="dark">...</section>
+```
+
 ## Rules
 
 - Do not hardcode colors, spacing, radii, or shadows in application components.

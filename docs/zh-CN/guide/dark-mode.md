@@ -2,6 +2,14 @@
 
 暗黑模式是 token 重映射，不是第二套组件样式。切换主题只改根节点的 `data-theme`。
 
+## 效果对比
+
+<ModeCompare
+  light-label="浅色模式"
+  dark-label="深色模式"
+  caption="同一组真实组件在浅色与深色模式下的效果。"
+/>
+
 ## 偏好档位
 
 | 值       | 行为                                   |
@@ -71,3 +79,7 @@ SSR 场景在服务端渲染同样的属性，保证首份 HTML 已带偏好。
 - [主题定制](/zh-CN/guide/theme)
 - [Design tokens](/zh-CN/guide/tokens)
 - [框架集成](/zh-CN/guide/integrations)
+
+<script setup>
+import ModeCompare from '../../.vitepress/components/ModeCompare.vue';
+</script>

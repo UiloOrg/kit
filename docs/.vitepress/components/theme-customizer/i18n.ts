@@ -1,3 +1,5 @@
+import type { TokenGroupKey } from '../../../../packages/commons/tokens/src/token-meta';
+
 export interface ThemeMessages {
   trigger: string;
   panelTitle: string;
@@ -15,7 +17,7 @@ export interface ThemeMessages {
   cancel: string;
   clear: string;
   noResults: string;
-  groups: Record<string, string>;
+  groups: Record<TokenGroupKey, string>;
   overviewTitle: string;
   triggerHint: string;
   globalMode: string;

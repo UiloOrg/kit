@@ -1,9 +1,20 @@
 <script setup lang="ts">
+import { UTable, type TableColumn, type TableRow } from '@uilo/kit-table';
 import { useData } from 'vitepress';
 import { computed } from 'vue';
 
 import DocLink from './DocLink.vue';
 import TypeText from './TypeText.vue';
+
+interface TypeMember {
+  name: string;
+  type?: string;
+  value?: string;
+  required?: boolean;
+  default?: string;
+  description: string;
+  descriptionEn?: string;
+}
 
 defineProps<{
   types: {
@@ -12,23 +23,16 @@ defineProps<{
     typeText: string;
     description: string;
     descriptionEn?: string;
-    members: {
-      name: string;
-      type?: string;
-      value?: string;
-      required?: boolean;
-      default?: string;
-      description: string;
-      descriptionEn?: string;
-    }[];
+    members: TypeMember[];
   }[];
   typeLinks?: Record<string, string> | undefined;
 }>();
 
 const { lang } = useData();
+const isEn = computed(() => lang.value.startsWith('en'));
 const plain = (value: string): string => value.replace(/`/g, '');
 const labels = computed(() =>
-  lang.value.startsWith('en')
+  isEn.value
     ? {
         title: 'Type definitions',
         field: 'Field',
@@ -54,6 +58,32 @@ const labels = computed(() =>
         value: '值',
       },
 );
+
+const enumColumns = computed<TableColumn[]>(() => [
+  { key: 'name', title: labels.value.enumMember },
+  { key: 'value', title: labels.value.value },
+  { key: 'description', title: labels.value.description },
+]);
+
+const memberColumns = computed<TableColumn[]>(() => [
+  { key: 'name', title: labels.value.field },
+  { key: 'type', title: labels.value.type },
+  { key: 'default', title: labels.value.default },
+  { key: 'description', title: labels.value.description },
+]);
+
+const descriptionOf = (item: { description: string; descriptionEn?: string }): string =>
+  plain((isEn.value ? item.descriptionEn || item.description : item.description) || '—');
+
+const rowsOf = (item: { members: TypeMember[] }): TableRow[] =>
+  item.members.map((member) => ({
+    name: member.name,
+    required: member.required,
+    type: member.type ?? '',
+    value: member.value ?? '',
+    default: member.default ?? '',
+    description: descriptionOf(member),
+  }));
 </script>
 
 <template>
@@ -89,63 +119,37 @@ const labels = computed(() =>
         v-if="item.kind === 'type'"
         class="types-api__code"
       ><code>{{ item.typeText }}</code></pre>
-      <table v-else-if="item.kind === 'enum'">
-        <thead>
-          <tr>
-            <th>{{ labels.enumMember }}</th>
-            <th>{{ labels.value }}</th>
-            <th>{{ labels.description }}</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="member in item.members" :key="member.name">
-            <td>
-              <code>{{ member.name }}</code>
-            </td>
-            <td>
-              <code>{{ member.value }}</code>
-            </td>
-            <td>
-              {{
-                plain(lang.startsWith('en') ? member.descriptionEn || '' : member.description) ||
-                '—'
-              }}
-            </td>
-          </tr>
-        </tbody>
-      </table>
-      <table v-else-if="item.members.length">
-        <thead>
-          <tr>
-            <th>{{ labels.field }}</th>
-            <th>{{ labels.type }}</th>
-            <th>{{ labels.default }}</th>
-            <th>{{ labels.description }}</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="member in item.members" :key="member.name">
-            <td>
-              <code>{{ member.name }}{{ member.required ? '' : '?' }}</code>
-            </td>
-            <td>
-              <TypeText :text="member.type" :links="typeLinks" />
-            </td>
-            <td>
-              <code>{{ member.default || '—' }}</code>
-            </td>
-            <td>
-              {{
-                plain(
-                  lang.startsWith('en')
-                    ? member.descriptionEn || member.description
-                    : member.description,
-                ) || '—'
-              }}
-            </td>
-          </tr>
-        </tbody>
-      </table>
+      <UTable
+        v-else-if="item.kind === 'enum'"
+        :columns="enumColumns"
+        :rows="rowsOf(item)"
+        size="sm"
+        bordered
+      >
+        <template #cell="{ column, row }">
+          <code v-if="column.key === 'name'">{{ row.name }}</code>
+          <code v-else-if="column.key === 'value'">{{ row.value }}</code>
+          <template v-else>{{ row.description }}</template>
+        </template>
+      </UTable>
+      <UTable
+        v-else-if="item.members.length"
+        :columns="memberColumns"
+        :rows="rowsOf(item)"
+        size="sm"
+        bordered
+      >
+        <template #cell="{ column, row }">
+          <code v-if="column.key === 'name'">{{ row.name }}{{ row.required ? '' : '?' }}</code>
+          <TypeText
+            v-else-if="column.key === 'type'"
+            :text="String(row.type ?? '')"
+            :links="typeLinks"
+          />
+          <code v-else-if="column.key === 'default'">{{ row.default || '—' }}</code>
+          <template v-else>{{ row.description }}</template>
+        </template>
+      </UTable>
     </article>
   </section>
 </template>
@@ -199,34 +203,5 @@ const labels = computed(() =>
   background: var(--uilo-color-bg-subtle);
   font-family: var(--uilo-font-mono);
   font-size: var(--uilo-font-size-12);
-}
-
-.types-api table {
-  display: table;
-  width: 100%;
-  border: 1px solid var(--uilo-color-border-subtle);
-  border-radius: var(--uilo-radius-lg);
-  border-collapse: separate;
-  border-spacing: 0;
-  overflow: hidden;
-  font-size: var(--uilo-font-size-13);
-}
-
-.types-api th,
-.types-api td {
-  padding: var(--uilo-space-2) var(--uilo-space-3);
-  border-bottom: 1px solid var(--uilo-color-border-subtle);
-  text-align: left;
-  vertical-align: top;
-}
-
-.types-api th {
-  background: var(--uilo-color-bg-subtle);
-  color: var(--uilo-color-text-secondary);
-  font-weight: var(--uilo-font-weight-semibold);
-}
-
-.types-api tr:last-child td {
-  border-bottom: 0;
 }
 </style>

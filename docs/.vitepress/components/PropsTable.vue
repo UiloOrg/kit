@@ -1,19 +1,22 @@
 <script setup lang="ts">
+import { UTable, type TableColumn, type TableRow } from '@uilo/kit-table';
 import { useData } from 'vitepress';
 import { computed } from 'vue';
 
 import TypeText from './TypeText.vue';
 
-defineProps<{
+interface SlotItem {
+  name: string;
+  type: string;
+  required: boolean;
+  description: string;
+  params?: { name: string; type: string }[];
+}
+
+const properties = defineProps<{
   props: { name: string; type: string; default: string; required: boolean; description: string }[];
   events: { name: string; type: string; required: boolean; description: string }[];
-  slots: {
-    name: string;
-    type: string;
-    required: boolean;
-    description: string;
-    params?: { name: string; type: string }[];
-  }[];
+  slots: SlotItem[];
   expose?: { name: string; type: string; required: boolean; description: string }[];
   typeLinks?: Record<string, string> | undefined;
 }>();
@@ -53,109 +56,108 @@ const labels = computed(() =>
         method: '方法',
       },
 );
+
+const propColumns = computed<TableColumn[]>(() => [
+  { key: 'name', title: labels.value.prop },
+  { key: 'type', title: labels.value.type },
+  { key: 'default', title: labels.value.default },
+  { key: 'description', title: labels.value.description },
+]);
+
+const eventColumns = computed<TableColumn[]>(() => [
+  { key: 'name', title: labels.value.event },
+  { key: 'type', title: labels.value.payload },
+  { key: 'description', title: labels.value.description },
+]);
+
+const slotColumns = computed<TableColumn[]>(() => [
+  { key: 'name', title: labels.value.slot },
+  { key: 'params', title: labels.value.params },
+  { key: 'description', title: labels.value.description },
+]);
+
+const exposeColumns = computed<TableColumn[]>(() => [
+  { key: 'name', title: labels.value.method },
+  { key: 'type', title: labels.value.type },
+  { key: 'description', title: labels.value.description },
+]);
+
+const rowsOf = (
+  items: { name: string; type: string; default?: string; required: boolean; description: string }[],
+): TableRow[] =>
+  items.map((item) => ({
+    name: item.name,
+    required: item.required,
+    type: item.type,
+    default: item.default ?? '',
+    description: plain(item.description),
+  }));
 </script>
 
 <template>
   <section class="api">
     <h3 id="props">{{ labels.props }}</h3>
-    <table>
-      <thead>
-        <tr>
-          <th>{{ labels.prop }}</th>
-          <th>{{ labels.type }}</th>
-          <th>{{ labels.default }}</th>
-          <th>{{ labels.description }}</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr v-for="item in props" :key="item.name">
-          <td>
-            <code>{{ item.name }}{{ item.required ? '' : '?' }}</code>
-          </td>
-          <td>
-            <TypeText :text="item.type" :links="typeLinks" />
-          </td>
-          <td>
-            <code>{{ item.default || '—' }}</code>
-          </td>
-          <td>{{ plain(item.description) }}</td>
-        </tr>
-      </tbody>
-    </table>
+    <UTable :columns="propColumns" :rows="rowsOf(properties.props)" size="sm" bordered>
+      <template #cell="{ column, row }">
+        <code v-if="column.key === 'name'">{{ row.name }}{{ row.required ? '' : '?' }}</code>
+        <TypeText
+          v-else-if="column.key === 'type'"
+          :text="String(row.type ?? '')"
+          :links="typeLinks"
+        />
+        <code v-else-if="column.key === 'default'">{{ row.default || '—' }}</code>
+        <template v-else>{{ row.description }}</template>
+      </template>
+    </UTable>
 
-    <template v-if="events.length">
+    <template v-if="properties.events.length">
       <h3 id="events">{{ labels.events }}</h3>
-      <table>
-        <thead>
-          <tr>
-            <th>{{ labels.event }}</th>
-            <th>{{ labels.payload }}</th>
-            <th>{{ labels.description }}</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="item in events" :key="item.name">
-            <td>
-              <code>{{ item.name }}</code>
-            </td>
-            <td>
-              <TypeText :text="item.type" :links="typeLinks" />
-            </td>
-            <td>{{ plain(item.description) }}</td>
-          </tr>
-        </tbody>
-      </table>
+      <UTable :columns="eventColumns" :rows="rowsOf(properties.events)" size="sm" bordered>
+        <template #cell="{ column, row }">
+          <code v-if="column.key === 'name'">{{ row.name }}</code>
+          <TypeText
+            v-else-if="column.key === 'type'"
+            :text="String(row.type ?? '')"
+            :links="typeLinks"
+          />
+          <template v-else>{{ row.description }}</template>
+        </template>
+      </UTable>
     </template>
 
-    <template v-if="expose?.length">
+    <template v-if="properties.expose?.length">
       <h3 id="expose">{{ labels.expose }}</h3>
-      <table>
-        <thead>
-          <tr>
-            <th>{{ labels.method }}</th>
-            <th>{{ labels.type }}</th>
-            <th>{{ labels.description }}</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="item in expose" :key="item.name">
-            <td>
-              <code>{{ item.name }}</code>
-            </td>
-            <td>
-              <TypeText :text="item.type" :links="typeLinks" />
-            </td>
-            <td>{{ plain(item.description) }}</td>
-          </tr>
-        </tbody>
-      </table>
+      <UTable :columns="exposeColumns" :rows="rowsOf(properties.expose)" size="sm" bordered>
+        <template #cell="{ column, row }">
+          <code v-if="column.key === 'name'">{{ row.name }}</code>
+          <TypeText
+            v-else-if="column.key === 'type'"
+            :text="String(row.type ?? '')"
+            :links="typeLinks"
+          />
+          <template v-else>{{ row.description }}</template>
+        </template>
+      </UTable>
     </template>
 
-    <template v-if="slots.length">
+    <template v-if="properties.slots.length">
       <h3 id="slots">{{ labels.slots }}</h3>
-      <table>
-        <thead>
-          <tr>
-            <th>{{ labels.slot }}</th>
-            <th>{{ labels.params }}</th>
-            <th>{{ labels.description }}</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="item in slots" :key="item.name">
-            <td>
-              <code>{{ item.name }}</code>
-            </td>
-            <td>
-              <div v-for="param in item.params" :key="param.name" class="slot-param">
-                <TypeText :text="`${param.name}: ${param.type}`" :links="typeLinks" />
-              </div>
-              <span v-if="!item.params?.length">—</span>
-            </td>
-            <td>{{ plain(item.description) }}</td>
-          </tr>
-        </tbody>
-      </table>
+      <UTable :columns="slotColumns" :rows="rowsOf(properties.slots)" size="sm" bordered>
+        <template #cell="{ column, row, index }">
+          <code v-if="column.key === 'name'">{{ row.name }}</code>
+          <template v-else-if="column.key === 'params'">
+            <div
+              v-for="param in properties.slots[index]?.params"
+              :key="param.name"
+              class="slot-param"
+            >
+              <TypeText :text="`${param.name}: ${param.type}`" :links="typeLinks" />
+            </div>
+            <span v-if="!properties.slots[index]?.params?.length">—</span>
+          </template>
+          <template v-else>{{ row.description }}</template>
+        </template>
+      </UTable>
     </template>
   </section>
 </template>
@@ -171,35 +173,6 @@ const labels = computed(() =>
   color: var(--uilo-color-text-secondary);
   font-size: var(--uilo-font-size-13);
   font-weight: var(--uilo-font-weight-semibold);
-}
-
-.api table {
-  display: table;
-  width: 100%;
-  border: 1px solid var(--uilo-color-border-subtle);
-  border-radius: var(--uilo-radius-lg);
-  border-collapse: separate;
-  border-spacing: 0;
-  overflow: hidden;
-  font-size: var(--uilo-font-size-13);
-}
-
-.api th,
-.api td {
-  padding: var(--uilo-space-2) var(--uilo-space-3);
-  border-bottom: 1px solid var(--uilo-color-border-subtle);
-  text-align: left;
-  vertical-align: top;
-}
-
-.api th {
-  background: var(--uilo-color-bg-subtle);
-  color: var(--uilo-color-text-secondary);
-  font-weight: var(--uilo-font-weight-semibold);
-}
-
-.api tr:last-child td {
-  border-bottom: 0;
 }
 
 .slot-param + .slot-param {

@@ -23,6 +23,7 @@ export interface HomeStep {
   title: string;
   body: string;
   code: string;
+  language: string;
 }
 
 export interface HomeCopy {
@@ -117,8 +118,8 @@ export const homeCopy: Record<'zh' | 'en', HomeCopy> = {
     },
     showcase: {
       eyebrow: 'Components',
-      title: 'Real components, not screenshots.',
-      body: 'Every preview below is the published component. Open a component page for live examples and the full API.',
+      title: 'Components for real desktop screens.',
+      body: 'From status badges to tables and feedback, covering the structures common to desktop screens. Open a component page for live examples and the full API.',
       all: 'Browse all components',
       cards: [
         {
@@ -159,7 +160,7 @@ export const homeCopy: Record<'zh' | 'en', HomeCopy> = {
       },
     },
     featuresTitle: 'Built for dense desktop work.',
-    featuresBody: 'One visual language, enforced by tokens instead of per-screen decisions.',
+    featuresBody: 'One visual language across every screen, driven by tokens.',
     features: [
       {
         icon: 'grid',
@@ -202,18 +203,21 @@ export const homeCopy: Record<'zh' | 'en', HomeCopy> = {
           title: 'Install',
           body: 'Add the aggregate package or a single component.',
           code: 'pnpm add @uilo/kit',
+          language: 'bash',
         },
         {
           index: '02',
           title: 'Register',
           body: 'Set locale and density once at the app entry.',
           code: "app.use(UiloConfigProvider, { config: { size: 'md' } })",
+          language: 'ts',
         },
         {
           index: '03',
           title: 'Use',
           body: 'Import components from their own package.',
           code: "import { UButton } from '@uilo/kit-button'",
+          language: 'ts',
         },
       ],
     },
@@ -256,8 +260,8 @@ export const homeCopy: Record<'zh' | 'en', HomeCopy> = {
     },
     showcase: {
       eyebrow: '组件',
-      title: '真实组件，不是截图。',
-      body: '下面每个预览都是已发布的组件。进入组件页可查看可运行示例与完整 API。',
+      title: '为桌面界面准备好的组件。',
+      body: '从状态标识到表格与反馈，覆盖常见桌面界面结构。组件页提供可运行示例与完整 API。',
       all: '浏览全部组件',
       cards: [
         {
@@ -298,7 +302,7 @@ export const homeCopy: Record<'zh' | 'en', HomeCopy> = {
       },
     },
     featuresTitle: '为高密度桌面工作而设计。',
-    featuresBody: '统一视觉语言由 token 约束，而不是每个页面各自决定。',
+    featuresBody: '一套视觉语言贯穿所有页面，由 token 统一驱动。',
     features: [
       {
         icon: 'grid',
@@ -341,18 +345,21 @@ export const homeCopy: Record<'zh' | 'en', HomeCopy> = {
           title: '安装',
           body: '添加聚合包或单个组件。',
           code: 'pnpm add @uilo/kit',
+          language: 'bash',
         },
         {
           index: '02',
           title: '注册',
           body: '在应用入口统一设置语言与密度。',
           code: "app.use(UiloConfigProvider, { config: { size: 'md' } })",
+          language: 'ts',
         },
         {
           index: '03',
           title: '使用',
           body: '从各自的包导入组件。',
           code: "import { UButton } from '@uilo/kit-button'",
+          language: 'ts',
         },
       ],
     },

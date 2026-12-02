@@ -4,7 +4,8 @@
 
 - `UiloOrg/kit`：聚合仓，负责聚合导出、文档站与命令编排；
 - `packages/<类别>/<组件>`：组件/功能子仓按类别独立成仓，以 submodule 引入（数量以 `.gitmodules` 为准）；
-- `packages/commons/*`：tokens、config、overlay；
+- `packages/commons/*`：tokens、config；
+- `packages/functions/*`：浏览器函数与浮层基座。
 - `packages/hooks/*`：组合式函数。
 
 组件源码、测试与类型都在各自子仓中维护，聚合仓只保留指针。

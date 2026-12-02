@@ -1,100 +1,24 @@
 import { computed, reactive, ref } from 'vue';
 
 import { setTokens } from '../../../../packages/commons/tokens/src';
-import tokensCss from '../../../../packages/commons/tokens/src/styles/tokens.css?raw';
+import {
+  tokenMeta,
+  type TokenGroupKey,
+  type TokenMeta,
+} from '../../../../packages/commons/tokens/src/token-meta';
 
 import { buildSyncProposal, type RelationSettings, type SyncProposal } from './sync';
 
-export interface TokenEntry {
-  name: string;
-  labelZh: string;
-  labelEn: string;
-  defaultValue: string;
-  group: string;
-  isColor: boolean;
-}
+export type TokenEntry = TokenMeta;
 
 export interface TokenGroup {
-  key: string;
+  key: TokenGroupKey;
   entries: TokenEntry[];
 }
 
-interface GroupRule {
-  test: RegExp;
-  key: string;
-}
-
-const GROUP_RULES: GroupRule[] = [
-  { test: /^color-brand-/, key: 'brand' },
-  { test: /^color-neutral-/, key: 'neutral' },
-  { test: /^color-blue-/, key: 'blue' },
-  { test: /^color-green-/, key: 'green' },
-  { test: /^color-amber-/, key: 'amber' },
-  { test: /^color-red-/, key: 'red' },
-  { test: /^color-text-/, key: 'text' },
-  { test: /^color-bg-/, key: 'background' },
-  { test: /^color-border-/, key: 'border' },
-  { test: /^color-action-/, key: 'action' },
-  { test: /^color-state-/, key: 'state' },
-  { test: /^color-scrollbar-|^color-code-bg$/, key: 'scrollbar' },
-  { test: /^color-focus-ring$|^focus-ring-/, key: 'focus' },
-  { test: /^color-media-|^media-/, key: 'media' },
-  { test: /^space-/, key: 'space' },
-  { test: /^radius-/, key: 'radius' },
-  { test: /^font-|^line-height-|^letter-spacing-/, key: 'typography' },
-  { test: /^icon-size-/, key: 'icon' },
-  { test: /^control-height-|^row-height-/, key: 'density' },
-  { test: /^shadow-|^gradient-shimmer$/, key: 'shadow' },
-  { test: /^duration-|^ease-/, key: 'motion' },
-  { test: /^z-/, key: 'z-index' },
-  { test: /^popup-width-|^drawer-|^app-|^scrollbar-size$|^scrollbar-radius$/, key: 'component' },
-];
-
-const FALLBACK_GROUP: GroupRule = { test: /^/, key: 'other' };
-
-const groupOf = (name: string): GroupRule => {
-  const bare = name.replace(/^--uilo-/, '');
-  return GROUP_RULES.find((rule) => rule.test.test(bare)) ?? FALLBACK_GROUP;
-};
-
-const readableLabel = (name: string): string =>
-  name
-    .replace(/^--uilo-/, '')
-    .split('-')
-    .map((word) => (/^\d+$/.test(word) ? word : word.charAt(0).toUpperCase() + word.slice(1)))
-    .join(' ');
-
-const parseTokens = (css: string): TokenEntry[] => {
-  const block = /:root\s*\{([\s\S]*?)\n\}/.exec(css)?.[1] ?? '';
-  const pattern = /\/\*\s*([\s\S]*?)\s*\*\/|(--uilo-[\w-]+)\s*:\s*([\s\S]*?);/g;
-  const entries: TokenEntry[] = [];
-  let pendingLabel = '';
-  let match: RegExpExecArray | null;
-  while ((match = pattern.exec(block))) {
-    if (match[1]) {
-      const comment = match[1].replace(/\s+/g, ' ').trim();
-      if (!/^(Primitive|Semantic|Component):/i.test(comment)) pendingLabel = comment;
-      continue;
-    }
-    const name = match[2];
-    const defaultValue = match[3].replace(/\s+/g, ' ').trim();
-    const group = groupOf(name);
-    entries.push({
-      name,
-      labelZh: pendingLabel || readableLabel(name),
-      labelEn: readableLabel(name),
-      defaultValue,
-      group: group.key,
-      isColor: name.startsWith('--uilo-color-'),
-    });
-    pendingLabel = '';
-  }
-  return entries;
-};
-
-export const tokens = parseTokens(tokensCss);
+export const tokens: readonly TokenEntry[] = tokenMeta;
 export const tokenNames = tokens.map((token) => token.name);
-const tokenMap = new Map(tokens.map((token) => [token.name, token]));
+const tokenMap = new Map<string, TokenMeta>(tokens.map((token) => [token.name, token]));
 
 export const isColorToken = (name: string): boolean => tokenMap.get(name)?.isColor ?? false;
 

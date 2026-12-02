@@ -1,5 +1,17 @@
 # 图标与排版
 
+<PackageDocLink
+  title="图标 API 与全部预置图标"
+  href="/zh-CN/components/icon"
+  description="属性、插槽与预置图标列表以组件文档为准。"
+/>
+
+<PackageDocLink
+  title="排版变体与 API"
+  href="/zh-CN/components/typography"
+  description="变体、属性与示例以组件文档为准。"
+/>
+
 ## 图标
 
 `UIcon` 渲染 24×24 网格、2px 描边的预置 SVG，也可以通过默认插槽传入自定义 SVG。
@@ -16,14 +28,7 @@ import { UIcon } from '@uilo/kit-icon';
 </template>
 ```
 
-| 属性          | 说明                                       |
-| ------------- | ------------------------------------------ |
-| `name`        | 预置图标名称                               |
-| `size`        | `sm`（16）/ `md`（20）/ `lg`（24）或像素值 |
-| `color`       | 任意 CSS 颜色；不传时继承文字颜色          |
-| `strokeWidth` | SVG 描边宽度                               |
-| `spin`        | 加载态持续旋转                             |
-| `label`       | 可访问名称；不传时按装饰性图标处理         |
+完整属性、插槽与预置图标列表见[组件文档](/zh-CN/components/icon)。
 
 规则：
 
@@ -34,17 +39,7 @@ import { UIcon } from '@uilo/kit-icon';
 
 ## 排版
 
-`UTypography` 把字号刻度映射到语义角色。
-
-| 变体      | 角色       | 字号 / 行高 |
-| --------- | ---------- | ----------- |
-| `display` | 宣传主标题 | 32 / 40     |
-| `h1`      | 页面标题   | 24 / 32     |
-| `h2`      | 区块标题   | 20 / 28     |
-| `h3`      | 小节标题   | 16 / 24     |
-| `body`    | 正文       | 13 / 19     |
-| `caption` | 辅助说明   | 12 / 18     |
-| `code`    | 行内代码   | 等宽，12–13 |
+`UTypography` 把字号刻度映射到语义角色。完整变体、属性与示例见[组件文档](/zh-CN/components/typography)。
 
 ```vue
 <script setup lang="ts">
@@ -64,3 +59,7 @@ import { UTypography } from '@uilo/kit-typography';
 - 正文固定 13px；辅助说明用 `caption`，不要用它承载主要内容。
 - 字重只用 400、500、600。
 - 表格与数值使用等宽数字。
+
+<script setup>
+import PackageDocLink from '../../.vitepress/components/PackageDocLink.vue';
+</script>

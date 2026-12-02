@@ -39,7 +39,7 @@ const localePath = useLocalePath();
   margin-top: var(--uilo-space-16);
   padding: var(--uilo-space-8);
   border: 1px solid var(--uilo-color-border-subtle);
-  border-radius: var(--uilo-radius-2xl);
+  border-radius: var(--uilo-radius-xl);
   background:
     radial-gradient(
       80% 140% at 100% 0%,

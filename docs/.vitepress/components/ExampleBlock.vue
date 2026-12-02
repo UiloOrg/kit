@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { codeToHtml } from 'shiki';
 import { useData } from 'vitepress';
-import { computed, ref, watchEffect } from 'vue';
+import { computed, ref } from 'vue';
 
 import { withLocale } from '../locale-path';
-import { shikiTheme } from '../shiki';
+
+import DocCode from './DocCode.vue';
 
 const props = defineProps<{
   source: string;
@@ -13,9 +13,7 @@ const props = defineProps<{
   flush?: boolean;
 }>();
 const open = ref(false);
-const { lang, isDark } = useData();
-const highlighted = ref('');
-let revision = 0;
+const { lang } = useData();
 
 const labels = computed(() =>
   lang.value.startsWith('en')
@@ -31,23 +29,12 @@ const playground = computed(() => {
   const query = params.toString();
   return query ? `${prefix}?${query}` : prefix;
 });
-
-watchEffect(async () => {
-  if (!open.value) return;
-  const current = ++revision;
-  const html = await codeToHtml(props.source, {
-    lang: 'vue',
-    theme: isDark.value ? shikiTheme.dark : shikiTheme.light,
-  });
-  if (current === revision) highlighted.value = html;
-});
 </script>
 
 <template>
   <div class="example" :class="{ 'example--flush': flush }">
     <div class="example__preview vp-raw"><slot /></div>
-    <!-- eslint-disable-next-line vue/no-v-html -- 内容来自本地示例源码，非用户输入 -->
-    <div v-if="open" class="example__code" v-html="highlighted" />
+    <DocCode v-if="open" class="example__code" :code="source" language="vue" />
     <div class="example__bar">
       <button type="button" class="example__toggle" @click="open = !open">
         {{ open ? labels.hide : labels.show }}
@@ -108,18 +95,7 @@ watchEffect(async () => {
 }
 
 .example__code {
-  overflow: auto;
   border-top: 1px solid var(--uilo-color-border-subtle);
-  background: var(--uilo-color-code-bg);
-  color: var(--uilo-color-neutral-100);
-}
-
-.example__code :deep(pre) {
-  margin: 0;
-  padding: var(--uilo-space-4);
-  background: transparent !important;
-  font-family: var(--uilo-font-mono);
-  font-size: var(--uilo-font-size-13);
-  line-height: 1.7;
+  border-radius: 0;
 }
 </style>

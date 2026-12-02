@@ -1,5 +1,17 @@
 # Icons and typography
 
+<PackageDocLink
+  title="Icon API and all preset icons"
+  href="/components/icon"
+  description="Props, slots, and the preset icon list live in the component docs."
+/>
+
+<PackageDocLink
+  title="Typography variants and API"
+  href="/components/typography"
+  description="Variants, props, and examples live in the component docs."
+/>
+
 ## Icons
 
 `UIcon` renders preset SVGs on a 24×24 grid with a 2px stroke, or your own SVG through the default slot.
@@ -16,14 +28,7 @@ import { UIcon } from '@uilo/kit-icon';
 </template>
 ```
 
-| Prop          | Description                                     |
-| ------------- | ----------------------------------------------- |
-| `name`        | Preset icon name                                |
-| `size`        | `sm` (16) / `md` (20) / `lg` (24) or pixels     |
-| `color`       | Any CSS color; inherits text color when omitted |
-| `strokeWidth` | SVG stroke width                                |
-| `spin`        | Continuous rotation for loading states          |
-| `label`       | Accessible name; omitted icons are decorative   |
+See the [component docs](/components/icon) for props, slots, and the full preset icon list.
 
 Rules:
 
@@ -34,17 +39,7 @@ Rules:
 
 ## Typography
 
-`UTypography` maps the type scale to semantic roles.
-
-| Variant   | Role           | Size / line height |
-| --------- | -------------- | ------------------ |
-| `display` | Marketing hero | 32 / 40            |
-| `h1`      | Page title     | 24 / 32            |
-| `h2`      | Section title  | 20 / 28            |
-| `h3`      | Subsection     | 16 / 24            |
-| `body`    | Paragraph      | 13 / 19            |
-| `caption` | Helper text    | 12 / 18            |
-| `code`    | Inline code    | Mono, 12–13        |
+`UTypography` maps the type scale to semantic roles. See the [component docs](/components/typography) for variants, props, and examples.
 
 ```vue
 <script setup lang="ts">
@@ -64,3 +59,7 @@ import { UTypography } from '@uilo/kit-typography';
 - Body copy stays at 13px; use `caption` for helper text, not for main content.
 - Weights are 400, 500, and 600 only.
 - Use tabular numbers for tables and metrics.
+
+<script setup>
+import PackageDocLink from '../.vitepress/components/PackageDocLink.vue';
+</script>

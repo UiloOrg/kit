@@ -66,6 +66,14 @@ setTokens({
 
 传入根元素可限定作用范围，传 `null` 可移除覆盖。需要声明式配置时使用 Provider 的 `config.tokens`，见[主题定制](/zh-CN/guide/theme)。
 
+## 局部主题
+
+`data-theme` 可以挂在任意容器上，容器内的组件按该主题渲染，容器外不受影响，适合并排对比或局部区域：
+
+```html
+<section data-theme="dark">...</section>
+```
+
 ## 规则
 
 - 业务组件不硬编码颜色、间距、圆角与阴影。

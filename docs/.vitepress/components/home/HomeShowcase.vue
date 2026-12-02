@@ -72,7 +72,7 @@ const previews = [ShowcaseStates, ShowcaseForm, ShowcaseTable, ShowcaseFeedback]
 }
 
 .home-showcase__body {
-  max-width: 560px;
+  max-width: 640px;
   margin: var(--uilo-space-2) 0 0;
   color: var(--uilo-color-text-secondary);
   font-size: var(--uilo-font-size-14);

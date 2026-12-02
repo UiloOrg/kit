@@ -1,10 +1,11 @@
 <script setup lang="ts">
+import { UTable, type TableColumn, type TableRow } from '@uilo/kit-table';
 import { useData } from 'vitepress';
 import { computed } from 'vue';
 
 import TypeText from './TypeText.vue';
 
-defineProps<{
+const props = defineProps<{
   values: {
     name: string;
     type: string;
@@ -25,34 +26,38 @@ const labels = computed(() =>
 );
 const descriptionOf = (item: { description: string; descriptionEn?: string }): string =>
   (isEn.value ? item.descriptionEn || '' : item.description) || '—';
+
+const columns = computed<TableColumn[]>(() => [
+  { key: 'name', title: labels.value.variable },
+  { key: 'type', title: labels.value.type },
+  { key: 'value', title: labels.value.value },
+  { key: 'description', title: labels.value.description },
+]);
+
+const rows = computed<TableRow[]>(() =>
+  props.values.map((item) => ({
+    name: item.name,
+    type: item.type,
+    value: item.value,
+    description: plain(descriptionOf(item)),
+  })),
+);
 </script>
 
 <template>
   <section class="api value-api">
-    <table>
-      <thead>
-        <tr>
-          <th>{{ labels.variable }}</th>
-          <th>{{ labels.type }}</th>
-          <th>{{ labels.value }}</th>
-          <th>{{ labels.description }}</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr v-for="item in values" :key="item.name">
-          <td>
-            <code>{{ item.name }}</code>
-          </td>
-          <td>
-            <TypeText :text="item.type" :links="typeLinks" />
-          </td>
-          <td>
-            <code>{{ item.value || '—' }}</code>
-          </td>
-          <td>{{ plain(descriptionOf(item)) }}</td>
-        </tr>
-      </tbody>
-    </table>
+    <UTable :columns="columns" :rows="rows" size="sm" bordered>
+      <template #cell="{ column, row }">
+        <code v-if="column.key === 'name'">{{ row.name }}</code>
+        <TypeText
+          v-else-if="column.key === 'type'"
+          :text="String(row.type ?? '')"
+          :links="typeLinks"
+        />
+        <code v-else-if="column.key === 'value'">{{ row.value || '—' }}</code>
+        <template v-else>{{ row.description }}</template>
+      </template>
+    </UTable>
   </section>
 </template>
 
