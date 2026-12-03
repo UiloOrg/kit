@@ -5,6 +5,8 @@ import { computed, ref } from 'vue';
 import { withLocale } from '../locale-path';
 
 import DocCode from './DocCode.vue';
+import { devicePreviewMessages } from './device-preview/i18n';
+import { devicePreviewMode } from './device-preview/store';
 
 const props = defineProps<{
   source: string;
@@ -20,6 +22,9 @@ const labels = computed(() =>
     ? { show: 'View code', hide: 'Hide code', playground: 'Open in playground' }
     : { show: '查看代码', hide: '收起代码', playground: '在演练场打开' },
 );
+const exampleId = computed(() => (props.example ? `example-${props.example}` : undefined));
+const showCode = computed(() => open.value || devicePreviewMode.value);
+const previewMessages = computed(() => devicePreviewMessages(lang.value));
 
 const playground = computed(() => {
   const prefix = withLocale('/playground', lang.value);
@@ -32,13 +37,20 @@ const playground = computed(() => {
 </script>
 
 <template>
-  <div class="example" :class="{ 'example--flush': flush }">
-    <div class="example__preview vp-raw"><slot /></div>
-    <DocCode v-if="open" class="example__code" :code="source" language="vue" />
+  <div
+    :id="exampleId"
+    class="example"
+    :class="{ 'example--flush': flush }"
+    :data-component="component"
+    :data-example="example"
+  >
+    <div v-if="!devicePreviewMode" class="example__preview vp-raw"><slot /></div>
+    <DocCode v-if="showCode" class="example__code" :code="source" language="vue" />
     <div class="example__bar">
-      <button type="button" class="example__toggle" @click="open = !open">
+      <button v-if="!devicePreviewMode" type="button" class="example__toggle" @click="open = !open">
         {{ open ? labels.hide : labels.show }}
       </button>
+      <span v-else class="example__label">{{ previewMessages.codeLabel }}</span>
       <a class="example__playground" :href="playground">{{ labels.playground }}</a>
     </div>
   </div>
@@ -71,6 +83,12 @@ const playground = computed(() => {
   justify-content: space-between;
   border-top: 1px solid var(--uilo-color-border-subtle);
   background: var(--uilo-color-bg-surface);
+}
+
+.example__label {
+  padding: var(--uilo-space-2) var(--uilo-space-4);
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-12);
 }
 
 .example__toggle {

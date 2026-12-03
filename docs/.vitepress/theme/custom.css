@@ -1303,3 +1303,88 @@ body .VPLocalSearchBox .search-keyboard-shortcuts kbd {
     font-size: 16px;
   }
 }
+
+/* 示例运行页：iframe 内只渲染示例，隐藏文档站外壳 */
+.Layout.example-runner-page .VPNav,
+.Layout.example-runner-page .VPSidebar,
+.Layout.example-runner-page .VPFooter,
+.Layout.example-runner-page .VPLocalNav,
+.Layout.example-runner-page .page-theme-dock,
+.Layout.example-runner-page .device-preview-aside-host {
+  display: none;
+}
+
+.Layout.example-runner-page .VPContent {
+  padding: 0;
+}
+
+.Layout.example-runner-page .VPPage {
+  padding: 0;
+}
+
+/* 设备预览卡：位于右侧目录上方，预览常驻顶部、目录在其下方独立滚动 */
+.device-preview-aside-host {
+  flex: none;
+}
+
+html[data-device-preview='true'] .aside-container {
+  overflow: visible;
+  padding-top: calc(var(--vp-nav-height) + var(--uilo-space-3));
+}
+
+html[data-device-preview='true'] .aside-content {
+  display: none;
+}
+
+html[data-device-preview='true'] .aside-curtain {
+  display: none;
+}
+
+html[data-device-preview='true'] .VPDoc .content {
+  min-width: 0;
+  padding-right: var(--uilo-space-4);
+  padding-left: var(--uilo-space-4);
+}
+
+@media (min-width: 1280px) {
+  html[data-device-preview='true'] .VPDoc .aside {
+    max-width: 320px;
+    padding-left: var(--uilo-space-4);
+  }
+
+  html[data-device-preview='true'] .aside-container {
+    width: 304px;
+  }
+
+  html[data-device-preview='true'] .aside-curtain {
+    width: 304px;
+  }
+
+  html[data-device-preview='true'] .VPDoc.has-aside .content-container {
+    max-width: 600px;
+  }
+}
+
+@media (min-width: 1440px) {
+  html[data-device-preview='true'] .VPDoc .aside {
+    max-width: 376px;
+  }
+
+  html[data-device-preview='true'] .aside-container {
+    width: 360px;
+  }
+
+  html[data-device-preview='true'] .aside-curtain {
+    width: 360px;
+  }
+}
+
+/* 响应式目录：复用 UDropdown 面板，限制宽度与滚动区域 */
+.responsive-outline-menu {
+  box-sizing: border-box;
+  width: 280px;
+  max-height: min(60vh, 480px);
+  overflow-y: auto;
+  padding: var(--uilo-space-2);
+  transform: translate(calc(-100% - var(--uilo-space-2) - 1px), 28px);
+}
