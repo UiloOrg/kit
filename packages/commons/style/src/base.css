@@ -8,6 +8,16 @@ html {
   text-size-adjust: 100%;
 }
 
+/* 消除触屏双击缩放与 300ms 点击延迟；鼠标设备无影响 */
+button,
+input,
+optgroup,
+select,
+textarea,
+[role='button'] {
+  touch-action: manipulation;
+}
+
 body {
   margin: 0;
   color: var(--uilo-color-text-primary);
@@ -44,6 +54,7 @@ canvas {
 }
 
 * {
+  -webkit-tap-highlight-color: transparent;
   scrollbar-color: var(--uilo-color-scrollbar-thumb) var(--uilo-color-scrollbar-track);
   scrollbar-width: thin;
 }
