@@ -103,9 +103,20 @@ const syncComponent = (dir, pkg) => {
 };
 
 const syncExtra = (dir, pkg) => {
+  const examplesDir = join(dir, 'examples');
+  const examples = existsSync(examplesDir)
+    ? readdirSync(examplesDir).filter(
+        (file) =>
+          file.endsWith('.vue') && !file.endsWith('.en-US.vue') && !file.endsWith('.zh-CN.vue'),
+      )
+    : [];
   syncReadme(dir, pkg, {
     slug: pkg.name.replace(/^@[^/]+\//, ''),
-    sections: extraSections,
+    sections: (locale) => [
+      ...extraSections(locale),
+      ...(examples.length > 0 ? [locale === 'en-US' ? '## Examples' : '## 示例'] : []),
+    ],
+    examples,
   });
 };
 
