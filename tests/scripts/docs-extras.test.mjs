@@ -121,5 +121,6 @@ describe('非组件文档', () => {
 
     const script = await readFile(join(docs, 'components', 'kit-script.md'), 'utf8');
     assert.doesNotMatch(script, /## Examples/, 'kit-script 不应渲染示例段');
+    assert.doesNotMatch(script, /ExampleBlock/, 'kit-script 不应引入示例组件');
   });
 });
