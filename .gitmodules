@@ -255,3 +255,7 @@
 	path = docs/agents/workspace
 	url = git@github.com:UiloOrg/agent-rules-workspace.git
 	branch = main
+
+[submodule "packages/form/color-picker"]
+	path = packages/form/color-picker
+	url = git@github.com:UiloOrg/kit-color-picker.git
