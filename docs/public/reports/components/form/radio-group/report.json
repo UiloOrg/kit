@@ -1,0 +1,100 @@
+{
+  "runId": "components-final",
+  "startedAt": "2026-12-03T08:37:40.484Z",
+  "finishedAt": "2026-12-03T08:37:43.965Z",
+  "durationMs": 5460.585,
+  "status": "passed",
+  "env": {
+    "node": "v24.18.0",
+    "platform": "darwin arm64",
+    "commit": "02b5d81"
+  },
+  "cases": [
+    {
+      "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 20,
+      "status": "passed",
+      "durationMs": 810,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "ok",
+      "shots": ["01-layout"],
+      "shotFiles": [
+        "tests/artifacts/components-final/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-d295ed9e0aafc24daa2a5702b942f566f115260b.png"
+      ],
+      "error": "",
+      "stdout": "[mobile] radio-group layout: {\"overflow\":0,\"tolerance\":1}\n",
+      "stderr": "",
+      "annotations": []
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 26,
+      "status": "passed",
+      "durationMs": 756,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "ok",
+      "shots": ["02-touch"],
+      "shotFiles": [
+        "tests/artifacts/components-final/e2e/mobile-移动端-·-触控与输入字号：≥44px-≥16px/attachments/02-touch-508fdcfb835b143404af0f2b5a96af2f7720efd4.png"
+      ],
+      "error": "",
+      "stdout": "[mobile] radio-group touch-targets: {\"selectors\":[\".u-radio\"],\"tooSmall\":[]}\n",
+      "stderr": "",
+      "annotations": []
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 36,
+      "status": "skipped",
+      "durationMs": 92,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "not-applicable",
+      "shots": [],
+      "shotFiles": [],
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": ["skip: 该组件无移动端专项行为"]
+    },
+    {
+      "title": "radio-group.spec.ts › radio-group：选择、键盘、状态、尺寸、外观与自定义选项",
+      "file": "tests/e2e/radio-group.spec.ts",
+      "line": 9,
+      "status": "passed",
+      "durationMs": 1429,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "ok",
+      "shots": [
+        "01-entry",
+        "02-basic",
+        "03-keyboard",
+        "04-controlled",
+        "05-states",
+        "06-sizes",
+        "07-variants",
+        "08-custom"
+      ],
+      "shotFiles": [
+        "tests/artifacts/components-final/e2e/radio-group-radio-group：选择、键盘、状态、尺寸、外观与自定义选项/attachments/01-entry-c16df1f8101dc512a5110067116a7b8a7cfb1c25.png",
+        "tests/artifacts/components-final/e2e/radio-group-radio-group：选择、键盘、状态、尺寸、外观与自定义选项/attachments/02-basic-5b137668917d330c3c1b97676af54d1686b2fd86.png",
+        "tests/artifacts/components-final/e2e/radio-group-radio-group：选择、键盘、状态、尺寸、外观与自定义选项/attachments/03-keyboard-8a485ca151c00b42abb54d42cc9448145016106c.png",
+        "tests/artifacts/components-final/e2e/radio-group-radio-group：选择、键盘、状态、尺寸、外观与自定义选项/attachments/04-controlled-703777d8c4a98638cb8f270f6e61874a4b890ac7.png",
+        "tests/artifacts/components-final/e2e/radio-group-radio-group：选择、键盘、状态、尺寸、外观与自定义选项/attachments/05-states-c4896bcea043ee34a026217d34b3a06913d368ae.png",
+        "tests/artifacts/components-final/e2e/radio-group-radio-group：选择、键盘、状态、尺寸、外观与自定义选项/attachments/06-sizes-558b519c8110650648c5780bdb95f8b65bd89081.png",
+        "tests/artifacts/components-final/e2e/radio-group-radio-group：选择、键盘、状态、尺寸、外观与自定义选项/attachments/07-variants-708bc0f6ceee20763b91c2bf7990e4c046797826.png",
+        "tests/artifacts/components-final/e2e/radio-group-radio-group：选择、键盘、状态、尺寸、外观与自定义选项/attachments/08-custom-60721961fb37915efb12ef6855c387066e53c987.png"
+      ],
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": []
+    }
+  ]
+}

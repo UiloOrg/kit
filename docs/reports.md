@@ -1,15 +1,38 @@
-# Mobile adaptation test report
+# Component test reports
 
-Uilo Kit runs an automated mobile audit for every component on a touch device viewport (`pointer: coarse`, 390×844). The report is generated from the latest run and published with the documentation site.
+Every component has its own test report covering PC desktop (1440×900) and mobile (390×844, `pointer: coarse`). Each report lists every test case with screenshots, duration, errors and runtime logs.
 
-- [Open the latest mobile report](/reports/mobile/index.html)
-- Coverage: 66 components across basic, form, feedback, layout, navigation, overlay and data
-- Checks: touch targets ≥ 44px, input font size ≥ 16px, no horizontal overflow, overlay sheet behavior, table card mode, toolbar wrapping, pagination touch size
+<div class="report-frame-wrap">
+  <ClientOnly>
+    <iframe
+      class="report-frame"
+      src="../reports/components/index.html"
+      title="Uilo Kit component test reports"
+      loading="lazy"
+    ></iframe>
+  </ClientOnly>
+</div>
 
-## Run locally
+<p class="report-hint">Run locally: <code>pnpm test:report</code>, reports are written to <code>docs/public/reports/components/</code>.</p>
 
-```bash
-pnpm test:mobile
-```
-
-The command runs each component's `tests/e2e/mobile.spec.ts` serially and writes the aggregated HTML report to `docs/public/reports/mobile/index.html`.
+<style>
+.report-frame-wrap {
+  margin-top: 12px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.report-frame {
+  display: block;
+  width: 100%;
+  height: calc(100vh - 220px);
+  min-height: 720px;
+  border: 0;
+  background: #fff;
+}
+.report-hint {
+  margin-top: 10px;
+  color: var(--vp-c-text-2);
+  font-size: 13px;
+}
+</style>

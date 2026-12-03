@@ -1,0 +1,83 @@
+{
+  "runId": "components-final",
+  "startedAt": "2026-12-03T08:39:23.420Z",
+  "finishedAt": "2026-12-03T08:39:25.223Z",
+  "durationMs": 3735.7619999999997,
+  "status": "passed",
+  "env": {
+    "node": "v24.18.0",
+    "platform": "darwin arm64",
+    "commit": "3d794d9"
+  },
+  "cases": [
+    {
+      "title": "collapse.spec.ts › collapse：展开与手风琴交互",
+      "file": "tests/e2e/collapse.spec.ts",
+      "line": 4,
+      "status": "passed",
+      "durationMs": 489,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "ok",
+      "shots": ["01-entry", "02-expanded"],
+      "shotFiles": [
+        "tests/artifacts/components-final/e2e/collapse-collapse：展开与手风琴交互/attachments/01-entry-03f1fbc0af9a9a9541ca16055f29064b6f4870d2.png",
+        "tests/artifacts/components-final/e2e/collapse-collapse：展开与手风琴交互/attachments/02-expanded-2e49002ebe43089cc8a4659e6571202b791c9a4e.png"
+      ],
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": []
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 20,
+      "status": "passed",
+      "durationMs": 760,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "ok",
+      "shots": ["01-layout"],
+      "shotFiles": [
+        "tests/artifacts/components-final/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-a5b96ec138bc7b9576b096e3cf7eeaa67f2468b3.png"
+      ],
+      "error": "",
+      "stdout": "[mobile] collapse layout: {\"overflow\":0,\"tolerance\":1}\n",
+      "stderr": "",
+      "annotations": []
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 26,
+      "status": "skipped",
+      "durationMs": 72,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "not-applicable",
+      "shots": [],
+      "shotFiles": [],
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": ["skip: 该组件不包含可交互控件或输入"]
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 36,
+      "status": "skipped",
+      "durationMs": 74,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "not-applicable",
+      "shots": [],
+      "shotFiles": [],
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": ["skip: 该组件无移动端专项行为"]
+    }
+  ]
+}

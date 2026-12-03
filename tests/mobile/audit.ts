@@ -31,22 +31,34 @@ const INPUT_SELECTORS: Record<string, string[]> = {
   'color-picker': ['.u-color-picker'],
 };
 
-export interface MobileAuditOptions {
-  expect: Expect;
-  selector?: string;
-  shotName?: string;
+const SPECIAL_COMPONENTS = new Set([
+  'table',
+  'toolbar',
+  'dialog',
+  'popup',
+  'drawer',
+  'steps',
+  'switch',
+]);
+
+function log(component: string, item: string, data: unknown): void {
+  console.info(`[mobile] ${component} ${item}: ${JSON.stringify(data)}`);
 }
 
-async function expectPointerCoarse(expect: Expect, page: Page): Promise<void> {
-  await expect
-    .poll(() => page.evaluate(() => matchMedia('(pointer: coarse)').matches), {
-      message: '移动端测试必须运行在触控设备上下文（pointer: coarse）',
-      timeout: 5_000,
-    })
-    .toBe(true);
+export function hasTouchAudit(component: string): boolean {
+  return Boolean(CONTROL_SELECTORS[component]) || component === 'switch';
 }
 
-async function expectPageReady(expect: Expect, page: Page): Promise<void> {
+export function hasFontAudit(component: string): boolean {
+  return Boolean(INPUT_SELECTORS[component]);
+}
+
+export function hasSpecialAudit(component: string): boolean {
+  return SPECIAL_COMPONENTS.has(component);
+}
+
+export async function openMobilePage(expect: Expect, page: Page): Promise<void> {
+  await page.goto('/');
   await page.waitForLoadState('networkidle', { timeout: 15_000 });
   await expect
     .poll(
@@ -61,26 +73,32 @@ async function expectPageReady(expect: Expect, page: Page): Promise<void> {
       { message: '组件示例未挂载', timeout: 10_000 },
     )
     .toBe(true);
+  await expect
+    .poll(() => page.evaluate(() => matchMedia('(pointer: coarse)').matches), {
+      message: '移动端测试必须运行在触控设备上下文（pointer: coarse）',
+      timeout: 5_000,
+    })
+    .toBe(true);
 }
 
-async function expectNoHorizontalOverflow(
-  expect: Expect,
-  page: Page,
-  component: string,
-): Promise<void> {
+export async function checkLayout(expect: Expect, page: Page, component: string): Promise<void> {
   const overflow = await page.evaluate((selector) => {
     const root = document.querySelector<HTMLElement>(selector);
     const target = root ?? document.scrollingElement ?? document.body;
     return target.scrollWidth - target.clientWidth;
   }, `.u-${component}`);
   const tolerance = component === 'grid' ? 16 : component === 'switch' ? 4 : 1;
+  log(component, 'layout', { overflow, tolerance });
   expect(overflow, `组件横向溢出 ${overflow}px`).toBeLessThanOrEqual(tolerance);
 }
 
-async function expectTouchTargets(expect: Expect, page: Page, component: string): Promise<void> {
-  if (component === 'switch') return;
+async function expectTouchTargets(
+  expect: Expect,
+  page: Page,
+  component: string,
+): Promise<{ selector: string; width: number; height: number }[]> {
   const selectors = CONTROL_SELECTORS[component];
-  if (!selectors) return;
+  if (!selectors) return [];
   const tooSmall = await page.evaluate((list) => {
     const rows: { selector: string; width: number; height: number }[] = [];
     for (const selector of list) {
@@ -94,48 +112,70 @@ async function expectTouchTargets(expect: Expect, page: Page, component: string)
     }
     return rows;
   }, selectors);
+  log(component, 'touch-targets', { selectors, tooSmall });
   expect(tooSmall, `触控目标小于 44px：${JSON.stringify(tooSmall)}`).toEqual([]);
+  return tooSmall;
 }
 
 async function expectSwitchHitArea(expect: Expect, page: Page): Promise<void> {
-  const tooSmall = await page.evaluate(() =>
-    [...document.querySelectorAll<HTMLElement>('.u-switch')]
-      .map((element) => {
-        const after = getComputedStyle(element, '::after');
-        return { width: parseFloat(after.width), height: parseFloat(after.height) };
-      })
-      .filter((item) => item.width < 43.5 || item.height < 43.5),
+  const hitArea = await page.evaluate(() =>
+    [...document.querySelectorAll<HTMLElement>('.u-switch')].map((element) => {
+      const after = getComputedStyle(element, '::after');
+      return { width: parseFloat(after.width), height: parseFloat(after.height) };
+    }),
   );
+  log('switch', 'hit-area', hitArea);
+  const tooSmall = hitArea.filter((item) => item.width < 43.5 || item.height < 43.5);
   expect(tooSmall, `开关热区小于 44px：${JSON.stringify(tooSmall)}`).toEqual([]);
 }
 
 async function expectInputFontSize(expect: Expect, page: Page, component: string): Promise<void> {
   const selectors = INPUT_SELECTORS[component];
   if (!selectors) return;
-  const tooSmall = await page.evaluate((list) => {
+  const fonts = await page.evaluate((list) => {
     const rows: { selector: string; fontSize: number }[] = [];
     for (const selector of list) {
       for (const element of document.querySelectorAll<HTMLElement>(selector)) {
         if (element.getBoundingClientRect().height === 0) continue;
-        const fontSize = parseFloat(getComputedStyle(element).fontSize);
-        if (fontSize < 15.5) rows.push({ selector, fontSize });
+        rows.push({ selector, fontSize: parseFloat(getComputedStyle(element).fontSize) });
       }
     }
     return rows;
   }, selectors);
+  log(component, 'input-font-size', fonts);
+  const tooSmall = fonts.filter((item) => item.fontSize < 15.5);
   expect(tooSmall, `输入字号小于 16px：${JSON.stringify(tooSmall)}`).toEqual([]);
 }
 
-async function expectToolbarFits(expect: Expect, page: Page): Promise<void> {
+export async function checkTouchAndFont(
+  expect: Expect,
+  page: Page,
+  component: string,
+): Promise<void> {
+  if (hasTouchAudit(component)) {
+    if (component === 'switch') await expectSwitchHitArea(expect, page);
+    else await expectTouchTargets(expect, page, component);
+  }
+  if (hasFontAudit(component)) await expectInputFontSize(expect, page, component);
+}
+
+async function openOverlayIfNeeded(page: Page): Promise<void> {
+  if ((await page.locator('.u-popup__panel').count()) > 0) return;
+  const trigger = page.locator('.u-button').first();
+  if ((await trigger.count()) > 0) await trigger.click({ timeout: 5_000 }).catch(() => undefined);
+}
+
+async function checkToolbar(expect: Expect, page: Page, component: string): Promise<void> {
   const overflow = await page.evaluate(() =>
     [...document.querySelectorAll<HTMLElement>('.u-toolbar')].map(
       (element) => element.scrollWidth - element.clientWidth,
     ),
   );
+  log(component, 'toolbar-overflow', overflow);
   expect(overflow, `工具栏内容溢出：${JSON.stringify(overflow)}`).toEqual(overflow.map(() => 0));
 }
 
-async function expectTableCardMode(expect: Expect, page: Page): Promise<void> {
+async function checkTable(expect: Expect, page: Page, component: string): Promise<void> {
   const result = await page.evaluate(() => {
     const head = document.querySelector<HTMLElement>('.u-table thead');
     const cell = document.querySelector<HTMLElement>('.u-table tbody td[data-label]');
@@ -146,21 +186,32 @@ async function expectTableCardMode(expect: Expect, page: Page): Promise<void> {
       overflow: table ? table.scrollWidth - table.clientWidth : 0,
     };
   });
+  log(component, 'table-card', result);
   expect(result.headHidden, '表格未切换为卡片模式（表头仍显示）').toBe(true);
   expect(result.hasLabel, '表格单元格缺少 data-label').toBe(true);
   expect(result.overflow, `表格横向溢出 ${result.overflow}px`).toBeLessThanOrEqual(1);
 }
 
-async function openOverlayIfNeeded(page: Page): Promise<void> {
-  if ((await page.locator('.u-popup__panel').count()) > 0) return;
-  const trigger = page.locator('.u-button').first();
-  if ((await trigger.count()) > 0) await trigger.click({ timeout: 5_000 }).catch(() => undefined);
+async function checkSteps(expect: Expect, page: Page, component: string): Promise<void> {
+  const directions = await page.evaluate(() =>
+    [...document.querySelectorAll<HTMLElement>('.u-steps--horizontal')].map(
+      (element) => getComputedStyle(element).flexDirection,
+    ),
+  );
+  log(component, 'steps-direction', directions);
+  expect(directions, `横向步骤在手机端未转纵向：${JSON.stringify(directions)}`).toEqual(
+    directions.map(() => 'column'),
+  );
 }
 
-async function expectOverlaySheet(expect: Expect, page: Page): Promise<void> {
+async function checkOverlay(expect: Expect, page: Page, component: string): Promise<void> {
   await openOverlayIfNeeded(page);
   const panel = page.locator('.u-popup__panel').first();
   await panel.waitFor({ state: 'visible', timeout: 10_000 });
+  if (component === 'drawer') {
+    log(component, 'drawer-panel', await panel.boundingBox());
+    return;
+  }
   const metrics = await panel.evaluate((element) => {
     const rect = element.getBoundingClientRect();
     return {
@@ -170,6 +221,7 @@ async function expectOverlaySheet(expect: Expect, page: Page): Promise<void> {
       viewportHeight: window.innerHeight,
     };
   });
+  log(component, 'overlay-sheet', metrics);
   expect(metrics.width, `浮层未占满手机宽度：${metrics.width}px`).toBeGreaterThanOrEqual(
     metrics.viewportWidth - 2,
   );
@@ -179,57 +231,33 @@ async function expectOverlaySheet(expect: Expect, page: Page): Promise<void> {
   ).toBeLessThanOrEqual(2);
 }
 
-async function expectVisibleAndCapture(
+export async function checkSpecial(expect: Expect, page: Page, component: string): Promise<void> {
+  if (component === 'toolbar') return checkToolbar(expect, page, component);
+  if (component === 'table') return checkTable(expect, page, component);
+  if (component === 'steps') return checkSteps(expect, page, component);
+  if (component === 'drawer' || component === 'dialog' || component === 'popup') {
+    return checkOverlay(expect, page, component);
+  }
+  if (component === 'switch') return expectSwitchHitArea(expect, page);
+}
+
+export async function captureFor(
   page: Page,
   testInfo: TestInfo,
-  selector: string | undefined,
+  selector: string,
   shotName: string,
 ): Promise<void> {
   await page.addStyleTag({
     content:
       '*,*::before,*::after{animation-duration:0s!important;animation-iteration-count:1!important;transition-duration:0s!important}',
   });
-  const target = selector ? page.locator(selector).first() : null;
-  const hasTarget = target ? (await target.count()) > 0 : false;
-  if (target && hasTarget) await target.scrollIntoViewIfNeeded();
+  const target = page.locator(selector).first();
+  const hasTarget = (await target.count()) > 0;
+  if (hasTarget) await target.scrollIntoViewIfNeeded();
   const overlay = page.locator('.u-popup__panel').first();
   const fallback = (await overlay.count()) > 0 ? '.u-popup__panel' : '#app';
   await captureStep(page, testInfo, shotName, {
     selector: hasTarget ? selector : fallback,
     kind: 'after',
   });
-}
-
-export async function runMobileAudit(
-  page: Page,
-  testInfo: TestInfo,
-  component: string,
-  options: MobileAuditOptions,
-): Promise<void> {
-  const { expect } = options;
-  const errors: string[] = [];
-  page.on('pageerror', (error) => errors.push(error.message));
-
-  await page.goto('/');
-  await expectPageReady(expect, page);
-  await expectPointerCoarse(expect, page);
-
-  await testInfo.attach('component', {
-    body: Buffer.from(component, 'utf8'),
-    contentType: 'text/plain',
-  });
-
-  await expectNoHorizontalOverflow(expect, page, component);
-  await expectTouchTargets(expect, page, component);
-  if (component === 'switch') await expectSwitchHitArea(expect, page);
-  await expectInputFontSize(expect, page, component);
-  if (component === 'toolbar') await expectToolbarFits(expect, page);
-  if (component === 'table') await expectTableCardMode(expect, page);
-  if (component === 'dialog' || component === 'popup') {
-    await expectOverlaySheet(expect, page);
-  }
-  if (component === 'drawer') await openOverlayIfNeeded(page);
-  await expectVisibleAndCapture(page, testInfo, options.selector, options.shotName ?? '01-mobile');
-
-  expect(errors, `页面运行错误：${errors.join('; ')}`).toEqual([]);
 }

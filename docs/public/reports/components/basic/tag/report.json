@@ -1,0 +1,84 @@
+{
+  "runId": "components-final",
+  "startedAt": "2026-12-03T08:36:41.697Z",
+  "finishedAt": "2026-12-03T08:36:44.791Z",
+  "durationMs": 5052.039,
+  "status": "passed",
+  "env": {
+    "node": "v24.18.0",
+    "platform": "darwin arm64",
+    "commit": "0c812e7"
+  },
+  "cases": [
+    {
+      "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 20,
+      "status": "passed",
+      "durationMs": 891,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "ok",
+      "shots": ["01-layout"],
+      "shotFiles": [
+        "tests/artifacts/components-final/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-1eac34f24006ed2b5145fee8563dc12e09c5fdc8.png"
+      ],
+      "error": "",
+      "stdout": "[mobile] tag layout: {\"overflow\":0,\"tolerance\":1}\n",
+      "stderr": "",
+      "annotations": []
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 26,
+      "status": "skipped",
+      "durationMs": 138,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "not-applicable",
+      "shots": [],
+      "shotFiles": [],
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": ["skip: 该组件不包含可交互控件或输入"]
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 36,
+      "status": "skipped",
+      "durationMs": 243,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "not-applicable",
+      "shots": [],
+      "shotFiles": [],
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": ["skip: 该组件无移动端专项行为"]
+    },
+    {
+      "title": "tag.spec.ts › tag：交互与关闭",
+      "file": "tests/e2e/tag.spec.ts",
+      "line": 4,
+      "status": "passed",
+      "durationMs": 774,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "ok",
+      "shots": ["01-entry", "02-clicked", "03-closed"],
+      "shotFiles": [
+        "tests/artifacts/components-final/e2e/tag-tag：交互与关闭/attachments/01-entry-18eece13af6834a25fe5fa3ae242c773580efbea.png",
+        "tests/artifacts/components-final/e2e/tag-tag：交互与关闭/attachments/02-clicked-5ad051f1a7f8d68a564ac4e83fd82fc2482f83df.png",
+        "tests/artifacts/components-final/e2e/tag-tag：交互与关闭/attachments/03-closed-548236185248db9f1da8671a1b6d98523da16ba1.png"
+      ],
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": []
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "runId": "components-final",
+  "startedAt": "2026-12-03T08:38:09.253Z",
+  "finishedAt": "2026-12-03T08:38:12.469Z",
+  "durationMs": 5170.920999999999,
+  "status": "passed",
+  "env": {
+    "node": "v24.18.0",
+    "platform": "darwin arm64",
+    "commit": "c2fbd87"
+  },
+  "cases": [
+    {
+      "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 20,
+      "status": "passed",
+      "durationMs": 986,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "ok",
+      "shots": ["01-layout"],
+      "shotFiles": [
+        "tests/artifacts/components-final/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-9dab5b2b5ae21b0b9a8903f55e9cae1bfa375875.png"
+      ],
+      "error": "",
+      "stdout": "[mobile] textarea layout: {\"overflow\":0,\"tolerance\":1}\n",
+      "stderr": "",
+      "annotations": []
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 26,
+      "status": "passed",
+      "durationMs": 740,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "ok",
+      "shots": ["02-touch"],
+      "shotFiles": [
+        "tests/artifacts/components-final/e2e/mobile-移动端-·-触控与输入字号：≥44px-≥16px/attachments/02-touch-1c35c2409d6ab66c53b0f003808ec23e00710a9d.png"
+      ],
+      "error": "",
+      "stdout": "[mobile] textarea touch-targets: {\"selectors\":[\".u-textarea\"],\"tooSmall\":[]}\n[mobile] textarea input-font-size: [{\"selector\":\".u-textarea__control\",\"fontSize\":16},{\"selector\":\".u-textarea__control\",\"fontSize\":16},{\"selector\":\".u-textarea__control\",\"fontSize\":16},{\"selector\":\".u-textarea__control\",\"fontSize\":16},{\"selector\":\".u-textarea__control\",\"fontSize\":16},{\"selector\":\".u-textarea__control\",\"fontSize\":16},{\"selector\":\".u-textarea__control\",\"fontSize\":16},{\"selector\":\".u-textarea__control\",\"fontSize\":16},{\"selector\":\".u-textarea__control\",\"fontSize\":16},{\"selector\":\".u-textarea__control\",\"fontSize\":16}]\n",
+      "stderr": "",
+      "annotations": []
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 36,
+      "status": "skipped",
+      "durationMs": 110,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "not-applicable",
+      "shots": [],
+      "shotFiles": [],
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": ["skip: 该组件无移动端专项行为"]
+    },
+    {
+      "title": "textarea.spec.ts › textarea：计数、自动高度、尺寸与可访问性",
+      "file": "tests/e2e/textarea.spec.ts",
+      "line": 4,
+      "status": "passed",
+      "durationMs": 833,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "ok",
+      "shots": ["01-entry", "02-basic", "03-features", "04-autosize", "05-accessibility"],
+      "shotFiles": [
+        "tests/artifacts/components-final/e2e/textarea-textarea：计数、自动高度、尺寸与可访问性/attachments/01-entry-3d3c1298c33a981531b91f35caec062e150d38bd.png",
+        "tests/artifacts/components-final/e2e/textarea-textarea：计数、自动高度、尺寸与可访问性/attachments/02-basic-0b8d0059b365e90a1adc3f4353d739b2fa5594e3.png",
+        "tests/artifacts/components-final/e2e/textarea-textarea：计数、自动高度、尺寸与可访问性/attachments/03-features-37e839854673be3db379012b051e6fa5ebacb2f8.png",
+        "tests/artifacts/components-final/e2e/textarea-textarea：计数、自动高度、尺寸与可访问性/attachments/04-autosize-b537ac784bb618799ff86f47ae742b4cfdfe5c70.png",
+        "tests/artifacts/components-final/e2e/textarea-textarea：计数、自动高度、尺寸与可访问性/attachments/05-accessibility-7239f75d8651ae1ceadd4d6a4b6f6e1741e63d44.png"
+      ],
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": []
+    }
+  ]
+}

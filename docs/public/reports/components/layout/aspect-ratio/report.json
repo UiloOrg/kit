@@ -1,0 +1,82 @@
+{
+  "runId": "components-final",
+  "startedAt": "2026-12-03T08:39:13.051Z",
+  "finishedAt": "2026-12-03T08:39:15.243Z",
+  "durationMs": 4140.179,
+  "status": "passed",
+  "env": {
+    "node": "v24.18.0",
+    "platform": "darwin arm64",
+    "commit": "4c6590a"
+  },
+  "cases": [
+    {
+      "title": "aspect-ratio.spec.ts › aspect-ratio：比例容器与媒体填充",
+      "file": "tests/e2e/aspect-ratio.spec.ts",
+      "line": 4,
+      "status": "passed",
+      "durationMs": 682,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "ok",
+      "shots": ["01-entry"],
+      "shotFiles": [
+        "tests/artifacts/components-final/e2e/aspect-ratio-aspect-ratio：比例容器与媒体填充/attachments/01-entry-51cfb8d445787a246961fe17bffb5c8d759e6949.png"
+      ],
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": []
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 20,
+      "status": "passed",
+      "durationMs": 850,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "ok",
+      "shots": ["01-layout"],
+      "shotFiles": [
+        "tests/artifacts/components-final/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-e159ced4d96a4b818dbced1545a2bdde502d4adf.png"
+      ],
+      "error": "",
+      "stdout": "[mobile] aspect-ratio layout: {\"overflow\":0,\"tolerance\":1}\n",
+      "stderr": "",
+      "annotations": []
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 26,
+      "status": "skipped",
+      "durationMs": 110,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "not-applicable",
+      "shots": [],
+      "shotFiles": [],
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": ["skip: 该组件不包含可交互控件或输入"]
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 36,
+      "status": "skipped",
+      "durationMs": 107,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "not-applicable",
+      "shots": [],
+      "shotFiles": [],
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": ["skip: 该组件无移动端专项行为"]
+    }
+  ]
+}

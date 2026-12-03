@@ -1,0 +1,89 @@
+{
+  "runId": "components-final",
+  "startedAt": "2026-12-03T08:37:19.222Z",
+  "finishedAt": "2026-12-03T08:37:22.411Z",
+  "durationMs": 5153.263,
+  "status": "passed",
+  "env": {
+    "node": "v24.18.0",
+    "platform": "darwin arm64",
+    "commit": "b196c2c"
+  },
+  "cases": [
+    {
+      "title": "input.spec.ts › input：清空、计数、尺寸、前后缀与原生属性",
+      "file": "tests/e2e/input.spec.ts",
+      "line": 7,
+      "status": "passed",
+      "durationMs": 1190,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "ok",
+      "shots": ["01-entry", "02-basic", "03-count", "04-sizes", "05-features", "06-native"],
+      "shotFiles": [
+        "tests/artifacts/components-final/e2e/input-input：清空、计数、尺寸、前后缀与原生属性/attachments/01-entry-0eca6f6f679fe980869e3538485819fa6024dfc9.png",
+        "tests/artifacts/components-final/e2e/input-input：清空、计数、尺寸、前后缀与原生属性/attachments/02-basic-bb9aa685f64617bee120125253619e0d37f021ba.png",
+        "tests/artifacts/components-final/e2e/input-input：清空、计数、尺寸、前后缀与原生属性/attachments/03-count-c68bafd973f39361fc97ec3c0f7ec0232699ad1e.png",
+        "tests/artifacts/components-final/e2e/input-input：清空、计数、尺寸、前后缀与原生属性/attachments/04-sizes-bab021bd69dc51a7fd59fada849bcdfd0486f93a.png",
+        "tests/artifacts/components-final/e2e/input-input：清空、计数、尺寸、前后缀与原生属性/attachments/05-features-8c068291a8aaf4a0b7e25b7d12d3557c34ad4cac.png",
+        "tests/artifacts/components-final/e2e/input-input：清空、计数、尺寸、前后缀与原生属性/attachments/06-native-e3c6977d68fc79c152b56d36f9785c4670b3d3f3.png"
+      ],
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": []
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 20,
+      "status": "passed",
+      "durationMs": 773,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "ok",
+      "shots": ["01-layout"],
+      "shotFiles": [
+        "tests/artifacts/components-final/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-2bd14b983633473047a2417c22f89d9e5f2e1706.png"
+      ],
+      "error": "",
+      "stdout": "[mobile] input layout: {\"overflow\":0,\"tolerance\":1}\n",
+      "stderr": "",
+      "annotations": []
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 26,
+      "status": "passed",
+      "durationMs": 757,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "ok",
+      "shots": ["02-touch"],
+      "shotFiles": [
+        "tests/artifacts/components-final/e2e/mobile-移动端-·-触控与输入字号：≥44px-≥16px/attachments/02-touch-008467c74ecc70518d0a72ea9f225f1cebe1771c.png"
+      ],
+      "error": "",
+      "stdout": "[mobile] input touch-targets: {\"selectors\":[\".u-input\"],\"tooSmall\":[]}\n[mobile] input input-font-size: [{\"selector\":\".u-input__control\",\"fontSize\":16},{\"selector\":\".u-input__control\",\"fontSize\":16},{\"selector\":\".u-input__control\",\"fontSize\":16},{\"selector\":\".u-input__control\",\"fontSize\":16},{\"selector\":\".u-input__control\",\"fontSize\":16},{\"selector\":\".u-input__control\",\"fontSize\":16},{\"selector\":\".u-input__control\",\"fontSize\":16},{\"selector\":\".u-input__control\",\"fontSize\":16},{\"selector\":\".u-input__control\",\"fontSize\":16},{\"selector\":\".u-input__control\",\"fontSize\":16},{\"selector\":\".u-input__control\",\"fontSize\":16},{\"selector\":\".u-input__control\",\"fontSize\":16},{\"selector\":\".u-input__control\",\"fontSize\":16},{\"selector\":\".u-input__control\",\"fontSize\":16},{\"selector\":\".u-input__control\",\"fontSize\":16},{\"selector\":\".u-input__control\",\"fontSize\":16},{\"selector\":\".u-input__control\",\"fontSize\":16}]\n",
+      "stderr": "",
+      "annotations": []
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 36,
+      "status": "skipped",
+      "durationMs": 72,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "not-applicable",
+      "shots": [],
+      "shotFiles": [],
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": ["skip: 该组件无移动端专项行为"]
+    }
+  ]
+}

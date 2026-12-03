@@ -1,0 +1,87 @@
+{
+  "runId": "components-final",
+  "startedAt": "2026-12-03T08:41:34.867Z",
+  "finishedAt": "2026-12-03T08:41:41.045Z",
+  "durationMs": 8146.116999999999,
+  "status": "passed",
+  "env": {
+    "node": "v24.18.0",
+    "platform": "darwin arm64",
+    "commit": "a8d99df"
+  },
+  "cases": [
+    {
+      "title": "image.spec.ts › image：示例渲染、填充方式、占位、预览与失败回退",
+      "file": "tests/e2e/image.spec.ts",
+      "line": 4,
+      "status": "passed",
+      "durationMs": 4680,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "ok",
+      "shots": ["01-entry", "02-fit", "03-placeholder", "04-loaded", "05-preview", "06-error"],
+      "shotFiles": [
+        "tests/artifacts/components-final/e2e/image-image：示例渲染、填充方式、占位、预览与失败回退/attachments/01-entry-392404ae144e1d69322bdae6865cd2b7d32b5006.png",
+        "tests/artifacts/components-final/e2e/image-image：示例渲染、填充方式、占位、预览与失败回退/attachments/02-fit-e22dfebbb2d7531a0377f2fef435e4f6c61bb21d.png",
+        "tests/artifacts/components-final/e2e/image-image：示例渲染、填充方式、占位、预览与失败回退/attachments/03-placeholder-a9a5c7e21af5b01ff96d66d222ee02138a2382e8.png",
+        "tests/artifacts/components-final/e2e/image-image：示例渲染、填充方式、占位、预览与失败回退/attachments/04-loaded-bac7f296fc95c150b5d48333cfab81aabab3a179.png",
+        "tests/artifacts/components-final/e2e/image-image：示例渲染、填充方式、占位、预览与失败回退/attachments/05-preview-5900794986ef3e5deebd1dd82ac94affb5360919.png",
+        "tests/artifacts/components-final/e2e/image-image：示例渲染、填充方式、占位、预览与失败回退/attachments/06-error-050438dad15cba7c7575f588e285f563831dd64e.png"
+      ],
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": []
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 20,
+      "status": "passed",
+      "durationMs": 834,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "ok",
+      "shots": ["01-layout"],
+      "shotFiles": [
+        "tests/artifacts/components-final/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-f707ac6cf388607c83b823dd1cdfba9f2373a6ea.png"
+      ],
+      "error": "",
+      "stdout": "[mobile] image layout: {\"overflow\":0,\"tolerance\":1}\n",
+      "stderr": "",
+      "annotations": []
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 26,
+      "status": "skipped",
+      "durationMs": 94,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "not-applicable",
+      "shots": [],
+      "shotFiles": [],
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": ["skip: 该组件不包含可交互控件或输入"]
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 36,
+      "status": "skipped",
+      "durationMs": 106,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "not-applicable",
+      "shots": [],
+      "shotFiles": [],
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": ["skip: 该组件无移动端专项行为"]
+    }
+  ]
+}

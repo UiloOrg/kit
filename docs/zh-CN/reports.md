@@ -1,15 +1,38 @@
-# 移动端适配测试报告
+# 组件测试报告
 
-Uilo Kit 会在触控设备视口（`pointer: coarse`、390×844）下对每个组件执行移动端自动审计，报告随文档站一起发布。
+每个组件都有独立报告，同时覆盖 PC 桌面（1440×900）与移动端（390×844，`pointer: coarse`）。每个测试项包含截图、耗时、错误与运行日志。
 
-- [打开最新移动端报告](/reports/mobile/index.html)
-- 覆盖范围：basic、form、feedback、layout、navigation、overlay、data 共 66 个组件
-- 检查项：触控目标 ≥44px、输入字号 ≥16px、无横向溢出、浮层底部抽屉、表格卡片模式、工具栏换行、分页触控尺寸
+<div class="report-frame-wrap">
+  <ClientOnly>
+    <iframe
+      class="report-frame"
+      src="../reports/components/index.html"
+      title="Uilo Kit 组件测试报告"
+      loading="lazy"
+    ></iframe>
+  </ClientOnly>
+</div>
 
-## 本地运行
+<p class="report-hint">本地运行：<code>pnpm test:report</code>，报告写入 <code>docs/public/reports/components/</code>。</p>
 
-```bash
-pnpm test:mobile
-```
-
-命令会串行执行每个组件的 `tests/e2e/mobile.spec.ts`，并把汇总 HTML 报告写入 `docs/public/reports/mobile/index.html`。
+<style>
+.report-frame-wrap {
+  margin-top: 12px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.report-frame {
+  display: block;
+  width: 100%;
+  height: calc(100vh - 220px);
+  min-height: 720px;
+  border: 0;
+  background: #fff;
+}
+.report-hint {
+  margin-top: 10px;
+  color: var(--vp-c-text-2);
+  font-size: 13px;
+}
+</style>

@@ -1,0 +1,84 @@
+{
+  "runId": "components-final",
+  "startedAt": "2026-12-03T08:37:14.714Z",
+  "finishedAt": "2026-12-03T08:37:16.626Z",
+  "durationMs": 3887.825,
+  "status": "passed",
+  "env": {
+    "node": "v24.18.0",
+    "platform": "darwin arm64",
+    "commit": "d9d11e2"
+  },
+  "cases": [
+    {
+      "title": "form-field.spec.ts › form-field：标签、提示、错误与可访问性关联",
+      "file": "tests/e2e/form-field.spec.ts",
+      "line": 4,
+      "status": "passed",
+      "durationMs": 611,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "ok",
+      "shots": ["01-entry", "02-basic", "03-features"],
+      "shotFiles": [
+        "tests/artifacts/components-final/e2e/form-field-form-field：标签、提示、错误与可访问性关联/attachments/01-entry-343c564e11f40afdadebf17fd5325feb0976222a.png",
+        "tests/artifacts/components-final/e2e/form-field-form-field：标签、提示、错误与可访问性关联/attachments/02-basic-172cfb2b94bf9b2b902236a5cfc4c9c2c2234f31.png",
+        "tests/artifacts/components-final/e2e/form-field-form-field：标签、提示、错误与可访问性关联/attachments/03-features-821ac33c82c3958ded2d536e6691a2f78df7907b.png"
+      ],
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": []
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 20,
+      "status": "passed",
+      "durationMs": 755,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "ok",
+      "shots": ["01-layout"],
+      "shotFiles": [
+        "tests/artifacts/components-final/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-9e2c09c56b873e47d1c90374ef80588125b5bc44.png"
+      ],
+      "error": "",
+      "stdout": "[mobile] form-field layout: {\"overflow\":0,\"tolerance\":1}\n",
+      "stderr": "",
+      "annotations": []
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 26,
+      "status": "skipped",
+      "durationMs": 89,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "not-applicable",
+      "shots": [],
+      "shotFiles": [],
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": ["skip: 该组件不包含可交互控件或输入"]
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 36,
+      "status": "skipped",
+      "durationMs": 76,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "not-applicable",
+      "shots": [],
+      "shotFiles": [],
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": ["skip: 该组件无移动端专项行为"]
+    }
+  ]
+}

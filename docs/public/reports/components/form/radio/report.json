@@ -1,0 +1,88 @@
+{
+  "runId": "components-final",
+  "startedAt": "2026-12-03T08:37:35.011Z",
+  "finishedAt": "2026-12-03T08:37:37.866Z",
+  "durationMs": 4816.534,
+  "status": "passed",
+  "env": {
+    "node": "v24.18.0",
+    "platform": "darwin arm64",
+    "commit": "e979124"
+  },
+  "cases": [
+    {
+      "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 20,
+      "status": "passed",
+      "durationMs": 758,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "ok",
+      "shots": ["01-layout"],
+      "shotFiles": [
+        "tests/artifacts/components-final/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-778f732c931969c2a8deeadb1741277b3a50e03f.png"
+      ],
+      "error": "",
+      "stdout": "[mobile] radio layout: {\"overflow\":0,\"tolerance\":1}\n",
+      "stderr": "",
+      "annotations": []
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 26,
+      "status": "passed",
+      "durationMs": 758,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "ok",
+      "shots": ["02-touch"],
+      "shotFiles": [
+        "tests/artifacts/components-final/e2e/mobile-移动端-·-触控与输入字号：≥44px-≥16px/attachments/02-touch-fb85a426901ea4f45ef9c353916ea7ec6b5648f4.png"
+      ],
+      "error": "",
+      "stdout": "[mobile] radio touch-targets: {\"selectors\":[\".u-radio\"],\"tooSmall\":[]}\n",
+      "stderr": "",
+      "annotations": []
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 36,
+      "status": "skipped",
+      "durationMs": 89,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "not-applicable",
+      "shots": [],
+      "shotFiles": [],
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": ["skip: 该组件无移动端专项行为"]
+    },
+    {
+      "title": "radio.spec.ts › radio：选择、状态、尺寸与按钮外观",
+      "file": "tests/e2e/radio.spec.ts",
+      "line": 9,
+      "status": "passed",
+      "durationMs": 864,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "ok",
+      "shots": ["01-entry", "02-selected", "03-states", "04-sizes", "05-variants"],
+      "shotFiles": [
+        "tests/artifacts/components-final/e2e/radio-radio：选择、状态、尺寸与按钮外观/attachments/01-entry-3a1afb72f4275acaa0e491ccd58da219fc62e3da.png",
+        "tests/artifacts/components-final/e2e/radio-radio：选择、状态、尺寸与按钮外观/attachments/02-selected-c9a4790335191467c07acd8d4480b0d8488e27be.png",
+        "tests/artifacts/components-final/e2e/radio-radio：选择、状态、尺寸与按钮外观/attachments/03-states-c2cb0073c1e56f83bf20a9ef15494ef1dcd4b594.png",
+        "tests/artifacts/components-final/e2e/radio-radio：选择、状态、尺寸与按钮外观/attachments/04-sizes-b7cb5c17fad74cf99ac72f14897760f22c047073.png",
+        "tests/artifacts/components-final/e2e/radio-radio：选择、状态、尺寸与按钮外观/attachments/05-variants-9f427f922d708b70225ba6ef9452ef8c48e1f083.png"
+      ],
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": []
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "runId": "components-final",
+  "startedAt": "2026-12-03T08:37:04.291Z",
+  "finishedAt": "2026-12-03T08:37:07.260Z",
+  "durationMs": 4938.729,
+  "status": "passed",
+  "env": {
+    "node": "v24.18.0",
+    "platform": "darwin arm64",
+    "commit": "fb4a0de"
+  },
+  "cases": [
+    {
+      "title": "color-picker.spec.ts › color-picker：打开、预设、十六进制与内联面板",
+      "file": "tests/e2e/color-picker.spec.ts",
+      "line": 4,
+      "status": "passed",
+      "durationMs": 936,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "ok",
+      "shots": ["01-entry", "02-open", "03-preset", "04-hex", "05-inline"],
+      "shotFiles": [
+        "tests/artifacts/components-final/e2e/color-picker-color-picker：打开、预设、十六进制与内联面板/attachments/01-entry-675baa7e5ad595aeb6dfc1dfc0c155029f8ff4d7.png",
+        "tests/artifacts/components-final/e2e/color-picker-color-picker：打开、预设、十六进制与内联面板/attachments/02-open-85df009cb917a3413772150b580c03d838745f6f.png",
+        "tests/artifacts/components-final/e2e/color-picker-color-picker：打开、预设、十六进制与内联面板/attachments/03-preset-61b56f276a81de5017ef3b055e8df363baaf466b.png",
+        "tests/artifacts/components-final/e2e/color-picker-color-picker：打开、预设、十六进制与内联面板/attachments/04-hex-1536050ae3c32eaae922cd3d8ba37c4fc94de092.png",
+        "tests/artifacts/components-final/e2e/color-picker-color-picker：打开、预设、十六进制与内联面板/attachments/05-inline-6318ad1a8dcd8f25ba55a29a887de59dc4d62071.png"
+      ],
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": []
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 20,
+      "status": "passed",
+      "durationMs": 770,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "ok",
+      "shots": ["01-layout"],
+      "shotFiles": [
+        "tests/artifacts/components-final/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-7cc39210beebd8e3bf53368e8f90e97e1c75a70a.png"
+      ],
+      "error": "",
+      "stdout": "[mobile] color-picker layout: {\"overflow\":0,\"tolerance\":1}\n",
+      "stderr": "",
+      "annotations": []
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 26,
+      "status": "passed",
+      "durationMs": 783,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "ok",
+      "shots": ["02-touch"],
+      "shotFiles": [
+        "tests/artifacts/components-final/e2e/mobile-移动端-·-触控与输入字号：≥44px-≥16px/attachments/02-touch-7bd1d518d5bcb8c0f785907da642d1c25e5762ba.png"
+      ],
+      "error": "",
+      "stdout": "[mobile] color-picker touch-targets: {\"selectors\":[\".u-color-picker\"],\"tooSmall\":[]}\n[mobile] color-picker input-font-size: []\n",
+      "stderr": "",
+      "annotations": []
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 36,
+      "status": "skipped",
+      "durationMs": 88,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "not-applicable",
+      "shots": [],
+      "shotFiles": [],
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": ["skip: 该组件无移动端专项行为"]
+    }
+  ]
+}

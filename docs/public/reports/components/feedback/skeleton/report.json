@@ -1,0 +1,85 @@
+{
+  "runId": "components-final",
+  "startedAt": "2026-12-03T08:38:50.383Z",
+  "finishedAt": "2026-12-03T08:38:53.163Z",
+  "durationMs": 4760.267,
+  "status": "passed",
+  "env": {
+    "node": "v24.18.0",
+    "platform": "darwin arm64",
+    "commit": "d9e7a6c"
+  },
+  "cases": [
+    {
+      "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 20,
+      "status": "passed",
+      "durationMs": 801,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "ok",
+      "shots": ["01-layout"],
+      "shotFiles": [
+        "tests/artifacts/components-final/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-60836ee065e5ba62072ca75ae2783d904d76a13f.png"
+      ],
+      "error": "",
+      "stdout": "[mobile] skeleton layout: {\"overflow\":0,\"tolerance\":1}\n",
+      "stderr": "",
+      "annotations": []
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 26,
+      "status": "skipped",
+      "durationMs": 94,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "not-applicable",
+      "shots": [],
+      "shotFiles": [],
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": ["skip: 该组件不包含可交互控件或输入"]
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 36,
+      "status": "skipped",
+      "durationMs": 108,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "not-applicable",
+      "shots": [],
+      "shotFiles": [],
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": ["skip: 该组件无移动端专项行为"]
+    },
+    {
+      "title": "skeleton.spec.ts › skeleton：行、静态、页面与形状模式",
+      "file": "tests/e2e/skeleton.spec.ts",
+      "line": 4,
+      "status": "passed",
+      "durationMs": 1339,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "ok",
+      "shots": ["01-basic", "02-features", "03-page", "04-shapes"],
+      "shotFiles": [
+        "tests/artifacts/components-final/e2e/skeleton-skeleton：行、静态、页面与形状模式/attachments/01-basic-fbb7408aaced096b24479e429db72f1126cf9c3a.png",
+        "tests/artifacts/components-final/e2e/skeleton-skeleton：行、静态、页面与形状模式/attachments/02-features-a72905a9536c8dfdb6d997b99bbb44164201ffcf.png",
+        "tests/artifacts/components-final/e2e/skeleton-skeleton：行、静态、页面与形状模式/attachments/03-page-8c4437f8007331127638548287bc5ff2e8ff2e16.png",
+        "tests/artifacts/components-final/e2e/skeleton-skeleton：行、静态、页面与形状模式/attachments/04-shapes-07c6d977849aa51ff86be98db3c8deeb57489e55.png"
+      ],
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": []
+    }
+  ]
+}

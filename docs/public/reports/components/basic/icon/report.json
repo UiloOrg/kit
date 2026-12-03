@@ -1,0 +1,85 @@
+{
+  "runId": "components-final",
+  "startedAt": "2026-12-03T08:36:30.066Z",
+  "finishedAt": "2026-12-03T08:36:32.738Z",
+  "durationMs": 4636.139,
+  "status": "passed",
+  "env": {
+    "node": "v24.18.0",
+    "platform": "darwin arm64",
+    "commit": "297c9e1"
+  },
+  "cases": [
+    {
+      "title": "icon.spec.ts › icon：预置、全量、颜色与描边",
+      "file": "tests/e2e/icon.spec.ts",
+      "line": 4,
+      "status": "passed",
+      "durationMs": 1007,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "ok",
+      "shots": ["01-basic", "02-states", "03-preset", "04-all-icons"],
+      "shotFiles": [
+        "tests/artifacts/components-final/e2e/icon-icon：预置、全量、颜色与描边/attachments/01-basic-345d968f3f8dd1889ffbc7fb67351980301255ac.png",
+        "tests/artifacts/components-final/e2e/icon-icon：预置、全量、颜色与描边/attachments/02-states-bcaee098950027a3222fe49de857cb8b14f8640f.png",
+        "tests/artifacts/components-final/e2e/icon-icon：预置、全量、颜色与描边/attachments/03-preset-dc7fbb6df891b566a309f952f39d03c1dde3af6c.png",
+        "tests/artifacts/components-final/e2e/icon-icon：预置、全量、颜色与描边/attachments/04-all-icons-50e0cc90077483e47afd5f85ea6cfe50ee793e88.png"
+      ],
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": []
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 20,
+      "status": "passed",
+      "durationMs": 791,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "ok",
+      "shots": ["01-layout"],
+      "shotFiles": [
+        "tests/artifacts/components-final/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-111b35c201d288c66dd472489a0b09f464e59e6a.png"
+      ],
+      "error": "",
+      "stdout": "[mobile] icon layout: {\"overflow\":0,\"tolerance\":1}\n",
+      "stderr": "",
+      "annotations": []
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 26,
+      "status": "skipped",
+      "durationMs": 108,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "not-applicable",
+      "shots": [],
+      "shotFiles": [],
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": ["skip: 该组件不包含可交互控件或输入"]
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 36,
+      "status": "skipped",
+      "durationMs": 96,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "not-applicable",
+      "shots": [],
+      "shotFiles": [],
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": ["skip: 该组件无移动端专项行为"]
+    }
+  ]
+}

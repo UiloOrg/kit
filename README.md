@@ -43,7 +43,10 @@ import '@uilo/kit-button/style.css';
 
 组件的属性、事件、插槽与示例见各子库 `README.md`，或运行 `pnpm docs:dev` 查看文档站。
 
-## 测试报告
+## 组件测试报告
 
-- [移动端适配测试报告（文档站）](https://uiloorg.github.io/kit/reports/mobile/)
-- 本地生成：`pnpm test:mobile`，报告写入 `docs/public/reports/mobile/index.html`
+每个组件都有独立报告，同时覆盖 PC 桌面与移动端：
+
+- [组件测试报告（文档站）](https://uiloorg.github.io/kit/reports/components/)
+- 本地生成：`pnpm test:report`，报告写入 `docs/public/reports/components/`
+- 组件文档内可直接进入对应报告

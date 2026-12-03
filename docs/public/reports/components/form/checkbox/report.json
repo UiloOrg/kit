@@ -1,0 +1,88 @@
+{
+  "runId": "components-final",
+  "startedAt": "2026-12-03T08:36:53.853Z",
+  "finishedAt": "2026-12-03T08:36:56.644Z",
+  "durationMs": 5784.418000000001,
+  "status": "passed",
+  "env": {
+    "node": "v24.18.0",
+    "platform": "darwin arm64",
+    "commit": "db05254"
+  },
+  "cases": [
+    {
+      "title": "checkbox.spec.ts › checkbox：状态、点击区、尺寸与禁用对比度",
+      "file": "tests/e2e/checkbox.spec.ts",
+      "line": 9,
+      "status": "passed",
+      "durationMs": 843,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "ok",
+      "shots": ["01-entry", "02-hover", "03-selected", "04-disabled", "05-sizes"],
+      "shotFiles": [
+        "tests/artifacts/components-final/e2e/checkbox-checkbox：状态、点击区、尺寸与禁用对比度/attachments/01-entry-20ef5cb2d2f93948bf65fbaff162ed04fcbe497a.png",
+        "tests/artifacts/components-final/e2e/checkbox-checkbox：状态、点击区、尺寸与禁用对比度/attachments/02-hover-ebab7ffe0611e0a9f8fc0d7e83cc1cf6c6ac23bc.png",
+        "tests/artifacts/components-final/e2e/checkbox-checkbox：状态、点击区、尺寸与禁用对比度/attachments/03-selected-5fa27f955df3e9a5480cce4de446fc2e2b5a29be.png",
+        "tests/artifacts/components-final/e2e/checkbox-checkbox：状态、点击区、尺寸与禁用对比度/attachments/04-disabled-0842285723ebe6e2f551f58f54a7763a77076550.png",
+        "tests/artifacts/components-final/e2e/checkbox-checkbox：状态、点击区、尺寸与禁用对比度/attachments/05-sizes-96e84ffc34ee0471ec3722ee9455ea19e95c2765.png"
+      ],
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": []
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 20,
+      "status": "passed",
+      "durationMs": 729,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "ok",
+      "shots": ["01-layout"],
+      "shotFiles": [
+        "tests/artifacts/components-final/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-00ea78a06f1a3ea5e2c966ed56bf6907b12547fa.png"
+      ],
+      "error": "",
+      "stdout": "[mobile] checkbox layout: {\"overflow\":0,\"tolerance\":1}\n",
+      "stderr": "",
+      "annotations": []
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 26,
+      "status": "passed",
+      "durationMs": 716,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "ok",
+      "shots": ["02-touch"],
+      "shotFiles": [
+        "tests/artifacts/components-final/e2e/mobile-移动端-·-触控与输入字号：≥44px-≥16px/attachments/02-touch-4fbad51d187211173c72535979c4c37437b49a8f.png"
+      ],
+      "error": "",
+      "stdout": "[mobile] checkbox touch-targets: {\"selectors\":[\".u-checkbox\"],\"tooSmall\":[]}\n",
+      "stderr": "",
+      "annotations": []
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 36,
+      "status": "skipped",
+      "durationMs": 89,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "not-applicable",
+      "shots": [],
+      "shotFiles": [],
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": ["skip: 该组件无移动端专项行为"]
+    }
+  ]
+}

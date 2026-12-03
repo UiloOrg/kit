@@ -1,0 +1,85 @@
+{
+  "runId": "components-final",
+  "startedAt": "2026-12-03T08:41:18.927Z",
+  "finishedAt": "2026-12-03T08:41:21.604Z",
+  "durationMs": 4647.772,
+  "status": "passed",
+  "env": {
+    "node": "v24.18.0",
+    "platform": "darwin arm64",
+    "commit": "4677467"
+  },
+  "cases": [
+    {
+      "title": "carousel.spec.ts › carousel：循环、标签、纵向键盘、自定义与缩放",
+      "file": "tests/e2e/carousel.spec.ts",
+      "line": 4,
+      "status": "passed",
+      "durationMs": 1312,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "ok",
+      "shots": ["01-basic", "02-vertical", "03-slot", "04-peek"],
+      "shotFiles": [
+        "tests/artifacts/components-final/e2e/carousel-carousel：循环、标签、纵向键盘、自定义与缩放/attachments/01-basic-d64ae868831a294144adca3861baeb1d29451410.png",
+        "tests/artifacts/components-final/e2e/carousel-carousel：循环、标签、纵向键盘、自定义与缩放/attachments/02-vertical-180db0684d0ab30cf3db65f835976d9f5b08a1d9.png",
+        "tests/artifacts/components-final/e2e/carousel-carousel：循环、标签、纵向键盘、自定义与缩放/attachments/03-slot-d71219d04629a26bffd91e017de3eab042ba14c3.png",
+        "tests/artifacts/components-final/e2e/carousel-carousel：循环、标签、纵向键盘、自定义与缩放/attachments/04-peek-35e0ec6c85864d2e5360336b7de8c3ca7105e89a.png"
+      ],
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": []
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 20,
+      "status": "passed",
+      "durationMs": 732,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "ok",
+      "shots": ["01-layout"],
+      "shotFiles": [
+        "tests/artifacts/components-final/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-2f1b643367d8e28c0dc9b2dc674e053cc88b0d10.png"
+      ],
+      "error": "",
+      "stdout": "[mobile] carousel layout: {\"overflow\":0,\"tolerance\":1}\n",
+      "stderr": "",
+      "annotations": []
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 26,
+      "status": "skipped",
+      "durationMs": 111,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "not-applicable",
+      "shots": [],
+      "shotFiles": [],
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": ["skip: 该组件不包含可交互控件或输入"]
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 36,
+      "status": "skipped",
+      "durationMs": 128,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "not-applicable",
+      "shots": [],
+      "shotFiles": [],
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": ["skip: 该组件无移动端专项行为"]
+    }
+  ]
+}

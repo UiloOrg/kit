@@ -1,0 +1,86 @@
+{
+  "runId": "components-final",
+  "startedAt": "2026-12-03T08:36:36.724Z",
+  "finishedAt": "2026-12-03T08:36:39.034Z",
+  "durationMs": 5347.994,
+  "status": "passed",
+  "env": {
+    "node": "v24.18.0",
+    "platform": "darwin arm64",
+    "commit": "5f644f1"
+  },
+  "cases": [
+    {
+      "title": "link.spec.ts › link：链接、下划线模式、禁用与路由行为",
+      "file": "tests/e2e/link.spec.ts",
+      "line": 4,
+      "status": "passed",
+      "durationMs": 912,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "ok",
+      "shots": ["01-basic", "02-features", "03-router", "04-guard", "05-router-features"],
+      "shotFiles": [
+        "tests/artifacts/components-final/e2e/link-link：链接、下划线模式、禁用与路由行为/attachments/01-basic-26cf9a0aa86efe46a5fd13437126ecb5f52e4127.png",
+        "tests/artifacts/components-final/e2e/link-link：链接、下划线模式、禁用与路由行为/attachments/02-features-ec3584f130d5814a874adbdcc01ff96e084b5906.png",
+        "tests/artifacts/components-final/e2e/link-link：链接、下划线模式、禁用与路由行为/attachments/03-router-5eae6d81de2f9fd6ad9749c011b7ebcd410c43f8.png",
+        "tests/artifacts/components-final/e2e/link-link：链接、下划线模式、禁用与路由行为/attachments/04-guard-3f4760b2b306c32cf8e18dcf61dbd4db2f1fc392.png",
+        "tests/artifacts/components-final/e2e/link-link：链接、下划线模式、禁用与路由行为/attachments/05-router-features-a08b9c4ff213b84cbde130ae7b690adb13822bbf.png"
+      ],
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": []
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 20,
+      "status": "passed",
+      "durationMs": 741,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "ok",
+      "shots": ["01-layout"],
+      "shotFiles": [
+        "tests/artifacts/components-final/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-e19df762ee257efe2accf05d8bda55b1d6e17a4f.png"
+      ],
+      "error": "",
+      "stdout": "[mobile] link layout: {\"overflow\":0,\"tolerance\":1}\n",
+      "stderr": "",
+      "annotations": []
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 26,
+      "status": "skipped",
+      "durationMs": 108,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "not-applicable",
+      "shots": [],
+      "shotFiles": [],
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": ["skip: 该组件不包含可交互控件或输入"]
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 36,
+      "status": "skipped",
+      "durationMs": 107,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "not-applicable",
+      "shots": [],
+      "shotFiles": [],
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": ["skip: 该组件无移动端专项行为"]
+    }
+  ]
+}

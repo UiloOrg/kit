@@ -1,0 +1,82 @@
+{
+  "runId": "components-final",
+  "startedAt": "2026-12-03T08:39:00.383Z",
+  "finishedAt": "2026-12-03T08:39:05.132Z",
+  "durationMs": 6698.697,
+  "status": "passed",
+  "env": {
+    "node": "v24.18.0",
+    "platform": "darwin arm64",
+    "commit": "a14f135"
+  },
+  "cases": [
+    {
+      "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 20,
+      "status": "passed",
+      "durationMs": 731,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "ok",
+      "shots": ["01-layout"],
+      "shotFiles": [
+        "tests/artifacts/components-final/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-c4ab241c89a56878b625aa7cca6f8640314bfffd.png"
+      ],
+      "error": "",
+      "stdout": "[mobile] toast layout: {\"overflow\":0,\"tolerance\":1}\n",
+      "stderr": "",
+      "annotations": []
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 26,
+      "status": "skipped",
+      "durationMs": 108,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "not-applicable",
+      "shots": [],
+      "shotFiles": [],
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": ["skip: 该组件不包含可交互控件或输入"]
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 36,
+      "status": "skipped",
+      "durationMs": 109,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "not-applicable",
+      "shots": [],
+      "shotFiles": [],
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": ["skip: 该组件无移动端专项行为"]
+    },
+    {
+      "title": "toast.spec.ts › toast：显示、图标、关闭与自动消失",
+      "file": "tests/e2e/toast.spec.ts",
+      "line": 4,
+      "status": "passed",
+      "durationMs": 3393,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "ok",
+      "shots": ["01-basic"],
+      "shotFiles": [
+        "tests/artifacts/components-final/e2e/toast-toast：显示、图标、关闭与自动消失/attachments/01-basic-a66f40bf20cfb04a0244968a3a56cbd25af73f19.png"
+      ],
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": []
+    }
+  ]
+}

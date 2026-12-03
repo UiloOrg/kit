@@ -1,0 +1,85 @@
+{
+  "runId": "components-final",
+  "startedAt": "2026-12-03T08:36:59.260Z",
+  "finishedAt": "2026-12-03T08:37:01.662Z",
+  "durationMs": 4372.6050000000005,
+  "status": "passed",
+  "env": {
+    "node": "v24.18.0",
+    "platform": "darwin arm64",
+    "commit": "0a2c915"
+  },
+  "cases": [
+    {
+      "title": "checkbox-group.spec.ts › checkbox-group：全选与限制交互",
+      "file": "tests/e2e/checkbox-group.spec.ts",
+      "line": 4,
+      "status": "passed",
+      "durationMs": 453,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "ok",
+      "shots": ["01-entry", "02-selected"],
+      "shotFiles": [
+        "tests/artifacts/components-final/e2e/checkbox-group-checkbox-group：全选与限制交互/attachments/01-entry-b6e9e51dbbe60bccf5951784510bc3c870012fd0.png",
+        "tests/artifacts/components-final/e2e/checkbox-group-checkbox-group：全选与限制交互/attachments/02-selected-94917724f67b3f58df236968e5ce4a974e149d67.png"
+      ],
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": []
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 20,
+      "status": "passed",
+      "durationMs": 718,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "ok",
+      "shots": ["01-layout"],
+      "shotFiles": [
+        "tests/artifacts/components-final/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-47661944840ca530f8b2a4f6fb3cf33f105df579.png"
+      ],
+      "error": "",
+      "stdout": "[mobile] checkbox-group layout: {\"overflow\":0,\"tolerance\":1}\n",
+      "stderr": "",
+      "annotations": []
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 26,
+      "status": "passed",
+      "durationMs": 725,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "ok",
+      "shots": ["02-touch"],
+      "shotFiles": [
+        "tests/artifacts/components-final/e2e/mobile-移动端-·-触控与输入字号：≥44px-≥16px/attachments/02-touch-26c5a2c515d2d16972dbdd0d4568dc8962714b54.png"
+      ],
+      "error": "",
+      "stdout": "[mobile] checkbox-group touch-targets: {\"selectors\":[\".u-checkbox\"],\"tooSmall\":[]}\n",
+      "stderr": "",
+      "annotations": []
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 36,
+      "status": "skipped",
+      "durationMs": 104,
+      "retries": 0,
+      "flaky": false,
+      "evidence": "not-applicable",
+      "shots": [],
+      "shotFiles": [],
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": ["skip: 该组件无移动端专项行为"]
+    }
+  ]
+}

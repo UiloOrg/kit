@@ -1,0 +1,2255 @@
+{
+  "runId": "components-final",
+  "generatedAt": "2026-12-03T08:45:31.377Z",
+  "components": [
+    {
+      "category": "basic",
+      "name": "avatar",
+      "label": "basic/avatar",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 2,
+      "shots": 4,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "basic/avatar/index.html",
+      "cases": [
+        {
+          "title": "avatar.spec.ts › avatar：图片、文字回退、状态与错误回退",
+          "status": "passed",
+          "durationMs": 835
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 757
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "skipped",
+          "durationMs": 94
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 99
+        }
+      ]
+    },
+    {
+      "category": "basic",
+      "name": "badge",
+      "label": "basic/badge",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 2,
+      "shots": 4,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "basic/badge/index.html",
+      "cases": [
+        {
+          "title": "badge.spec.ts › badge：语义、数值、显隐、圆点与提示",
+          "status": "passed",
+          "durationMs": 601
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 751
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "skipped",
+          "durationMs": 93
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 93
+        }
+      ]
+    },
+    {
+      "category": "basic",
+      "name": "button",
+      "label": "basic/button",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 1,
+      "shots": 6,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "basic/button/index.html",
+      "cases": [
+        {
+          "title": "button.spec.ts › button：变体、尺寸、加载、禁用与自定义标签",
+          "status": "passed",
+          "durationMs": 846
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 759
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "passed",
+          "durationMs": 730
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 106
+        }
+      ]
+    },
+    {
+      "category": "basic",
+      "name": "button-group",
+      "label": "basic/button-group",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 1,
+      "shots": 4,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "basic/button-group/index.html",
+      "cases": [
+        {
+          "title": "button-group.spec.ts › button-group：分组语义、尺寸、层级、纵向与满宽",
+          "status": "passed",
+          "durationMs": 529
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 733
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "passed",
+          "durationMs": 741
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 92
+        }
+      ]
+    },
+    {
+      "category": "basic",
+      "name": "icon",
+      "label": "basic/icon",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 2,
+      "shots": 5,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "basic/icon/index.html",
+      "cases": [
+        {
+          "title": "icon.spec.ts › icon：预置、全量、颜色与描边",
+          "status": "passed",
+          "durationMs": 1007
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 791
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "skipped",
+          "durationMs": 108
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 96
+        }
+      ]
+    },
+    {
+      "category": "basic",
+      "name": "link",
+      "label": "basic/link",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 2,
+      "shots": 6,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "basic/link/index.html",
+      "cases": [
+        {
+          "title": "link.spec.ts › link：链接、下划线模式、禁用与路由行为",
+          "status": "passed",
+          "durationMs": 912
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 741
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "skipped",
+          "durationMs": 108
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 107
+        }
+      ]
+    },
+    {
+      "category": "basic",
+      "name": "tag",
+      "label": "basic/tag",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 2,
+      "shots": 4,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "basic/tag/index.html",
+      "cases": [
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 891
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "skipped",
+          "durationMs": 138
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 243
+        },
+        {
+          "title": "tag.spec.ts › tag：交互与关闭",
+          "status": "passed",
+          "durationMs": 774
+        }
+      ]
+    },
+    {
+      "category": "basic",
+      "name": "typography",
+      "label": "basic/typography",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 2,
+      "shots": 3,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "basic/typography/index.html",
+      "cases": [
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 806
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "skipped",
+          "durationMs": 123
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 140
+        },
+        {
+          "title": "typography.spec.ts › typography：层级与截断渲染",
+          "status": "passed",
+          "durationMs": 520
+        }
+      ]
+    },
+    {
+      "category": "form",
+      "name": "checkbox",
+      "label": "form/checkbox",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 1,
+      "shots": 7,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "form/checkbox/index.html",
+      "cases": [
+        {
+          "title": "checkbox.spec.ts › checkbox：状态、点击区、尺寸与禁用对比度",
+          "status": "passed",
+          "durationMs": 843
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 729
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "passed",
+          "durationMs": 716
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 89
+        }
+      ]
+    },
+    {
+      "category": "form",
+      "name": "checkbox-group",
+      "label": "form/checkbox-group",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 1,
+      "shots": 4,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "form/checkbox-group/index.html",
+      "cases": [
+        {
+          "title": "checkbox-group.spec.ts › checkbox-group：全选与限制交互",
+          "status": "passed",
+          "durationMs": 453
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 718
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "passed",
+          "durationMs": 725
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 104
+        }
+      ]
+    },
+    {
+      "category": "form",
+      "name": "color-picker",
+      "label": "form/color-picker",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 1,
+      "shots": 7,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "form/color-picker/index.html",
+      "cases": [
+        {
+          "title": "color-picker.spec.ts › color-picker：打开、预设、十六进制与内联面板",
+          "status": "passed",
+          "durationMs": 936
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 770
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "passed",
+          "durationMs": 783
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 88
+        }
+      ]
+    },
+    {
+      "category": "form",
+      "name": "form",
+      "label": "form/form",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 2,
+      "shots": 4,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "form/form/index.html",
+      "cases": [
+        {
+          "title": "form.spec.ts › form：全字段与三种布局",
+          "status": "passed",
+          "durationMs": 918
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 753
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "skipped",
+          "durationMs": 72
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 107
+        }
+      ]
+    },
+    {
+      "category": "form",
+      "name": "form-field",
+      "label": "form/form-field",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 2,
+      "shots": 4,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "form/form-field/index.html",
+      "cases": [
+        {
+          "title": "form-field.spec.ts › form-field：标签、提示、错误与可访问性关联",
+          "status": "passed",
+          "durationMs": 611
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 755
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "skipped",
+          "durationMs": 89
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 76
+        }
+      ]
+    },
+    {
+      "category": "form",
+      "name": "input",
+      "label": "form/input",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 1,
+      "shots": 8,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "form/input/index.html",
+      "cases": [
+        {
+          "title": "input.spec.ts › input：清空、计数、尺寸、前后缀与原生属性",
+          "status": "passed",
+          "durationMs": 1190
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 773
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "passed",
+          "durationMs": 757
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 72
+        }
+      ]
+    },
+    {
+      "category": "form",
+      "name": "input-number",
+      "label": "form/input-number",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 1,
+      "shots": 6,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "form/input-number/index.html",
+      "cases": [
+        {
+          "title": "input-number.spec.ts › input-number：示例分块与清空按钮",
+          "status": "passed",
+          "durationMs": 847
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 761
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "passed",
+          "durationMs": 757
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 107
+        }
+      ]
+    },
+    {
+      "category": "form",
+      "name": "label",
+      "label": "form/label",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 2,
+      "shots": 3,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "form/label/index.html",
+      "cases": [
+        {
+          "title": "label.spec.ts › label：关联输入、后缀、必填标记与禁用外观",
+          "status": "passed",
+          "durationMs": 553
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 790
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "skipped",
+          "durationMs": 104
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 112
+        }
+      ]
+    },
+    {
+      "category": "form",
+      "name": "radio",
+      "label": "form/radio",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 1,
+      "shots": 7,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "form/radio/index.html",
+      "cases": [
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 758
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "passed",
+          "durationMs": 758
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 89
+        },
+        {
+          "title": "radio.spec.ts › radio：选择、状态、尺寸与按钮外观",
+          "status": "passed",
+          "durationMs": 864
+        }
+      ]
+    },
+    {
+      "category": "form",
+      "name": "radio-group",
+      "label": "form/radio-group",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 1,
+      "shots": 10,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "form/radio-group/index.html",
+      "cases": [
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 810
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "passed",
+          "durationMs": 756
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 92
+        },
+        {
+          "title": "radio-group.spec.ts › radio-group：选择、键盘、状态、尺寸、外观与自定义选项",
+          "status": "passed",
+          "durationMs": 1429
+        }
+      ]
+    },
+    {
+      "category": "form",
+      "name": "rate",
+      "label": "form/rate",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 2,
+      "shots": 3,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "form/rate/index.html",
+      "cases": [
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 767
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "skipped",
+          "durationMs": 90
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 74
+        },
+        {
+          "title": "rate.spec.ts › rate：点击评分",
+          "status": "passed",
+          "durationMs": 394
+        }
+      ]
+    },
+    {
+      "category": "form",
+      "name": "select",
+      "label": "form/select",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 1,
+      "shots": 6,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "form/select/index.html",
+      "cases": [
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 809
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "passed",
+          "durationMs": 719
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 92
+        },
+        {
+          "title": "select.spec.ts › select：键盘、筛选、多选与可访问性",
+          "status": "passed",
+          "durationMs": 1007
+        }
+      ]
+    },
+    {
+      "category": "form",
+      "name": "slider",
+      "label": "form/slider",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 2,
+      "shots": 6,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "form/slider/index.html",
+      "cases": [
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 1004
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "skipped",
+          "durationMs": 125
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 96
+        },
+        {
+          "title": "slider.spec.ts › slider：键盘、范围、尺寸与可访问性",
+          "status": "passed",
+          "durationMs": 927
+        }
+      ]
+    },
+    {
+      "category": "form",
+      "name": "switch",
+      "label": "form/switch",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "shots": 9,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "form/switch/index.html",
+      "cases": [
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 817
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "passed",
+          "durationMs": 774
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "passed",
+          "durationMs": 748
+        },
+        {
+          "title": "switch.spec.ts › switch：切换、状态、尺寸、颜色与异步确认",
+          "status": "passed",
+          "durationMs": 1952
+        }
+      ]
+    },
+    {
+      "category": "form",
+      "name": "textarea",
+      "label": "form/textarea",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 1,
+      "shots": 7,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "form/textarea/index.html",
+      "cases": [
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 986
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "passed",
+          "durationMs": 740
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 110
+        },
+        {
+          "title": "textarea.spec.ts › textarea：计数、自动高度、尺寸与可访问性",
+          "status": "passed",
+          "durationMs": 833
+        }
+      ]
+    },
+    {
+      "category": "form",
+      "name": "upload",
+      "label": "form/upload",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 1,
+      "shots": 8,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "form/upload/index.html",
+      "cases": [
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 790
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "passed",
+          "durationMs": 743
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 110
+        },
+        {
+          "title": "upload.spec.ts › upload：受控列表、触发器、可访问性与事件",
+          "status": "passed",
+          "durationMs": 962
+        }
+      ]
+    },
+    {
+      "category": "feedback",
+      "name": "alert",
+      "label": "feedback/alert",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 2,
+      "shots": 2,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "feedback/alert/index.html",
+      "cases": [
+        {
+          "title": "alert.spec.ts › alert：类型、图标、操作区、关闭文本与布局",
+          "status": "passed",
+          "durationMs": 379
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 761
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "skipped",
+          "durationMs": 107
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 104
+        }
+      ]
+    },
+    {
+      "category": "feedback",
+      "name": "async-content",
+      "label": "feedback/async-content",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 2,
+      "shots": 2,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "feedback/async-content/index.html",
+      "cases": [
+        {
+          "title": "async-content.spec.ts › async-content：示例渲染",
+          "status": "passed",
+          "durationMs": 1080
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 1015
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "skipped",
+          "durationMs": 104
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 104
+        }
+      ]
+    },
+    {
+      "category": "feedback",
+      "name": "loading-block",
+      "label": "feedback/loading-block",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 2,
+      "shots": 3,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "feedback/loading-block/index.html",
+      "cases": [
+        {
+          "title": "loading-block.spec.ts › loading-block：按钮切换加载块",
+          "status": "passed",
+          "durationMs": 900
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 747
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "skipped",
+          "durationMs": 92
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 111
+        }
+      ]
+    },
+    {
+      "category": "feedback",
+      "name": "loading-overlay",
+      "label": "feedback/loading-overlay",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 2,
+      "shots": 2,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "feedback/loading-overlay/index.html",
+      "cases": [
+        {
+          "title": "loading-overlay.spec.ts › loading-overlay：按钮触发遮罩",
+          "status": "passed",
+          "durationMs": 1719
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 720
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "skipped",
+          "durationMs": 107
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 92
+        }
+      ]
+    },
+    {
+      "category": "feedback",
+      "name": "progress",
+      "label": "feedback/progress",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 2,
+      "shots": 3,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "feedback/progress/index.html",
+      "cases": [
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 741
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "skipped",
+          "durationMs": 92
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 90
+        },
+        {
+          "title": "progress.spec.ts › progress：确定、不确定、条纹与格式化",
+          "status": "passed",
+          "durationMs": 398
+        }
+      ]
+    },
+    {
+      "category": "feedback",
+      "name": "result",
+      "label": "feedback/result",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 2,
+      "shots": 4,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "feedback/result/index.html",
+      "cases": [
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 801
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "skipped",
+          "durationMs": 108
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 111
+        },
+        {
+          "title": "result.spec.ts › result：六种状态、图片回退与动作区",
+          "status": "passed",
+          "durationMs": 556
+        }
+      ]
+    },
+    {
+      "category": "feedback",
+      "name": "skeleton",
+      "label": "feedback/skeleton",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 2,
+      "shots": 5,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "feedback/skeleton/index.html",
+      "cases": [
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 801
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "skipped",
+          "durationMs": 94
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 108
+        },
+        {
+          "title": "skeleton.spec.ts › skeleton：行、静态、页面与形状模式",
+          "status": "passed",
+          "durationMs": 1339
+        }
+      ]
+    },
+    {
+      "category": "feedback",
+      "name": "spinner",
+      "label": "feedback/spinner",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 2,
+      "shots": 3,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "feedback/spinner/index.html",
+      "cases": [
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 801
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "skipped",
+          "durationMs": 107
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 106
+        },
+        {
+          "title": "spinner.spec.ts › spinner：尺寸、默认文案、颜色与点状形态",
+          "status": "passed",
+          "durationMs": 385
+        }
+      ]
+    },
+    {
+      "category": "feedback",
+      "name": "toast",
+      "label": "feedback/toast",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 2,
+      "shots": 2,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "feedback/toast/index.html",
+      "cases": [
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 731
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "skipped",
+          "durationMs": 108
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 109
+        },
+        {
+          "title": "toast.spec.ts › toast：显示、图标、关闭与自动消失",
+          "status": "passed",
+          "durationMs": 3393
+        }
+      ]
+    },
+    {
+      "category": "layout",
+      "name": "app-shell",
+      "label": "layout/app-shell",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 2,
+      "shots": 4,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "layout/app-shell/index.html",
+      "cases": [
+        {
+          "title": "app-shell.spec.ts › app-shell：头部、侧栏与主内容渲染",
+          "status": "passed",
+          "durationMs": 320
+        },
+        {
+          "title": "app-shell.spec.ts › app-shell：侧栏折叠联动图标菜单",
+          "status": "passed",
+          "durationMs": 919
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 717
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "skipped",
+          "durationMs": 107
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 107
+        }
+      ]
+    },
+    {
+      "category": "layout",
+      "name": "aspect-ratio",
+      "label": "layout/aspect-ratio",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 2,
+      "shots": 2,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "layout/aspect-ratio/index.html",
+      "cases": [
+        {
+          "title": "aspect-ratio.spec.ts › aspect-ratio：比例容器与媒体填充",
+          "status": "passed",
+          "durationMs": 682
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 850
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "skipped",
+          "durationMs": 110
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 107
+        }
+      ]
+    },
+    {
+      "category": "layout",
+      "name": "card",
+      "label": "layout/card",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 2,
+      "shots": 2,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "layout/card/index.html",
+      "cases": [
+        {
+          "title": "card.spec.ts › card：标题、变体、封面与悬停",
+          "status": "passed",
+          "durationMs": 427
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 850
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "skipped",
+          "durationMs": 92
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 108
+        }
+      ]
+    },
+    {
+      "category": "layout",
+      "name": "collapse",
+      "label": "layout/collapse",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 2,
+      "shots": 3,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "layout/collapse/index.html",
+      "cases": [
+        {
+          "title": "collapse.spec.ts › collapse：展开与手风琴交互",
+          "status": "passed",
+          "durationMs": 489
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 760
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "skipped",
+          "durationMs": 72
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 74
+        }
+      ]
+    },
+    {
+      "category": "layout",
+      "name": "divider",
+      "label": "layout/divider",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 2,
+      "shots": 2,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "layout/divider/index.html",
+      "cases": [
+        {
+          "title": "divider.spec.ts › divider：方向、文本、线型、对齐与间距",
+          "status": "passed",
+          "durationMs": 351
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 725
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "skipped",
+          "durationMs": 87
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 89
+        }
+      ]
+    },
+    {
+      "category": "layout",
+      "name": "grid",
+      "label": "layout/grid",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 2,
+      "shots": 2,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "layout/grid/index.html",
+      "cases": [
+        {
+          "title": "grid.spec.ts › grid：间距、偏移、顺序、响应式与自定义标签",
+          "status": "passed",
+          "durationMs": 433
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 734
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "skipped",
+          "durationMs": 122
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 91
+        }
+      ]
+    },
+    {
+      "category": "layout",
+      "name": "splitter",
+      "label": "layout/splitter",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 2,
+      "shots": 2,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "layout/splitter/index.html",
+      "cases": [
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 769
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "skipped",
+          "durationMs": 90
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 111
+        },
+        {
+          "title": "splitter.spec.ts › splitter：面板、分割条与不可调整面板",
+          "status": "passed",
+          "durationMs": 315
+        }
+      ]
+    },
+    {
+      "category": "layout",
+      "name": "stack",
+      "label": "layout/stack",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 2,
+      "shots": 2,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "layout/stack/index.html",
+      "cases": [
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 743
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "skipped",
+          "durationMs": 107
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 96
+        },
+        {
+          "title": "stack.spec.ts › stack：方向、数字间距、基线与分布",
+          "status": "passed",
+          "durationMs": 311
+        }
+      ]
+    },
+    {
+      "category": "layout",
+      "name": "sticky",
+      "label": "layout/sticky",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 2,
+      "shots": 3,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "layout/sticky/index.html",
+      "cases": [
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 762
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "skipped",
+          "durationMs": 106
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 89
+        },
+        {
+          "title": "sticky.spec.ts › sticky：滚动容器内吸顶",
+          "status": "passed",
+          "durationMs": 388
+        }
+      ]
+    },
+    {
+      "category": "layout",
+      "name": "tabs",
+      "label": "layout/tabs",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 1,
+      "shots": 5,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "layout/tabs/index.html",
+      "cases": [
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 946
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "passed",
+          "durationMs": 887
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 121
+        },
+        {
+          "title": "tabs.spec.ts › tabs：示例渲染与高级能力",
+          "status": "passed",
+          "durationMs": 691
+        }
+      ]
+    },
+    {
+      "category": "layout",
+      "name": "toolbar",
+      "label": "layout/toolbar",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 1,
+      "shots": 3,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "layout/toolbar/index.html",
+      "cases": [
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 900
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "skipped",
+          "durationMs": 94
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "passed",
+          "durationMs": 728
+        },
+        {
+          "title": "toolbar.spec.ts › toolbar：横向、纵向与可访问语义",
+          "status": "passed",
+          "durationMs": 305
+        }
+      ]
+    },
+    {
+      "category": "navigation",
+      "name": "breadcrumb",
+      "label": "navigation/breadcrumb",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 2,
+      "shots": 2,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "navigation/breadcrumb/index.html",
+      "cases": [
+        {
+          "title": "breadcrumb.spec.ts › breadcrumb：路径、图标与自定义分隔符",
+          "status": "passed",
+          "durationMs": 344
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 718
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "skipped",
+          "durationMs": 95
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 91
+        }
+      ]
+    },
+    {
+      "category": "navigation",
+      "name": "menu",
+      "label": "navigation/menu",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 1,
+      "shots": 4,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "navigation/menu/index.html",
+      "cases": [
+        {
+          "title": "menu.spec.ts › menu：渲染、当前项与键盘导航",
+          "status": "passed",
+          "durationMs": 486
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 720
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "passed",
+          "durationMs": 809
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 95
+        }
+      ]
+    },
+    {
+      "category": "navigation",
+      "name": "pagination",
+      "label": "navigation/pagination",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 1,
+      "shots": 3,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "navigation/pagination/index.html",
+      "cases": [
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 1889
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "passed",
+          "durationMs": 1061
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 321
+        },
+        {
+          "title": "pagination.spec.ts › pagination：示例渲染",
+          "status": "passed",
+          "durationMs": 775
+        }
+      ]
+    },
+    {
+      "category": "navigation",
+      "name": "segmented",
+      "label": "navigation/segmented",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 2,
+      "shots": 3,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "navigation/segmented/index.html",
+      "cases": [
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 750
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "skipped",
+          "durationMs": 92
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 104
+        },
+        {
+          "title": "segmented.spec.ts › segmented：切换与禁用",
+          "status": "passed",
+          "durationMs": 453
+        }
+      ]
+    },
+    {
+      "category": "navigation",
+      "name": "steps",
+      "label": "navigation/steps",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 1,
+      "shots": 4,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "navigation/steps/index.html",
+      "cases": [
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 766
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "skipped",
+          "durationMs": 107
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "passed",
+          "durationMs": 789
+        },
+        {
+          "title": "steps.spec.ts › steps：示例渲染",
+          "status": "passed",
+          "durationMs": 413
+        }
+      ]
+    },
+    {
+      "category": "overlay",
+      "name": "dialog",
+      "label": "overlay/dialog",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 1,
+      "shots": 3,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "overlay/dialog/index.html",
+      "cases": [
+        {
+          "title": "dialog.spec.ts › dialog：渲染并挂到类型容器",
+          "status": "passed",
+          "durationMs": 319
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 738
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "skipped",
+          "durationMs": 90
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "passed",
+          "durationMs": 763
+        }
+      ]
+    },
+    {
+      "category": "overlay",
+      "name": "drawer",
+      "label": "overlay/drawer",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 1,
+      "shots": 3,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "overlay/drawer/index.html",
+      "cases": [
+        {
+          "title": "drawer.spec.ts › drawer：示例渲染",
+          "status": "passed",
+          "durationMs": 264
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 730
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "skipped",
+          "durationMs": 72
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "passed",
+          "durationMs": 811
+        }
+      ]
+    },
+    {
+      "category": "overlay",
+      "name": "dropdown",
+      "label": "overlay/dropdown",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 2,
+      "shots": 4,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "overlay/dropdown/index.html",
+      "cases": [
+        {
+          "title": "dropdown.spec.ts › dropdown：键盘导航与关闭回焦",
+          "status": "passed",
+          "durationMs": 513
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 691
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "skipped",
+          "durationMs": 104
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 104
+        }
+      ]
+    },
+    {
+      "category": "overlay",
+      "name": "image-viewer",
+      "label": "overlay/image-viewer",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 2,
+      "shots": 4,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "overlay/image-viewer/index.html",
+      "cases": [
+        {
+          "title": "image-viewer.spec.ts › image-viewer：打开、切换与关闭",
+          "status": "passed",
+          "durationMs": 1080
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 696
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "skipped",
+          "durationMs": 107
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 76
+        }
+      ]
+    },
+    {
+      "category": "overlay",
+      "name": "popconfirm",
+      "label": "overlay/popconfirm",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 2,
+      "shots": 5,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "overlay/popconfirm/index.html",
+      "cases": [
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 747
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "skipped",
+          "durationMs": 106
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 109
+        },
+        {
+          "title": "popconfirm.spec.ts › popconfirm：打开与确认",
+          "status": "passed",
+          "durationMs": 702
+        }
+      ]
+    },
+    {
+      "category": "overlay",
+      "name": "popover",
+      "label": "overlay/popover",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 2,
+      "shots": 2,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "overlay/popover/index.html",
+      "cases": [
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 746
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "skipped",
+          "durationMs": 104
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 110
+        },
+        {
+          "title": "popover.spec.ts › popover：示例渲染",
+          "status": "passed",
+          "durationMs": 243
+        }
+      ]
+    },
+    {
+      "category": "overlay",
+      "name": "popup",
+      "label": "overlay/popup",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 1,
+      "shots": 3,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "overlay/popup/index.html",
+      "cases": [
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 714
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "skipped",
+          "durationMs": 111
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "passed",
+          "durationMs": 814
+        },
+        {
+          "title": "popup.spec.ts › popup：示例渲染",
+          "status": "passed",
+          "durationMs": 244
+        }
+      ]
+    },
+    {
+      "category": "overlay",
+      "name": "tooltip",
+      "label": "overlay/tooltip",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 2,
+      "shots": 6,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "overlay/tooltip/index.html",
+      "cases": [
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 771
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "skipped",
+          "durationMs": 108
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 108
+        },
+        {
+          "title": "tooltip.spec.ts › tooltip：位置、触发、延迟与受控状态",
+          "status": "passed",
+          "durationMs": 1556
+        }
+      ]
+    },
+    {
+      "category": "data",
+      "name": "carousel",
+      "label": "data/carousel",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 2,
+      "shots": 5,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "data/carousel/index.html",
+      "cases": [
+        {
+          "title": "carousel.spec.ts › carousel：循环、标签、纵向键盘、自定义与缩放",
+          "status": "passed",
+          "durationMs": 1312
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 732
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "skipped",
+          "durationMs": 111
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 128
+        }
+      ]
+    },
+    {
+      "category": "data",
+      "name": "countdown",
+      "label": "data/countdown",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 2,
+      "shots": 5,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "data/countdown/index.html",
+      "cases": [
+        {
+          "title": "countdown.spec.ts › countdown：倒计时、正计时、控制与自定义展示",
+          "status": "passed",
+          "durationMs": 2069
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 757
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "skipped",
+          "durationMs": 107
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 105
+        }
+      ]
+    },
+    {
+      "category": "data",
+      "name": "descriptions",
+      "label": "data/descriptions",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 2,
+      "shots": 3,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "data/descriptions/index.html",
+      "cases": [
+        {
+          "title": "descriptions.spec.ts › descriptions：基础与边框布局",
+          "status": "passed",
+          "durationMs": 416
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 755
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "skipped",
+          "durationMs": 88
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 93
+        }
+      ]
+    },
+    {
+      "category": "data",
+      "name": "image",
+      "label": "data/image",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 2,
+      "shots": 7,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "data/image/index.html",
+      "cases": [
+        {
+          "title": "image.spec.ts › image：示例渲染、填充方式、占位、预览与失败回退",
+          "status": "passed",
+          "durationMs": 4680
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 834
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "skipped",
+          "durationMs": 94
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 106
+        }
+      ]
+    },
+    {
+      "category": "data",
+      "name": "list",
+      "label": "data/list",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 2,
+      "shots": 5,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "data/list/index.html",
+      "cases": [
+        {
+          "title": "list.spec.ts › list：基础、激活、头尾与状态",
+          "status": "passed",
+          "durationMs": 820
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 739
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "skipped",
+          "durationMs": 106
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 108
+        }
+      ]
+    },
+    {
+      "category": "data",
+      "name": "statistic",
+      "label": "data/statistic",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 2,
+      "shots": 3,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "data/statistic/index.html",
+      "cases": [
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 805
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "skipped",
+          "durationMs": 108
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 118
+        },
+        {
+          "title": "statistic.spec.ts › statistic：数值与趋势渲染",
+          "status": "passed",
+          "durationMs": 387
+        }
+      ]
+    },
+    {
+      "category": "data",
+      "name": "table",
+      "label": "data/table",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 1,
+      "shots": 7,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "data/table/index.html",
+      "cases": [
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 831
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "skipped",
+          "durationMs": 105
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "passed",
+          "durationMs": 723
+        },
+        {
+          "title": "table.spec.ts › table：示例渲染、排序、选择、固定表头与状态",
+          "status": "passed",
+          "durationMs": 1106
+        }
+      ]
+    },
+    {
+      "category": "data",
+      "name": "timeline",
+      "label": "data/timeline",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 2,
+      "shots": 3,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "data/timeline/index.html",
+      "cases": [
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 797
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "skipped",
+          "durationMs": 90
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 111
+        },
+        {
+          "title": "timeline.spec.ts › timeline：交替与倒序布局",
+          "status": "passed",
+          "durationMs": 414
+        }
+      ]
+    },
+    {
+      "category": "data",
+      "name": "tree",
+      "label": "data/tree",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 2,
+      "shots": 5,
+      "verdict": "pass",
+      "thumbnail": "screenshots/shot-0.png",
+      "link": "data/tree/index.html",
+      "cases": [
+        {
+          "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+          "status": "passed",
+          "durationMs": 780
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+          "status": "skipped",
+          "durationMs": 92
+        },
+        {
+          "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+          "status": "skipped",
+          "durationMs": 109
+        },
+        {
+          "title": "tree.spec.ts › tree：展开、受控选择、复选与空态",
+          "status": "passed",
+          "durationMs": 740
+        }
+      ]
+    }
+  ]
+}
