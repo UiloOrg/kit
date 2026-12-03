@@ -1,0 +1,603 @@
+{
+  "runId": "mobile-final4",
+  "generatedAt": "2026-12-03T08:07:26.135Z",
+  "verdict": "通过",
+  "passed": 66,
+  "failed": 0,
+  "components": [
+    {
+      "category": "basic",
+      "name": "avatar",
+      "label": "basic/avatar",
+      "status": "passed",
+      "durationMs": 988,
+      "error": "",
+      "shot": "screenshots/basic-avatar.png"
+    },
+    {
+      "category": "basic",
+      "name": "badge",
+      "label": "basic/badge",
+      "status": "passed",
+      "durationMs": 743,
+      "error": "",
+      "shot": "screenshots/basic-badge.png"
+    },
+    {
+      "category": "basic",
+      "name": "button",
+      "label": "basic/button",
+      "status": "passed",
+      "durationMs": 765,
+      "error": "",
+      "shot": "screenshots/basic-button.png"
+    },
+    {
+      "category": "basic",
+      "name": "button-group",
+      "label": "basic/button-group",
+      "status": "passed",
+      "durationMs": 821,
+      "error": "",
+      "shot": "screenshots/basic-button-group.png"
+    },
+    {
+      "category": "basic",
+      "name": "icon",
+      "label": "basic/icon",
+      "status": "passed",
+      "durationMs": 798,
+      "error": "",
+      "shot": "screenshots/basic-icon.png"
+    },
+    {
+      "category": "basic",
+      "name": "link",
+      "label": "basic/link",
+      "status": "passed",
+      "durationMs": 775,
+      "error": "",
+      "shot": "screenshots/basic-link.png"
+    },
+    {
+      "category": "basic",
+      "name": "tag",
+      "label": "basic/tag",
+      "status": "passed",
+      "durationMs": 785,
+      "error": "",
+      "shot": "screenshots/basic-tag.png"
+    },
+    {
+      "category": "basic",
+      "name": "typography",
+      "label": "basic/typography",
+      "status": "passed",
+      "durationMs": 833,
+      "error": "",
+      "shot": "screenshots/basic-typography.png"
+    },
+    {
+      "category": "form",
+      "name": "checkbox",
+      "label": "form/checkbox",
+      "status": "passed",
+      "durationMs": 757,
+      "error": "",
+      "shot": "screenshots/form-checkbox.png"
+    },
+    {
+      "category": "form",
+      "name": "checkbox-group",
+      "label": "form/checkbox-group",
+      "status": "passed",
+      "durationMs": 784,
+      "error": "",
+      "shot": "screenshots/form-checkbox-group.png"
+    },
+    {
+      "category": "form",
+      "name": "color-picker",
+      "label": "form/color-picker",
+      "status": "passed",
+      "durationMs": 834,
+      "error": "",
+      "shot": "screenshots/form-color-picker.png"
+    },
+    {
+      "category": "form",
+      "name": "form",
+      "label": "form/form",
+      "status": "passed",
+      "durationMs": 811,
+      "error": "",
+      "shot": "screenshots/form-form.png"
+    },
+    {
+      "category": "form",
+      "name": "form-field",
+      "label": "form/form-field",
+      "status": "passed",
+      "durationMs": 779,
+      "error": "",
+      "shot": "screenshots/form-form-field.png"
+    },
+    {
+      "category": "form",
+      "name": "input",
+      "label": "form/input",
+      "status": "passed",
+      "durationMs": 837,
+      "error": "",
+      "shot": "screenshots/form-input.png"
+    },
+    {
+      "category": "form",
+      "name": "input-number",
+      "label": "form/input-number",
+      "status": "passed",
+      "durationMs": 811,
+      "error": "",
+      "shot": "screenshots/form-input-number.png"
+    },
+    {
+      "category": "form",
+      "name": "label",
+      "label": "form/label",
+      "status": "passed",
+      "durationMs": 971,
+      "error": "",
+      "shot": "screenshots/form-label.png"
+    },
+    {
+      "category": "form",
+      "name": "radio",
+      "label": "form/radio",
+      "status": "passed",
+      "durationMs": 796,
+      "error": "",
+      "shot": "screenshots/form-radio.png"
+    },
+    {
+      "category": "form",
+      "name": "radio-group",
+      "label": "form/radio-group",
+      "status": "passed",
+      "durationMs": 816,
+      "error": "",
+      "shot": "screenshots/form-radio-group.png"
+    },
+    {
+      "category": "form",
+      "name": "rate",
+      "label": "form/rate",
+      "status": "passed",
+      "durationMs": 824,
+      "error": "",
+      "shot": "screenshots/form-rate.png"
+    },
+    {
+      "category": "form",
+      "name": "select",
+      "label": "form/select",
+      "status": "passed",
+      "durationMs": 809,
+      "error": "",
+      "shot": "screenshots/form-select.png"
+    },
+    {
+      "category": "form",
+      "name": "slider",
+      "label": "form/slider",
+      "status": "passed",
+      "durationMs": 827,
+      "error": "",
+      "shot": "screenshots/form-slider.png"
+    },
+    {
+      "category": "form",
+      "name": "switch",
+      "label": "form/switch",
+      "status": "passed",
+      "durationMs": 812,
+      "error": "",
+      "shot": "screenshots/form-switch.png"
+    },
+    {
+      "category": "form",
+      "name": "textarea",
+      "label": "form/textarea",
+      "status": "passed",
+      "durationMs": 815,
+      "error": "",
+      "shot": "screenshots/form-textarea.png"
+    },
+    {
+      "category": "form",
+      "name": "upload",
+      "label": "form/upload",
+      "status": "passed",
+      "durationMs": 803,
+      "error": "",
+      "shot": "screenshots/form-upload.png"
+    },
+    {
+      "category": "feedback",
+      "name": "alert",
+      "label": "feedback/alert",
+      "status": "passed",
+      "durationMs": 809,
+      "error": "",
+      "shot": "screenshots/feedback-alert.png"
+    },
+    {
+      "category": "feedback",
+      "name": "async-content",
+      "label": "feedback/async-content",
+      "status": "passed",
+      "durationMs": 1037,
+      "error": "",
+      "shot": "screenshots/feedback-async-content.png"
+    },
+    {
+      "category": "feedback",
+      "name": "loading-block",
+      "label": "feedback/loading-block",
+      "status": "passed",
+      "durationMs": 751,
+      "error": "",
+      "shot": "screenshots/feedback-loading-block.png"
+    },
+    {
+      "category": "feedback",
+      "name": "loading-overlay",
+      "label": "feedback/loading-overlay",
+      "status": "passed",
+      "durationMs": 770,
+      "error": "",
+      "shot": "screenshots/feedback-loading-overlay.png"
+    },
+    {
+      "category": "feedback",
+      "name": "progress",
+      "label": "feedback/progress",
+      "status": "passed",
+      "durationMs": 764,
+      "error": "",
+      "shot": "screenshots/feedback-progress.png"
+    },
+    {
+      "category": "feedback",
+      "name": "result",
+      "label": "feedback/result",
+      "status": "passed",
+      "durationMs": 798,
+      "error": "",
+      "shot": "screenshots/feedback-result.png"
+    },
+    {
+      "category": "feedback",
+      "name": "skeleton",
+      "label": "feedback/skeleton",
+      "status": "passed",
+      "durationMs": 819,
+      "error": "",
+      "shot": "screenshots/feedback-skeleton.png"
+    },
+    {
+      "category": "feedback",
+      "name": "spinner",
+      "label": "feedback/spinner",
+      "status": "passed",
+      "durationMs": 765,
+      "error": "",
+      "shot": "screenshots/feedback-spinner.png"
+    },
+    {
+      "category": "feedback",
+      "name": "toast",
+      "label": "feedback/toast",
+      "status": "passed",
+      "durationMs": 721,
+      "error": "",
+      "shot": "screenshots/feedback-toast.png"
+    },
+    {
+      "category": "layout",
+      "name": "app-shell",
+      "label": "layout/app-shell",
+      "status": "passed",
+      "durationMs": 799,
+      "error": "",
+      "shot": "screenshots/layout-app-shell.png"
+    },
+    {
+      "category": "layout",
+      "name": "aspect-ratio",
+      "label": "layout/aspect-ratio",
+      "status": "passed",
+      "durationMs": 852,
+      "error": "",
+      "shot": "screenshots/layout-aspect-ratio.png"
+    },
+    {
+      "category": "layout",
+      "name": "card",
+      "label": "layout/card",
+      "status": "passed",
+      "durationMs": 868,
+      "error": "",
+      "shot": "screenshots/layout-card.png"
+    },
+    {
+      "category": "layout",
+      "name": "collapse",
+      "label": "layout/collapse",
+      "status": "passed",
+      "durationMs": 804,
+      "error": "",
+      "shot": "screenshots/layout-collapse.png"
+    },
+    {
+      "category": "layout",
+      "name": "divider",
+      "label": "layout/divider",
+      "status": "passed",
+      "durationMs": 802,
+      "error": "",
+      "shot": "screenshots/layout-divider.png"
+    },
+    {
+      "category": "layout",
+      "name": "grid",
+      "label": "layout/grid",
+      "status": "passed",
+      "durationMs": 778,
+      "error": "",
+      "shot": "screenshots/layout-grid.png"
+    },
+    {
+      "category": "layout",
+      "name": "splitter",
+      "label": "layout/splitter",
+      "status": "passed",
+      "durationMs": 754,
+      "error": "",
+      "shot": "screenshots/layout-splitter.png"
+    },
+    {
+      "category": "layout",
+      "name": "stack",
+      "label": "layout/stack",
+      "status": "passed",
+      "durationMs": 807,
+      "error": "",
+      "shot": "screenshots/layout-stack.png"
+    },
+    {
+      "category": "layout",
+      "name": "sticky",
+      "label": "layout/sticky",
+      "status": "passed",
+      "durationMs": 768,
+      "error": "",
+      "shot": "screenshots/layout-sticky.png"
+    },
+    {
+      "category": "layout",
+      "name": "tabs",
+      "label": "layout/tabs",
+      "status": "passed",
+      "durationMs": 769,
+      "error": "",
+      "shot": "screenshots/layout-tabs.png"
+    },
+    {
+      "category": "layout",
+      "name": "toolbar",
+      "label": "layout/toolbar",
+      "status": "passed",
+      "durationMs": 733,
+      "error": "",
+      "shot": "screenshots/layout-toolbar.png"
+    },
+    {
+      "category": "navigation",
+      "name": "breadcrumb",
+      "label": "navigation/breadcrumb",
+      "status": "passed",
+      "durationMs": 787,
+      "error": "",
+      "shot": "screenshots/navigation-breadcrumb.png"
+    },
+    {
+      "category": "navigation",
+      "name": "menu",
+      "label": "navigation/menu",
+      "status": "passed",
+      "durationMs": 784,
+      "error": "",
+      "shot": "screenshots/navigation-menu.png"
+    },
+    {
+      "category": "navigation",
+      "name": "pagination",
+      "label": "navigation/pagination",
+      "status": "passed",
+      "durationMs": 769,
+      "error": "",
+      "shot": "screenshots/navigation-pagination.png"
+    },
+    {
+      "category": "navigation",
+      "name": "segmented",
+      "label": "navigation/segmented",
+      "status": "passed",
+      "durationMs": 767,
+      "error": "",
+      "shot": "screenshots/navigation-segmented.png"
+    },
+    {
+      "category": "navigation",
+      "name": "steps",
+      "label": "navigation/steps",
+      "status": "passed",
+      "durationMs": 772,
+      "error": "",
+      "shot": "screenshots/navigation-steps.png"
+    },
+    {
+      "category": "overlay",
+      "name": "dialog",
+      "label": "overlay/dialog",
+      "status": "passed",
+      "durationMs": 842,
+      "error": "",
+      "shot": "screenshots/overlay-dialog.png"
+    },
+    {
+      "category": "overlay",
+      "name": "drawer",
+      "label": "overlay/drawer",
+      "status": "passed",
+      "durationMs": 966,
+      "error": "",
+      "shot": "screenshots/overlay-drawer.png"
+    },
+    {
+      "category": "overlay",
+      "name": "dropdown",
+      "label": "overlay/dropdown",
+      "status": "passed",
+      "durationMs": 751,
+      "error": "",
+      "shot": "screenshots/overlay-dropdown.png"
+    },
+    {
+      "category": "overlay",
+      "name": "image-viewer",
+      "label": "overlay/image-viewer",
+      "status": "passed",
+      "durationMs": 762,
+      "error": "",
+      "shot": "screenshots/overlay-image-viewer.png"
+    },
+    {
+      "category": "overlay",
+      "name": "popconfirm",
+      "label": "overlay/popconfirm",
+      "status": "passed",
+      "durationMs": 753,
+      "error": "",
+      "shot": "screenshots/overlay-popconfirm.png"
+    },
+    {
+      "category": "overlay",
+      "name": "popover",
+      "label": "overlay/popover",
+      "status": "passed",
+      "durationMs": 759,
+      "error": "",
+      "shot": "screenshots/overlay-popover.png"
+    },
+    {
+      "category": "overlay",
+      "name": "popup",
+      "label": "overlay/popup",
+      "status": "passed",
+      "durationMs": 835,
+      "error": "",
+      "shot": "screenshots/overlay-popup.png"
+    },
+    {
+      "category": "overlay",
+      "name": "tooltip",
+      "label": "overlay/tooltip",
+      "status": "passed",
+      "durationMs": 793,
+      "error": "",
+      "shot": "screenshots/overlay-tooltip.png"
+    },
+    {
+      "category": "data",
+      "name": "carousel",
+      "label": "data/carousel",
+      "status": "passed",
+      "durationMs": 811,
+      "error": "",
+      "shot": "screenshots/data-carousel.png"
+    },
+    {
+      "category": "data",
+      "name": "countdown",
+      "label": "data/countdown",
+      "status": "passed",
+      "durationMs": 835,
+      "error": "",
+      "shot": "screenshots/data-countdown.png"
+    },
+    {
+      "category": "data",
+      "name": "descriptions",
+      "label": "data/descriptions",
+      "status": "passed",
+      "durationMs": 867,
+      "error": "",
+      "shot": "screenshots/data-descriptions.png"
+    },
+    {
+      "category": "data",
+      "name": "image",
+      "label": "data/image",
+      "status": "passed",
+      "durationMs": 894,
+      "error": "",
+      "shot": "screenshots/data-image.png"
+    },
+    {
+      "category": "data",
+      "name": "list",
+      "label": "data/list",
+      "status": "passed",
+      "durationMs": 794,
+      "error": "",
+      "shot": "screenshots/data-list.png"
+    },
+    {
+      "category": "data",
+      "name": "statistic",
+      "label": "data/statistic",
+      "status": "passed",
+      "durationMs": 762,
+      "error": "",
+      "shot": "screenshots/data-statistic.png"
+    },
+    {
+      "category": "data",
+      "name": "table",
+      "label": "data/table",
+      "status": "passed",
+      "durationMs": 822,
+      "error": "",
+      "shot": "screenshots/data-table.png"
+    },
+    {
+      "category": "data",
+      "name": "timeline",
+      "label": "data/timeline",
+      "status": "passed",
+      "durationMs": 829,
+      "error": "",
+      "shot": "screenshots/data-timeline.png"
+    },
+    {
+      "category": "data",
+      "name": "tree",
+      "label": "data/tree",
+      "status": "passed",
+      "durationMs": 782,
+      "error": "",
+      "shot": "screenshots/data-tree.png"
+    }
+  ]
+}

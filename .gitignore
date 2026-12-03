@@ -21,3 +21,5 @@ docs/.vitepress/dist/
 
 # 本机规则（不提交）
 /AGENTS.local.md
+
+docs/screenshots/
