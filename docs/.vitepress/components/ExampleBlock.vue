@@ -13,6 +13,7 @@ const props = defineProps<{
   component?: string;
   example?: string;
   flush?: boolean;
+  playground?: boolean;
 }>();
 const open = ref(false);
 const { lang } = useData();
@@ -51,7 +52,9 @@ const playground = computed(() => {
         {{ open ? labels.hide : labels.show }}
       </button>
       <span v-else class="example__label">{{ previewMessages.codeLabel }}</span>
-      <a class="example__playground" :href="playground">{{ labels.playground }}</a>
+      <a v-if="playground !== false" class="example__playground" :href="playground">{{
+        labels.playground
+      }}</a>
     </div>
   </div>
 </template>
