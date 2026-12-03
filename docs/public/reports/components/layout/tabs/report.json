@@ -1,13 +1,13 @@
 {
-  "runId": "components-final",
-  "startedAt": "2026-12-03T08:39:50.189Z",
-  "finishedAt": "2026-12-03T08:39:53.511Z",
-  "durationMs": 5343.942,
+  "runId": "components-final2",
+  "startedAt": "2026-12-03T09:02:31.007Z",
+  "finishedAt": "2026-12-03T09:02:33.614Z",
+  "durationMs": 4537.471,
   "status": "passed",
   "env": {
     "node": "v24.18.0",
     "platform": "darwin arm64",
-    "commit": "df6201f"
+    "commit": "168969a"
   },
   "cases": [
     {
@@ -15,13 +15,13 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "status": "passed",
-      "durationMs": 946,
+      "durationMs": 827,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-layout"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-152d017da236cd2f6ef2d58986d2aa5d17907359.png"
+        "tests/artifacts/components-final2/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-dc5189e539e96e0553e97cb8b18ae1019b847cab.png"
       ],
       "error": "",
       "stdout": "[mobile] tabs layout: {\"overflow\":0,\"tolerance\":1}\n",
@@ -33,13 +33,13 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "status": "passed",
-      "durationMs": 887,
+      "durationMs": 774,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["02-touch"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/mobile-移动端-·-触控与输入字号：≥44px-≥16px/attachments/02-touch-e96f8bf0a6135ee489bd0036c94b3d3b421d9469.png"
+        "tests/artifacts/components-final2/e2e/mobile-移动端-·-触控与输入字号：≥44px-≥16px/attachments/02-touch-596baf1a9b7dc4f3c8d84761922478422d30a03e.png"
       ],
       "error": "",
       "stdout": "[mobile] tabs touch-targets: {\"selectors\":[\".u-tabs__tab\"],\"tooSmall\":[]}\n",
@@ -49,9 +49,9 @@
     {
       "title": "mobile.spec.ts › 移动端 · 组件专项行为",
       "file": "tests/e2e/mobile.spec.ts",
-      "line": 36,
+      "line": 33,
       "status": "skipped",
-      "durationMs": 121,
+      "durationMs": 92,
       "retries": 0,
       "flaky": false,
       "evidence": "not-applicable",
@@ -67,15 +67,15 @@
       "file": "tests/e2e/tabs.spec.ts",
       "line": 4,
       "status": "passed",
-      "durationMs": 691,
+      "durationMs": 517,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-entry", "02-keyboard", "03-result"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/tabs-tabs：示例渲染与高级能力/attachments/01-entry-9bc13d4a28ff36b9a8a53b3f8e67ec7213108cab.png",
-        "tests/artifacts/components-final/e2e/tabs-tabs：示例渲染与高级能力/attachments/02-keyboard-5e21291839277c24611d2decb310f92006d92f8a.png",
-        "tests/artifacts/components-final/e2e/tabs-tabs：示例渲染与高级能力/attachments/03-result-670339d12d3ba15177747ac78bf2e4d48104c52e.png"
+        "tests/artifacts/components-final2/e2e/tabs-tabs：示例渲染与高级能力/attachments/01-entry-22078c0d6d0ca8b673cee3934cf4ee54ef8b853b.png",
+        "tests/artifacts/components-final2/e2e/tabs-tabs：示例渲染与高级能力/attachments/02-keyboard-2c002c90f3c83b9c7cd3ba8ea809c97f694d1090.png",
+        "tests/artifacts/components-final2/e2e/tabs-tabs：示例渲染与高级能力/attachments/03-result-2f8ed2e875770adfe5598f2abc3bf9c7ef36fde5.png"
       ],
       "error": "",
       "stdout": "",

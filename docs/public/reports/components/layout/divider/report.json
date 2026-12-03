@@ -1,8 +1,8 @@
 {
-  "runId": "components-final",
-  "startedAt": "2026-12-03T08:39:27.785Z",
-  "finishedAt": "2026-12-03T08:39:29.476Z",
-  "durationMs": 3628.2580000000003,
+  "runId": "components-final2",
+  "startedAt": "2026-12-03T09:02:08.895Z",
+  "finishedAt": "2026-12-03T09:02:10.800Z",
+  "durationMs": 3807.124,
   "status": "passed",
   "env": {
     "node": "v24.18.0",
@@ -15,13 +15,13 @@
       "file": "tests/e2e/divider.spec.ts",
       "line": 4,
       "status": "passed",
-      "durationMs": 351,
+      "durationMs": 338,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-features"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/divider-divider：方向、文本、线型、对齐与间距/attachments/01-features-70b71225f9e7ec2b69ac5ec43842d18a13ed9d48.png"
+        "tests/artifacts/components-final2/e2e/divider-divider：方向、文本、线型、对齐与间距/attachments/01-features-18f7a94f529734686c9a1aaa2836221574bbe78e.png"
       ],
       "error": "",
       "stdout": "",
@@ -33,13 +33,13 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "status": "passed",
-      "durationMs": 725,
+      "durationMs": 895,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-layout"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-f48d767165b744722ea267f83b66f6385db8400a.png"
+        "tests/artifacts/components-final2/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-05a4fa540c761123ee73f90a3572750e16626893.png"
       ],
       "error": "",
       "stdout": "[mobile] divider layout: {\"overflow\":0,\"tolerance\":1}\n",
@@ -51,7 +51,7 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "status": "skipped",
-      "durationMs": 87,
+      "durationMs": 128,
       "retries": 0,
       "flaky": false,
       "evidence": "not-applicable",
@@ -67,7 +67,7 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 36,
       "status": "skipped",
-      "durationMs": 89,
+      "durationMs": 106,
       "retries": 0,
       "flaky": false,
       "evidence": "not-applicable",

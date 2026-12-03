@@ -47,6 +47,6 @@ import '@uilo/kit-button/style.css';
 
 每个组件都有独立报告，同时覆盖 PC 桌面与移动端：
 
-- [组件测试报告（文档站）](https://uiloorg.github.io/kit/reports/components/)
+- [组件测试报告（文档站）](https://uiloorg.github.io/kit/reports/components/index.html)
 - 本地生成：`pnpm test:report`，报告写入 `docs/public/reports/components/`
 - 组件文档内可直接进入对应报告

@@ -1,8 +1,8 @@
 {
-  "runId": "components-final",
-  "startedAt": "2026-12-03T08:41:24.202Z",
-  "finishedAt": "2026-12-03T08:41:27.691Z",
-  "durationMs": 5434.377,
+  "runId": "components-final2",
+  "startedAt": "2026-12-03T09:03:56.444Z",
+  "finishedAt": "2026-12-03T09:04:00.107Z",
+  "durationMs": 5552.945,
   "status": "passed",
   "env": {
     "node": "v24.18.0",
@@ -15,16 +15,16 @@
       "file": "tests/e2e/countdown.spec.ts",
       "line": 4,
       "status": "passed",
-      "durationMs": 2069,
+      "durationMs": 2186,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-basic", "02-controls", "03-segments", "04-roll"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/countdown-countdown：倒计时、正计时、控制与自定义展示/attachments/01-basic-5fa992741880409385f7f0f7c3c8791b22156ca9.png",
-        "tests/artifacts/components-final/e2e/countdown-countdown：倒计时、正计时、控制与自定义展示/attachments/02-controls-85b8369c9d758355415f0e48dc19f2bcd2c57cc5.png",
-        "tests/artifacts/components-final/e2e/countdown-countdown：倒计时、正计时、控制与自定义展示/attachments/03-segments-4f0f1c27d6e89c011caf1cc29d5b3c87c26d466a.png",
-        "tests/artifacts/components-final/e2e/countdown-countdown：倒计时、正计时、控制与自定义展示/attachments/04-roll-20c84188ced36ff55d33fa879b58aa679f009eee.png"
+        "tests/artifacts/components-final2/e2e/countdown-countdown：倒计时、正计时、控制与自定义展示/attachments/01-basic-d82ae2777e33962764855990272b2cf8e466aee7.png",
+        "tests/artifacts/components-final2/e2e/countdown-countdown：倒计时、正计时、控制与自定义展示/attachments/02-controls-820aa3b40396c4d1c95a1cec73e2cdb2b62cd99a.png",
+        "tests/artifacts/components-final2/e2e/countdown-countdown：倒计时、正计时、控制与自定义展示/attachments/03-segments-7a2bc89c470da7a53792b826142335bae4a13ac9.png",
+        "tests/artifacts/components-final2/e2e/countdown-countdown：倒计时、正计时、控制与自定义展示/attachments/04-roll-368cf4b17edc457fd090f0e4604fde9114036aeb.png"
       ],
       "error": "",
       "stdout": "",
@@ -36,13 +36,13 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "status": "passed",
-      "durationMs": 757,
+      "durationMs": 843,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-layout"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-2ca1582ba56f9c41ec4b566d10bd3f9f39fd17d1.png"
+        "tests/artifacts/components-final2/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-12006a352d126ea8a6db3bca3c50f329023d6a36.png"
       ],
       "error": "",
       "stdout": "[mobile] countdown layout: {\"overflow\":0,\"tolerance\":1}\n",
@@ -70,7 +70,7 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 36,
       "status": "skipped",
-      "durationMs": 105,
+      "durationMs": 91,
       "retries": 0,
       "flaky": false,
       "evidence": "not-applicable",

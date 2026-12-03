@@ -1,8 +1,8 @@
 {
-  "runId": "components-final",
-  "startedAt": "2026-12-03T08:36:47.875Z",
-  "finishedAt": "2026-12-03T08:36:49.974Z",
-  "durationMs": 4058.294,
+  "runId": "components-final2",
+  "startedAt": "2026-12-03T08:59:31.717Z",
+  "finishedAt": "2026-12-03T08:59:33.579Z",
+  "durationMs": 3756.433,
   "status": "passed",
   "env": {
     "node": "v24.18.0",
@@ -15,13 +15,13 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "status": "passed",
-      "durationMs": 806,
+      "durationMs": 836,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-layout"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-2de8d4df431801963807473f84f4f15760481012.png"
+        "tests/artifacts/components-final2/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-b514f5d6740c413753a8401456c09c3114f60b01.png"
       ],
       "error": "",
       "stdout": "[mobile] typography layout: {\"overflow\":0,\"tolerance\":1}\n",
@@ -33,7 +33,7 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "status": "skipped",
-      "durationMs": 123,
+      "durationMs": 96,
       "retries": 0,
       "flaky": false,
       "evidence": "not-applicable",
@@ -49,7 +49,7 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 36,
       "status": "skipped",
-      "durationMs": 140,
+      "durationMs": 73,
       "retries": 0,
       "flaky": false,
       "evidence": "not-applicable",
@@ -65,14 +65,14 @@
       "file": "tests/e2e/typography.spec.ts",
       "line": 4,
       "status": "passed",
-      "durationMs": 520,
+      "durationMs": 411,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-entry", "02-truncation"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/typography-typography：层级与截断渲染/attachments/01-entry-9e32b8a62fdc420dbbda14db832465ae44dc29c0.png",
-        "tests/artifacts/components-final/e2e/typography-typography：层级与截断渲染/attachments/02-truncation-dc42cdb8cf79e56692f1abf8a9a6d916084ed4b1.png"
+        "tests/artifacts/components-final2/e2e/typography-typography：层级与截断渲染/attachments/01-entry-36f79d96ba054241798db0880a08f0067cc8fe36.png",
+        "tests/artifacts/components-final2/e2e/typography-typography：层级与截断渲染/attachments/02-truncation-62a359366833664712afb2f80b11ffb3de19d2db.png"
       ],
       "error": "",
       "stdout": "",

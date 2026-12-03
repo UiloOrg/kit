@@ -1,8 +1,8 @@
 {
-  "runId": "components-final",
-  "startedAt": "2026-12-03T08:41:18.927Z",
-  "finishedAt": "2026-12-03T08:41:21.604Z",
-  "durationMs": 4647.772,
+  "runId": "components-final2",
+  "startedAt": "2026-12-03T09:03:47.867Z",
+  "finishedAt": "2026-12-03T09:03:53.867Z",
+  "durationMs": 12997.866,
   "status": "passed",
   "env": {
     "node": "v24.18.0",
@@ -15,16 +15,16 @@
       "file": "tests/e2e/carousel.spec.ts",
       "line": 4,
       "status": "passed",
-      "durationMs": 1312,
+      "durationMs": 1583,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-basic", "02-vertical", "03-slot", "04-peek"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/carousel-carousel：循环、标签、纵向键盘、自定义与缩放/attachments/01-basic-d64ae868831a294144adca3861baeb1d29451410.png",
-        "tests/artifacts/components-final/e2e/carousel-carousel：循环、标签、纵向键盘、自定义与缩放/attachments/02-vertical-180db0684d0ab30cf3db65f835976d9f5b08a1d9.png",
-        "tests/artifacts/components-final/e2e/carousel-carousel：循环、标签、纵向键盘、自定义与缩放/attachments/03-slot-d71219d04629a26bffd91e017de3eab042ba14c3.png",
-        "tests/artifacts/components-final/e2e/carousel-carousel：循环、标签、纵向键盘、自定义与缩放/attachments/04-peek-35e0ec6c85864d2e5360336b7de8c3ca7105e89a.png"
+        "tests/artifacts/components-final2/e2e/carousel-carousel：循环、标签、纵向键盘、自定义与缩放/attachments/01-basic-d6802db817f9a0be8d8b7429ce601a31229aeb54.png",
+        "tests/artifacts/components-final2/e2e/carousel-carousel：循环、标签、纵向键盘、自定义与缩放/attachments/02-vertical-b1850a2e58a1cf8edf26d489ed4d39a51bf65418.png",
+        "tests/artifacts/components-final2/e2e/carousel-carousel：循环、标签、纵向键盘、自定义与缩放/attachments/03-slot-8c25d84ad7a0166eee37b60be6e8d88e0e156cec.png",
+        "tests/artifacts/components-final2/e2e/carousel-carousel：循环、标签、纵向键盘、自定义与缩放/attachments/04-peek-99609d3fae413f1daf915bbeb20ede37d1204acb.png"
       ],
       "error": "",
       "stdout": "",
@@ -36,13 +36,13 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "status": "passed",
-      "durationMs": 732,
+      "durationMs": 741,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-layout"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-2f1b643367d8e28c0dc9b2dc674e053cc88b0d10.png"
+        "tests/artifacts/components-final2/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-e4ffbed2ed8197e4230046121a76e4310c43a7a7.png"
       ],
       "error": "",
       "stdout": "[mobile] carousel layout: {\"overflow\":0,\"tolerance\":1}\n",
@@ -54,7 +54,7 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "status": "skipped",
-      "durationMs": 111,
+      "durationMs": 112,
       "retries": 0,
       "flaky": false,
       "evidence": "not-applicable",
@@ -70,7 +70,7 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 36,
       "status": "skipped",
-      "durationMs": 128,
+      "durationMs": 76,
       "retries": 0,
       "flaky": false,
       "evidence": "not-applicable",

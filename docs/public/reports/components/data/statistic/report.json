@@ -1,8 +1,8 @@
 {
-  "runId": "components-final",
-  "startedAt": "2026-12-03T08:41:48.586Z",
-  "finishedAt": "2026-12-03T08:41:50.451Z",
-  "durationMs": 3797.1059999999998,
+  "runId": "components-final2",
+  "startedAt": "2026-12-03T09:04:20.725Z",
+  "finishedAt": "2026-12-03T09:04:22.545Z",
+  "durationMs": 3713.517,
   "status": "passed",
   "env": {
     "node": "v24.18.0",
@@ -15,13 +15,13 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "status": "passed",
-      "durationMs": 805,
+      "durationMs": 777,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-layout"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-2a3164027f1c1ce92db9a5c54bd690cb9a708204.png"
+        "tests/artifacts/components-final2/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-8d29f4f1fb19831f2652bbfb45fbc681e0b34e23.png"
       ],
       "error": "",
       "stdout": "[mobile] statistic layout: {\"overflow\":0,\"tolerance\":1}\n",
@@ -49,7 +49,7 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 36,
       "status": "skipped",
-      "durationMs": 118,
+      "durationMs": 109,
       "retries": 0,
       "flaky": false,
       "evidence": "not-applicable",
@@ -71,8 +71,8 @@
       "evidence": "ok",
       "shots": ["01-entry", "02-trend"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/statistic-statistic：数值与趋势渲染/attachments/01-entry-31963ea4f156a1fdb07175904c8bce4265ddf3ab.png",
-        "tests/artifacts/components-final/e2e/statistic-statistic：数值与趋势渲染/attachments/02-trend-2d79a18de8cc9403c67dba4758750a1e896314a7.png"
+        "tests/artifacts/components-final2/e2e/statistic-statistic：数值与趋势渲染/attachments/01-entry-6e3a4bc549a64f07e3f3b64813f497db3723982c.png",
+        "tests/artifacts/components-final2/e2e/statistic-statistic：数值与趋势渲染/attachments/02-trend-afe8edddf011d62ec52d6446d6dd4268287d841f.png"
       ],
       "error": "",
       "stdout": "",

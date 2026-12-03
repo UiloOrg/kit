@@ -1,8 +1,8 @@
 {
-  "runId": "components-final",
-  "startedAt": "2026-12-03T08:39:41.307Z",
-  "finishedAt": "2026-12-03T08:39:43.025Z",
-  "durationMs": 3672.0139999999997,
+  "runId": "components-final2",
+  "startedAt": "2026-12-03T09:02:22.401Z",
+  "finishedAt": "2026-12-03T09:02:24.046Z",
+  "durationMs": 3561.184,
   "status": "passed",
   "env": {
     "node": "v24.18.0",
@@ -15,13 +15,13 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "status": "passed",
-      "durationMs": 743,
+      "durationMs": 756,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-layout"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-61ec0f150db3658cd5a9c7fbb06adcb55c0e5107.png"
+        "tests/artifacts/components-final2/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-6ca947f23e919a70440df2df065bce8419d65187.png"
       ],
       "error": "",
       "stdout": "[mobile] stack layout: {\"overflow\":0,\"tolerance\":1}\n",
@@ -33,7 +33,7 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "status": "skipped",
-      "durationMs": 107,
+      "durationMs": 89,
       "retries": 0,
       "flaky": false,
       "evidence": "not-applicable",
@@ -49,7 +49,7 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 36,
       "status": "skipped",
-      "durationMs": 96,
+      "durationMs": 106,
       "retries": 0,
       "flaky": false,
       "evidence": "not-applicable",
@@ -65,13 +65,13 @@
       "file": "tests/e2e/stack.spec.ts",
       "line": 4,
       "status": "passed",
-      "durationMs": 311,
+      "durationMs": 287,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-features"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/stack-stack：方向、数字间距、基线与分布/attachments/01-features-c22dcd818322291884d3251eaacc328e067af7f1.png"
+        "tests/artifacts/components-final2/e2e/stack-stack：方向、数字间距、基线与分布/attachments/01-features-13a8fa850a8128c932ff572386b0c6a7e1d34edd.png"
       ],
       "error": "",
       "stdout": "",

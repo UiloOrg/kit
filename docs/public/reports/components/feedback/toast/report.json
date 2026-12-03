@@ -1,8 +1,8 @@
 {
-  "runId": "components-final",
-  "startedAt": "2026-12-03T08:39:00.383Z",
-  "finishedAt": "2026-12-03T08:39:05.132Z",
-  "durationMs": 6698.697,
+  "runId": "components-final2",
+  "startedAt": "2026-12-03T09:01:42.610Z",
+  "finishedAt": "2026-12-03T09:01:47.299Z",
+  "durationMs": 6624.915,
   "status": "passed",
   "env": {
     "node": "v24.18.0",
@@ -15,13 +15,13 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "status": "passed",
-      "durationMs": 731,
+      "durationMs": 747,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-layout"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-c4ab241c89a56878b625aa7cca6f8640314bfffd.png"
+        "tests/artifacts/components-final2/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-a369f35b63026f517aad267e830c8c88b994f955.png"
       ],
       "error": "",
       "stdout": "[mobile] toast layout: {\"overflow\":0,\"tolerance\":1}\n",
@@ -49,7 +49,7 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 36,
       "status": "skipped",
-      "durationMs": 109,
+      "durationMs": 107,
       "retries": 0,
       "flaky": false,
       "evidence": "not-applicable",
@@ -65,13 +65,13 @@
       "file": "tests/e2e/toast.spec.ts",
       "line": 4,
       "status": "passed",
-      "durationMs": 3393,
+      "durationMs": 3331,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-basic"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/toast-toast：显示、图标、关闭与自动消失/attachments/01-basic-a66f40bf20cfb04a0244968a3a56cbd25af73f19.png"
+        "tests/artifacts/components-final2/e2e/toast-toast：显示、图标、关闭与自动消失/attachments/01-basic-53f49b3cb17b348d72b95b99e6b69fc733adf671.png"
       ],
       "error": "",
       "stdout": "",

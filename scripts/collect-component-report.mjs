@@ -22,21 +22,77 @@ const esc = (value) =>
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;');
 
-function extractImages(html, targetDir) {
+const LANGS = {
+  zh: {
+    code: 'zh-CN',
+    file: 'index.html',
+    switchHref: 'index.en.html',
+    switchLabel: 'English',
+    back: '../../zh-CN/',
+    backLabel: '← 返回文档站',
+    title: 'Uilo Kit 组件测试报告总览',
+    sub: '每个组件独立报告，同时包含 PC 桌面（1440×900）与移动端（390×844，pointer: coarse）测试项、截图、耗时、错误与运行日志。',
+    components: '组件报告',
+    passedComponents: '通过组件',
+    failedComponents: '失败组件',
+    cases: '测试项',
+    shots: '截图',
+    passed: '通过',
+    failed: '失败',
+    skipped: '跳过',
+    open: '查看完整报告与日志 →',
+    verdict: { pass: '通过', fail: '失败', skip: '跳过' },
+    empty: '无截图',
+    noReport: '没有找到报告，请先运行 pnpm test:report',
+    generated: '生成时间',
+    command: '命令',
+  },
+  en: {
+    code: 'en',
+    file: 'index.en.html',
+    switchHref: 'index.html',
+    switchLabel: '中文',
+    back: '../../',
+    backLabel: '← Back to docs',
+    title: 'Uilo Kit component test reports',
+    sub: 'Each component has its own report covering PC desktop (1440×900) and mobile (390×844, pointer: coarse), with every case, screenshot, duration, error and runtime log.',
+    components: 'Component reports',
+    passedComponents: 'Passed',
+    failedComponents: 'Failed',
+    cases: 'Cases',
+    shots: 'Screenshots',
+    passed: 'passed',
+    failed: 'failed',
+    skipped: 'skipped',
+    open: 'Open full report and logs →',
+    verdict: { pass: 'Passed', fail: 'Failed', skip: 'Skipped' },
+    empty: 'No screenshot',
+    noReport: 'No report found. Run pnpm test:report first.',
+    generated: 'Generated',
+    command: 'Command',
+  },
+};
+
+function extractImages(html, targetDir, writeFiles) {
   let index = 0;
   const shotsDir = join(targetDir, 'screenshots');
-  mkdirSync(shotsDir, { recursive: true });
+  if (writeFiles) mkdirSync(shotsDir, { recursive: true });
   const rewritten = html.replace(
     /src="data:image\/(png|jpeg|jpg);base64,([^"]+)"/g,
     (_match, type, base64) => {
       const ext = type === 'jpeg' || type === 'jpg' ? 'jpg' : 'png';
       const file = `shot-${index}.${ext}`;
-      writeFileSync(join(shotsDir, file), Buffer.from(base64, 'base64'));
+      if (writeFiles) writeFileSync(join(shotsDir, file), Buffer.from(base64, 'base64'));
       index += 1;
       return `src="screenshots/${file}"`;
     },
   );
   return { html: rewritten, count: index };
+}
+
+function injectBack(html, back, label) {
+  const bar = `<p style="margin:0 0 12px;font-size:13px"><a href="${back}" style="color:var(--accent);text-decoration:none">${label}</a></p>`;
+  return html.replace('<main>', `<main>${bar}`);
 }
 
 rmSync(outputDir, { recursive: true, force: true });
@@ -52,24 +108,31 @@ for (const category of categories) {
   }
   for (const entry of entries.filter((item) => item.isDirectory())) {
     const reportDir = join(categoryDir, entry.name, 'tests', 'artifacts', runId, 'report');
-    const htmlPath = join(reportDir, 'index.html');
+    const zhPath = join(reportDir, 'index.html');
+    const enPath = join(reportDir, 'index.en.html');
     const jsonPath = join(reportDir, 'report.json');
-    if (!existsSync(htmlPath) || !existsSync(jsonPath)) continue;
+    if (!existsSync(zhPath) || !existsSync(jsonPath)) continue;
 
     const targetDir = join(outputDir, category, entry.name);
     mkdirSync(targetDir, { recursive: true });
-    const report = JSON.parse(readFileSync(jsonPath, 'utf8'));
-    const { html, count } = extractImages(readFileSync(htmlPath, 'utf8'), targetDir);
-    const title = `${category}/${entry.name} · 组件测试报告`;
-    const withTitle = html
-      .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
-      .replace(
-        '<main>',
-        `<main><p class="back"><a href="../../index.html">← 返回移动端测试报告总览</a></p>`,
+
+    const zh = extractImages(readFileSync(zhPath, 'utf8'), targetDir, true);
+    writeFileSync(
+      join(targetDir, 'index.html'),
+      injectBack(zh.html, '../../../../zh-CN/', LANGS.zh.backLabel),
+      'utf8',
+    );
+    if (existsSync(enPath)) {
+      const en = extractImages(readFileSync(enPath, 'utf8'), targetDir, false);
+      writeFileSync(
+        join(targetDir, 'index.en.html'),
+        injectBack(en.html, '../../../../', LANGS.en.backLabel),
+        'utf8',
       );
-    writeFileSync(join(targetDir, 'index.html'), withTitle, 'utf8');
+    }
     copyFileSync(jsonPath, join(targetDir, 'report.json'));
 
+    const report = JSON.parse(readFileSync(jsonPath, 'utf8'));
     const cases = report.cases ?? [];
     const passed = cases.filter((item) => item.status === 'passed').length;
     const failed = cases.filter(
@@ -85,16 +148,15 @@ for (const category of categories) {
       passed,
       failed,
       skipped,
-      shots: count,
+      shots: zh.count,
       verdict,
-      thumbnail: count > 0 ? 'screenshots/shot-0.png' : '',
-      link: `${category}/${entry.name}/index.html`,
+      thumbnail: zh.count > 0 ? 'screenshots/shot-0.png' : '',
     });
   }
 }
 
 if (components.length === 0) {
-  console.error(`没有找到 runId=${runId} 的组件测试报告，请先运行 pnpm test:report`);
+  console.error(LANGS.zh.noReport);
   process.exit(1);
 }
 
@@ -107,43 +169,44 @@ const totalPc = components.reduce(
   0,
 );
 const totalMobile = totalCases - totalPc;
-const startedAt = new Date().toISOString();
+const generatedAt = new Date().toISOString();
 
-const cards = [...components]
-  .sort((a, b) => {
+function renderCard(item, lang) {
+  const t = LANGS[lang];
+  const pcCount = item.cases.filter((c) => !String(c.file).includes('mobile.spec')).length;
+  const mobileCount = item.cases.length - pcCount;
+  const link = `${item.category}/${item.name}/${t.file}`;
+  const caseRows = item.cases
+    .map((testCase) => {
+      const mobile = String(testCase.file).includes('mobile.spec');
+      return `<li><span class="dot ${testCase.status}"></span><span class="platform">${mobile ? 'Mobile' : 'PC'}</span>${esc(testCase.title)}<span class="ms">${Math.round(testCase.durationMs)} ms</span></li>`;
+    })
+    .join('');
+  const media = item.thumbnail
+    ? `<a class="thumb" href="${link}"><img src="${item.category}/${item.name}/${item.thumbnail}" alt="${esc(item.label)}" loading="lazy"></a>`
+    : `<div class="thumb empty">${t.empty}</div>`;
+  return `<article class="card ${item.verdict}">
+  <header><strong>${esc(item.label)}</strong><span class="badge">${t.verdict[item.verdict]}</span></header>
+  ${media}
+  <p class="meta">${t.cases} ${item.cases.length} · PC ${pcCount} / Mobile ${mobileCount} · ${t.passed} ${item.passed} · ${t.failed} ${item.failed} · ${t.shots} ${item.shots}</p>
+  <ul class="cases">${caseRows}</ul>
+  <a class="report-link" href="${link}">${t.open}</a>
+</article>`;
+}
+
+function renderSummary(lang) {
+  const t = LANGS[lang];
+  const ordered = [...components].sort((a, b) => {
     const rank = (item) => (item.verdict === 'pass' ? 1 : 0);
     return rank(a) - rank(b) || a.label.localeCompare(b.label);
-  })
-  .map((item) => {
-    const statusLabel =
-      item.verdict === 'pass' ? '通过' : item.verdict === 'fail' ? '失败' : '跳过';
-    const pcCount = item.cases.filter((c) => !String(c.file).includes('mobile.spec')).length;
-    const mobileCount = item.cases.length - pcCount;
-    const caseRows = item.cases
-      .map(
-        (testCase) =>
-          `<li><span class="dot ${testCase.status}"></span>${esc(testCase.title)}<span class="ms">${Math.round(testCase.durationMs)} ms</span></li>`,
-      )
-      .join('');
-    const media = item.thumbnail
-      ? `<a class="thumb" href="${item.link}"><img src="${item.category}/${item.name}/${item.thumbnail}" alt="${esc(item.label)} 测试截图" loading="lazy"></a>`
-      : '<div class="thumb empty">无截图</div>';
-    return `<article class="card ${item.verdict}">
-  <header><strong>${esc(item.label)}</strong><span class="badge">${statusLabel}</span></header>
-  ${media}
-  <p class="meta">用例 ${item.cases.length}（PC ${pcCount} / 移动 ${mobileCount}）· 通过 ${item.passed} · 失败 ${item.failed} · 截图 ${item.shots}</p>
-  <ul class="cases">${caseRows}</ul>
-  <a class="report-link" href="${item.link}">查看完整报告与日志 →</a>
-</article>`;
-  })
-  .join('\n');
-
-const html = `<!doctype html>
-<html lang="zh-CN">
+  });
+  const cards = ordered.map((item) => renderCard(item, lang)).join('\n');
+  return `<!doctype html>
+<html lang="${t.code}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Uilo Kit 组件测试报告总览</title>
+<title>${t.title}</title>
 <style>
 :root { color-scheme: light dark; --bg:#f6f7f9; --surface:#fff; --text:#1c1f23; --muted:#5c6470; --line:#e3e6ea; --pass:#16a34a; --fail:#dc2626; --skip:#6b7280; --accent:#4f7cff; }
 @media (prefers-color-scheme: dark) { :root { --bg:#14171a; --surface:#1c2025; --text:#e7eaee; --muted:#9aa4b2; --line:#2b3138; --pass:#4ade80; --fail:#f87171; --skip:#9ca3af; } }
@@ -152,11 +215,11 @@ body { margin:0; padding:32px; background:var(--bg); color:var(--text); font:14p
 main { max-width:1180px; margin:0 auto; }
 h1 { margin:0 0 4px; font-size:24px; }
 .sub { color:var(--muted); margin:0 0 18px; }
+.topbar { display:flex; justify-content:space-between; gap:12px; margin-bottom:14px; font-size:13px; }
+.topbar a { color:var(--accent); text-decoration:none; }
 .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; margin-bottom:22px; }
 .stat { padding:12px 14px; background:var(--surface); border:1px solid var(--line); border-radius:8px; }
 .stat b { display:block; font-size:20px; } .stat span { color:var(--muted); font-size:12px; }
-.back { margin:0 0 12px; font-size:13px; }
-.back a { color:var(--accent); text-decoration:none; }
 .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:14px; }
 .card { padding:12px; background:var(--surface); border:1px solid var(--line); border-radius:10px; }
 .card header { display:flex; justify-content:space-between; gap:8px; align-items:center; margin-bottom:8px; }
@@ -170,6 +233,7 @@ h1 { margin:0 0 4px; font-size:24px; }
 .cases { list-style:none; margin:0 0 10px; padding:0; font-size:13px; }
 .cases li { display:flex; align-items:center; gap:6px; padding:3px 0; border-top:1px solid var(--line); }
 .cases .ms { margin-left:auto; color:var(--muted); font-size:12px; }
+.platform { flex:none; font-size:10px; padding:1px 5px; border-radius:4px; background:var(--line); color:var(--muted); }
 .dot { width:7px; height:7px; border-radius:50%; background:var(--pass); flex:none; }
 .dot.failed, .dot.timedOut { background:var(--fail); } .dot.skipped { background:var(--skip); }
 .report-link { color:var(--accent); text-decoration:none; font-size:13px; }
@@ -178,32 +242,37 @@ footer { margin-top:26px; color:var(--muted); font-size:12px; }
 </head>
 <body>
 <main>
-  <p class="back"><a href="../../" target="_top">← 返回文档站</a></p>
-  <h1>Uilo Kit 组件测试报告总览</h1>
-  <p class="sub">每个组件独立报告，同时包含 PC 桌面（1440×900）与移动端（390×844，pointer: coarse）测试项、截图、耗时、错误与运行日志。</p>
+  <div class="topbar">
+    <a href="${t.back}">${t.backLabel}</a>
+    <a href="${t.switchHref}">${t.switchLabel}</a>
+  </div>
+  <h1>${t.title}</h1>
+  <p class="sub">${t.sub}</p>
   <section class="stats">
-    <div class="stat"><b>${components.length}</b><span>组件报告</span></div>
-    <div class="stat"><b>${totalPassed}</b><span>通过组件</span></div>
-    <div class="stat"><b>${totalFailed}</b><span>失败组件</span></div>
-    <div class="stat"><b>${totalCases}</b><span>测试项（PC ${totalPc} / 移动 ${totalMobile}）</span></div>
-    <div class="stat"><b>${totalShots}</b><span>截图</span></div>
+    <div class="stat"><b>${components.length}</b><span>${t.components}</span></div>
+    <div class="stat"><b>${totalPassed}</b><span>${t.passedComponents}</span></div>
+    <div class="stat"><b>${totalFailed}</b><span>${t.failedComponents}</span></div>
+    <div class="stat"><b>${totalCases}</b><span>${t.cases}（PC ${totalPc} / Mobile ${totalMobile}）</span></div>
+    <div class="stat"><b>${totalShots}</b><span>${t.shots}</span></div>
   </section>
   <section class="grid">
 ${cards}
   </section>
-  <footer>runId: ${esc(runId)} · 生成时间: ${esc(startedAt)} · 命令: pnpm test:report</footer>
+  <footer>runId: ${esc(runId)} · ${t.generated}: ${esc(generatedAt)} · ${t.command}: pnpm test:report</footer>
 </main>
 </body>
 </html>
 `;
+}
 
-writeFileSync(join(outputDir, 'index.html'), html, 'utf8');
+writeFileSync(join(outputDir, 'index.html'), renderSummary('zh'), 'utf8');
+writeFileSync(join(outputDir, 'index.en.html'), renderSummary('en'), 'utf8');
 writeFileSync(
   join(outputDir, 'report.json'),
   JSON.stringify(
     {
       runId,
-      generatedAt: startedAt,
+      generatedAt,
       components: components.map(({ cases, ...rest }) => ({
         ...rest,
         cases: cases.map((item) => ({
@@ -218,7 +287,7 @@ writeFileSync(
   ),
   'utf8',
 );
-console.info(`组件测试报告总览：${join(outputDir, 'index.html')}`);
+console.info(`组件测试报告总览：${join(outputDir, 'index.html')}（en: index.en.html）`);
 console.info(
   `组件报告 ${components.length} 份，测试项 ${totalCases}（PC ${totalPc} / 移动 ${totalMobile}），截图 ${totalShots}`,
 );

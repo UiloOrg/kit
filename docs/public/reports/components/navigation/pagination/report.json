@@ -1,13 +1,13 @@
 {
-  "runId": "components-final",
-  "startedAt": "2026-12-03T08:40:13.238Z",
-  "finishedAt": "2026-12-03T08:40:23.411Z",
-  "durationMs": 12175.514000000001,
+  "runId": "components-final2",
+  "startedAt": "2026-12-03T09:02:50.642Z",
+  "finishedAt": "2026-12-03T09:02:52.914Z",
+  "durationMs": 4179.744,
   "status": "passed",
   "env": {
     "node": "v24.18.0",
     "platform": "darwin arm64",
-    "commit": "5a43fbf"
+    "commit": "680f465"
   },
   "cases": [
     {
@@ -15,13 +15,13 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "status": "passed",
-      "durationMs": 1889,
+      "durationMs": 782,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-layout"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-a51492dce4f2825eb5f2476c0837de3c00cb261d.png"
+        "tests/artifacts/components-final2/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-972eddec2181c8fa6252f36eef4fca557add64bd.png"
       ],
       "error": "",
       "stdout": "[mobile] pagination layout: {\"overflow\":0,\"tolerance\":1}\n",
@@ -33,13 +33,13 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "status": "passed",
-      "durationMs": 1061,
+      "durationMs": 719,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["02-touch"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/mobile-移动端-·-触控与输入字号：≥44px-≥16px/attachments/02-touch-9528e5b45b656c8ff312764dba8126b1a62cc93d.png"
+        "tests/artifacts/components-final2/e2e/mobile-移动端-·-触控与输入字号：≥44px-≥16px/attachments/02-touch-a73c26815c6e1cc9ff4b7ae82073b0e40291f2dd.png"
       ],
       "error": "",
       "stdout": "[mobile] pagination touch-targets: {\"selectors\":[\".u-pagination__button\"],\"tooSmall\":[]}\n",
@@ -51,7 +51,7 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 36,
       "status": "skipped",
-      "durationMs": 321,
+      "durationMs": 117,
       "retries": 0,
       "flaky": false,
       "evidence": "not-applicable",
@@ -67,13 +67,13 @@
       "file": "tests/e2e/pagination.spec.ts",
       "line": 4,
       "status": "passed",
-      "durationMs": 775,
+      "durationMs": 228,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-entry"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/pagination-pagination：示例渲染/attachments/01-entry-671306e0a4e7b1b6f418420353f4c2c3dc344255.png"
+        "tests/artifacts/components-final2/e2e/pagination-pagination：示例渲染/attachments/01-entry-b4f3fbae429cf8b81146344235893dd952403849.png"
       ],
       "error": "",
       "stdout": "",

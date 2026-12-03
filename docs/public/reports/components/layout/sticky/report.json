@@ -1,8 +1,8 @@
 {
-  "runId": "components-final",
-  "startedAt": "2026-12-03T08:39:45.682Z",
-  "finishedAt": "2026-12-03T08:39:47.477Z",
-  "durationMs": 3746.265,
+  "runId": "components-final2",
+  "startedAt": "2026-12-03T09:02:26.597Z",
+  "finishedAt": "2026-12-03T09:02:28.370Z",
+  "durationMs": 3687.454,
   "status": "passed",
   "env": {
     "node": "v24.18.0",
@@ -15,13 +15,13 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "status": "passed",
-      "durationMs": 762,
+      "durationMs": 776,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-layout"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-25883acd3f1ac34de1a9dbd34c7978f85e8fb374.png"
+        "tests/artifacts/components-final2/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-3faf279745af204eacee1747f4f776e0c70f2df4.png"
       ],
       "error": "",
       "stdout": "[mobile] sticky layout: {\"overflow\":0,\"tolerance\":1}\n",
@@ -33,7 +33,7 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "status": "skipped",
-      "durationMs": 106,
+      "durationMs": 108,
       "retries": 0,
       "flaky": false,
       "evidence": "not-applicable",
@@ -49,7 +49,7 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 36,
       "status": "skipped",
-      "durationMs": 89,
+      "durationMs": 110,
       "retries": 0,
       "flaky": false,
       "evidence": "not-applicable",
@@ -65,14 +65,14 @@
       "file": "tests/e2e/sticky.spec.ts",
       "line": 4,
       "status": "passed",
-      "durationMs": 388,
+      "durationMs": 386,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-entry", "02-result"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/sticky-sticky：滚动容器内吸顶/attachments/01-entry-253ecb52b9652fc907fb658bb0320e09107b680c.png",
-        "tests/artifacts/components-final/e2e/sticky-sticky：滚动容器内吸顶/attachments/02-result-6ad37d59abd7e06eaf005acb401ba4355cbdfe06.png"
+        "tests/artifacts/components-final2/e2e/sticky-sticky：滚动容器内吸顶/attachments/01-entry-fc4b86b572bbba3fc506e7ed145e1db61ca13f2e.png",
+        "tests/artifacts/components-final2/e2e/sticky-sticky：滚动容器内吸顶/attachments/02-result-5afe42ab27a5df2dc6eb4f713b1da971eb740fdc.png"
       ],
       "error": "",
       "stdout": "",

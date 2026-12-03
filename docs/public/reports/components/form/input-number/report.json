@@ -1,13 +1,13 @@
 {
-  "runId": "components-final",
-  "startedAt": "2026-12-03T08:37:25.013Z",
-  "finishedAt": "2026-12-03T08:37:27.877Z",
-  "durationMs": 4838.758,
+  "runId": "components-final2",
+  "startedAt": "2026-12-03T09:00:09.217Z",
+  "finishedAt": "2026-12-03T09:00:12.116Z",
+  "durationMs": 4809.329000000001,
   "status": "passed",
   "env": {
     "node": "v24.18.0",
     "platform": "darwin arm64",
-    "commit": "fd67895"
+    "commit": "fcc58b8"
   },
   "cases": [
     {
@@ -15,16 +15,16 @@
       "file": "tests/e2e/input-number.spec.ts",
       "line": 4,
       "status": "passed",
-      "durationMs": 847,
+      "durationMs": 844,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-entry", "02-cleared", "03-right-controls", "04-accessibility"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/input-number-input-number：示例分块与清空按钮/attachments/01-entry-6f9eeb3cbe172effa29a985509f8860ad611870f.png",
-        "tests/artifacts/components-final/e2e/input-number-input-number：示例分块与清空按钮/attachments/02-cleared-c9ea903f051a6fc510339dcdbdb7bff85cb1b2f4.png",
-        "tests/artifacts/components-final/e2e/input-number-input-number：示例分块与清空按钮/attachments/03-right-controls-96cff5e75811a530f9a95d56e106d275e77b12eb.png",
-        "tests/artifacts/components-final/e2e/input-number-input-number：示例分块与清空按钮/attachments/04-accessibility-e5fc2b5b27b90d055e9f2c37041f66031b1801ed.png"
+        "tests/artifacts/components-final2/e2e/input-number-input-number：示例分块与清空按钮/attachments/01-entry-14d34b217871f300004cb2e69409f5693e88ac63.png",
+        "tests/artifacts/components-final2/e2e/input-number-input-number：示例分块与清空按钮/attachments/02-cleared-d20d1679284afd0dfbcc3a0bd3aa9e11c0a5bc05.png",
+        "tests/artifacts/components-final2/e2e/input-number-input-number：示例分块与清空按钮/attachments/03-right-controls-163ebaeb8736cc04128c9cd160ac566d3da2bde5.png",
+        "tests/artifacts/components-final2/e2e/input-number-input-number：示例分块与清空按钮/attachments/04-accessibility-c9233879a6d3173ed563eea10c4772101c041b43.png"
       ],
       "error": "",
       "stdout": "",
@@ -36,13 +36,13 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "status": "passed",
-      "durationMs": 761,
+      "durationMs": 775,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-layout"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-437f0b5641329d25afcd5bd732b078df2744378e.png"
+        "tests/artifacts/components-final2/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-9ddd60f3693b56321c37305f5b42cadf69512a24.png"
       ],
       "error": "",
       "stdout": "[mobile] input-number layout: {\"overflow\":0,\"tolerance\":1}\n",
@@ -54,13 +54,13 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "status": "passed",
-      "durationMs": 757,
+      "durationMs": 747,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["02-touch"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/mobile-移动端-·-触控与输入字号：≥44px-≥16px/attachments/02-touch-22d25930b3fc1fc7059e10daa216c98a280909bd.png"
+        "tests/artifacts/components-final2/e2e/mobile-移动端-·-触控与输入字号：≥44px-≥16px/attachments/02-touch-2391fffedaef26df749daaca90448e99ca6ead12.png"
       ],
       "error": "",
       "stdout": "[mobile] input-number touch-targets: {\"selectors\":[\".u-input-number\"],\"tooSmall\":[]}\n[mobile] input-number input-font-size: [{\"selector\":\".u-input-number__input\",\"fontSize\":16},{\"selector\":\".u-input-number__input\",\"fontSize\":16},{\"selector\":\".u-input-number__input\",\"fontSize\":16},{\"selector\":\".u-input-number__input\",\"fontSize\":16},{\"selector\":\".u-input-number__input\",\"fontSize\":16},{\"selector\":\".u-input-number__input\",\"fontSize\":16},{\"selector\":\".u-input-number__input\",\"fontSize\":16},{\"selector\":\".u-input-number__input\",\"fontSize\":16},{\"selector\":\".u-input-number__input\",\"fontSize\":16},{\"selector\":\".u-input-number__input\",\"fontSize\":16},{\"selector\":\".u-input-number__input\",\"fontSize\":16},{\"selector\":\".u-input-number__input\",\"fontSize\":16},{\"selector\":\".u-input-number__input\",\"fontSize\":16},{\"selector\":\".u-input-number__input\",\"fontSize\":16},{\"selector\":\".u-input-number__input\",\"fontSize\":16},{\"selector\":\".u-input-number__input\",\"fontSize\":16},{\"selector\":\".u-input-number__input\",\"fontSize\":16},{\"selector\":\".u-input-number__input\",\"fontSize\":16},{\"selector\":\".u-input-number__input\",\"fontSize\":16},{\"selector\":\".u-input-number__input\",\"fontSize\":16}]\n",
@@ -72,7 +72,7 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 36,
       "status": "skipped",
-      "durationMs": 107,
+      "durationMs": 108,
       "retries": 0,
       "flaky": false,
       "evidence": "not-applicable",

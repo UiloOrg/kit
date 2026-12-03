@@ -1,13 +1,13 @@
 {
-  "runId": "components-final",
-  "startedAt": "2026-12-03T08:40:50.484Z",
-  "finishedAt": "2026-12-03T08:40:52.267Z",
-  "durationMs": 3753.046,
+  "runId": "components-final2",
+  "startedAt": "2026-12-03T09:03:14.406Z",
+  "finishedAt": "2026-12-03T09:03:16.179Z",
+  "durationMs": 3687.838,
   "status": "passed",
   "env": {
     "node": "v24.18.0",
     "platform": "darwin arm64",
-    "commit": "48fa523"
+    "commit": "4435dfa"
   },
   "cases": [
     {
@@ -15,15 +15,15 @@
       "file": "tests/e2e/dropdown.spec.ts",
       "line": 4,
       "status": "passed",
-      "durationMs": 513,
+      "durationMs": 527,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-entry", "02-open", "03-keyboard-open"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/dropdown-dropdown：键盘导航与关闭回焦/attachments/01-entry-3eb247fb123f0d8cded4e35efa8e0c7469545d03.png",
-        "tests/artifacts/components-final/e2e/dropdown-dropdown：键盘导航与关闭回焦/attachments/02-open-23df6a274b22a2a4791ba714e9f2504f580a62df.png",
-        "tests/artifacts/components-final/e2e/dropdown-dropdown：键盘导航与关闭回焦/attachments/03-keyboard-open-07928e1b7f3ac3ced743e05ec94582c4cc7794af.png"
+        "tests/artifacts/components-final2/e2e/dropdown-dropdown：键盘导航与关闭回焦/attachments/01-entry-4a3679c1b82d6496eb935c0ada6623b0f7b2802c.png",
+        "tests/artifacts/components-final2/e2e/dropdown-dropdown：键盘导航与关闭回焦/attachments/02-open-61a405d6bf6fa2eca31ed455cc1bb0ef820ad0f4.png",
+        "tests/artifacts/components-final2/e2e/dropdown-dropdown：键盘导航与关闭回焦/attachments/03-keyboard-open-165e1143630e91cc385bffcee7bfc2e5a0f0d2f4.png"
       ],
       "error": "",
       "stdout": "",
@@ -35,13 +35,13 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "status": "passed",
-      "durationMs": 691,
+      "durationMs": 677,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-layout"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-0372cc7cfc001eafd007e6b91bc8e3f2e429ef34.png"
+        "tests/artifacts/components-final2/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-2e6076a930c413df47d27bf92567df29131cd77d.png"
       ],
       "error": "",
       "stdout": "[mobile] dropdown layout: {\"overflow\":0,\"tolerance\":1}\n",
@@ -53,7 +53,7 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "status": "skipped",
-      "durationMs": 104,
+      "durationMs": 89,
       "retries": 0,
       "flaky": false,
       "evidence": "not-applicable",
@@ -69,7 +69,7 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 36,
       "status": "skipped",
-      "durationMs": 104,
+      "durationMs": 87,
       "retries": 0,
       "flaky": false,
       "evidence": "not-applicable",

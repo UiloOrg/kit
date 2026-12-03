@@ -1,13 +1,13 @@
 {
-  "runId": "components-final",
-  "startedAt": "2026-12-03T08:41:13.423Z",
-  "finishedAt": "2026-12-03T08:41:16.334Z",
-  "durationMs": 4877.102,
+  "runId": "components-final2",
+  "startedAt": "2026-12-03T09:03:37.342Z",
+  "finishedAt": "2026-12-03T09:03:40.230Z",
+  "durationMs": 4850.442,
   "status": "passed",
   "env": {
     "node": "v24.18.0",
     "platform": "darwin arm64",
-    "commit": "2c44462"
+    "commit": "1a55791"
   },
   "cases": [
     {
@@ -15,13 +15,13 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "status": "passed",
-      "durationMs": 771,
+      "durationMs": 724,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-layout"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-f6043012f8478c1cd1221b2d7b66996d44dd73f8.png"
+        "tests/artifacts/components-final2/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-7956a6fac829ee9d023d2a9fe31ba5957cc41fb4.png"
       ],
       "error": "",
       "stdout": "[mobile] tooltip layout: {\"overflow\":0,\"tolerance\":1}\n",
@@ -33,7 +33,7 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "status": "skipped",
-      "durationMs": 108,
+      "durationMs": 110,
       "retries": 0,
       "flaky": false,
       "evidence": "not-applicable",
@@ -47,9 +47,9 @@
     {
       "title": "mobile.spec.ts › 移动端 · 组件专项行为",
       "file": "tests/e2e/mobile.spec.ts",
-      "line": 36,
+      "line": 33,
       "status": "skipped",
-      "durationMs": 108,
+      "durationMs": 107,
       "retries": 0,
       "flaky": false,
       "evidence": "not-applicable",
@@ -65,17 +65,17 @@
       "file": "tests/e2e/tooltip.spec.ts",
       "line": 4,
       "status": "passed",
-      "durationMs": 1556,
+      "durationMs": 1574,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-entry", "02-placement", "03-trigger", "04-delay", "05-controlled"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/tooltip-tooltip：位置、触发、延迟与受控状态/attachments/01-entry-847d60811713a0b68b78a960225437d1c55a1df9.png",
-        "tests/artifacts/components-final/e2e/tooltip-tooltip：位置、触发、延迟与受控状态/attachments/02-placement-2acbfaa9f909453dd6c44f6f565ff876811a132c.png",
-        "tests/artifacts/components-final/e2e/tooltip-tooltip：位置、触发、延迟与受控状态/attachments/03-trigger-e8c2f497d9e889aefc80d2dd31e1215cc14315d2.png",
-        "tests/artifacts/components-final/e2e/tooltip-tooltip：位置、触发、延迟与受控状态/attachments/04-delay-ab13d69f8b31be5f7301ba22c05880033d18d712.png",
-        "tests/artifacts/components-final/e2e/tooltip-tooltip：位置、触发、延迟与受控状态/attachments/05-controlled-8ab9c3119da228c0858c49b96fd8e8ccd9bfecd7.png"
+        "tests/artifacts/components-final2/e2e/tooltip-tooltip：位置、触发、延迟与受控状态/attachments/01-entry-4aea890bc052a7539ea108045bd24740ae810701.png",
+        "tests/artifacts/components-final2/e2e/tooltip-tooltip：位置、触发、延迟与受控状态/attachments/02-placement-15454b8f72551a30706fda2da99aec45b96cfab3.png",
+        "tests/artifacts/components-final2/e2e/tooltip-tooltip：位置、触发、延迟与受控状态/attachments/03-trigger-083d1b50237d3fa63c88eb65252b0f9777af1d85.png",
+        "tests/artifacts/components-final2/e2e/tooltip-tooltip：位置、触发、延迟与受控状态/attachments/04-delay-59a6ddcc7106d9ca493e89fd5db58a7428b34668.png",
+        "tests/artifacts/components-final2/e2e/tooltip-tooltip：位置、触发、延迟与受控状态/attachments/05-controlled-983a180030821de2cad81ac935c6055e85cda977.png"
       ],
       "error": "",
       "stdout": "",

@@ -1,8 +1,8 @@
 {
-  "runId": "components-final",
-  "startedAt": "2026-12-03T08:37:09.880Z",
-  "finishedAt": "2026-12-03T08:37:12.112Z",
-  "durationMs": 4205.896000000001,
+  "runId": "components-final2",
+  "startedAt": "2026-12-03T08:59:53.758Z",
+  "finishedAt": "2026-12-03T08:59:56.084Z",
+  "durationMs": 4211.9039999999995,
   "status": "passed",
   "env": {
     "node": "v24.18.0",
@@ -15,15 +15,15 @@
       "file": "tests/e2e/form.spec.ts",
       "line": 4,
       "status": "passed",
-      "durationMs": 918,
+      "durationMs": 926,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-all-fields", "02-submitted", "03-validation"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/form-form：全字段与三种布局/attachments/01-all-fields-4a38160e1f306a03b48a6ee74e31681e45d54bf2.png",
-        "tests/artifacts/components-final/e2e/form-form：全字段与三种布局/attachments/02-submitted-5b8dcf1f3851e63a3b0529455e66b5aadf596738.png",
-        "tests/artifacts/components-final/e2e/form-form：全字段与三种布局/attachments/03-validation-3f5d9e893acb61bb563aff54e2699825a00a1f4c.png"
+        "tests/artifacts/components-final2/e2e/form-form：全字段与三种布局/attachments/01-all-fields-64668544e29f0d27d3ef4b6230e40c2e200a9534.png",
+        "tests/artifacts/components-final2/e2e/form-form：全字段与三种布局/attachments/02-submitted-b46fedd7868fccfd3292b893d46c16a3542a899b.png",
+        "tests/artifacts/components-final2/e2e/form-form：全字段与三种布局/attachments/03-validation-5234cac35c2494a1ab83a6a9946955258dee5513.png"
       ],
       "error": "",
       "stdout": "",
@@ -35,13 +35,13 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "status": "passed",
-      "durationMs": 753,
+      "durationMs": 785,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-layout"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-7635264215f92a3e981c5880b32c77a1b2f91144.png"
+        "tests/artifacts/components-final2/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-0c8b77a662016e086f1ac1357e45947d8c88a855.png"
       ],
       "error": "",
       "stdout": "[mobile] form layout: {\"overflow\":0,\"tolerance\":1}\n",
@@ -53,7 +53,7 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "status": "skipped",
-      "durationMs": 72,
+      "durationMs": 107,
       "retries": 0,
       "flaky": false,
       "evidence": "not-applicable",
@@ -69,7 +69,7 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 36,
       "status": "skipped",
-      "durationMs": 107,
+      "durationMs": 89,
       "retries": 0,
       "flaky": false,
       "evidence": "not-applicable",

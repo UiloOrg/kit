@@ -1,13 +1,13 @@
 {
-  "runId": "components-final",
-  "startedAt": "2026-12-03T08:38:50.383Z",
-  "finishedAt": "2026-12-03T08:38:53.163Z",
-  "durationMs": 4760.267,
+  "runId": "components-final2",
+  "startedAt": "2026-12-03T09:01:32.994Z",
+  "finishedAt": "2026-12-03T09:01:35.660Z",
+  "durationMs": 4569.320000000001,
   "status": "passed",
   "env": {
     "node": "v24.18.0",
     "platform": "darwin arm64",
-    "commit": "d9e7a6c"
+    "commit": "0531189"
   },
   "cases": [
     {
@@ -15,13 +15,13 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "status": "passed",
-      "durationMs": 801,
+      "durationMs": 802,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-layout"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-60836ee065e5ba62072ca75ae2783d904d76a13f.png"
+        "tests/artifacts/components-final2/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-b143331031d67c452851595159a0c53200f0abfb.png"
       ],
       "error": "",
       "stdout": "[mobile] skeleton layout: {\"overflow\":0,\"tolerance\":1}\n",
@@ -33,7 +33,7 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "status": "skipped",
-      "durationMs": 94,
+      "durationMs": 92,
       "retries": 0,
       "flaky": false,
       "evidence": "not-applicable",
@@ -49,7 +49,7 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 36,
       "status": "skipped",
-      "durationMs": 108,
+      "durationMs": 107,
       "retries": 0,
       "flaky": false,
       "evidence": "not-applicable",
@@ -65,16 +65,16 @@
       "file": "tests/e2e/skeleton.spec.ts",
       "line": 4,
       "status": "passed",
-      "durationMs": 1339,
+      "durationMs": 1238,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-basic", "02-features", "03-page", "04-shapes"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/skeleton-skeleton：行、静态、页面与形状模式/attachments/01-basic-fbb7408aaced096b24479e429db72f1126cf9c3a.png",
-        "tests/artifacts/components-final/e2e/skeleton-skeleton：行、静态、页面与形状模式/attachments/02-features-a72905a9536c8dfdb6d997b99bbb44164201ffcf.png",
-        "tests/artifacts/components-final/e2e/skeleton-skeleton：行、静态、页面与形状模式/attachments/03-page-8c4437f8007331127638548287bc5ff2e8ff2e16.png",
-        "tests/artifacts/components-final/e2e/skeleton-skeleton：行、静态、页面与形状模式/attachments/04-shapes-07c6d977849aa51ff86be98db3c8deeb57489e55.png"
+        "tests/artifacts/components-final2/e2e/skeleton-skeleton：行、静态、页面与形状模式/attachments/01-basic-5721108d34b60d0c3ef8f763b22cf5d21c67b9a2.png",
+        "tests/artifacts/components-final2/e2e/skeleton-skeleton：行、静态、页面与形状模式/attachments/02-features-241c7f6f23a4cfc60154e97d37c6755cc20fc330.png",
+        "tests/artifacts/components-final2/e2e/skeleton-skeleton：行、静态、页面与形状模式/attachments/03-page-188c92978c2332e8528344e2d8280f2d4756041d.png",
+        "tests/artifacts/components-final2/e2e/skeleton-skeleton：行、静态、页面与形状模式/attachments/04-shapes-4b83d07694eb897cddbe9356e96b9a449fad911e.png"
       ],
       "error": "",
       "stdout": "",

@@ -1,8 +1,8 @@
 {
-  "runId": "components-final",
-  "startedAt": "2026-12-03T08:36:36.724Z",
-  "finishedAt": "2026-12-03T08:36:39.034Z",
-  "durationMs": 5347.994,
+  "runId": "components-final2",
+  "startedAt": "2026-12-03T08:59:22.339Z",
+  "finishedAt": "2026-12-03T08:59:24.634Z",
+  "durationMs": 4213.005,
   "status": "passed",
   "env": {
     "node": "v24.18.0",
@@ -15,17 +15,17 @@
       "file": "tests/e2e/link.spec.ts",
       "line": 4,
       "status": "passed",
-      "durationMs": 912,
+      "durationMs": 884,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-basic", "02-features", "03-router", "04-guard", "05-router-features"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/link-link：链接、下划线模式、禁用与路由行为/attachments/01-basic-26cf9a0aa86efe46a5fd13437126ecb5f52e4127.png",
-        "tests/artifacts/components-final/e2e/link-link：链接、下划线模式、禁用与路由行为/attachments/02-features-ec3584f130d5814a874adbdcc01ff96e084b5906.png",
-        "tests/artifacts/components-final/e2e/link-link：链接、下划线模式、禁用与路由行为/attachments/03-router-5eae6d81de2f9fd6ad9749c011b7ebcd410c43f8.png",
-        "tests/artifacts/components-final/e2e/link-link：链接、下划线模式、禁用与路由行为/attachments/04-guard-3f4760b2b306c32cf8e18dcf61dbd4db2f1fc392.png",
-        "tests/artifacts/components-final/e2e/link-link：链接、下划线模式、禁用与路由行为/attachments/05-router-features-a08b9c4ff213b84cbde130ae7b690adb13822bbf.png"
+        "tests/artifacts/components-final2/e2e/link-link：链接、下划线模式、禁用与路由行为/attachments/01-basic-fe65eb01d87dd66575b483d44f5374f6ac1791e9.png",
+        "tests/artifacts/components-final2/e2e/link-link：链接、下划线模式、禁用与路由行为/attachments/02-features-14f010f1dc814f895193579da8478b32a66f3b8d.png",
+        "tests/artifacts/components-final2/e2e/link-link：链接、下划线模式、禁用与路由行为/attachments/03-router-eccdf4e3f328f9b8612df28a12525da60f0215f8.png",
+        "tests/artifacts/components-final2/e2e/link-link：链接、下划线模式、禁用与路由行为/attachments/04-guard-824f081fa6f8e2d38b9f25dd67a8b95694d250ed.png",
+        "tests/artifacts/components-final2/e2e/link-link：链接、下划线模式、禁用与路由行为/attachments/05-router-features-57954b7cdaaa9c62de64d51c1a75e933fa0ac4de.png"
       ],
       "error": "",
       "stdout": "",
@@ -37,13 +37,13 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "status": "passed",
-      "durationMs": 741,
+      "durationMs": 758,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-layout"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-e19df762ee257efe2accf05d8bda55b1d6e17a4f.png"
+        "tests/artifacts/components-final2/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-4cac48b459e02eb505fb825a9d23f83d1f1a54db.png"
       ],
       "error": "",
       "stdout": "[mobile] link layout: {\"overflow\":0,\"tolerance\":1}\n",
@@ -71,7 +71,7 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 36,
       "status": "skipped",
-      "durationMs": 107,
+      "durationMs": 125,
       "retries": 0,
       "flaky": false,
       "evidence": "not-applicable",

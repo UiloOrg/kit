@@ -1,8 +1,8 @@
 {
-  "runId": "components-final",
-  "startedAt": "2026-12-03T08:41:04.426Z",
-  "finishedAt": "2026-12-03T08:41:05.998Z",
-  "durationMs": 3533.622,
+  "runId": "components-final2",
+  "startedAt": "2026-12-03T09:03:28.279Z",
+  "finishedAt": "2026-12-03T09:03:29.835Z",
+  "durationMs": 3469.3050000000003,
   "status": "passed",
   "env": {
     "node": "v24.18.0",
@@ -15,13 +15,13 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "status": "passed",
-      "durationMs": 746,
+      "durationMs": 725,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-layout"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-ddd4a05c5ff67effc43d8868c06ce2f74d880b96.png"
+        "tests/artifacts/components-final2/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-e5fadd96c95235738e83655f383ab42e98396b8b.png"
       ],
       "error": "",
       "stdout": "[mobile] popover layout: {\"overflow\":0,\"tolerance\":1}\n",
@@ -49,7 +49,7 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 36,
       "status": "skipped",
-      "durationMs": 110,
+      "durationMs": 75,
       "retries": 0,
       "flaky": false,
       "evidence": "not-applicable",
@@ -65,13 +65,13 @@
       "file": "tests/e2e/popover.spec.ts",
       "line": 4,
       "status": "passed",
-      "durationMs": 243,
+      "durationMs": 245,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-entry"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/popover-popover：示例渲染/attachments/01-entry-96b5a4c4440718e614d757d8e29b7d7b5cdfd317.png"
+        "tests/artifacts/components-final2/e2e/popover-popover：示例渲染/attachments/01-entry-54c055619b7d3c3aafcce68d487a49690cbb1bd8.png"
       ],
       "error": "",
       "stdout": "",

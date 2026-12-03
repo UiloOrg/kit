@@ -1,8 +1,8 @@
 {
-  "runId": "components-final",
-  "startedAt": "2026-12-03T08:40:59.817Z",
-  "finishedAt": "2026-12-03T08:41:01.851Z",
-  "durationMs": 4001.063,
+  "runId": "components-final2",
+  "startedAt": "2026-12-03T09:03:23.675Z",
+  "finishedAt": "2026-12-03T09:03:25.725Z",
+  "durationMs": 3959.6410000000005,
   "status": "passed",
   "env": {
     "node": "v24.18.0",
@@ -15,13 +15,13 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "status": "passed",
-      "durationMs": 747,
+      "durationMs": 750,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-layout"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-ee1b2e63eab600ee0f3695474e42d43d5dafc578.png"
+        "tests/artifacts/components-final2/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-f71990026f40d3c297925545b0c3596fadf1c638.png"
       ],
       "error": "",
       "stdout": "[mobile] popconfirm layout: {\"overflow\":0,\"tolerance\":1}\n",
@@ -33,7 +33,7 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "status": "skipped",
-      "durationMs": 106,
+      "durationMs": 107,
       "retries": 0,
       "flaky": false,
       "evidence": "not-applicable",
@@ -49,7 +49,7 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 36,
       "status": "skipped",
-      "durationMs": 109,
+      "durationMs": 108,
       "retries": 0,
       "flaky": false,
       "evidence": "not-applicable",
@@ -65,16 +65,16 @@
       "file": "tests/e2e/popconfirm.spec.ts",
       "line": 4,
       "status": "passed",
-      "durationMs": 702,
+      "durationMs": 699,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-entry", "02-open", "03-confirmed", "04-reopen"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/popconfirm-popconfirm：打开与确认/attachments/01-entry-66ecd3ac9dd4ad72223ca4846785de03d32ab581.png",
-        "tests/artifacts/components-final/e2e/popconfirm-popconfirm：打开与确认/attachments/02-open-68bf1b74270e3541bd0e528d645a48f5ef7ce125.png",
-        "tests/artifacts/components-final/e2e/popconfirm-popconfirm：打开与确认/attachments/03-confirmed-f177e7553edff83b8c326eecd3ea7472d8ee0ed4.png",
-        "tests/artifacts/components-final/e2e/popconfirm-popconfirm：打开与确认/attachments/04-reopen-3f588beb6b404ead85423e57d781f3a3415837d4.png"
+        "tests/artifacts/components-final2/e2e/popconfirm-popconfirm：打开与确认/attachments/01-entry-0550a4b89a693b551174ecc978b415019fccc174.png",
+        "tests/artifacts/components-final2/e2e/popconfirm-popconfirm：打开与确认/attachments/02-open-eb0d9965569f543c9866a3b108b5c0753c5f976a.png",
+        "tests/artifacts/components-final2/e2e/popconfirm-popconfirm：打开与确认/attachments/03-confirmed-e780b57ba74ef39c5a4a1704f37ff4fdc8cfcd29.png",
+        "tests/artifacts/components-final2/e2e/popconfirm-popconfirm：打开与确认/attachments/04-reopen-61b229d66a607ecb5de1cd93ca6094995998cb42.png"
       ],
       "error": "",
       "stdout": "",

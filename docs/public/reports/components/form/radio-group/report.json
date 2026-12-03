@@ -1,8 +1,8 @@
 {
-  "runId": "components-final",
-  "startedAt": "2026-12-03T08:37:40.484Z",
-  "finishedAt": "2026-12-03T08:37:43.965Z",
-  "durationMs": 5460.585,
+  "runId": "components-final2",
+  "startedAt": "2026-12-03T09:00:24.898Z",
+  "finishedAt": "2026-12-03T09:00:28.405Z",
+  "durationMs": 5421.737999999999,
   "status": "passed",
   "env": {
     "node": "v24.18.0",
@@ -15,13 +15,13 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "status": "passed",
-      "durationMs": 810,
+      "durationMs": 776,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-layout"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-d295ed9e0aafc24daa2a5702b942f566f115260b.png"
+        "tests/artifacts/components-final2/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-4743657fac5968c71bbb94de96f25a8a0a91fd7a.png"
       ],
       "error": "",
       "stdout": "[mobile] radio-group layout: {\"overflow\":0,\"tolerance\":1}\n",
@@ -33,13 +33,13 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "status": "passed",
-      "durationMs": 756,
+      "durationMs": 770,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["02-touch"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/mobile-移动端-·-触控与输入字号：≥44px-≥16px/attachments/02-touch-508fdcfb835b143404af0f2b5a96af2f7720efd4.png"
+        "tests/artifacts/components-final2/e2e/mobile-移动端-·-触控与输入字号：≥44px-≥16px/attachments/02-touch-06a8252497fd0f92c49bd34cf63afc0d2297c3ab.png"
       ],
       "error": "",
       "stdout": "[mobile] radio-group touch-targets: {\"selectors\":[\".u-radio\"],\"tooSmall\":[]}\n",
@@ -51,7 +51,7 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 36,
       "status": "skipped",
-      "durationMs": 92,
+      "durationMs": 108,
       "retries": 0,
       "flaky": false,
       "evidence": "not-applicable",
@@ -67,7 +67,7 @@
       "file": "tests/e2e/radio-group.spec.ts",
       "line": 9,
       "status": "passed",
-      "durationMs": 1429,
+      "durationMs": 1433,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
@@ -82,14 +82,14 @@
         "08-custom"
       ],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/radio-group-radio-group：选择、键盘、状态、尺寸、外观与自定义选项/attachments/01-entry-c16df1f8101dc512a5110067116a7b8a7cfb1c25.png",
-        "tests/artifacts/components-final/e2e/radio-group-radio-group：选择、键盘、状态、尺寸、外观与自定义选项/attachments/02-basic-5b137668917d330c3c1b97676af54d1686b2fd86.png",
-        "tests/artifacts/components-final/e2e/radio-group-radio-group：选择、键盘、状态、尺寸、外观与自定义选项/attachments/03-keyboard-8a485ca151c00b42abb54d42cc9448145016106c.png",
-        "tests/artifacts/components-final/e2e/radio-group-radio-group：选择、键盘、状态、尺寸、外观与自定义选项/attachments/04-controlled-703777d8c4a98638cb8f270f6e61874a4b890ac7.png",
-        "tests/artifacts/components-final/e2e/radio-group-radio-group：选择、键盘、状态、尺寸、外观与自定义选项/attachments/05-states-c4896bcea043ee34a026217d34b3a06913d368ae.png",
-        "tests/artifacts/components-final/e2e/radio-group-radio-group：选择、键盘、状态、尺寸、外观与自定义选项/attachments/06-sizes-558b519c8110650648c5780bdb95f8b65bd89081.png",
-        "tests/artifacts/components-final/e2e/radio-group-radio-group：选择、键盘、状态、尺寸、外观与自定义选项/attachments/07-variants-708bc0f6ceee20763b91c2bf7990e4c046797826.png",
-        "tests/artifacts/components-final/e2e/radio-group-radio-group：选择、键盘、状态、尺寸、外观与自定义选项/attachments/08-custom-60721961fb37915efb12ef6855c387066e53c987.png"
+        "tests/artifacts/components-final2/e2e/radio-group-radio-group：选择、键盘、状态、尺寸、外观与自定义选项/attachments/01-entry-c80cda1a6841082ea74fc06da7de957ef235f43d.png",
+        "tests/artifacts/components-final2/e2e/radio-group-radio-group：选择、键盘、状态、尺寸、外观与自定义选项/attachments/02-basic-507d513a00720bb301b37f98ee5464716eb135ac.png",
+        "tests/artifacts/components-final2/e2e/radio-group-radio-group：选择、键盘、状态、尺寸、外观与自定义选项/attachments/03-keyboard-8253904e9415ba3fcf2bfbcddb888319dd4b3e1d.png",
+        "tests/artifacts/components-final2/e2e/radio-group-radio-group：选择、键盘、状态、尺寸、外观与自定义选项/attachments/04-controlled-c065747c1eee68eb95d4be6039323a0953e7775c.png",
+        "tests/artifacts/components-final2/e2e/radio-group-radio-group：选择、键盘、状态、尺寸、外观与自定义选项/attachments/05-states-eae9f97eef4046a885e670f6cdb01b86a89db288.png",
+        "tests/artifacts/components-final2/e2e/radio-group-radio-group：选择、键盘、状态、尺寸、外观与自定义选项/attachments/06-sizes-876d07a399a5df5f47e4dde0840ca103f0640b33.png",
+        "tests/artifacts/components-final2/e2e/radio-group-radio-group：选择、键盘、状态、尺寸、外观与自定义选项/attachments/07-variants-d42405fba0b2870d4014bc006fe010f39a8437c4.png",
+        "tests/artifacts/components-final2/e2e/radio-group-radio-group：选择、键盘、状态、尺寸、外观与自定义选项/attachments/08-custom-6fbe6ab41fce70fc84e4e29891c044e80985788d.png"
       ],
       "error": "",
       "stdout": "",

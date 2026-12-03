@@ -1,8 +1,8 @@
 {
-  "runId": "components-final",
-  "startedAt": "2026-12-03T08:41:30.317Z",
-  "finishedAt": "2026-12-03T08:41:32.080Z",
-  "durationMs": 3691.355,
+  "runId": "components-final2",
+  "startedAt": "2026-12-03T09:04:02.744Z",
+  "finishedAt": "2026-12-03T09:04:04.518Z",
+  "durationMs": 3685.0080000000003,
   "status": "passed",
   "env": {
     "node": "v24.18.0",
@@ -15,14 +15,14 @@
       "file": "tests/e2e/descriptions.spec.ts",
       "line": 4,
       "status": "passed",
-      "durationMs": 416,
+      "durationMs": 422,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-entry", "02-bordered"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/descriptions-descriptions：基础与边框布局/attachments/01-entry-113859effe82b89de9856a5486ae3215bc82412c.png",
-        "tests/artifacts/components-final/e2e/descriptions-descriptions：基础与边框布局/attachments/02-bordered-015c92f26beb705a51ae7bf2411c47b3c0c07c09.png"
+        "tests/artifacts/components-final2/e2e/descriptions-descriptions：基础与边框布局/attachments/01-entry-8bcb2d56c643807cae34b9a4f81d8438bc86faba.png",
+        "tests/artifacts/components-final2/e2e/descriptions-descriptions：基础与边框布局/attachments/02-bordered-46ba1ecd6dacd82efdf3210f18f24cdfdbcf9801.png"
       ],
       "error": "",
       "stdout": "",
@@ -34,13 +34,13 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "status": "passed",
-      "durationMs": 755,
+      "durationMs": 723,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-layout"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-5bdcfbf6fb299254970196ae6ba926b088dbb222.png"
+        "tests/artifacts/components-final2/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-661e35d1b82a2ec72c7e2ccb7f541f1b5cf32605.png"
       ],
       "error": "",
       "stdout": "[mobile] descriptions layout: {\"overflow\":0,\"tolerance\":1}\n",
@@ -52,7 +52,7 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "status": "skipped",
-      "durationMs": 88,
+      "durationMs": 107,
       "retries": 0,
       "flaky": false,
       "evidence": "not-applicable",

@@ -1,8 +1,8 @@
 {
-  "runId": "components-final",
-  "startedAt": "2026-12-03T08:37:14.714Z",
-  "finishedAt": "2026-12-03T08:37:16.626Z",
-  "durationMs": 3887.825,
+  "runId": "components-final2",
+  "startedAt": "2026-12-03T08:59:58.660Z",
+  "finishedAt": "2026-12-03T09:00:00.648Z",
+  "durationMs": 3899.1719999999996,
   "status": "passed",
   "env": {
     "node": "v24.18.0",
@@ -15,15 +15,15 @@
       "file": "tests/e2e/form-field.spec.ts",
       "line": 4,
       "status": "passed",
-      "durationMs": 611,
+      "durationMs": 601,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-entry", "02-basic", "03-features"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/form-field-form-field：标签、提示、错误与可访问性关联/attachments/01-entry-343c564e11f40afdadebf17fd5325feb0976222a.png",
-        "tests/artifacts/components-final/e2e/form-field-form-field：标签、提示、错误与可访问性关联/attachments/02-basic-172cfb2b94bf9b2b902236a5cfc4c9c2c2234f31.png",
-        "tests/artifacts/components-final/e2e/form-field-form-field：标签、提示、错误与可访问性关联/attachments/03-features-821ac33c82c3958ded2d536e6691a2f78df7907b.png"
+        "tests/artifacts/components-final2/e2e/form-field-form-field：标签、提示、错误与可访问性关联/attachments/01-entry-40d091183c069853d722d8e29b657c1c6a611d50.png",
+        "tests/artifacts/components-final2/e2e/form-field-form-field：标签、提示、错误与可访问性关联/attachments/02-basic-9737b7d8a12f7e950ec22d0fe8fe89fdfdb24c02.png",
+        "tests/artifacts/components-final2/e2e/form-field-form-field：标签、提示、错误与可访问性关联/attachments/03-features-4e0ec98c7c813ac3eed34df1c2479361e90fb2c2.png"
       ],
       "error": "",
       "stdout": "",
@@ -35,13 +35,13 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "status": "passed",
-      "durationMs": 755,
+      "durationMs": 760,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-layout"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-9e2c09c56b873e47d1c90374ef80588125b5bc44.png"
+        "tests/artifacts/components-final2/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-9ce258026fb80dacb469d6ea61ee1f179069e065.png"
       ],
       "error": "",
       "stdout": "[mobile] form-field layout: {\"overflow\":0,\"tolerance\":1}\n",
@@ -53,7 +53,7 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "status": "skipped",
-      "durationMs": 89,
+      "durationMs": 107,
       "retries": 0,
       "flaky": false,
       "evidence": "not-applicable",
@@ -69,7 +69,7 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 36,
       "status": "skipped",
-      "durationMs": 76,
+      "durationMs": 110,
       "retries": 0,
       "flaky": false,
       "evidence": "not-applicable",

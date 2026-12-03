@@ -1,8 +1,8 @@
 {
-  "runId": "components-final",
-  "startedAt": "2026-12-03T08:36:59.260Z",
-  "finishedAt": "2026-12-03T08:37:01.662Z",
-  "durationMs": 4372.6050000000005,
+  "runId": "components-final2",
+  "startedAt": "2026-12-03T08:59:42.039Z",
+  "finishedAt": "2026-12-03T08:59:44.983Z",
+  "durationMs": 4832.839,
   "status": "passed",
   "env": {
     "node": "v24.18.0",
@@ -15,14 +15,14 @@
       "file": "tests/e2e/checkbox-group.spec.ts",
       "line": 4,
       "status": "passed",
-      "durationMs": 453,
+      "durationMs": 507,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-entry", "02-selected"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/checkbox-group-checkbox-group：全选与限制交互/attachments/01-entry-b6e9e51dbbe60bccf5951784510bc3c870012fd0.png",
-        "tests/artifacts/components-final/e2e/checkbox-group-checkbox-group：全选与限制交互/attachments/02-selected-94917724f67b3f58df236968e5ce4a974e149d67.png"
+        "tests/artifacts/components-final2/e2e/checkbox-group-checkbox-group：全选与限制交互/attachments/01-entry-557b65055d9b1b8e7841828d00c02b0c20c759c4.png",
+        "tests/artifacts/components-final2/e2e/checkbox-group-checkbox-group：全选与限制交互/attachments/02-selected-efb26bb2e5fefa4988c96c300fa5b969dd3cd1d5.png"
       ],
       "error": "",
       "stdout": "",
@@ -34,13 +34,13 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "status": "passed",
-      "durationMs": 718,
+      "durationMs": 764,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-layout"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-47661944840ca530f8b2a4f6fb3cf33f105df579.png"
+        "tests/artifacts/components-final2/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-9853e45c3e114e9c7a45261eecbc1886761bcc3b.png"
       ],
       "error": "",
       "stdout": "[mobile] checkbox-group layout: {\"overflow\":0,\"tolerance\":1}\n",
@@ -52,13 +52,13 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "status": "passed",
-      "durationMs": 725,
+      "durationMs": 1126,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["02-touch"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/mobile-移动端-·-触控与输入字号：≥44px-≥16px/attachments/02-touch-26c5a2c515d2d16972dbdd0d4568dc8962714b54.png"
+        "tests/artifacts/components-final2/e2e/mobile-移动端-·-触控与输入字号：≥44px-≥16px/attachments/02-touch-88e178abb5e521cacdb13ad2a422aa62467c7418.png"
       ],
       "error": "",
       "stdout": "[mobile] checkbox-group touch-targets: {\"selectors\":[\".u-checkbox\"],\"tooSmall\":[]}\n",
@@ -70,7 +70,7 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 36,
       "status": "skipped",
-      "durationMs": 104,
+      "durationMs": 129,
       "retries": 0,
       "flaky": false,
       "evidence": "not-applicable",

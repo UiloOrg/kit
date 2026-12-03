@@ -1,8 +1,8 @@
 {
-  "runId": "components-final",
-  "startedAt": "2026-12-03T08:40:29.924Z",
-  "finishedAt": "2026-12-03T08:40:31.874Z",
-  "durationMs": 5040.731,
+  "runId": "components-final2",
+  "startedAt": "2026-12-03T09:02:55.433Z",
+  "finishedAt": "2026-12-03T09:02:57.162Z",
+  "durationMs": 3618.112,
   "status": "passed",
   "env": {
     "node": "v24.18.0",
@@ -15,13 +15,13 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "status": "passed",
-      "durationMs": 750,
+      "durationMs": 780,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-layout"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-e98041dc5013ddc85e6f754e16ad9dcf06f925e0.png"
+        "tests/artifacts/components-final2/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-f30433765a174648856eddbb0a418702d7fa5bf6.png"
       ],
       "error": "",
       "stdout": "[mobile] segmented layout: {\"overflow\":0,\"tolerance\":1}\n",
@@ -33,7 +33,7 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "status": "skipped",
-      "durationMs": 92,
+      "durationMs": 106,
       "retries": 0,
       "flaky": false,
       "evidence": "not-applicable",
@@ -49,7 +49,7 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 36,
       "status": "skipped",
-      "durationMs": 104,
+      "durationMs": 75,
       "retries": 0,
       "flaky": false,
       "evidence": "not-applicable",
@@ -65,14 +65,14 @@
       "file": "tests/e2e/segmented.spec.ts",
       "line": 4,
       "status": "passed",
-      "durationMs": 453,
+      "durationMs": 396,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-entry", "02-selected"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/segmented-segmented：切换与禁用/attachments/01-entry-a784a8188f6ff8601dd0ed9e4a5bc537869d89fd.png",
-        "tests/artifacts/components-final/e2e/segmented-segmented：切换与禁用/attachments/02-selected-4ca963b753f4b1f42263b8446e63451344780f8f.png"
+        "tests/artifacts/components-final2/e2e/segmented-segmented：切换与禁用/attachments/01-entry-a31f45935c59b5e282e85346822e4ec824c95364.png",
+        "tests/artifacts/components-final2/e2e/segmented-segmented：切换与禁用/attachments/02-selected-8fa46eeaf694469705287c8667616e3bddc1421e.png"
       ],
       "error": "",
       "stdout": "",

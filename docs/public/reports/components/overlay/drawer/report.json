@@ -1,13 +1,13 @@
 {
-  "runId": "components-final",
-  "startedAt": "2026-12-03T08:40:45.632Z",
-  "finishedAt": "2026-12-03T08:40:47.901Z",
-  "durationMs": 4231.1179999999995,
+  "runId": "components-final2",
+  "startedAt": "2026-12-03T09:03:09.584Z",
+  "finishedAt": "2026-12-03T09:03:11.877Z",
+  "durationMs": 4219.555,
   "status": "passed",
   "env": {
     "node": "v24.18.0",
     "platform": "darwin arm64",
-    "commit": "295bf8a"
+    "commit": "7e435ab"
   },
   "cases": [
     {
@@ -15,13 +15,13 @@
       "file": "tests/e2e/drawer.spec.ts",
       "line": 4,
       "status": "passed",
-      "durationMs": 264,
+      "durationMs": 293,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-entry"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/drawer-drawer：示例渲染/attachments/01-entry-de6ff63ae8c7271e450fcaa6fc9470e4b65f6e49.png"
+        "tests/artifacts/components-final2/e2e/drawer-drawer：示例渲染/attachments/01-entry-6822ee6e37d1f15eea964f65204ffbe6e31d088d.png"
       ],
       "error": "",
       "stdout": "",
@@ -33,13 +33,13 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "status": "passed",
-      "durationMs": 730,
+      "durationMs": 694,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-layout"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-8962fcbcf3aac1c04e31331328d4a09c0a4b444f.png"
+        "tests/artifacts/components-final2/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-c400395385e32f13cc4548fbb54b9f5af2fcb1c7.png"
       ],
       "error": "",
       "stdout": "[mobile] drawer layout: {\"overflow\":0,\"tolerance\":1}\n",
@@ -51,7 +51,7 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "status": "skipped",
-      "durationMs": 72,
+      "durationMs": 107,
       "retries": 0,
       "flaky": false,
       "evidence": "not-applicable",
@@ -65,15 +65,15 @@
     {
       "title": "mobile.spec.ts › 移动端 · 组件专项行为",
       "file": "tests/e2e/mobile.spec.ts",
-      "line": 36,
+      "line": 33,
       "status": "passed",
-      "durationMs": 811,
+      "durationMs": 812,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["03-special"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/mobile-移动端-·-组件专项行为/attachments/03-special-8a85c68b88877b7f6d5a182565e3ca3c7ad80704.png"
+        "tests/artifacts/components-final2/e2e/mobile-移动端-·-组件专项行为/attachments/03-special-62eabc1e38b54bdfd3fe892ed3c8381521ae808e.png"
       ],
       "error": "",
       "stdout": "[mobile] drawer drawer-panel: {\"x\":70,\"y\":0,\"width\":320,\"height\":844}\n",

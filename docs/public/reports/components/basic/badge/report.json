@@ -1,8 +1,8 @@
 {
-  "runId": "components-final",
-  "startedAt": "2026-12-03T08:36:14.410Z",
-  "finishedAt": "2026-12-03T08:36:16.419Z",
-  "durationMs": 3956.363,
+  "runId": "components-final2",
+  "startedAt": "2026-12-03T08:59:02.308Z",
+  "finishedAt": "2026-12-03T08:59:04.584Z",
+  "durationMs": 4190.071,
   "status": "passed",
   "env": {
     "node": "v24.18.0",
@@ -15,15 +15,15 @@
       "file": "tests/e2e/badge.spec.ts",
       "line": 4,
       "status": "passed",
-      "durationMs": 601,
+      "durationMs": 644,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-basic", "02-features", "03-numbers"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/badge-badge：语义、数值、显隐、圆点与提示/attachments/01-basic-275cfec2a604444c9a82aa9fb74b99f878ea3a99.png",
-        "tests/artifacts/components-final/e2e/badge-badge：语义、数值、显隐、圆点与提示/attachments/02-features-2b7e94cf0f561677341ba1b728d73a57fdd58c0e.png",
-        "tests/artifacts/components-final/e2e/badge-badge：语义、数值、显隐、圆点与提示/attachments/03-numbers-bc024ecc5ed37810fb3470f50260ffea60e200c5.png"
+        "tests/artifacts/components-final2/e2e/badge-badge：语义、数值、显隐、圆点与提示/attachments/01-basic-fdac80f33fba9e9adbabcb9a39a0d3b22dc4454e.png",
+        "tests/artifacts/components-final2/e2e/badge-badge：语义、数值、显隐、圆点与提示/attachments/02-features-4bf58682fe7b736a6a93ae0374f7c2f985d700e5.png",
+        "tests/artifacts/components-final2/e2e/badge-badge：语义、数值、显隐、圆点与提示/attachments/03-numbers-8169875729cb180efdd7cb059d3106bcd05eea5f.png"
       ],
       "error": "",
       "stdout": "",
@@ -35,13 +35,13 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "status": "passed",
-      "durationMs": 751,
+      "durationMs": 747,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-layout"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-4bd5904c610b4129630b9d4120410a0748e5ee6a.png"
+        "tests/artifacts/components-final2/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-f4637a2f03a9ebddab51b81920506a7e5cdd956e.png"
       ],
       "error": "",
       "stdout": "[mobile] badge layout: {\"overflow\":0,\"tolerance\":1}\n",
@@ -53,7 +53,7 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "status": "skipped",
-      "durationMs": 93,
+      "durationMs": 92,
       "retries": 0,
       "flaky": false,
       "evidence": "not-applicable",
@@ -69,7 +69,7 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 36,
       "status": "skipped",
-      "durationMs": 93,
+      "durationMs": 92,
       "retries": 0,
       "flaky": false,
       "evidence": "not-applicable",

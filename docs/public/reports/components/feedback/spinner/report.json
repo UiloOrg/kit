@@ -1,8 +1,8 @@
 {
-  "runId": "components-final",
-  "startedAt": "2026-12-03T08:38:55.885Z",
-  "finishedAt": "2026-12-03T08:38:57.763Z",
-  "durationMs": 3834.95,
+  "runId": "components-final2",
+  "startedAt": "2026-12-03T09:01:38.284Z",
+  "finishedAt": "2026-12-03T09:01:39.983Z",
+  "durationMs": 3621.933,
   "status": "passed",
   "env": {
     "node": "v24.18.0",
@@ -15,13 +15,13 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "status": "passed",
-      "durationMs": 801,
+      "durationMs": 746,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-layout"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-2d53d3192062ddff748a542a237128c021498c3a.png"
+        "tests/artifacts/components-final2/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-b8a11564a8a034f6c86b961764ec8aa618010102.png"
       ],
       "error": "",
       "stdout": "[mobile] spinner layout: {\"overflow\":0,\"tolerance\":1}\n",
@@ -33,7 +33,7 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "status": "skipped",
-      "durationMs": 107,
+      "durationMs": 93,
       "retries": 0,
       "flaky": false,
       "evidence": "not-applicable",
@@ -49,7 +49,7 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 36,
       "status": "skipped",
-      "durationMs": 106,
+      "durationMs": 77,
       "retries": 0,
       "flaky": false,
       "evidence": "not-applicable",
@@ -65,14 +65,14 @@
       "file": "tests/e2e/spinner.spec.ts",
       "line": 4,
       "status": "passed",
-      "durationMs": 385,
+      "durationMs": 369,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-basic", "02-features"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/spinner-spinner：尺寸、默认文案、颜色与点状形态/attachments/01-basic-e9faca40266a6ed5f80657067aa783a76b3f7d75.png",
-        "tests/artifacts/components-final/e2e/spinner-spinner：尺寸、默认文案、颜色与点状形态/attachments/02-features-93c8f0037b58fef17cd0f67b8e2e670bfb9cd17f.png"
+        "tests/artifacts/components-final2/e2e/spinner-spinner：尺寸、默认文案、颜色与点状形态/attachments/01-basic-d441c7583b3bd1254405c28826dbccfa623dfa4f.png",
+        "tests/artifacts/components-final2/e2e/spinner-spinner：尺寸、默认文案、颜色与点状形态/attachments/02-features-2b7112a166fddd00b498b7b9a6dc11e46f6cea11.png"
       ],
       "error": "",
       "stdout": "",

@@ -1,8 +1,8 @@
 {
-  "runId": "components-final",
-  "startedAt": "2026-12-03T08:36:24.649Z",
-  "finishedAt": "2026-12-03T08:36:27.339Z",
-  "durationMs": 4663.981,
+  "runId": "components-final2",
+  "startedAt": "2026-12-03T08:59:12.555Z",
+  "finishedAt": "2026-12-03T08:59:14.950Z",
+  "durationMs": 4307.456,
   "status": "passed",
   "env": {
     "node": "v24.18.0",
@@ -15,14 +15,14 @@
       "file": "tests/e2e/button-group.spec.ts",
       "line": 4,
       "status": "passed",
-      "durationMs": 529,
+      "durationMs": 419,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-basic", "02-sizes"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/button-group-button-group：分组语义、尺寸、层级、纵向与满宽/attachments/01-basic-396e42b23a3cfe019758389eb6b3d6e840c06d30.png",
-        "tests/artifacts/components-final/e2e/button-group-button-group：分组语义、尺寸、层级、纵向与满宽/attachments/02-sizes-240f7b25116f67b404e1f3d36e40f34af9c7ac4f.png"
+        "tests/artifacts/components-final2/e2e/button-group-button-group：分组语义、尺寸、层级、纵向与满宽/attachments/01-basic-c704eba844dd0f1a31394be450c2b6e552e0230e.png",
+        "tests/artifacts/components-final2/e2e/button-group-button-group：分组语义、尺寸、层级、纵向与满宽/attachments/02-sizes-40ec17194d1121197756ec212820d4dcc9c8a640.png"
       ],
       "error": "",
       "stdout": "",
@@ -34,13 +34,13 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "status": "passed",
-      "durationMs": 733,
+      "durationMs": 769,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-layout"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-0156dd8e19ec0e1a9b3fe013d1efd654f9ed0d53.png"
+        "tests/artifacts/components-final2/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-aa1d6db957620392927cc3066554cec74e43b459.png"
       ],
       "error": "",
       "stdout": "[mobile] button-group layout: {\"overflow\":0,\"tolerance\":1}\n",
@@ -52,13 +52,13 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "status": "passed",
-      "durationMs": 741,
+      "durationMs": 717,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["02-touch"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/mobile-移动端-·-触控与输入字号：≥44px-≥16px/attachments/02-touch-7474c1874fcb9a456996bdda51808512a2233cb3.png"
+        "tests/artifacts/components-final2/e2e/mobile-移动端-·-触控与输入字号：≥44px-≥16px/attachments/02-touch-64cd371ee5a3f33ed8b24e91387b6f707058f7c9.png"
       ],
       "error": "",
       "stdout": "[mobile] button-group touch-targets: {\"selectors\":[\".u-button-group .u-button\"],\"tooSmall\":[]}\n",
@@ -70,7 +70,7 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 36,
       "status": "skipped",
-      "durationMs": 92,
+      "durationMs": 87,
       "retries": 0,
       "flaky": false,
       "evidence": "not-applicable",

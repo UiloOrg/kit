@@ -1,8 +1,8 @@
 {
-  "runId": "components-final",
-  "startedAt": "2026-12-03T08:37:04.291Z",
-  "finishedAt": "2026-12-03T08:37:07.260Z",
-  "durationMs": 4938.729,
+  "runId": "components-final2",
+  "startedAt": "2026-12-03T08:59:47.673Z",
+  "finishedAt": "2026-12-03T08:59:51.172Z",
+  "durationMs": 5393.675,
   "status": "passed",
   "env": {
     "node": "v24.18.0",
@@ -15,17 +15,17 @@
       "file": "tests/e2e/color-picker.spec.ts",
       "line": 4,
       "status": "passed",
-      "durationMs": 936,
+      "durationMs": 1394,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-entry", "02-open", "03-preset", "04-hex", "05-inline"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/color-picker-color-picker：打开、预设、十六进制与内联面板/attachments/01-entry-675baa7e5ad595aeb6dfc1dfc0c155029f8ff4d7.png",
-        "tests/artifacts/components-final/e2e/color-picker-color-picker：打开、预设、十六进制与内联面板/attachments/02-open-85df009cb917a3413772150b580c03d838745f6f.png",
-        "tests/artifacts/components-final/e2e/color-picker-color-picker：打开、预设、十六进制与内联面板/attachments/03-preset-61b56f276a81de5017ef3b055e8df363baaf466b.png",
-        "tests/artifacts/components-final/e2e/color-picker-color-picker：打开、预设、十六进制与内联面板/attachments/04-hex-1536050ae3c32eaae922cd3d8ba37c4fc94de092.png",
-        "tests/artifacts/components-final/e2e/color-picker-color-picker：打开、预设、十六进制与内联面板/attachments/05-inline-6318ad1a8dcd8f25ba55a29a887de59dc4d62071.png"
+        "tests/artifacts/components-final2/e2e/color-picker-color-picker：打开、预设、十六进制与内联面板/attachments/01-entry-1579dae78c43ddb66c201d87566b565a833b53bb.png",
+        "tests/artifacts/components-final2/e2e/color-picker-color-picker：打开、预设、十六进制与内联面板/attachments/02-open-bf13de5cfbc8b7ff94ea1910e2487618b373038e.png",
+        "tests/artifacts/components-final2/e2e/color-picker-color-picker：打开、预设、十六进制与内联面板/attachments/03-preset-8d07c72c5da74eadcd80c78491916fc2a6b5d64d.png",
+        "tests/artifacts/components-final2/e2e/color-picker-color-picker：打开、预设、十六进制与内联面板/attachments/04-hex-36881700cfa3e48835fa96141cdd482635c85913.png",
+        "tests/artifacts/components-final2/e2e/color-picker-color-picker：打开、预设、十六进制与内联面板/attachments/05-inline-1f4760093cb6142c18ff7a7e15191b65f6cf6474.png"
       ],
       "error": "",
       "stdout": "",
@@ -37,13 +37,13 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "status": "passed",
-      "durationMs": 770,
+      "durationMs": 797,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-layout"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-7cc39210beebd8e3bf53368e8f90e97e1c75a70a.png"
+        "tests/artifacts/components-final2/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-8e829096550687903084862772fae40287c04359.png"
       ],
       "error": "",
       "stdout": "[mobile] color-picker layout: {\"overflow\":0,\"tolerance\":1}\n",
@@ -55,13 +55,13 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "status": "passed",
-      "durationMs": 783,
+      "durationMs": 753,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["02-touch"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/mobile-移动端-·-触控与输入字号：≥44px-≥16px/attachments/02-touch-7bd1d518d5bcb8c0f785907da642d1c25e5762ba.png"
+        "tests/artifacts/components-final2/e2e/mobile-移动端-·-触控与输入字号：≥44px-≥16px/attachments/02-touch-32317ea1b6da78abaf896701183cd9d44fff7443.png"
       ],
       "error": "",
       "stdout": "[mobile] color-picker touch-targets: {\"selectors\":[\".u-color-picker\"],\"tooSmall\":[]}\n[mobile] color-picker input-font-size: []\n",
@@ -73,7 +73,7 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 36,
       "status": "skipped",
-      "durationMs": 88,
+      "durationMs": 106,
       "retries": 0,
       "flaky": false,
       "evidence": "not-applicable",

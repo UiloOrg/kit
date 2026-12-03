@@ -1,8 +1,8 @@
 {
-  "runId": "components-final",
-  "startedAt": "2026-12-03T08:40:54.861Z",
-  "finishedAt": "2026-12-03T08:40:57.202Z",
-  "durationMs": 4310.658,
+  "runId": "components-final2",
+  "startedAt": "2026-12-03T09:03:18.773Z",
+  "finishedAt": "2026-12-03T09:03:21.131Z",
+  "durationMs": 4249.156,
   "status": "passed",
   "env": {
     "node": "v24.18.0",
@@ -15,15 +15,15 @@
       "file": "tests/e2e/image-viewer.spec.ts",
       "line": 4,
       "status": "passed",
-      "durationMs": 1080,
+      "durationMs": 1095,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-open", "02-zoom", "03-result"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/image-viewer-image-viewer：打开、切换与关闭/attachments/01-open-858a0b4d149562a3a51d648cf156de5c4df7ff96.png",
-        "tests/artifacts/components-final/e2e/image-viewer-image-viewer：打开、切换与关闭/attachments/02-zoom-313a414f2306f232c926ed7827b3fc7664c68ae6.png",
-        "tests/artifacts/components-final/e2e/image-viewer-image-viewer：打开、切换与关闭/attachments/03-result-7f6a6bb99ba5e3e6dbe5ff8d4c7aab461f71857a.png"
+        "tests/artifacts/components-final2/e2e/image-viewer-image-viewer：打开、切换与关闭/attachments/01-open-975651c0ef95c6a9c4d55907953d575b23695f5f.png",
+        "tests/artifacts/components-final2/e2e/image-viewer-image-viewer：打开、切换与关闭/attachments/02-zoom-04952300a00adc3fa91deff615e1764782f3c7e6.png",
+        "tests/artifacts/components-final2/e2e/image-viewer-image-viewer：打开、切换与关闭/attachments/03-result-a4bd5fedc1faf22850d260907a09877833cba4e0.png"
       ],
       "error": "",
       "stdout": "",
@@ -35,13 +35,13 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "status": "passed",
-      "durationMs": 696,
+      "durationMs": 693,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-layout"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-c1fa871d83aceb1c30869667fbfec56fb3a2317e.png"
+        "tests/artifacts/components-final2/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-a19c60e1f692bc9e7f8934988ca5185ab82147b3.png"
       ],
       "error": "",
       "stdout": "[mobile] image-viewer layout: {\"overflow\":0,\"tolerance\":1}\n",
@@ -53,7 +53,7 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "status": "skipped",
-      "durationMs": 107,
+      "durationMs": 76,
       "retries": 0,
       "flaky": false,
       "evidence": "not-applicable",
@@ -69,7 +69,7 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 36,
       "status": "skipped",
-      "durationMs": 76,
+      "durationMs": 93,
       "retries": 0,
       "flaky": false,
       "evidence": "not-applicable",

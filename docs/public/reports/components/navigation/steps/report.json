@@ -1,13 +1,13 @@
 {
-  "runId": "components-final",
-  "startedAt": "2026-12-03T08:40:35.635Z",
-  "finishedAt": "2026-12-03T08:40:38.122Z",
-  "durationMs": 5447.929,
+  "runId": "components-final2",
+  "startedAt": "2026-12-03T09:02:59.812Z",
+  "finishedAt": "2026-12-03T09:03:02.212Z",
+  "durationMs": 4366.275000000001,
   "status": "passed",
   "env": {
     "node": "v24.18.0",
     "platform": "darwin arm64",
-    "commit": "3a84a72"
+    "commit": "133e026"
   },
   "cases": [
     {
@@ -15,13 +15,13 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "status": "passed",
-      "durationMs": 766,
+      "durationMs": 770,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-layout"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-afabb8e5d0d211d1a2822acbbe089f07b753d3ba.png"
+        "tests/artifacts/components-final2/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-f42ffae3d2d4f66dec0f3a45e2dde4f0b6102af0.png"
       ],
       "error": "",
       "stdout": "[mobile] steps layout: {\"overflow\":0,\"tolerance\":1}\n",
@@ -33,7 +33,7 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "status": "skipped",
-      "durationMs": 107,
+      "durationMs": 106,
       "retries": 0,
       "flaky": false,
       "evidence": "not-applicable",
@@ -47,15 +47,15 @@
     {
       "title": "mobile.spec.ts › 移动端 · 组件专项行为",
       "file": "tests/e2e/mobile.spec.ts",
-      "line": 36,
+      "line": 33,
       "status": "passed",
-      "durationMs": 789,
+      "durationMs": 753,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["03-special"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/mobile-移动端-·-组件专项行为/attachments/03-special-99bef03d726089c2d055b0307566f8ae75e1f44f.png"
+        "tests/artifacts/components-final2/e2e/mobile-移动端-·-组件专项行为/attachments/03-special-052889a67bbd8bdd08ccf1ef138026fc783b252a.png"
       ],
       "error": "",
       "stdout": "[mobile] steps steps-direction: [\"column\",\"column\"]\n",
@@ -67,14 +67,14 @@
       "file": "tests/e2e/steps.spec.ts",
       "line": 4,
       "status": "passed",
-      "durationMs": 413,
+      "durationMs": 381,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-entry", "02-result"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/steps-steps：示例渲染/attachments/01-entry-3a6434e298c76f6b62036a78cc541af3f719399a.png",
-        "tests/artifacts/components-final/e2e/steps-steps：示例渲染/attachments/02-result-6517da97bf52079ddb5946d255c1296d13b05d77.png"
+        "tests/artifacts/components-final2/e2e/steps-steps：示例渲染/attachments/01-entry-a8061adca7abebfb301ff60ffc92591f506581d6.png",
+        "tests/artifacts/components-final2/e2e/steps-steps：示例渲染/attachments/02-result-6fe442c75d17c2f4cd0e304839995f7843096b94.png"
       ],
       "error": "",
       "stdout": "",

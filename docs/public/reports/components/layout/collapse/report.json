@@ -1,8 +1,8 @@
 {
-  "runId": "components-final",
-  "startedAt": "2026-12-03T08:39:23.420Z",
-  "finishedAt": "2026-12-03T08:39:25.223Z",
-  "durationMs": 3735.7619999999997,
+  "runId": "components-final2",
+  "startedAt": "2026-12-03T09:02:04.359Z",
+  "finishedAt": "2026-12-03T09:02:06.266Z",
+  "durationMs": 3815.4779999999996,
   "status": "passed",
   "env": {
     "node": "v24.18.0",
@@ -15,14 +15,14 @@
       "file": "tests/e2e/collapse.spec.ts",
       "line": 4,
       "status": "passed",
-      "durationMs": 489,
+      "durationMs": 537,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-entry", "02-expanded"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/collapse-collapse：展开与手风琴交互/attachments/01-entry-03f1fbc0af9a9a9541ca16055f29064b6f4870d2.png",
-        "tests/artifacts/components-final/e2e/collapse-collapse：展开与手风琴交互/attachments/02-expanded-2e49002ebe43089cc8a4659e6571202b791c9a4e.png"
+        "tests/artifacts/components-final2/e2e/collapse-collapse：展开与手风琴交互/attachments/01-entry-bcb43acfc662167d1306585607db1f4c59e89100.png",
+        "tests/artifacts/components-final2/e2e/collapse-collapse：展开与手风琴交互/attachments/02-expanded-5f759e1a35b07bc40e2ae51604a267b4564efb0d.png"
       ],
       "error": "",
       "stdout": "",
@@ -34,13 +34,13 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "status": "passed",
-      "durationMs": 760,
+      "durationMs": 726,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-layout"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-a5b96ec138bc7b9576b096e3cf7eeaa67f2468b3.png"
+        "tests/artifacts/components-final2/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-20f0822233d9532e4cf06ccd629107806abf04bb.png"
       ],
       "error": "",
       "stdout": "[mobile] collapse layout: {\"overflow\":0,\"tolerance\":1}\n",
@@ -52,7 +52,7 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "status": "skipped",
-      "durationMs": 72,
+      "durationMs": 110,
       "retries": 0,
       "flaky": false,
       "evidence": "not-applicable",
@@ -68,7 +68,7 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 36,
       "status": "skipped",
-      "durationMs": 74,
+      "durationMs": 91,
       "retries": 0,
       "flaky": false,
       "evidence": "not-applicable",

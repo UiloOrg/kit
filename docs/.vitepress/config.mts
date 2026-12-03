@@ -182,14 +182,14 @@ const nav = {
     { text: 'Components', link: '/components/' },
     { text: 'Playground', link: '/playground' },
     { text: 'Changelog', link: '/guide/changelog' },
-    { text: 'Test reports', link: '/reports' },
+    { text: 'Test reports', link: '/reports/components/index.en.html' },
   ],
   'zh-CN': [
     { text: '指南', link: '/zh-CN/guide/' },
     { text: '组件', link: '/zh-CN/components/' },
     { text: '演练场', link: '/zh-CN/playground' },
     { text: '更新日志', link: '/zh-CN/guide/changelog' },
-    { text: '测试报告', link: '/zh-CN/reports' },
+    { text: '测试报告', link: '/reports/components/index.html' },
   ],
 };
 
@@ -284,7 +284,7 @@ export default defineConfig({
   title: 'Uilo Kit',
   description: 'Uilo component library: design tokens, composition and accessibility',
   srcExclude: ['agents/**', 'agents.local/**'],
-  ignoreDeadLinks: [/^\/reports\/mobile\//],
+  ignoreDeadLinks: [/^\/reports\//],
   markdown: {
     theme: shikiTheme,
     lineNumbers: false,

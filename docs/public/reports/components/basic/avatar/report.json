@@ -1,8 +1,8 @@
 {
-  "runId": "components-final",
-  "startedAt": "2026-12-03T08:36:09.187Z",
-  "finishedAt": "2026-12-03T08:36:11.577Z",
-  "durationMs": 4347.007,
+  "runId": "components-final2",
+  "startedAt": "2026-12-03T08:58:57.550Z",
+  "finishedAt": "2026-12-03T08:58:59.746Z",
+  "durationMs": 4112.055,
   "status": "passed",
   "env": {
     "node": "v24.18.0",
@@ -15,15 +15,15 @@
       "file": "tests/e2e/avatar.spec.ts",
       "line": 4,
       "status": "passed",
-      "durationMs": 835,
+      "durationMs": 715,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-basic", "02-features", "03-states"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/avatar-avatar：图片、文字回退、状态与错误回退/attachments/01-basic-7436ccb7dbf8efe9151eff0f566b3bb840491cd5.png",
-        "tests/artifacts/components-final/e2e/avatar-avatar：图片、文字回退、状态与错误回退/attachments/02-features-801e8c84cda8fc416df2963b42d1993600c725ae.png",
-        "tests/artifacts/components-final/e2e/avatar-avatar：图片、文字回退、状态与错误回退/attachments/03-states-0c1f5d05e2665fd178f0f928571f610d4bba2bdb.png"
+        "tests/artifacts/components-final2/e2e/avatar-avatar：图片、文字回退、状态与错误回退/attachments/01-basic-9808d2a62e1a89a8d0f4916c1f51dd864be31b61.png",
+        "tests/artifacts/components-final2/e2e/avatar-avatar：图片、文字回退、状态与错误回退/attachments/02-features-cb8245b318893086f2721f6e209d849eaaee8357.png",
+        "tests/artifacts/components-final2/e2e/avatar-avatar：图片、文字回退、状态与错误回退/attachments/03-states-bbc63f9b6a1c6f0a776b0b9efa3e8caa8a930906.png"
       ],
       "error": "",
       "stdout": "",
@@ -35,13 +35,13 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "status": "passed",
-      "durationMs": 757,
+      "durationMs": 766,
       "retries": 0,
       "flaky": false,
       "evidence": "ok",
       "shots": ["01-layout"],
       "shotFiles": [
-        "tests/artifacts/components-final/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-75b3624633113b869874d8db885e2502c099f9e4.png"
+        "tests/artifacts/components-final2/e2e/mobile-移动端-·-布局：无横向溢出/attachments/01-layout-1e82113ebe50cd6abb108ab72084905974cd841d.png"
       ],
       "error": "",
       "stdout": "[mobile] avatar layout: {\"overflow\":0,\"tolerance\":1}\n",
@@ -53,7 +53,7 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "status": "skipped",
-      "durationMs": 94,
+      "durationMs": 105,
       "retries": 0,
       "flaky": false,
       "evidence": "not-applicable",
@@ -69,7 +69,7 @@
       "file": "tests/e2e/mobile.spec.ts",
       "line": 36,
       "status": "skipped",
-      "durationMs": 99,
+      "durationMs": 108,
       "retries": 0,
       "flaky": false,
       "evidence": "not-applicable",
