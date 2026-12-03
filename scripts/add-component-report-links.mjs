@@ -9,12 +9,12 @@ const LOCALES = [
   {
     dir: 'docs/components',
     prefix: '../reports',
-    label: 'Component test report · PC + mobile',
+    label: 'Component test report',
   },
   {
     dir: 'docs/zh-CN/components',
     prefix: '../reports',
-    label: '组件测试报告 · PC + 移动端',
+    label: '组件测试报告',
   },
 ];
 
