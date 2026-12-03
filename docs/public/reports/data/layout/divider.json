@@ -1,0 +1,83 @@
+{
+  "runId": "components-final2",
+  "generatedAt": "2026-12-03T09:19:07.682Z",
+  "category": "layout",
+  "name": "divider",
+  "label": "layout/divider",
+  "verdict": "pass",
+  "passed": 2,
+  "failed": 0,
+  "skipped": 2,
+  "pc": 1,
+  "mobile": 3,
+  "shots": 2,
+  "thumbnail": "/reports/screenshots/layout/divider/case-0-0.png",
+  "cases": [
+    {
+      "title": "divider.spec.ts › divider：方向、文本、线型、对齐与间距",
+      "status": "passed",
+      "durationMs": 338,
+      "file": "tests/e2e/divider.spec.ts",
+      "line": 4,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "01-features",
+          "src": "/reports/screenshots/layout/divider/case-0-0.png"
+        }
+      ]
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+      "status": "passed",
+      "durationMs": 895,
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 20,
+      "error": "",
+      "stdout": "[mobile] divider layout: {\"overflow\":0,\"tolerance\":1}\n",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "01-layout",
+          "src": "/reports/screenshots/layout/divider/case-1-0.png"
+        }
+      ]
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+      "status": "skipped",
+      "durationMs": 128,
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 26,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": ["skip: 该组件不包含可交互控件或输入"],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+      "status": "skipped",
+      "durationMs": 106,
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 36,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": ["skip: 该组件无移动端专项行为"],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    }
+  ]
+}

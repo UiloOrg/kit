@@ -90,8 +90,8 @@ onBeforeUnmount(() => {
   <UButton
     v-if="isComponentPage && !compact"
     class="device-preview-toggle"
-    :variant="devicePreviewMode ? 'secondary' : 'ghost'"
-    :plain="devicePreviewMode"
+    :class="{ 'is-active': devicePreviewMode }"
+    variant="ghost"
     size="md"
     :aria-pressed="devicePreviewMode"
     :aria-label="messages.trigger"
@@ -112,8 +112,37 @@ onBeforeUnmount(() => {
 <style scoped>
 .VPNavBar .device-preview-toggle {
   gap: 6px;
-  margin-left: var(--uilo-space-4);
-  padding: 0 var(--uilo-space-1);
+  height: 32px;
+  margin-left: 8px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--vp-c-text-2);
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.VPNavBar .device-preview-toggle:hover {
+  background: var(--vp-c-default-soft);
+  color: var(--vp-c-text-1);
+}
+
+.VPNavBar .device-preview-toggle.is-active {
+  border-color: color-mix(in srgb, var(--vp-c-brand-1) 35%, transparent);
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+}
+
+.VPNavBar .device-preview-toggle.is-active:hover {
+  background: color-mix(in srgb, var(--vp-c-brand-1) 16%, transparent);
+}
+
+.VPNavBar .device-preview-toggle:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 2px;
 }
 
 .device-preview-toggle svg {

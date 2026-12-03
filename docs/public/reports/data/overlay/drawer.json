@@ -1,0 +1,88 @@
+{
+  "runId": "components-final2",
+  "generatedAt": "2026-12-03T09:19:07.682Z",
+  "category": "overlay",
+  "name": "drawer",
+  "label": "overlay/drawer",
+  "verdict": "pass",
+  "passed": 3,
+  "failed": 0,
+  "skipped": 1,
+  "pc": 1,
+  "mobile": 3,
+  "shots": 3,
+  "thumbnail": "/reports/screenshots/overlay/drawer/case-0-0.png",
+  "cases": [
+    {
+      "title": "drawer.spec.ts › drawer：示例渲染",
+      "status": "passed",
+      "durationMs": 293,
+      "file": "tests/e2e/drawer.spec.ts",
+      "line": 4,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "01-entry",
+          "src": "/reports/screenshots/overlay/drawer/case-0-0.png"
+        }
+      ]
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+      "status": "passed",
+      "durationMs": 694,
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 20,
+      "error": "",
+      "stdout": "[mobile] drawer layout: {\"overflow\":0,\"tolerance\":1}\n",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "01-layout",
+          "src": "/reports/screenshots/overlay/drawer/case-1-0.png"
+        }
+      ]
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+      "status": "skipped",
+      "durationMs": 107,
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 26,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": ["skip: 该组件不包含可交互控件或输入"],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+      "status": "passed",
+      "durationMs": 812,
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 33,
+      "error": "",
+      "stdout": "[mobile] drawer drawer-panel: {\"x\":70,\"y\":0,\"width\":320,\"height\":844}\n",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "03-special",
+          "src": "/reports/screenshots/overlay/drawer/case-3-0.png"
+        }
+      ]
+    }
+  ]
+}

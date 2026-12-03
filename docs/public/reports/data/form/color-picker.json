@@ -1,0 +1,104 @@
+{
+  "runId": "components-final2",
+  "generatedAt": "2026-12-03T09:19:07.682Z",
+  "category": "form",
+  "name": "color-picker",
+  "label": "form/color-picker",
+  "verdict": "pass",
+  "passed": 3,
+  "failed": 0,
+  "skipped": 1,
+  "pc": 1,
+  "mobile": 3,
+  "shots": 7,
+  "thumbnail": "/reports/screenshots/form/color-picker/case-0-0.png",
+  "cases": [
+    {
+      "title": "color-picker.spec.ts › color-picker：打开、预设、十六进制与内联面板",
+      "status": "passed",
+      "durationMs": 1394,
+      "file": "tests/e2e/color-picker.spec.ts",
+      "line": 4,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "01-entry",
+          "src": "/reports/screenshots/form/color-picker/case-0-0.png"
+        },
+        {
+          "name": "02-open",
+          "src": "/reports/screenshots/form/color-picker/case-0-1.png"
+        },
+        {
+          "name": "03-preset",
+          "src": "/reports/screenshots/form/color-picker/case-0-2.png"
+        },
+        {
+          "name": "04-hex",
+          "src": "/reports/screenshots/form/color-picker/case-0-3.png"
+        },
+        {
+          "name": "05-inline",
+          "src": "/reports/screenshots/form/color-picker/case-0-4.png"
+        }
+      ]
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+      "status": "passed",
+      "durationMs": 797,
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 20,
+      "error": "",
+      "stdout": "[mobile] color-picker layout: {\"overflow\":0,\"tolerance\":1}\n",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "01-layout",
+          "src": "/reports/screenshots/form/color-picker/case-1-0.png"
+        }
+      ]
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+      "status": "passed",
+      "durationMs": 753,
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 26,
+      "error": "",
+      "stdout": "[mobile] color-picker touch-targets: {\"selectors\":[\".u-color-picker\"],\"tooSmall\":[]}\n[mobile] color-picker input-font-size: []\n",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "02-touch",
+          "src": "/reports/screenshots/form/color-picker/case-2-0.png"
+        }
+      ]
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+      "status": "skipped",
+      "durationMs": 106,
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 36,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": ["skip: 该组件无移动端专项行为"],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    }
+  ]
+}

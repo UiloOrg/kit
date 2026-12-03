@@ -1,0 +1,100 @@
+{
+  "runId": "components-final2",
+  "generatedAt": "2026-12-03T09:19:07.682Z",
+  "category": "form",
+  "name": "input-number",
+  "label": "form/input-number",
+  "verdict": "pass",
+  "passed": 3,
+  "failed": 0,
+  "skipped": 1,
+  "pc": 1,
+  "mobile": 3,
+  "shots": 6,
+  "thumbnail": "/reports/screenshots/form/input-number/case-0-0.png",
+  "cases": [
+    {
+      "title": "input-number.spec.ts › input-number：示例分块与清空按钮",
+      "status": "passed",
+      "durationMs": 844,
+      "file": "tests/e2e/input-number.spec.ts",
+      "line": 4,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "01-entry",
+          "src": "/reports/screenshots/form/input-number/case-0-0.png"
+        },
+        {
+          "name": "02-cleared",
+          "src": "/reports/screenshots/form/input-number/case-0-1.png"
+        },
+        {
+          "name": "03-right-controls",
+          "src": "/reports/screenshots/form/input-number/case-0-2.png"
+        },
+        {
+          "name": "04-accessibility",
+          "src": "/reports/screenshots/form/input-number/case-0-3.png"
+        }
+      ]
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+      "status": "passed",
+      "durationMs": 775,
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 20,
+      "error": "",
+      "stdout": "[mobile] input-number layout: {\"overflow\":0,\"tolerance\":1}\n",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "01-layout",
+          "src": "/reports/screenshots/form/input-number/case-1-0.png"
+        }
+      ]
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+      "status": "passed",
+      "durationMs": 747,
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 26,
+      "error": "",
+      "stdout": "[mobile] input-number touch-targets: {\"selectors\":[\".u-input-number\"],\"tooSmall\":[]}\n[mobile] input-number input-font-size: [{\"selector\":\".u-input-number__input\",\"fontSize\":16},{\"selector\":\".u-input-number__input\",\"fontSize\":16},{\"selector\":\".u-input-number__input\",\"fontSize\":16},{\"selector\":\".u-input-number__input\",\"fontSize\":16},{\"selector\":\".u-input-number__input\",\"fontSize\":16},{\"selector\":\".u-input-number__input\",\"fontSize\":16},{\"selector\":\".u-input-number__input\",\"fontSize\":16},{\"selector\":\".u-input-number__input\",\"fontSize\":16},{\"selector\":\".u-input-number__input\",\"fontSize\":16},{\"selector\":\".u-input-number__input\",\"fontSize\":16},{\"selector\":\".u-input-number__input\",\"fontSize\":16},{\"selector\":\".u-input-number__input\",\"fontSize\":16},{\"selector\":\".u-input-number__input\",\"fontSize\":16},{\"selector\":\".u-input-number__input\",\"fontSize\":16},{\"selector\":\".u-input-number__input\",\"fontSize\":16},{\"selector\":\".u-input-number__input\",\"fontSize\":16},{\"selector\":\".u-input-number__input\",\"fontSize\":16},{\"selector\":\".u-input-number__input\",\"fontSize\":16},{\"selector\":\".u-input-number__input\",\"fontSize\":16},{\"selector\":\".u-input-number__input\",\"fontSize\":16}]\n",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "02-touch",
+          "src": "/reports/screenshots/form/input-number/case-2-0.png"
+        }
+      ]
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+      "status": "skipped",
+      "durationMs": 108,
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 36,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": ["skip: 该组件无移动端专项行为"],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    }
+  ]
+}

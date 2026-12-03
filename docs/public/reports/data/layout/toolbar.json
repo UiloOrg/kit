@@ -1,0 +1,88 @@
+{
+  "runId": "components-final2",
+  "generatedAt": "2026-12-03T09:19:07.682Z",
+  "category": "layout",
+  "name": "toolbar",
+  "label": "layout/toolbar",
+  "verdict": "pass",
+  "passed": 3,
+  "failed": 0,
+  "skipped": 1,
+  "pc": 1,
+  "mobile": 3,
+  "shots": 3,
+  "thumbnail": "/reports/screenshots/layout/toolbar/case-0-0.png",
+  "cases": [
+    {
+      "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+      "status": "passed",
+      "durationMs": 745,
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 20,
+      "error": "",
+      "stdout": "[mobile] toolbar layout: {\"overflow\":0,\"tolerance\":1}\n",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "01-layout",
+          "src": "/reports/screenshots/layout/toolbar/case-0-0.png"
+        }
+      ]
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+      "status": "skipped",
+      "durationMs": 88,
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 26,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": ["skip: 该组件不包含可交互控件或输入"],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+      "status": "passed",
+      "durationMs": 730,
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 33,
+      "error": "",
+      "stdout": "[mobile] toolbar toolbar-overflow: [0,0]\n",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "03-special",
+          "src": "/reports/screenshots/layout/toolbar/case-2-0.png"
+        }
+      ]
+    },
+    {
+      "title": "toolbar.spec.ts › toolbar：横向、纵向与可访问语义",
+      "status": "passed",
+      "durationMs": 267,
+      "file": "tests/e2e/toolbar.spec.ts",
+      "line": 4,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "01-entry",
+          "src": "/reports/screenshots/layout/toolbar/case-3-0.png"
+        }
+      ]
+    }
+  ]
+}

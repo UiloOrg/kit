@@ -1,0 +1,83 @@
+{
+  "runId": "components-final2",
+  "generatedAt": "2026-12-03T09:19:07.682Z",
+  "category": "navigation",
+  "name": "breadcrumb",
+  "label": "navigation/breadcrumb",
+  "verdict": "pass",
+  "passed": 2,
+  "failed": 0,
+  "skipped": 2,
+  "pc": 1,
+  "mobile": 3,
+  "shots": 2,
+  "thumbnail": "/reports/screenshots/navigation/breadcrumb/case-0-0.png",
+  "cases": [
+    {
+      "title": "breadcrumb.spec.ts › breadcrumb：路径、图标与自定义分隔符",
+      "status": "passed",
+      "durationMs": 322,
+      "file": "tests/e2e/breadcrumb.spec.ts",
+      "line": 4,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "01-entry",
+          "src": "/reports/screenshots/navigation/breadcrumb/case-0-0.png"
+        }
+      ]
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+      "status": "passed",
+      "durationMs": 732,
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 20,
+      "error": "",
+      "stdout": "[mobile] breadcrumb layout: {\"overflow\":0,\"tolerance\":1}\n",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "01-layout",
+          "src": "/reports/screenshots/navigation/breadcrumb/case-1-0.png"
+        }
+      ]
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+      "status": "skipped",
+      "durationMs": 90,
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 26,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": ["skip: 该组件不包含可交互控件或输入"],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+      "status": "skipped",
+      "durationMs": 103,
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 36,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": ["skip: 该组件无移动端专项行为"],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "runId": "components-final2",
+  "generatedAt": "2026-12-03T09:19:07.682Z",
+  "category": "form",
+  "name": "form-field",
+  "label": "form/form-field",
+  "verdict": "pass",
+  "passed": 2,
+  "failed": 0,
+  "skipped": 2,
+  "pc": 1,
+  "mobile": 3,
+  "shots": 4,
+  "thumbnail": "/reports/screenshots/form/form-field/case-0-0.png",
+  "cases": [
+    {
+      "title": "form-field.spec.ts › form-field：标签、提示、错误与可访问性关联",
+      "status": "passed",
+      "durationMs": 601,
+      "file": "tests/e2e/form-field.spec.ts",
+      "line": 4,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "01-entry",
+          "src": "/reports/screenshots/form/form-field/case-0-0.png"
+        },
+        {
+          "name": "02-basic",
+          "src": "/reports/screenshots/form/form-field/case-0-1.png"
+        },
+        {
+          "name": "03-features",
+          "src": "/reports/screenshots/form/form-field/case-0-2.png"
+        }
+      ]
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+      "status": "passed",
+      "durationMs": 760,
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 20,
+      "error": "",
+      "stdout": "[mobile] form-field layout: {\"overflow\":0,\"tolerance\":1}\n",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "01-layout",
+          "src": "/reports/screenshots/form/form-field/case-1-0.png"
+        }
+      ]
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+      "status": "skipped",
+      "durationMs": 107,
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 26,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": ["skip: 该组件不包含可交互控件或输入"],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+      "status": "skipped",
+      "durationMs": 110,
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 36,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": ["skip: 该组件无移动端专项行为"],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    }
+  ]
+}

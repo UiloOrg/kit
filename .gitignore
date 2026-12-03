@@ -23,3 +23,6 @@ docs/.vitepress/dist/
 /AGENTS.local.md
 
 docs/screenshots/
+
+docs/reports/
+docs/zh-CN/reports/

@@ -1,0 +1,104 @@
+{
+  "runId": "components-final2",
+  "generatedAt": "2026-12-03T09:19:07.682Z",
+  "category": "form",
+  "name": "checkbox",
+  "label": "form/checkbox",
+  "verdict": "pass",
+  "passed": 3,
+  "failed": 0,
+  "skipped": 1,
+  "pc": 1,
+  "mobile": 3,
+  "shots": 7,
+  "thumbnail": "/reports/screenshots/form/checkbox/case-0-0.png",
+  "cases": [
+    {
+      "title": "checkbox.spec.ts › checkbox：状态、点击区、尺寸与禁用对比度",
+      "status": "passed",
+      "durationMs": 1114,
+      "file": "tests/e2e/checkbox.spec.ts",
+      "line": 9,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "01-entry",
+          "src": "/reports/screenshots/form/checkbox/case-0-0.png"
+        },
+        {
+          "name": "02-hover",
+          "src": "/reports/screenshots/form/checkbox/case-0-1.png"
+        },
+        {
+          "name": "03-selected",
+          "src": "/reports/screenshots/form/checkbox/case-0-2.png"
+        },
+        {
+          "name": "04-disabled",
+          "src": "/reports/screenshots/form/checkbox/case-0-3.png"
+        },
+        {
+          "name": "05-sizes",
+          "src": "/reports/screenshots/form/checkbox/case-0-4.png"
+        }
+      ]
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
+      "status": "passed",
+      "durationMs": 756,
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 20,
+      "error": "",
+      "stdout": "[mobile] checkbox layout: {\"overflow\":0,\"tolerance\":1}\n",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "01-layout",
+          "src": "/reports/screenshots/form/checkbox/case-1-0.png"
+        }
+      ]
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
+      "status": "passed",
+      "durationMs": 723,
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 26,
+      "error": "",
+      "stdout": "[mobile] checkbox touch-targets: {\"selectors\":[\".u-checkbox\"],\"tooSmall\":[]}\n",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "02-touch",
+          "src": "/reports/screenshots/form/checkbox/case-2-0.png"
+        }
+      ]
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+      "status": "skipped",
+      "durationMs": 104,
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 36,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": ["skip: 该组件无移动端专项行为"],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    }
+  ]
+}
