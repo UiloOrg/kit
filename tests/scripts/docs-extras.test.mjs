@@ -94,4 +94,32 @@ describe('非组件文档', () => {
     assert.match(location, /"Location":"#type-Location"/);
     assert.match(location, /<ClassTable :classes="classes"/);
   });
+
+  it('需要的非组件包生成示例，无示例包不渲染示例段', async (t) => {
+    const docs = await mkdtemp(join(tmpdir(), 'uilo-kit-docs-'));
+    t.after(() => rm(docs, { recursive: true, force: true }));
+    await mkdir(join(docs, '.vitepress'), { recursive: true });
+
+    execFileSync('node', [generator, '--root', packageRoot, '--docs', docs], {
+      cwd: kitRoot,
+      stdio: 'ignore',
+      timeout: 120_000,
+    });
+
+    for (const slug of [
+      'kit-canvas',
+      'kit-clipboard',
+      'kit-use-async-action',
+      'kit-use-controllable-state',
+    ]) {
+      const en = await readFile(join(docs, 'components', `${slug}.md`), 'utf8');
+      const zh = await readFile(join(docs, 'zh-CN', 'components', `${slug}.md`), 'utf8');
+      assert.match(en, /## Examples\n\n(?:### [^\n]+\n\n)?<ExampleBlock /, `${slug} 缺少英文示例`);
+      assert.match(zh, /## 示例\n\n(?:### [^\n]+\n\n)?<ExampleBlock /, `${slug} 缺少中文示例`);
+      assert.match(en, /:playground="false"/, `${slug} 示例不应进入演练场`);
+    }
+
+    const script = await readFile(join(docs, 'components', 'kit-script.md'), 'utf8');
+    assert.doesNotMatch(script, /## Examples/, 'kit-script 不应渲染示例段');
+  });
 });
