@@ -117,6 +117,10 @@ describe('非组件文档', () => {
       assert.match(en, /## Examples\n\n(?:### [^\n]+\n\n)?<ExampleBlock /, `${slug} 缺少英文示例`);
       assert.match(zh, /## 示例\n\n(?:### [^\n]+\n\n)?<ExampleBlock /, `${slug} 缺少中文示例`);
       assert.match(en, /:playground="false"/, `${slug} 示例不应进入演练场`);
+      const member = slug.replace(/^kit-/, '');
+      const locator = new RegExp(`<ExampleBlock[^>]*component="${member}"[^>]*example="[^"]+"`);
+      assert.match(en, locator, `${slug} 示例缺少设备预览定位属性`);
+      assert.match(zh, locator, `${slug} 示例缺少设备预览定位属性`);
     }
 
     const script = await readFile(join(docs, 'components', 'kit-script.md'), 'utf8');

@@ -8,13 +8,16 @@ import DocCode from './DocCode.vue';
 import { devicePreviewMessages } from './device-preview/i18n';
 import { devicePreviewMode } from './device-preview/store';
 
-const props = defineProps<{
-  source: string;
-  component?: string;
-  example?: string;
-  flush?: boolean;
-  playground?: boolean;
-}>();
+const props = withDefaults(
+  defineProps<{
+    source: string;
+    component?: string;
+    example?: string;
+    flush?: boolean;
+    playground?: boolean;
+  }>(),
+  { playground: true },
+);
 const open = ref(false);
 const { lang } = useData();
 
@@ -28,6 +31,7 @@ const showCode = computed(() => open.value || devicePreviewMode.value);
 const previewMessages = computed(() => devicePreviewMessages(lang.value));
 
 const playground = computed(() => {
+  if (props.playground === false) return false;
   const prefix = withLocale('/playground', lang.value);
   const params = new URLSearchParams();
   if (props.component) params.set('component', props.component);
