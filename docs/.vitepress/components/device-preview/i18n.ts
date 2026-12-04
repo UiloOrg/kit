@@ -4,6 +4,7 @@ export interface DevicePreset {
   fullLabel: string;
   width: number;
   height: number;
+  dpr: number;
   homeIndicator: boolean;
 }
 
@@ -68,6 +69,7 @@ export const ANDROID_PHONE_PRESET: DevicePreset = {
   fullLabel: 'Android phone',
   width: 360,
   height: 800,
+  dpr: 3,
   homeIndicator: false,
 };
 
@@ -77,6 +79,7 @@ export const ANDROID_TABLET_PRESET: DevicePreset = {
   fullLabel: 'Android tablet',
   width: 800,
   height: 1280,
+  dpr: 2,
   homeIndicator: false,
 };
 
@@ -86,6 +89,7 @@ export const IPHONE_PRESET: DevicePreset = {
   fullLabel: 'iPhone',
   width: 390,
   height: 844,
+  dpr: 3,
   homeIndicator: true,
 };
 
@@ -95,6 +99,7 @@ export const IPAD_PRESET: DevicePreset = {
   fullLabel: 'iPad',
   width: 768,
   height: 1024,
+  dpr: 2,
   homeIndicator: false,
 };
 

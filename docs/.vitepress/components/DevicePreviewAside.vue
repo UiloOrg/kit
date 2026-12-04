@@ -28,6 +28,7 @@ const slug = computed(
   () => page.value.relativePath.match(/(?:^|\/)components\/([^/]+)\.md$/)?.[1] ?? '',
 );
 const isComponentPage = computed(() => slug.value !== '');
+const exampleName = computed(() => slug.value.replace(/^kit-/, ''));
 const available = computed(() => isComponentPage.value && devicePreviewAvailable.value);
 const hasExamples = computed(() => devicePreviewHasExamples.value);
 const open = devicePreviewMode;
@@ -48,7 +49,13 @@ let frameRequest = 0;
 
 const runnerSrc = computed(() => {
   if (!slug.value) return '';
-  const params = new URLSearchParams({ component: slug.value, locale: lang.value, touch: '1' });
+  const params = new URLSearchParams({
+    component: slug.value,
+    name: exampleName.value,
+    locale: lang.value,
+    touch: '1',
+    dpr: String(preset.value.dpr),
+  });
   return `/examples.html?${params.toString()}`;
 });
 
@@ -188,6 +195,10 @@ const rangeAt = (target: Element | null, x: number): HTMLInputElement | null => 
   if (!slider) return direct as HTMLInputElement;
   const inputs = [...slider.querySelectorAll<HTMLInputElement>('input[type="range"]')];
   if (inputs.length <= 1) return direct as HTMLInputElement;
+  return nearestRange(inputs, x);
+};
+
+const nearestRange = (inputs: HTMLInputElement[], x: number): HTMLInputElement => {
   let best = inputs[0];
   let bestDistance = Number.POSITIVE_INFINITY;
   for (const input of inputs) {

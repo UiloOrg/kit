@@ -1,14 +1,15 @@
 <script setup lang="ts">
 import { defineAsyncComponent, onBeforeUnmount, onMounted, ref, type Component } from 'vue';
 
+import { installPreviewDpr } from './preview-dpr';
 import { installPreviewTouch } from './preview-touch';
 import './preview-touch.css';
 
-if (
-  typeof window !== 'undefined' &&
-  new URLSearchParams(window.location.search).get('touch') === '1'
-) {
-  installPreviewTouch();
+if (typeof window !== 'undefined') {
+  if (new URLSearchParams(window.location.search).get('touch') === '1') {
+    installPreviewTouch();
+  }
+  installPreviewDpr();
 }
 
 const SOURCE_PARENT = 'uilo-device-preview';
@@ -45,9 +46,13 @@ interface RunnerEntry {
 }
 
 const component = ref('');
+const exampleName = ref('');
 const locale = ref('zh-CN');
 const entries = ref<RunnerEntry[]>([]);
 const files = new Map<string, ExampleFile>();
+
+/** 组件页 slug 与包目录同名；functions/hooks/commons 的页面 slug 带 `kit-` 前缀。 */
+const exampleDir = (): string => exampleName.value || component.value.replace(/^kit-/, '');
 
 const sourceOf = (): string | undefined => {
   const docs = locale.value === 'en-US' ? docsEn : docsZh;
@@ -68,7 +73,7 @@ const docExamples = (source: string | undefined): { key: string; title: string }
 const i18nFor = (): Record<string, string> => {
   const messages = new Map<string, string>();
   for (const [path, data] of Object.entries(i18nMessages)) {
-    if (!path.includes(`/${component.value}/src/i18n/${locale.value}.json`)) continue;
+    if (!path.includes(`/${exampleDir()}/src/i18n/${locale.value}.json`)) continue;
     for (const [key, value] of Object.entries(data)) messages.set(key, value);
   }
   return Object.fromEntries(messages);
@@ -80,7 +85,7 @@ const collectFiles = (): void => {
     const match = path.match(/packages\/([^/]+)\/([^/]+)\/examples\/([^/]+)\.vue$/);
     if (!match) continue;
     const [, , name, file] = match;
-    if (name !== component.value) continue;
+    if (name !== exampleDir()) continue;
     const base = file.replace(/\.en-US$/, '');
     const entry = files.get(base) ?? {};
     if (file === base) entry.default = path;
@@ -147,6 +152,7 @@ const onMessage = (event: MessageEvent): void => {
 onMounted(() => {
   const params = new URLSearchParams(window.location.search);
   component.value = params.get('component') ?? '';
+  exampleName.value = params.get('name') ?? '';
   locale.value = params.get('locale') === 'en-US' ? 'en-US' : 'zh-CN';
   resolveEntry();
   window.addEventListener('message', onMessage);
@@ -183,7 +189,7 @@ onBeforeUnmount(() => {
   min-height: 100vh;
   flex-direction: column;
   gap: var(--uilo-space-4);
-  padding: var(--uilo-space-4) var(--uilo-space-4) 60vh;
+  padding: var(--uilo-space-4) var(--uilo-space-4) 100vh;
   background: var(--uilo-color-bg-canvas);
 }
 
