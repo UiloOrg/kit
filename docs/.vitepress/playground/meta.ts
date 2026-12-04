@@ -608,14 +608,6 @@ export const functions: { name: string; package: string }[] = [
     package: '@uilo/kit-overlay',
   },
   {
-    name: 'useAnchorStyle',
-    package: '@uilo/kit-overlay',
-  },
-  {
-    name: 'useDismiss',
-    package: '@uilo/kit-overlay',
-  },
-  {
     name: 'useControllableState',
     package: '@uilo/kit-use-controllable-state',
   },

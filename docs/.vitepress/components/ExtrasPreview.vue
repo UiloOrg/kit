@@ -107,6 +107,19 @@ const els = computed(() => PREVIEW[props.slug] ?? ['card', 'bar']);
       </div>
     </div>
 
+    <div v-else-if="slug === 'kit-style'" class="xp-style">
+      <div class="xp-style-page">
+        <span class="xp-style-heading" />
+        <span class="xp-style-text" />
+        <span class="xp-style-text xp-style-text--short" />
+        <div class="xp-style-controls">
+          <span class="xp-style-button" />
+          <span class="xp-style-field" />
+        </div>
+      </div>
+      <span class="xp-style-scroll"><i /></span>
+    </div>
+
     <div v-else-if="slug === 'kit-overlay'" class="xp-overlay">
       <span class="xp-anchor"><i /><i /><i /></span>
       <span class="xp-connector" />
@@ -163,7 +176,7 @@ const els = computed(() => PREVIEW[props.slug] ?? ['card', 'bar']);
       <span class="xp-chip">macOS</span>
     </div>
 
-    <div v-else-if="slug === 'kit-location'" class="xp-path">
+    <div v-else-if="slug === 'kit-navigation'" class="xp-path">
       <span class="xp-path-crumb">apps</span>
       <span class="xp-path-sep">/</span>
       <span class="xp-path-crumb is-active">123</span>
@@ -290,6 +303,83 @@ const els = computed(() => PREVIEW[props.slug] ?? ['card', 'bar']);
   flex-direction: column;
   align-items: center;
   gap: 12px;
+}
+
+.xp-style {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.xp-style-page {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: 128px;
+  height: 88px;
+  padding: 12px;
+  border: 1px solid var(--uilo-color-border-default);
+  border-radius: var(--uilo-radius-md);
+  background: var(--uilo-color-bg-surface);
+  box-shadow: var(--uilo-shadow-sm);
+}
+
+.xp-style-heading {
+  width: 54px;
+  height: 7px;
+  border-radius: var(--uilo-radius-full);
+  background: var(--uilo-color-text-secondary);
+}
+
+.xp-style-text {
+  width: 100%;
+  height: 4px;
+  border-radius: var(--uilo-radius-full);
+  background: var(--uilo-color-border-subtle);
+}
+
+.xp-style-text--short {
+  width: 62%;
+}
+
+.xp-style-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.xp-style-button {
+  width: 34px;
+  height: 14px;
+  border-radius: var(--uilo-radius-sm);
+  background: var(--uilo-color-action-primary);
+}
+
+.xp-style-field {
+  flex: 1;
+  height: 14px;
+  border: 1px solid var(--uilo-color-border-default);
+  border-radius: var(--uilo-radius-sm);
+  background: var(--uilo-color-bg-canvas);
+}
+
+.xp-style-scroll {
+  position: relative;
+  width: 4px;
+  height: 88px;
+  border-radius: var(--uilo-radius-full);
+  background: var(--uilo-color-bg-subtle);
+}
+
+.xp-style-scroll i {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: 100%;
+  height: 36%;
+  border-radius: inherit;
+  background: var(--uilo-color-border-strong);
 }
 
 .xp-buttons {

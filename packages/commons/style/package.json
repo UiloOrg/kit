@@ -25,7 +25,9 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "ci": "uilo-ci",
-    "test:rules": "uilo-rules check"
+    "test:rules": "uilo-rules check",
+    "prepare": "simple-git-hooks",
+    "postinstall": "uilo-rules index --write"
   },
   "dependencies": {
     "@uilo/kit-tokens": "^0.1.1"

@@ -21,7 +21,7 @@ createApp(App)
   .mount('#app');
 ```
 
-Without a provider the defaults apply: Chinese, `md`, `zIndex` 2000.
+Without a provider the defaults apply: Chinese and `md`.
 
 ## Overlay container
 

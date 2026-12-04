@@ -20,7 +20,7 @@ const EXTRAS = [
   ['functions/canvas', 'kit-canvas'],
   ['functions/script', 'kit-script'],
   ['functions/env', 'kit-env'],
-  ['functions/location', 'kit-location'],
+  ['functions/navigation', 'kit-navigation'],
   ['functions/i18n', 'kit-i18n'],
 ];
 
@@ -90,7 +90,7 @@ describe('非组件文档', () => {
       assert.match(zh, /<(?:FunctionTable|ValueTable|TypesTable) /, `${slug} 缺少 API 表格`);
       assert.match(zh, /const typeLinks = \{/, `${slug} 缺少类型链接`);
     }
-    const location = await readFile(join(docs, 'zh-CN', 'components', 'kit-location.md'), 'utf8');
+    const location = await readFile(join(docs, 'zh-CN', 'components', 'kit-navigation.md'), 'utf8');
     assert.match(location, /"Location":"#type-Location"/);
     assert.match(location, /<ClassTable :classes="classes"/);
   });

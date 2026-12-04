@@ -1,6 +1,16 @@
 <script setup lang="ts">
 import { defineAsyncComponent, onBeforeUnmount, onMounted, ref, type Component } from 'vue';
 
+import { installPreviewTouch } from './preview-touch';
+import './preview-touch.css';
+
+if (
+  typeof window !== 'undefined' &&
+  new URLSearchParams(window.location.search).get('touch') === '1'
+) {
+  installPreviewTouch();
+}
+
 const SOURCE_PARENT = 'uilo-device-preview';
 const SOURCE_RUNNER = 'uilo-device-runner';
 

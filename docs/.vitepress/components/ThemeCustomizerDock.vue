@@ -52,7 +52,7 @@ watch(globalMode, (value) => {
   position: fixed;
   right: var(--uilo-space-4);
   bottom: var(--uilo-space-6);
-  z-index: var(--uilo-z-base, 1000);
+  z-index: var(--uilo-z-base);
   display: inline-flex;
   align-items: center;
   gap: var(--uilo-space-2);

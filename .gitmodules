@@ -176,9 +176,9 @@
 [submodule "packages/layout/sticky"]
 	path = packages/layout/sticky
 	url = git@github.com:UiloOrg/kit-sticky.git
-[submodule "packages/functions/location"]
-	path = packages/functions/location
-	url = git@github.com:UiloOrg/kit-location.git
+[submodule "packages/functions/navigation"]
+	path = packages/functions/navigation
+	url = git@github.com:UiloOrg/kit-navigation.git
 [submodule "packages/functions/i18n"]
 	path = packages/functions/i18n
 	url = git@github.com:UiloOrg/kit-i18n.git

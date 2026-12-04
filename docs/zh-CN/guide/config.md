@@ -21,7 +21,7 @@ createApp(App)
   .mount('#app');
 ```
 
-未包裹 Provider 时使用默认配置：中文、`md`、`zIndex` 2000。
+未包裹 Provider 时使用默认配置：中文、`md`。
 
 ## 浮层挂载点
 

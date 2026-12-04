@@ -48,7 +48,7 @@ let frameRequest = 0;
 
 const runnerSrc = computed(() => {
   if (!slug.value) return '';
-  const params = new URLSearchParams({ component: slug.value, locale: lang.value });
+  const params = new URLSearchParams({ component: slug.value, locale: lang.value, touch: '1' });
   return `/examples.html?${params.toString()}`;
 });
 
@@ -79,6 +79,261 @@ const measure = (): void => {
 const selectDevice = (value: string | number): void => {
   const next = DEVICE_PRESETS.find((item) => item.id === value);
   if (next) preset.value = next;
+};
+
+const touchLayer = ref<HTMLElement | null>(null);
+const TOUCH_CURSOR =
+  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='8' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Ccircle cx='14' cy='14' r='8' fill='none' stroke='%23111' stroke-width='1.5'/%3E%3Ccircle cx='14' cy='14' r='2.5' fill='%23111'/%3E%3C/svg%3E\") 14 14, default";
+const DRAG_THRESHOLD = 8;
+const DRAG_SELECTORS = [
+  'input[type="range"]',
+  '[role="slider"]',
+  '[role="separator"]',
+  '.u-slider',
+  '.u-splitter',
+  '.u-carousel',
+  '.u-image-viewer',
+  '.u-color-picker',
+].join(',');
+
+interface DragState {
+  pointerId: number;
+  startX: number;
+  startY: number;
+  lastX: number;
+  lastY: number;
+  scroller: Element | null;
+  moved: boolean;
+  target: Element;
+  range: HTMLInputElement | null;
+  forwarding: boolean;
+}
+
+let drag: DragState | null = null;
+
+const frameDocument = (): Document | null => frame.value?.contentDocument ?? null;
+
+const framePoint = (event: PointerEvent | WheelEvent): { x: number; y: number } | null => {
+  const el = frame.value;
+  if (!el) return null;
+  const rect = el.getBoundingClientRect();
+  return {
+    x: (event.clientX - rect.left) / scale.value,
+    y: (event.clientY - rect.top) / scale.value,
+  };
+};
+
+const scrollTargetAt = (doc: Document, x: number, y: number): Element | null => {
+  let node = doc.elementFromPoint(x, y) as HTMLElement | null;
+  while (node && node !== doc.body && node !== doc.documentElement) {
+    const style = doc.defaultView?.getComputedStyle(node);
+    const scrollableY =
+      style && /(auto|scroll)/.test(style.overflowY) && node.scrollHeight > node.clientHeight;
+    const scrollableX =
+      style && /(auto|scroll)/.test(style.overflowX) && node.scrollWidth > node.clientWidth;
+    if (scrollableY || scrollableX) return node;
+    node = node.parentElement;
+  }
+  return doc.scrollingElement;
+};
+
+/* 遮挡层必须代理完整指针序列：浮层的外部点击依赖 pointerdown，Slider/取色等拖拽依赖 pointermove */
+interface PointerDispatch {
+  doc: Document;
+  type: 'pointerdown' | 'pointermove' | 'pointerup';
+  target: Element;
+  event: PointerEvent;
+  x: number;
+  y: number;
+  buttons: number;
+}
+
+const dispatchPointer = ({ doc, type, target, event, x, y, buttons }: PointerDispatch): void => {
+  const view = doc.defaultView ?? undefined;
+  target.dispatchEvent(
+    new PointerEvent(type, {
+      bubbles: true,
+      cancelable: true,
+      view,
+      pointerId: event.pointerId,
+      pointerType: 'touch',
+      isPrimary: true,
+      button: 0,
+      buttons,
+      clientX: x,
+      clientY: y,
+    }),
+  );
+  const mouseType =
+    type === 'pointerdown' ? 'mousedown' : type === 'pointermove' ? 'mousemove' : 'mouseup';
+  target.dispatchEvent(
+    new MouseEvent(mouseType, {
+      bubbles: true,
+      cancelable: true,
+      view,
+      button: 0,
+      buttons,
+      clientX: x,
+      clientY: y,
+    }),
+  );
+};
+
+const rangeAt = (target: Element | null, x: number): HTMLInputElement | null => {
+  const slider = target?.closest('.u-slider');
+  const direct =
+    target?.closest('input[type="range"]') ??
+    (slider?.querySelector('input[type="range"]') as HTMLInputElement | null);
+  if (!direct) return null;
+  if (!slider) return direct as HTMLInputElement;
+  const inputs = [...slider.querySelectorAll<HTMLInputElement>('input[type="range"]')];
+  if (inputs.length <= 1) return direct as HTMLInputElement;
+  let best = inputs[0];
+  let bestDistance = Number.POSITIVE_INFINITY;
+  for (const input of inputs) {
+    const rect = input.getBoundingClientRect();
+    const span = Number(input.max || 100) - Number(input.min || 0) || 1;
+    const ratio = (Number(input.value) - Number(input.min || 0)) / span;
+    const distance = Math.abs(rect.left + ratio * rect.width - x);
+    if (distance < bestDistance) {
+      best = input;
+      bestDistance = distance;
+    }
+  }
+  return best;
+};
+
+const driveRange = (input: HTMLInputElement, x: number): void => {
+  const rect = input.getBoundingClientRect();
+  if (!rect.width) return;
+  const min = Number(input.min || 0);
+  const max = Number(input.max || 100);
+  const step = Number(input.step || 1);
+  const ratio = Math.min(1, Math.max(0, (x - rect.left) / rect.width));
+  let value = min + ratio * (max - min);
+  if (step > 0) value = Math.round(value / step) * step;
+  input.value = String(Math.min(max, Math.max(min, value)));
+  input.dispatchEvent(new Event('input', { bubbles: true }));
+};
+
+const forwardClick = (doc: Document, x: number, y: number): void => {
+  const target = doc.elementFromPoint(x, y) as HTMLElement | null;
+  if (!target) return;
+  target.focus?.({ preventScroll: true });
+  target.dispatchEvent(
+    new MouseEvent('click', {
+      bubbles: true,
+      cancelable: true,
+      view: doc.defaultView ?? undefined,
+      clientX: x,
+      clientY: y,
+      button: 0,
+    }),
+  );
+};
+
+const onTouchPointerDown = (event: PointerEvent): void => {
+  if (event.button !== 0) return;
+  const doc = frameDocument();
+  const point = framePoint(event);
+  if (!doc || !point) return;
+  const target = (doc.elementFromPoint(point.x, point.y) ?? doc.body) as Element;
+  const range = rangeAt(target, point.x);
+  if (range) driveRange(range, point.x);
+  drag = {
+    pointerId: event.pointerId,
+    startX: event.clientX,
+    startY: event.clientY,
+    lastX: event.clientX,
+    lastY: event.clientY,
+    scroller: scrollTargetAt(doc, point.x, point.y),
+    moved: false,
+    target,
+    range,
+    forwarding: Boolean(range || target.closest(DRAG_SELECTORS)),
+  };
+  dispatchPointer({ doc, type: 'pointerdown', target, event, x: point.x, y: point.y, buttons: 1 });
+  touchLayer.value?.setPointerCapture(event.pointerId);
+};
+
+const onTouchPointerMove = (event: PointerEvent): void => {
+  if (!drag || drag.pointerId !== event.pointerId) return;
+  const doc = frameDocument();
+  const point = framePoint(event);
+  if (!doc || !point) return;
+  if (drag.forwarding) {
+    drag.moved = true;
+    if (drag.range) driveRange(drag.range, point.x);
+    dispatchPointer({
+      doc,
+      type: 'pointermove',
+      target: drag.target,
+      event,
+      x: point.x,
+      y: point.y,
+      buttons: 1,
+    });
+    return;
+  }
+  if (
+    !drag.moved &&
+    Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) < DRAG_THRESHOLD
+  ) {
+    return;
+  }
+  drag.moved = true;
+  const dx = (event.clientX - drag.lastX) / scale.value;
+  const dy = (event.clientY - drag.lastY) / scale.value;
+  drag.lastX = event.clientX;
+  drag.lastY = event.clientY;
+  drag.scroller?.scrollBy({ top: -dy, left: -dx });
+};
+
+const endDrag = (event: PointerEvent): void => {
+  if (touchLayer.value?.hasPointerCapture(event.pointerId)) {
+    touchLayer.value.releasePointerCapture(event.pointerId);
+  }
+};
+
+const onTouchPointerUp = (event: PointerEvent): void => {
+  if (!drag || drag.pointerId !== event.pointerId) return;
+  const doc = frameDocument();
+  const point = framePoint(event);
+  const state = drag;
+  drag = null;
+  endDrag(event);
+  if (!doc || !point) return;
+  dispatchPointer({
+    doc,
+    type: 'pointerup',
+    target: state.target,
+    event,
+    x: point.x,
+    y: point.y,
+    buttons: 0,
+  });
+  if (state.range) {
+    state.range.dispatchEvent(new Event('change', { bubbles: true }));
+    return;
+  }
+  if (!state.moved && !state.forwarding) forwardClick(doc, point.x, point.y);
+};
+
+const onTouchPointerCancel = (event: PointerEvent): void => {
+  if (!drag || drag.pointerId !== event.pointerId) return;
+  drag = null;
+  endDrag(event);
+};
+
+const onTouchWheel = (event: WheelEvent): void => {
+  event.preventDefault();
+  const doc = frameDocument();
+  const point = framePoint(event);
+  if (!doc || !point) return;
+  scrollTargetAt(doc, point.x, point.y)?.scrollBy({
+    top: event.deltaY / scale.value,
+    left: event.deltaX / scale.value,
+  });
 };
 
 const ensureHost = (): void => {
@@ -270,6 +525,17 @@ onBeforeUnmount(() => {
               :title="messages.frameLabel"
               @load="onFrameLoad"
             />
+            <div
+              ref="touchLayer"
+              class="device-preview-aside__touch"
+              aria-hidden="true"
+              :style="{ cursor: TOUCH_CURSOR }"
+              @pointerdown="onTouchPointerDown"
+              @pointermove="onTouchPointerMove"
+              @pointerup="onTouchPointerUp"
+              @pointercancel="onTouchPointerCancel"
+              @wheel="onTouchWheel"
+            />
             <span
               v-if="preset.homeIndicator"
               class="device-preview-aside__home"
@@ -355,10 +621,20 @@ onBeforeUnmount(() => {
   background: var(--uilo-color-bg-surface);
 }
 
+/* 触控预览遮挡层：拦截 hover，并承载拖拽滚动与点击转发 */
+.device-preview-aside__touch {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  touch-action: none;
+  user-select: none;
+}
+
 .device-preview-aside__home {
   position: absolute;
   right: 50%;
   bottom: var(--uilo-space-2);
+  z-index: 3;
   width: 34%;
   height: 4px;
   transform: translateX(50%);

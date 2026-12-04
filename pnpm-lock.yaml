@@ -110,9 +110,9 @@ importers:
       '@uilo/kit-loading-overlay':
         specifier: ^0.1.1
         version: link:packages/feedback/loading-overlay
-      '@uilo/kit-location':
+      '@uilo/kit-navigation':
         specifier: ^0.1.1
-        version: link:packages/functions/location
+        version: link:packages/functions/navigation
       '@uilo/kit-menu':
         specifier: ^0.1.1
         version: link:packages/navigation/menu
@@ -3381,7 +3381,7 @@ importers:
         specifier: ^3.5.13
         version: 3.5.13(typescript@5.9.3)
 
-  packages/functions/location:
+  packages/functions/navigation:
     dependencies:
       '@uilo/kit-style':
         specifier: ^0.1.0
@@ -4367,9 +4367,9 @@ importers:
       '@uilo/kit-link':
         specifier: ^0.1.1
         version: link:../../basic/link
-      '@uilo/kit-location':
+      '@uilo/kit-navigation':
         specifier: ^0.1.1
-        version: link:../../functions/location
+        version: link:../../functions/navigation
       '@uilo/kit-style':
         specifier: ^0.1.0
         version: link:../../commons/style

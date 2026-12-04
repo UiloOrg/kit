@@ -6,6 +6,8 @@ import githubDark from '@shikijs/themes/github-dark';
 import ts from 'typescript';
 import { defineConfig, postcssIsolateStyles } from 'vitepress';
 
+import { linkPlugin } from './markdown-links.mjs';
+import { tableComponentPlugin } from './markdown-table.mjs';
 import { shikiTheme } from './shiki';
 import sidebar from './sidebar.json' with { type: 'json' };
 
@@ -283,11 +285,25 @@ const guideSidebar = {
 export default defineConfig({
   title: 'Uilo Kit',
   description: 'Uilo component library: design tokens, composition and accessibility',
+  head: [
+    [
+      'meta',
+      {
+        name: 'viewport',
+        content: 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no',
+      },
+    ],
+    ['meta', { name: 'format-detection', content: 'telephone=no, email=no, address=no' }],
+  ],
   srcExclude: ['agents/**', 'agents.local/**'],
   ignoreDeadLinks: [/^\/reports\//],
   markdown: {
     theme: shikiTheme,
     lineNumbers: false,
+    config: (md) => {
+      md.use(tableComponentPlugin);
+      md.use(linkPlugin);
+    },
   },
   themeConfig: {
     search: {

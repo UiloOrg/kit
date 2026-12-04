@@ -55,7 +55,7 @@ const messages = computed(() => themeMessages(lang.value));
   top: var(--vp-nav-height, 64px);
   right: 0;
   bottom: 0;
-  z-index: var(--uilo-z-base, 1000);
+  z-index: var(--uilo-z-base);
   display: flex;
   flex-direction: column;
   width: clamp(360px, 36vw, 440px);
