@@ -53,6 +53,12 @@ canvas {
   display: none;
 }
 
+/* 键盘焦点兜底：组件未单独声明时也有可见焦点环 */
+:focus-visible {
+  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
+  outline-offset: var(--uilo-focus-ring-offset);
+}
+
 * {
   -webkit-tap-highlight-color: transparent;
   scrollbar-color: var(--uilo-color-scrollbar-thumb) var(--uilo-color-scrollbar-track);
