@@ -14,10 +14,10 @@ const CONTROL_SELECTORS: Record<string, string[]> = {
   checkbox: ['.u-checkbox'],
   'checkbox-group': ['.u-checkbox'],
   radio: ['.u-radio'],
-  'radio-group': ['.u-radio'],
+  'radio-group': ['.u-radio-group__item'],
   switch: ['.u-switch'],
   upload: ['.u-upload'],
-  'color-picker': ['.u-color-picker'],
+  'color-picker': ['.u-color-picker__trigger'],
   pagination: ['.u-pagination__button'],
   tabs: ['.u-tabs__tab'],
   menu: ['.u-menu__item'],
@@ -28,7 +28,6 @@ const INPUT_SELECTORS: Record<string, string[]> = {
   textarea: ['.u-textarea__control'],
   'input-number': ['.u-input-number__input'],
   select: ['.u-select'],
-  'color-picker': ['.u-color-picker'],
 };
 
 const SPECIAL_COMPONENTS = new Set([
@@ -58,6 +57,9 @@ export function hasSpecialAudit(component: string): boolean {
 }
 
 export async function openMobilePage(expect: Expect, page: Page): Promise<void> {
+  await page.addInitScript(() => {
+    document.documentElement.setAttribute('data-uilo-touch', '');
+  });
   await page.goto('/');
   await page.waitForLoadState('networkidle', { timeout: 15_000 });
   await expect
@@ -105,7 +107,7 @@ async function expectTouchTargets(
       for (const element of document.querySelectorAll<HTMLElement>(selector)) {
         const rect = element.getBoundingClientRect();
         if (rect.width === 0 || rect.height === 0) continue;
-        if (rect.height < 43.5) {
+        if (rect.height < 43.5 || rect.width < 43.5) {
           rows.push({ selector, width: Math.round(rect.width), height: Math.round(rect.height) });
         }
       }

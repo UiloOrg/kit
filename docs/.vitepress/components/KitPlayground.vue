@@ -5,13 +5,31 @@ import { USelect } from '@uilo/kit-select';
 import { USwitch } from '@uilo/kit-switch';
 import { Repl } from '@vue/repl';
 import { useData } from 'vitepress';
-import { computed, defineAsyncComponent, onMounted, ref, watch } from 'vue';
+import {
+  computed,
+  defineAsyncComponent,
+  nextTick,
+  onBeforeUnmount,
+  onMounted,
+  ref,
+  watch,
+  type CSSProperties,
+} from 'vue';
 
 import {
   applyPlaygroundConfig,
   createPlaygroundStore,
   playgroundHeadHTML,
 } from '../playground/repl';
+
+import ResponsivePreviewControl from './ResponsivePreviewControl.vue';
+import { DEVICE_PRESETS, IPHONE_PRESET, type DevicePreset } from './device-preview/i18n';
+import {
+  devicePreviewDevice,
+  loadDevicePreviewState,
+  setDevicePreviewDevice,
+} from './device-preview/store';
+import { usePreviewFitScale } from './preview-fit';
 
 const Monaco = defineAsyncComponent(() => import('@vue/repl/monaco-editor'));
 
@@ -129,6 +147,60 @@ interface ReplHandle {
 
 const replRef = ref<ReplHandle | null>(null);
 const menuOpen = ref(false);
+
+const PREVIEW_STORAGE_KEY = 'uilo_playground_preview';
+const responsivePreview = ref(false);
+const previewDevice = devicePreviewDevice;
+const previewPreset = computed(
+  () => DEVICE_PRESETS.find((preset) => preset.id === previewDevice.value) ?? IPHONE_PRESET,
+);
+const replHost = ref<HTMLElement | null>(null);
+const previewStage = ref<HTMLElement | null>(null);
+const previewScale = usePreviewFitScale(previewStage, previewPreset, responsivePreview);
+const previewStyle = computed<CSSProperties>(() => {
+  if (!responsivePreview.value) return {};
+  return {
+    '--pg-preview-width': `${previewPreset.value.width}px`,
+    '--pg-preview-height': `${previewPreset.value.height}px`,
+    '--pg-preview-scale': `${previewScale.value}`,
+  } as CSSProperties;
+});
+
+let stageObserver: MutationObserver | null = null;
+let stageRequest = 0;
+
+const resolveStage = (): void => {
+  const next = replHost.value?.querySelector<HTMLElement>('.output-container') ?? null;
+  if (next !== previewStage.value) previewStage.value = next;
+};
+
+const scheduleResolve = (): void => {
+  cancelAnimationFrame(stageRequest);
+  stageRequest = requestAnimationFrame(resolveStage);
+};
+
+const watchPreviewStage = (): void => {
+  resolveStage();
+  if (!replHost.value || stageObserver) return;
+  stageObserver = new MutationObserver(() => {
+    if (!previewStage.value?.isConnected) scheduleResolve();
+  });
+  stageObserver.observe(replHost.value, { childList: true, subtree: true });
+};
+
+const loadResponsivePreview = (): void => {
+  if (typeof localStorage === 'undefined') return;
+  try {
+    responsivePreview.value = localStorage.getItem(PREVIEW_STORAGE_KEY) === 'true';
+  } catch {
+    // 隐私模式或存储不可用时保持内存状态
+  }
+};
+
+const selectPreviewDevice = (value: DevicePreset['id']): void => {
+  setDevicePreviewDevice(value);
+  scheduleResolve();
+};
 
 const current = computed(() => entries.value.find((entry) => entry.key === selected.value));
 
@@ -248,7 +320,16 @@ watch(
   },
 );
 watch(() => store.errors.length, syncStatus);
+watch(responsivePreview, (value) => {
+  try {
+    localStorage.setItem(PREVIEW_STORAGE_KEY, String(value));
+  } catch {
+    // 存储不可用时只保留内存状态
+  }
+});
 onMounted(async () => {
+  loadResponsivePreview();
+  loadDevicePreviewState();
   const params = new URLSearchParams(window.location.search);
   const component = params.get('component') ?? '';
   const example = params.get('example') ?? '';
@@ -258,6 +339,12 @@ onMounted(async () => {
   );
   selected.value = target?.key ?? entries.value[0]?.key ?? '';
   await loadExample(current.value);
+  await nextTick();
+  watchPreviewStage();
+});
+onBeforeUnmount(() => {
+  stageObserver?.disconnect();
+  cancelAnimationFrame(stageRequest);
 });
 </script>
 
@@ -279,6 +366,11 @@ onMounted(async () => {
             </span>
           </label>
           <div class="pg__actions">
+            <ResponsivePreviewControl
+              v-model:enabled="responsivePreview"
+              :device="previewDevice"
+              @update:device="selectPreviewDevice"
+            />
             <span class="pg__status" :data-state="status">
               <span class="pg__status-text">{{ statusText }}</span>
             </span>
@@ -355,7 +447,12 @@ onMounted(async () => {
 
     <div class="pg__body">
       <ClientOnly>
-        <div class="pg__repl">
+        <div
+          ref="replHost"
+          class="pg__repl"
+          :class="{ 'is-responsive': responsivePreview }"
+          :style="previewStyle"
+        >
           <Repl
             :key="replKey"
             ref="replRef"
@@ -516,6 +613,23 @@ onMounted(async () => {
   height: 100%;
   color: var(--uilo-color-text-primary);
   font-family: var(--uilo-font-sans);
+}
+
+/* 响应式预览：把 Repl 的预览 iframe 缩放到选中的设备视口，媒体查询仍按设备宽度生效 */
+.pg__repl.is-responsive :deep(.iframe-container) {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--pg-preview-width);
+  height: var(--pg-preview-height);
+  overflow: hidden;
+  border-radius: var(--uilo-radius-xl);
+  background: var(--uilo-color-bg-surface);
+  box-shadow:
+    0 0 0 1px var(--uilo-color-border-strong),
+    var(--uilo-shadow-md);
+  transform: translate(-50%, -50%) scale(var(--pg-preview-scale));
+  transform-origin: center center;
 }
 
 /* 工具栏已接管 Show Error / Auto Save；Repl 关闭这两个按钮后仍会渲染 16px 背景浮层。 */
