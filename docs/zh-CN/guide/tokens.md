@@ -21,6 +21,8 @@
 | 颜色 | `--uilo-color-text-secondary`                        |
 | 间距 | `--uilo-space-4`                                     |
 | 圆角 | `--uilo-radius-md`                                   |
+| 边框 | `--uilo-border-width-hairline`                       |
+| 对齐 | `--uilo-pixel-offset`                                |
 | 控件 | `--uilo-control-height-md`                           |
 | 字体 | `--uilo-font-size-body`、`--uilo-font-weight-medium` |
 | 阴影 | `--uilo-shadow-sm`                                   |
@@ -28,28 +30,34 @@
 
 ## 常用 token
 
-| 角色     | Token                         |
-| -------- | ----------------------------- |
-| 主文本   | `--uilo-color-text-primary`   |
-| 次要文本 | `--uilo-color-text-muted`     |
-| 表面     | `--uilo-color-bg-surface`     |
-| 抬升表面 | `--uilo-color-bg-raised`      |
-| 默认边框 | `--uilo-color-border-default` |
-| 焦点环   | `--uilo-color-focus-ring`     |
-| 强调色   | `--uilo-color-action-primary` |
-| 成功     | `--uilo-color-state-success`  |
-| 危险     | `--uilo-color-state-danger`   |
-| 控件高度 | `--uilo-control-height-md`    |
+| 角色     | Token                          |
+| -------- | ------------------------------ |
+| 主文本   | `--uilo-color-text-primary`    |
+| 次要文本 | `--uilo-color-text-muted`      |
+| 表面     | `--uilo-color-bg-surface`      |
+| 抬升表面 | `--uilo-color-bg-raised`       |
+| 默认边框 | `--uilo-color-border-default`  |
+| 边框宽度 | `--uilo-border-width-hairline` |
+| 像素对齐 | `--uilo-pixel-offset`          |
+| 焦点环   | `--uilo-color-focus-ring`      |
+| 强调色   | `--uilo-color-action-primary`  |
+| 成功     | `--uilo-color-state-success`   |
+| 危险     | `--uilo-color-state-danger`    |
+| 控件高度 | `--uilo-control-height-md`     |
 
 ## 在 CSS 中使用
 
 ```css
 .panel {
   padding: var(--uilo-space-4);
-  border: 1px solid var(--uilo-color-border-default);
+  border: var(--uilo-border-width-hairline) solid var(--uilo-color-border-default);
   border-radius: var(--uilo-radius-lg);
   background: var(--uilo-color-bg-surface);
   color: var(--uilo-color-text-primary);
+}
+
+.tabs__indicator {
+  bottom: calc(-1 * var(--uilo-pixel-offset));
 }
 ```
 
@@ -74,9 +82,35 @@ setTokens({
 <section data-theme="dark">...</section>
 ```
 
+## 触屏尺寸
+
+触屏设备沿用同一套 token，只在 `pointer: coarse` 断点覆盖触控相关值。文档站设备预览通过 `html[data-uilo-touch]` 模拟同一状态，移动端示例无需改组件源码即可与真机一致。
+
+| Token                         | 桌面   | 触屏      |
+| ----------------------------- | ------ | --------- |
+| `--uilo-control-height-touch` | `44px` | `2.75rem` |
+| `--uilo-font-size-input-sm`   | `12px` | `1rem`    |
+| `--uilo-font-size-input-md`   | `13px` | `1rem`    |
+| `--uilo-font-size-input-lg`   | `14px` | `1rem`    |
+
+## 组件尺寸刻度
+
+组件样式用 `--uilo-size-<n>` 承载内在尺寸，不再写死 px；刻度由 `--uilo-unit` 驱动：
+
+- 桌面：`--uilo-unit: 1px`，`--uilo-size-20` 解析为 `20px`。
+- 触屏：`--uilo-unit: 0.0625rem`，`--uilo-size-20` 解析为 `1.25rem`。
+- 语义长度 token（`space`、`font-size`、`icon-size`、`control-height`、`radius`、浮层/抽屉尺寸）同样基于该单位：桌面保持 `px`，触屏自动变为 `rem`。
+
+```css
+.u-badge {
+  height: var(--uilo-size-20);
+}
+```
+
 ## 规则
 
-- 业务组件不硬编码颜色、间距、圆角与阴影。
+- 业务组件不硬编码颜色、间距、圆角、阴影、边框与组件内在尺寸；使用 `--uilo-size-*` 或语义 token。
+- 1px 位置微调统一用 `--uilo-pixel-offset`，不写字面量 `1px` / `-1px`。
 - 覆盖语义层，不改原始层，不写组件内部选择器。
 - 品牌主题写在 `[data-brand="..."]` 或使用 `setBrand`。
 - 新增 token 必须同时提供浅色与深色映射。

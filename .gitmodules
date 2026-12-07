@@ -197,6 +197,9 @@
 [submodule "packages/functions/env"]
 	path = packages/functions/env
 	url = git@github.com:UiloOrg/kit-env.git
+[submodule "packages/functions/unit"]
+	path = packages/functions/unit
+	url = git@github.com:UiloOrg/kit-unit.git
 [submodule "packages/functions/script"]
 	path = packages/functions/script
 	url = git@github.com:UiloOrg/kit-script.git

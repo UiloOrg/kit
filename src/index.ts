@@ -11,6 +11,7 @@ export * from '@uilo/kit-clipboard';
 export * from '@uilo/kit-canvas';
 export * from '@uilo/kit-script';
 export * from '@uilo/kit-env';
+export * from '@uilo/kit-unit';
 export * from '@uilo/kit-navigation';
 export * from '@uilo/kit-i18n';
 export * from '@uilo/kit-button';

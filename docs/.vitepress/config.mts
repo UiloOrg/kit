@@ -8,6 +8,7 @@ import { defineConfig, postcssIsolateStyles } from 'vitepress';
 
 import { linkPlugin } from './markdown-links.mjs';
 import { tableComponentPlugin } from './markdown-table.mjs';
+import mobileTouchMedia from './mobile-touch-media.mjs';
 import { shikiTheme } from './shiki';
 import sidebar from './sidebar.json' with { type: 'json' };
 
@@ -405,6 +406,7 @@ export default defineConfig({
             includeFiles: [/base\.css/, /vp-doc\.css/, /custom\.css/],
             exclude: [/^\.example/],
           }),
+          mobileTouchMedia(),
         ],
       },
     },

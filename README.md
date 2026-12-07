@@ -5,6 +5,7 @@ Uilo 前端能力套件的聚合入口，覆盖组件（components）、组合�
 - 组件分类：basic、form、feedback、layout、navigation、overlay、data
 - 基础库：`@uilo/kit-tokens`（设计令牌）、`@uilo/kit-config`（默认值）、`@uilo/kit-overlay`（浮层运行时）
 - 组合式函数：`@uilo/kit-use-id`、`@uilo/kit-use-controllable-state`
+- 前端函数：`@uilo/kit-env`、`@uilo/kit-unit`（内联样式响应式单位）等
 
 ## 安装
 

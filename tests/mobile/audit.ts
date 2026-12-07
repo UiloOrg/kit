@@ -241,6 +241,25 @@ export async function checkSpecial(expect: Expect, page: Page, component: string
   if (component === 'switch') return expectSwitchHitArea(expect, page);
 }
 
+/** 示例排版：窄屏下示例标题不应被挤压成多行。 */
+export async function checkExampleText(
+  expect: Expect,
+  page: Page,
+  component: string,
+): Promise<void> {
+  const wrapped = await page.evaluate(() =>
+    [...document.querySelectorAll<HTMLElement>('.demo-item__title')].flatMap((element) => {
+      if (element.getBoundingClientRect().width === 0) return [];
+      const range = document.createRange();
+      range.selectNodeContents(element);
+      const lines = new Set([...range.getClientRects()].map((rect) => Math.round(rect.top))).size;
+      return lines > 1 ? [{ text: element.textContent ?? '', lines }] : [];
+    }),
+  );
+  log(component, 'example-text', wrapped);
+  expect(wrapped, `示例标题被挤压换行：${JSON.stringify(wrapped)}`).toEqual([]);
+}
+
 export async function captureFor(
   page: Page,
   testInfo: TestInfo,

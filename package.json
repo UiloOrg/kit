@@ -37,6 +37,7 @@
     "test:mobile:gen": "node scripts/gen-mobile-e2e.mjs",
     "skeleton": "node scripts/skeleton.mjs",
     "test:scripts": "node --test tests/scripts/*.test.mjs",
+    "units:check": "uilo-validate-units --root packages --tokens packages/commons/tokens/src/styles/tokens.css",
     "docs:readmes": "node scripts/sync-readmes.mjs"
   },
   "dependencies": {
@@ -111,6 +112,7 @@
     "@uilo/kit-toolbar": "^0.2.0",
     "@uilo/kit-tooltip": "^0.2.0",
     "@uilo/kit-tree": "^0.2.0",
+    "@uilo/kit-unit": "^0.1.0",
     "@uilo/kit-typography": "^0.2.0",
     "@uilo/kit-upload": "^0.2.0",
     "@uilo/kit-use-async-action": "^0.1.1",

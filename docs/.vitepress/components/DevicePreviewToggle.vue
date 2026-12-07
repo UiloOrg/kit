@@ -8,6 +8,8 @@ import {
   devicePreviewAvailable,
   devicePreviewHasExamples,
   devicePreviewMode,
+  loadDevicePreviewState,
+  restoreDevicePreview,
   setDevicePreviewMode,
   toggleDevicePreview,
 } from './device-preview/store';
@@ -28,6 +30,7 @@ const detectExamples = (): void => {
   devicePreviewHasExamples.value = hasExamples.value;
   devicePreviewAvailable.value = isComponentPage.value;
   if (!devicePreviewAvailable.value) setDevicePreviewMode(false);
+  else if (!compact.value) restoreDevicePreview();
 };
 
 const scheduleDetect = (): void => {
@@ -49,6 +52,7 @@ const syncCompact = (): void => {
   if (!media) return;
   compact.value = media.matches;
   if (media.matches) setDevicePreviewMode(false);
+  else if (devicePreviewAvailable.value) restoreDevicePreview();
 };
 
 watch(
@@ -72,6 +76,7 @@ watch(
 );
 
 onMounted(async () => {
+  loadDevicePreviewState();
   media = window.matchMedia('(max-width: 1279px)');
   media.addEventListener('change', syncCompact);
   syncCompact();

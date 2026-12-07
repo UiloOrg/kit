@@ -1,5 +1,13 @@
 <script setup lang="ts">
-import { defineAsyncComponent, onBeforeUnmount, onMounted, ref, type Component } from 'vue';
+import {
+  defineAsyncComponent,
+  markRaw,
+  onBeforeUnmount,
+  onMounted,
+  ref,
+  shallowRef,
+  type Component,
+} from 'vue';
 
 import { installPreviewDpr } from './preview-dpr';
 import { installPreviewTouch } from './preview-touch';
@@ -48,7 +56,7 @@ interface RunnerEntry {
 const component = ref('');
 const exampleName = ref('');
 const locale = ref('zh-CN');
-const entries = ref<RunnerEntry[]>([]);
+const entries = shallowRef<RunnerEntry[]>([]);
 const files = new Map<string, ExampleFile>();
 
 /** 组件页 slug 与包目录同名；functions/hooks/commons 的页面 slug 带 `kit-` 前缀。 */
@@ -129,7 +137,7 @@ const resolveEntry = (): void => {
       return {
         key,
         title: resolveTitle(key, showTitles, titles, messages),
-        component: loader ? defineAsyncComponent(loader) : { render: () => null },
+        component: loader ? markRaw(defineAsyncComponent(loader)) : markRaw({ render: () => null }),
       };
     });
 };

@@ -14,8 +14,10 @@ import {
 } from './device-preview/i18n';
 import {
   devicePreviewAvailable,
+  devicePreviewDevice,
   devicePreviewHasExamples,
   devicePreviewMode,
+  setDevicePreviewDevice,
 } from './device-preview/store';
 
 const SOURCE_PARENT = 'uilo-device-preview';
@@ -33,7 +35,9 @@ const available = computed(() => isComponentPage.value && devicePreviewAvailable
 const hasExamples = computed(() => devicePreviewHasExamples.value);
 const open = devicePreviewMode;
 
-const preset = ref<DevicePreset>(IPHONE_PRESET);
+const preset = computed<DevicePreset>(
+  () => DEVICE_PRESETS.find((item) => item.id === devicePreviewDevice.value) ?? IPHONE_PRESET,
+);
 const deviceOptions = computed(() =>
   DEVICE_PRESETS.map((item) => ({ label: messages.value[item.labelKey], value: item.id })),
 );
@@ -85,7 +89,7 @@ const measure = (): void => {
 
 const selectDevice = (value: string | number): void => {
   const next = DEVICE_PRESETS.find((item) => item.id === value);
-  if (next) preset.value = next;
+  if (next) setDevicePreviewDevice(next.id);
 };
 
 const touchLayer = ref<HTMLElement | null>(null);

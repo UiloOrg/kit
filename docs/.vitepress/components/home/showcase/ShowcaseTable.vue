@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { UBadge } from '@uilo/kit-badge';
 import { UTable, type TableColumn, type TableRow } from '@uilo/kit-table';
+import { px } from '@uilo/kit-unit';
 import { computed } from 'vue';
 
 import type { HomeCopy } from '../../home-copy';
@@ -11,8 +12,8 @@ const props = defineProps<{
 
 const columns = computed<TableColumn[]>(() => [
   { key: 'name', title: props.labels.tableName },
-  { key: 'version', title: props.labels.tableVersion, width: '88px' },
-  { key: 'status', title: props.labels.tableStatus, width: '104px' },
+  { key: 'version', title: props.labels.tableVersion, width: px(88) },
+  { key: 'status', title: props.labels.tableStatus, width: px(104) },
 ]);
 
 const rows: TableRow[] = [

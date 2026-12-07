@@ -13,9 +13,9 @@ Uilo Kit targets dense desktop interfaces. Layout primitives and spacing come fr
 | Element      | Value      |
 | ------------ | ---------- |
 | Body text    | 13px / 1.5 |
-| Controls sm  | 28px       |
-| Controls md  | 32px       |
-| Controls lg  | 36px       |
+| Controls sm  | 30px       |
+| Controls md  | 34px       |
+| Controls lg  | 38px       |
 | Touch target | 44px       |
 
 Use `sm` in toolbars and tables, `md` by default, `lg` for primary forms. Do not mix more than two control sizes in one region.
@@ -51,7 +51,7 @@ Sidebars use 240 or 280px. Keep a 24–32px content padding and let the layout c
 - Collapse navigation before shrinking content.
 - Keep tables scrollable instead of squeezing columns.
 - Stack form actions below 640px.
-- Never shrink controls below 28px on desktop or 44px touch targets on mobile.
+- Never shrink controls below 30px on desktop or 44px touch targets on mobile.
 
 ## Next
 

@@ -6,7 +6,7 @@
 ## 差异
 
 - 定位：前端能力套件聚合仓（base-vue 对应物），不是纯组件库；`packages/<分类>/<子库>` 为独立子库，分类包含 components（UI）、hooks（组合式）、functions（浏览器工具）、commons（tokens/style/config/overlay 等基础库）。
-- functions 与组件一致：每个功能库一个独立 Git 仓 + 独立 npm 包 + submodule（如 `packages/functions/clipboard` → `@uilo/kit-clipboard`、`functions/canvas` → `@uilo/kit-canvas`、`functions/script` → `@uilo/kit-script`、`functions/env` → `@uilo/kit-env`）；禁止做聚合包。
+- functions 与组件一致：每个功能库一个独立 Git 仓 + 独立 npm 包 + submodule（如 `packages/functions/clipboard` → `@uilo/kit-clipboard`、`functions/canvas` → `@uilo/kit-canvas`、`functions/script` → `@uilo/kit-script`、`functions/env` → `@uilo/kit-env`、`functions/unit` → `@uilo/kit-unit`）；禁止做聚合包。
 - 命令：`pnpm install`、`pnpm build`、`pnpm test`、`pnpm typecheck`、`pnpm lint`
 
 ## 强制读取
@@ -22,6 +22,7 @@
 ## 强制红线
 
 - 先提交并推送三级子仓，再更新本仓指针。
-- tokens 只在 `commons/tokens`（`@uilo/kit-tokens`）维护，禁止各处硬编码。
+- tokens 只在 `commons/tokens`（`@uilo/kit-tokens`）维护，组件样式一律接入 `var(--uilo-*)`，禁止硬编码；改 token 按 `前端样式规范.md` 同步定制表单并跑 `pnpm test:tokens`；边框宽度用 `--uilo-border-width-*`，1px 位置微调用 `--uilo-pixel-offset`。
+- template / script 内联样式中的设计稿尺寸统一用 `@uilo/kit-unit` 的 `px()`：桌面输出 px，触屏输出 rem；禁止在 `:style` 里直接写 px。
 - 组件测试只放各包 `tests/`。
 - 每个组件必须有 `AGENTS.md`、`src/i18n/en-US.json` 与中英文示例；含中文文案的示例缺少 `.en-US.vue` 时文档生成失败。

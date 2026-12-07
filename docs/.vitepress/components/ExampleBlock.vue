@@ -49,7 +49,9 @@ const playground = computed(() => {
     :data-component="component"
     :data-example="example"
   >
-    <div v-if="!devicePreviewMode" class="example__preview vp-raw"><slot /></div>
+    <div v-if="!devicePreviewMode" class="example__preview vp-raw">
+      <ClientOnly><slot /></ClientOnly>
+    </div>
     <DocCode v-if="showCode" class="example__code" :code="source" language="vue" />
     <div class="example__bar">
       <button v-if="!devicePreviewMode" type="button" class="example__toggle" @click="open = !open">

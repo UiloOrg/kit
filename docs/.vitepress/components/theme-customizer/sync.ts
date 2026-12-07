@@ -49,9 +49,9 @@ const ACTION_LINK_BY_CHILD = new Map<string, (typeof actionColorLinks)[number]>(
 const COLOR_FAMILY = /^--uilo-color-(brand|neutral|blue|green|amber|red)-(\d+)$/;
 const NUMERIC_SIZE_FAMILY = /^--uilo-(space|font-size|icon-size)-(\d+)$/;
 const NAMED_SIZE_FAMILY =
-  /^--uilo-(radius|control-height|row-height|popup-width|drawer-width|drawer-height|media-control-size)(?:-([\w-]+))?$/;
+  /^--uilo-(radius|control-height|row-height|popup-width|drawer-width|drawer-height|media-control-size|border-width|pixel-offset)(?:-([\w-]+))?$/;
 const SIZE_TOKEN_FAMILY =
-  /^--uilo-(space|font-size|icon-size|radius|control-height|row-height|popup-width|drawer-width|drawer-height|scrollbar-size|scrollbar-radius|focus-ring-width|focus-ring-offset|media-control-size|media-dot-size|media-image-max-width|app-header-height|app-footer-height|app-aside-width|app-aside-collapsed-width|letter-spacing)(?:-[\w-]+)?$/;
+  /^--uilo-(space|font-size|icon-size|radius|control-height|row-height|popup-width|drawer-width|drawer-height|scrollbar-size|scrollbar-radius|focus-ring-width|focus-ring-offset|media-control-size|media-dot-size|media-image-max-width|app-header-height|app-footer-height|app-aside-width|app-aside-collapsed-width|letter-spacing|border-width|pixel-offset)(?:-[\w-]+)?$/;
 const UNITLESS_NUMBER_FAMILY = /^--uilo-(line-height|font-weight)(?:-[\w-]+)?$/;
 const SKIP_SIZE_NAMES = new Set(['--uilo-radius-full']);
 
@@ -70,6 +70,8 @@ const FAMILY_LABEL: Record<string, { 'zh-CN': string; 'en-US': string }> = {
   radius: { 'zh-CN': '圆角', 'en-US': 'radius' },
   'control-height': { 'zh-CN': '控件高度', 'en-US': 'control height' },
   'row-height': { 'zh-CN': '行高', 'en-US': 'row height' },
+  'border-width': { 'zh-CN': '边框宽度', 'en-US': 'border width' },
+  'pixel-offset': { 'zh-CN': '像素对齐', 'en-US': 'pixel alignment' },
   'popup-width': { 'zh-CN': '浮层宽度', 'en-US': 'popup width' },
   'drawer-width': { 'zh-CN': '抽屉宽度', 'en-US': 'drawer width' },
   'drawer-height': { 'zh-CN': '抽屉高度', 'en-US': 'drawer height' },
@@ -166,7 +168,10 @@ export const isSizeToken = (name: string): boolean =>
   SIZE_TOKEN_FAMILY.test(name) || UNITLESS_NUMBER_FAMILY.test(name);
 
 export const parseSizeValue = (value: string): SizeValue | null => {
-  const match = /^(-?\d+(?:\.\d+)?)(px|rem|em|%)?$/.exec(value.trim());
+  const trimmed = value.trim();
+  const unitScale = /^calc\((\d+(?:\.\d+)?) \* var\(--uilo-unit\)\)$/.exec(trimmed);
+  if (unitScale) return { number: Number.parseFloat(unitScale[1]), unit: 'px' };
+  const match = /^(-?\d+(?:\.\d+)?)(px|rem|em|%)?$/.exec(trimmed);
   if (!match) return null;
   return { number: Number.parseFloat(match[1]), unit: (match[2] as SizeUnit | undefined) ?? 'px' };
 };

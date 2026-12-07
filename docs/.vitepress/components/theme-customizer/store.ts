@@ -20,6 +20,7 @@ export interface TokenGroup {
 export const tokens: readonly TokenEntry[] = tokenMeta;
 export const tokenNames = tokens.map((token) => token.name);
 const tokenMap = new Map<string, TokenMeta>(tokens.map((token) => [token.name, token]));
+const INTERNAL_TOKEN = /^--uilo-(unit|size-\d)/;
 
 export const isColorToken = (name: string): boolean => tokenMap.get(name)?.isColor ?? false;
 
@@ -79,6 +80,7 @@ export const groups = computed<TokenGroup[]>(() => {
   const result: TokenGroup[] = [];
   const index = new Map<string, TokenGroup>();
   for (const token of tokens) {
+    if (INTERNAL_TOKEN.test(token.name)) continue;
     let group = index.get(token.group);
     if (!group) {
       group = { key: token.group, entries: [] };
