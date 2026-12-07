@@ -166,26 +166,16 @@ const previewStyle = computed<CSSProperties>(() => {
   } as CSSProperties;
 });
 
-let stageObserver: MutationObserver | null = null;
 let stageRequest = 0;
 
-const resolveStage = (): void => {
+const resolveStage = (attempt = 0): void => {
   const next = replHost.value?.querySelector<HTMLElement>('.output-container') ?? null;
-  if (next !== previewStage.value) previewStage.value = next;
-};
-
-const scheduleResolve = (): void => {
-  cancelAnimationFrame(stageRequest);
-  stageRequest = requestAnimationFrame(resolveStage);
-};
-
-const watchPreviewStage = (): void => {
-  resolveStage();
-  if (!replHost.value || stageObserver) return;
-  stageObserver = new MutationObserver(() => {
-    if (!previewStage.value?.isConnected) scheduleResolve();
-  });
-  stageObserver.observe(replHost.value, { childList: true, subtree: true });
+  if (next) {
+    previewStage.value = next;
+    return;
+  }
+  if (attempt >= 10) return;
+  stageRequest = requestAnimationFrame(() => resolveStage(attempt + 1));
 };
 
 const loadResponsivePreview = (): void => {
@@ -199,7 +189,6 @@ const loadResponsivePreview = (): void => {
 
 const selectPreviewDevice = (value: DevicePreset['id']): void => {
   setDevicePreviewDevice(value);
-  scheduleResolve();
 };
 
 const current = computed(() => entries.value.find((entry) => entry.key === selected.value));
@@ -320,6 +309,11 @@ watch(
   },
 );
 watch(() => store.errors.length, syncStatus);
+watch(replKey, async () => {
+  previewStage.value = null;
+  await nextTick();
+  resolveStage();
+});
 watch(responsivePreview, (value) => {
   try {
     localStorage.setItem(PREVIEW_STORAGE_KEY, String(value));
@@ -340,10 +334,9 @@ onMounted(async () => {
   selected.value = target?.key ?? entries.value[0]?.key ?? '';
   await loadExample(current.value);
   await nextTick();
-  watchPreviewStage();
+  resolveStage();
 });
 onBeforeUnmount(() => {
-  stageObserver?.disconnect();
   cancelAnimationFrame(stageRequest);
 });
 </script>
