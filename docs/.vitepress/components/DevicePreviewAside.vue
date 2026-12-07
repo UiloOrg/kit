@@ -13,6 +13,11 @@ import {
   type DevicePreset,
 } from './device-preview/i18n';
 import {
+  forwardPreviewClick,
+  forwardPreviewWheel,
+  shouldForwardPreviewClick,
+} from './device-preview/pointer';
+import {
   devicePreviewAvailable,
   devicePreviewDevice,
   devicePreviewHasExamples,
@@ -231,22 +236,6 @@ const driveRange = (input: HTMLInputElement, x: number): void => {
   input.dispatchEvent(new Event('input', { bubbles: true }));
 };
 
-const forwardClick = (doc: Document, x: number, y: number): void => {
-  const target = doc.elementFromPoint(x, y) as HTMLElement | null;
-  if (!target) return;
-  target.focus?.({ preventScroll: true });
-  target.dispatchEvent(
-    new MouseEvent('click', {
-      bubbles: true,
-      cancelable: true,
-      view: doc.defaultView ?? undefined,
-      clientX: x,
-      clientY: y,
-      button: 0,
-    }),
-  );
-};
-
 const onTouchPointerDown = (event: PointerEvent): void => {
   if (event.button !== 0) return;
   const doc = frameDocument();
@@ -277,7 +266,12 @@ const onTouchPointerMove = (event: PointerEvent): void => {
   const point = framePoint(event);
   if (!doc || !point) return;
   if (drag.forwarding) {
-    drag.moved = true;
+    if (
+      !drag.moved &&
+      Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) >= DRAG_THRESHOLD
+    ) {
+      drag.moved = true;
+    }
     if (drag.range) driveRange(drag.range, point.x);
     dispatchPointer({
       doc,
@@ -329,9 +323,10 @@ const onTouchPointerUp = (event: PointerEvent): void => {
   });
   if (state.range) {
     state.range.dispatchEvent(new Event('change', { bubbles: true }));
-    return;
   }
-  if (!state.moved && !state.forwarding) forwardClick(doc, point.x, point.y);
+  if (shouldForwardPreviewClick(state.moved, Boolean(state.range))) {
+    forwardPreviewClick(doc, point.x, point.y);
+  }
 };
 
 const onTouchPointerCancel = (event: PointerEvent): void => {
@@ -345,6 +340,10 @@ const onTouchWheel = (event: WheelEvent): void => {
   const doc = frameDocument();
   const point = framePoint(event);
   if (!doc || !point) return;
+  if (event.ctrlKey) {
+    forwardPreviewWheel(doc, point.x, point.y, event);
+    return;
+  }
   scrollTargetAt(doc, point.x, point.y)?.scrollBy({
     top: event.deltaY / scale.value,
     left: event.deltaX / scale.value,
