@@ -9,6 +9,7 @@ import { defineConfig, postcssIsolateStyles } from 'vitepress';
 import { linkPlugin } from './markdown-links.mjs';
 import { tableComponentPlugin } from './markdown-table.mjs';
 import mobileTouchMedia from './mobile-touch-media.mjs';
+import { monacoNlsPlugin } from './playground/monaco-nls-transform.mjs';
 import { shikiTheme } from './shiki';
 import sidebar from './sidebar.json' with { type: 'json' };
 
@@ -415,7 +416,7 @@ export default defineConfig({
       __UILO_DEV_PACKAGES__: JSON.stringify(devPackages),
       __UILO_TYPE_DECLARATIONS__: JSON.stringify(typeDeclarations),
     },
-    plugins: [replThemePlugin(), devNoCachePlugin()],
+    plugins: [replThemePlugin(), monacoNlsPlugin(), devNoCachePlugin()],
     optimizeDeps: { exclude: ['@vue/repl'] },
     server: {
       fs: { allow: [repoRoot] },

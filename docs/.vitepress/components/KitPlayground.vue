@@ -16,6 +16,7 @@ import {
   type CSSProperties,
 } from 'vue';
 
+import { applyMonacoNls } from '../playground/monaco-nls';
 import {
   applyPlaygroundConfig,
   createPlaygroundStore,
@@ -66,6 +67,7 @@ const readmeEn = import.meta.glob('../../../packages/*/*/README.md', {
 }) as Record<string, string>;
 
 const locale = computed(() => (lang.value.startsWith('en') ? 'en' : 'zh'));
+watch(locale, applyMonacoNls, { immediate: true });
 
 interface Entry {
   key: string;
