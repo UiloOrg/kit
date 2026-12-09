@@ -1,10 +1,12 @@
 import { execFileSync } from 'node:child_process';
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const componentRoots = ['basic', 'form', 'feedback', 'layout', 'navigation', 'overlay', 'data'];
 const extraRoots = ['commons', 'hooks', 'functions'];
 const kitRoot = process.cwd();
+const brandDir = join(kitRoot, 'docs', 'public', 'brand');
+const brandAssets = ['uilo-kit-lockup.svg', 'uilo-kit-lockup-dark.svg'];
 const docsBase = (process.env.UILO_DOCS_URL ?? 'https://uilo.dev').replace(/\/+$/, '');
 const errors = [];
 let generated = 0;
@@ -45,9 +47,18 @@ const auditReadme = ({ pkg, dir, file, locale, sections, slug, examples = [], au
   }
 };
 
+// 优先使用本仓安装的生成器，避免各子仓旧版本导致产物不一致；UILO_DOCS_BIN 可指向源码。
+const docsBin =
+  process.env.UILO_DOCS_BIN ?? join(kitRoot, 'node_modules', '@uilo', 'cli-docs', 'src', 'cli.mjs');
+const useDocsBin = existsSync(docsBin);
+
 const generate = (dir, pkg) => {
   try {
-    execFileSync('pnpm', ['exec', 'uilo-docs', '--root', '.', '--standalone'], {
+    const command = useDocsBin ? process.execPath : 'pnpm';
+    const args = useDocsBin
+      ? [docsBin, '--root', '.', '--standalone']
+      : ['exec', 'uilo-docs', '--root', '.', '--standalone'];
+    execFileSync(command, args, {
       cwd: dir,
       stdio: 'ignore',
       timeout: 120_000,
@@ -68,7 +79,15 @@ const componentSections = (locale) =>
 const extraSections = (locale) =>
   locale === 'en-US' ? ['## Install', '## Usage'] : ['## 安装', '## 使用'];
 
+// README 的相对路径横幅依赖包内 assets，生成前从品牌目录同步，保证子仓可独立展示。
+const ensureBrandAssets = (dir) => {
+  const target = join(dir, 'assets');
+  mkdirSync(target, { recursive: true });
+  for (const file of brandAssets) copyFileSync(join(brandDir, file), join(target, file));
+};
+
 const syncReadme = (dir, pkg, { slug, sections, examples = [] }) => {
+  ensureBrandAssets(dir);
   if (!generate(dir, pkg)) return;
   for (const [locale, file] of [
     ['en-US', 'README.md'],
@@ -103,10 +122,6 @@ const syncComponent = (dir, pkg) => {
 };
 
 const syncExtra = (dir, pkg) => {
-  const srcDir = join(dir, 'src');
-  const hasComponent =
-    existsSync(srcDir) && readdirSync(srcDir).some((file) => file.endsWith('.vue'));
-  if (!hasComponent) return;
   const examplesDir = join(dir, 'examples');
   const examples = existsSync(examplesDir)
     ? readdirSync(examplesDir).filter(
@@ -144,8 +159,12 @@ for (const root of componentRoots) {
 for (const root of extraRoots) {
   walk(root, (dir, pkg) => {
     const hasContent = existsSync(join(dir, 'content', 'zh-CN.md'));
-    if (typeof pkg.uilo?.name !== 'string' && pkg.uilo?.titles && hasContent) syncExtra(dir, pkg);
+    if (typeof pkg.uilo?.name !== 'string' && hasContent) syncExtra(dir, pkg);
   });
+}
+for (const name of ['tokens', 'sub-components']) {
+  const dir = join(kitRoot, 'packages', 'commons', name);
+  if (existsSync(join(dir, 'README.md'))) ensureBrandAssets(dir);
 }
 
 if (errors.length > 0) {

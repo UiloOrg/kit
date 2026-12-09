@@ -120,7 +120,11 @@ describe('更新日志页面生成', () => {
   it('组件库总览按语言读取根 CHANGELOG', async (t) => {
     const root = await mkdtemp(join(tmpdir(), 'uilo-changelog-'));
     t.after(() => rm(root, { recursive: true, force: true }));
-    await writeFile(join(root, 'CHANGELOG.md'), '# @uilo/kit\n\n## 0.2.0\n\n- Aggregate update\n', 'utf8');
+    await writeFile(
+      join(root, 'CHANGELOG.md'),
+      '# @uilo/kit\n\n## 0.2.0\n\n- Aggregate update\n',
+      'utf8',
+    );
     await writeFile(
       join(root, 'CHANGELOG.zh-CN.md'),
       '# @uilo/kit\n\n## 0.2.0\n\n- 聚合更新\n',
@@ -136,5 +140,17 @@ describe('更新日志页面生成', () => {
     assert.match(en, /# Component library changelog/);
     assert.match(en, /Aggregate update/);
     assert.doesNotMatch(en, /聚合更新/);
+  });
+
+  it('组件库总览只有英文更新日志时报错', async (t) => {
+    const root = await mkdtemp(join(tmpdir(), 'uilo-changelog-'));
+    t.after(() => rm(root, { recursive: true, force: true }));
+    await writeFile(
+      join(root, 'CHANGELOG.md'),
+      '# @uilo/kit\n\n## 0.2.0\n\n- Aggregate update\n',
+      'utf8',
+    );
+
+    assert.throws(() => generateChangelogPages({ root }), /组件库总览更新日志必须同时提供/);
   });
 });

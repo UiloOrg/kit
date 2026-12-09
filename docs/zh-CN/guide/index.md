@@ -8,14 +8,14 @@ Uilo Kit 是面向 Vue 3 的前端能力套件，而不只是一组组件。它�
 
 ### 六项改变开发方式的差异化能力
 
-| 能力 | 你得到什么 |
-| --- | --- |
-| 响应式深入到交互层 | 容器查询 + 指针能力判定；布局用 px、字号用 rem，触屏自动切换到合适的交互表面。见[布局与密度](/guide/layout)。 |
-| 路由无关的 Location | 由策略与插件构成的 `Location` 抽象，组件永不依赖 vue-router；外链统一走注入的 `openExternal`。见 [kit-navigation](/components/kit-navigation)。 |
-| 命令式调用具备全能力 | `openDialog` / `openImperative` 支持 props、events、slots 与离场动画，函数式调用与声明式组件能力一致。见 [kit-overlay](/components/kit-overlay)。 |
-| 复合组件可深度定制 | 一套 `subComponents` 契约按固定优先级透传 props/events/slots，并配套模板插槽与暴露的 ref。见[组件组合](/guide/composition)。 |
-| 三层 Design Tokens | Primitive → Semantic → Component，OKLCH 色阶，支持运行时逐键覆盖与作用域主题。见 [Design tokens](/guide/tokens) 与[主题定制](/guide/theme)。 |
-| 全局默认覆盖 props/events/slots | `componentsDefault` 同时覆盖三者；Provider 递归合并作用域，卸载后自动回退。见[全局配置](/guide/config)。 |
+| 能力                            | 你得到什么                                                                                                                                        |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 响应式深入到交互层              | 容器查询 + 指针能力判定；布局用 px、字号用 rem，触屏自动切换到合适的交互表面。见[布局与密度](/guide/layout)。                                     |
+| 路由无关的 Location             | 由策略与插件构成的 `Location` 抽象，组件永不依赖 vue-router；外链统一走注入的 `openExternal`。见 [kit-navigation](/components/kit-navigation)。   |
+| 命令式调用具备全能力            | `openDialog` / `openImperative` 支持 props、events、slots 与离场动画，函数式调用与声明式组件能力一致。见 [kit-overlay](/components/kit-overlay)。 |
+| 复合组件可深度定制              | 一套 `subComponents` 契约按固定优先级透传 props/events/slots，并配套模板插槽与暴露的 ref。见[组件组合](/guide/composition)。                      |
+| 三层 Design Tokens              | Primitive → Semantic → Component，OKLCH 色阶，支持运行时逐键覆盖与作用域主题。见 [Design tokens](/guide/tokens) 与[主题定制](/guide/theme)。      |
+| 全局默认覆盖 props/events/slots | `componentsDefault` 同时覆盖三者；Provider 递归合并作用域，卸载后自动回退。见[全局配置](/guide/config)。                                          |
 
 ### 不必自己重建的工程能力
 
@@ -50,12 +50,12 @@ openDialog({
 
 ## 包生态
 
-| 分组 | 内容 |
-| --- | --- |
-| 组件 | 7 个分类、76 个组件包 |
-| 组合式函数 | 异步动作、受控状态、稳定 id |
-| 前端函数 | 剪贴板、画布、环境、定位、脚本、单位、i18n |
-| 基础能力 | tokens、config、style、overlay、sub-components |
+| 分组       | 内容                                           |
+| ---------- | ---------------------------------------------- |
+| 组件       | 7 个分类、76 个组件包                          |
+| 组合式函数 | 异步动作、受控状态、稳定 id                    |
+| 前端函数   | 剪贴板、画布、环境、定位、脚本、单位、i18n     |
+| 基础能力   | tokens、config、style、overlay、sub-components |
 
 ## 环境要求
 

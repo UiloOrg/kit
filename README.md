@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./docs/public/brand/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
+</p>
+
 # @uilo/kit 前端能力套件
 
 Uilo 前端能力套件的聚合入口，覆盖组件（components）、组合式函数（hooks）、浏览器工具（functions）与基础库（commons）。每个子库都是独立的 Git 仓与 npm 包（`@uilo/kit-*`），可单独安装，也可通过本包一次性引入。

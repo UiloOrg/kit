@@ -8,14 +8,14 @@ The difference is what sits underneath the components: responsive behavior that 
 
 ### Six capabilities that change how you build
 
-| Capability | What you get |
-| --- | --- |
-| Responsive to the interaction layer | Container queries plus pointer detection; layout stays in px, type stays in rem, and touch switches to the right surface. See [Layout and density](/guide/layout). |
-| Routing without coupling | A `Location` abstraction built from strategies and plugins. Components never depend on vue-router, and external links go through the injected `openExternal`. See [kit-navigation](/components/kit-navigation). |
-| Imperative APIs with full power | `openDialog` and `openImperative` accept props, events, slots and exit transitions, so imperative calls match declarative components. See [kit-overlay](/components/kit-overlay). |
-| Sub-components you can customize | One `subComponents` contract passes props, events and slots with a fixed priority, plus template slots and exposed refs. See [Composition](/guide/composition). |
-| Layered design tokens | Primitive to semantic to component, with OKLCH color scales, per-token runtime overrides and scoped themes. See [Design tokens](/guide/tokens) and [Themes](/guide/theme). |
-| Global defaults for props, events and slots | `componentsDefault` covers all three. Nested providers merge, scope and restore automatically. See [Configuration](/guide/config). |
+| Capability                                  | What you get                                                                                                                                                                                                    |
+| ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Responsive to the interaction layer         | Container queries plus pointer detection; layout stays in px, type stays in rem, and touch switches to the right surface. See [Layout and density](/guide/layout).                                              |
+| Routing without coupling                    | A `Location` abstraction built from strategies and plugins. Components never depend on vue-router, and external links go through the injected `openExternal`. See [kit-navigation](/components/kit-navigation). |
+| Imperative APIs with full power             | `openDialog` and `openImperative` accept props, events, slots and exit transitions, so imperative calls match declarative components. See [kit-overlay](/components/kit-overlay).                               |
+| Sub-components you can customize            | One `subComponents` contract passes props, events and slots with a fixed priority, plus template slots and exposed refs. See [Composition](/guide/composition).                                                 |
+| Layered design tokens                       | Primitive to semantic to component, with OKLCH color scales, per-token runtime overrides and scoped themes. See [Design tokens](/guide/tokens) and [Themes](/guide/theme).                                      |
+| Global defaults for props, events and slots | `componentsDefault` covers all three. Nested providers merge, scope and restore automatically. See [Configuration](/guide/config).                                                                              |
 
 ### Engineering you don't have to rebuild
 
@@ -50,12 +50,12 @@ Declarative and imperative calls share the same props, events and slots. Theme, 
 
 ## Packages
 
-| Group | What it contains |
-| --- | --- |
-| Components | 76 packages across seven categories |
-| Composables | Async action, controllable state, stable ids |
-| Functions | Clipboard, canvas, env, location, script, units, i18n |
-| Foundations | Tokens, config, style, overlay, sub-components |
+| Group       | What it contains                                      |
+| ----------- | ----------------------------------------------------- |
+| Components  | 76 packages across seven categories                   |
+| Composables | Async action, controllable state, stable ids          |
+| Functions   | Clipboard, canvas, env, location, script, units, i18n |
+| Foundations | Tokens, config, style, overlay, sub-components        |
 
 ## Requirements
 

@@ -18,6 +18,22 @@ const localePath = useLocalePath();
   <section class="home-hero">
     <div class="home-hero__copy">
       <div class="home-eyebrow-row">
+        <img
+          class="home-mark home-mark--light"
+          src="/brand/uilo-kit-mark.svg"
+          alt=""
+          aria-hidden="true"
+          width="24"
+          height="24"
+        />
+        <img
+          class="home-mark home-mark--dark"
+          src="/brand/uilo-kit-mark-dark.svg"
+          alt=""
+          aria-hidden="true"
+          width="24"
+          height="24"
+        />
         <p class="home-eyebrow">{{ copy.eyebrow }}</p>
         <span class="home-version">v{{ version }}</span>
       </div>
@@ -65,6 +81,24 @@ const localePath = useLocalePath();
   align-items: center;
   gap: var(--uilo-space-3);
   margin-bottom: var(--uilo-space-4);
+}
+
+.home-mark {
+  flex: none;
+  width: var(--uilo-icon-size-24);
+  height: var(--uilo-icon-size-24);
+}
+
+.home-mark--dark {
+  display: none;
+}
+
+:global(html.dark) .home-mark--light {
+  display: none;
+}
+
+:global(html.dark) .home-mark--dark {
+  display: inline-block;
 }
 
 .home-eyebrow {

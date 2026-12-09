@@ -8,7 +8,7 @@ const CATEGORIES = ['basic', 'form', 'feedback', 'layout', 'navigation', 'overla
 const LOCALES = ['en-US', 'zh-CN'];
 const CHANGELOG_FILES = {
   'en-US': ['CHANGELOG.md'],
-  'zh-CN': ['CHANGELOG.zh-CN.md', 'CHANGELOG.md'],
+  'zh-CN': ['CHANGELOG.zh-CN.md'],
 };
 const REQUIRED_CHANGELOG_FILES = ['CHANGELOG.md', 'CHANGELOG.zh-CN.md'];
 
@@ -72,10 +72,7 @@ const ensureMigratedChangelog = (dir, pkg, name) => {
 
 const displayName = (dir, locale) => {
   const pkg = readJson(join(dir, 'package.json'));
-  const title =
-    readJson(join(dir, 'src', 'i18n', `${locale}.json`))['meta.title'] ??
-    pkg.uilo?.titles?.[locale] ??
-    '';
+  const title = readJson(join(dir, 'src', 'i18n', `${locale}.json`))['meta.title'] ?? '';
   const name = pkg.uilo?.name ?? '';
   return [title, name].filter(Boolean).join(' ') || pkg.name || '';
 };
@@ -106,7 +103,17 @@ const categoryDirs = (root, category) => {
   }
 };
 
+const ensureLibraryChangelog = (root) => {
+  const present = REQUIRED_CHANGELOG_FILES.filter((file) => existsSync(join(root, file)));
+  if (present.length > 0 && present.length !== REQUIRED_CHANGELOG_FILES.length) {
+    throw new Error(
+      `组件库总览更新日志必须同时提供 ${REQUIRED_CHANGELOG_FILES.join(' 与 ')}，当前只有 ${present.join('、')}`,
+    );
+  }
+};
+
 const writeLibraryPages = (root) => {
+  ensureLibraryChangelog(root);
   for (const locale of LOCALES) {
     const heading = locale === 'zh-CN' ? '组件库更新日志' : 'Component library changelog';
     write(

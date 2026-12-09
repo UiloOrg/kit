@@ -66,6 +66,16 @@ const readmeEn = import.meta.glob('../../../packages/*/*/README.md', {
   eager: true,
 }) as Record<string, string>;
 
+interface PackageJson {
+  name?: string;
+  uilo?: { name?: string; titles?: Record<string, string> };
+}
+
+const packageJson = import.meta.glob('../../../packages/*/*/package.json', {
+  import: 'default',
+  eager: true,
+}) as Record<string, PackageJson>;
+
 const locale = computed(() => (lang.value.startsWith('en') ? 'en' : 'zh'));
 watch(locale, applyMonacoNls, { immediate: true });
 
@@ -216,11 +226,25 @@ const i18nFor = (entry: Entry): Record<string, string> => {
   return i18nMessages[`../../../packages/${category}/${name}/src/i18n/${file}`] ?? {};
 };
 
+const packageFor = (entry: Entry): PackageJson | undefined => {
+  const [category, name] = entry.group.split('/');
+  return packageJson[`../../../packages/${category}/${name}/package.json`];
+};
+
+/** 组件页用目录名作 slug，非组件页用包名去 scope（如 kit-canvas）。 */
+const docSlug = (entry: Entry): string => {
+  const pkg = packageFor(entry);
+  if (typeof pkg?.uilo?.name === 'string') return entry.name;
+  return pkg?.name?.replace('@uilo/', '') ?? entry.name;
+};
+
+const packageTitle = (entry: Entry): string | undefined => i18nFor(entry)['meta.title'];
+
 const docSource = (entry: Entry): string | undefined => {
-  const [, name] = entry.group.split('/');
+  const slug = docSlug(entry);
   return locale.value === 'en'
-    ? docsEn[`../../components/${name}.md`]
-    : docsZh[`../../zh-CN/components/${name}.md`];
+    ? docsEn[`../../components/${slug}.md`]
+    : docsZh[`../../zh-CN/components/${slug}.md`];
 };
 
 const docTitle = (entry: Entry): string | undefined =>
@@ -254,16 +278,32 @@ const readmeExampleTitles = (entry: Entry): Record<string, string> => {
   return titles;
 };
 
+/** 单示例页面不生成 `###` 标题，通用示例名与 @uilo/cli-docs 内置标题保持一致。 */
+const COMMON_EXAMPLE_TITLES: Record<string, { en: string; zh: string }> = {
+  BasicDemo: { en: 'Basic usage', zh: '基础用法' },
+  FeaturesDemo: { en: 'Features', zh: '功能示例' },
+  StatesDemo: { en: 'States', zh: '状态' },
+  SizesDemo: { en: 'Sizes and states', zh: '尺寸与状态' },
+  ShapesDemo: { en: 'Shapes and styles', zh: '形状与样式' },
+  NumbersDemo: { en: 'Values and states', zh: '数值与状态' },
+};
+
+const commonExampleTitle = (entry: Entry): string | undefined => {
+  const titles = COMMON_EXAMPLE_TITLES[entry.base];
+  return titles ? (locale.value === 'en' ? titles.en : titles.zh) : undefined;
+};
+
 const exampleLabel = (entry: Entry): string =>
   i18nFor(entry)[`examples.${entry.base}`] ??
   docExampleTitles(entry)[entry.base] ??
   readmeExampleTitles(entry)[entry.base] ??
+  commonExampleTitle(entry) ??
   entry.base;
 const selectOptions = computed(() =>
   entries.value.map((entry) => ({
     label: exampleLabel(entry),
     value: entry.key,
-    group: docTitle(entry) ?? entry.name,
+    group: docTitle(entry) ?? packageTitle(entry) ?? entry.name,
   })),
 );
 

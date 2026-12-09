@@ -24,7 +24,7 @@
 
 - 先提交并推送三级子仓，再更新本仓指针。
 - tokens 只在 `commons/tokens`（`@uilo/kit-tokens`）维护，组件样式一律接入 `var(--uilo-*)`，禁止硬编码；改 token 按 `前端样式规范.md` 同步定制表单并跑 `pnpm test:tokens`；边框宽度用 `--uilo-border-width-*`，1px 位置微调用 `--uilo-pixel-offset`。
-- template / script 内联样式中的布局尺寸统一用 `@uilo/kit-unit` 的 `px()`（始终 px）；字号用 `var(--uilo-font-*)` 或 `toFontUnit()`；禁止在 `:style` 里直接写 px。
+- template / script 内联样式中的布局尺寸统一用 `@uilo/kit-unit` 的 `px()`（输出 `calc(n * var(--uilo-unit))`）；字号用 `var(--uilo-font-*)` 或 `toFontUnit()`（输出 `calc(n * var(--uilo-font-unit))`）；禁止在 `:style` 里直接写 px。
 - 响应式：布局 token px、字号 rem；禁止把 `--uilo-unit` 在触屏改 rem 做整体布局缩放；页面断点 640/768/1024/1280/1536，容器断点 320/480/640/768。
 - 组件测试只放各包 `tests/`。
 - 每个组件必须有 `AGENTS.md`、`src/i18n/en-US.json` 与中英文示例；含中文文案的示例缺少 `.en-US.vue` 时文档生成失败。

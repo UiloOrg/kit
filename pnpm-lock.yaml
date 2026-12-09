@@ -11,9 +11,18 @@ importers:
       '@uilo/kit-alert':
         specifier: ^0.2.0
         version: link:packages/feedback/alert
+      '@uilo/kit-app-shell':
+        specifier: ^0.2.0
+        version: link:packages/layout/app-shell
+      '@uilo/kit-aspect-ratio':
+        specifier: ^0.2.0
+        version: link:packages/layout/aspect-ratio
       '@uilo/kit-async-content':
         specifier: ^0.2.0
         version: link:packages/feedback/async-content
+      '@uilo/kit-auto-complete':
+        specifier: ^0.1.0
+        version: link:packages/form/auto-complete
       '@uilo/kit-avatar':
         specifier: ^0.2.0
         version: link:packages/basic/avatar
@@ -29,6 +38,9 @@ importers:
       '@uilo/kit-button-group':
         specifier: ^0.2.0
         version: link:packages/basic/button-group
+      '@uilo/kit-calendar':
+        specifier: ^0.1.0
+        version: link:packages/form/calendar
       '@uilo/kit-canvas':
         specifier: ^0.1.1
         version: link:packages/functions/canvas
@@ -38,6 +50,9 @@ importers:
       '@uilo/kit-carousel':
         specifier: ^0.2.0
         version: link:packages/data/carousel
+      '@uilo/kit-cascader':
+        specifier: ^0.1.0
+        version: link:packages/form/cascader
       '@uilo/kit-checkbox':
         specifier: ^0.2.0
         version: link:packages/form/checkbox
@@ -50,12 +65,21 @@ importers:
       '@uilo/kit-collapse':
         specifier: ^0.2.0
         version: link:packages/layout/collapse
+      '@uilo/kit-color-picker':
+        specifier: ^0.1.0
+        version: link:packages/form/color-picker
       '@uilo/kit-config':
         specifier: ^0.1.1
         version: link:packages/commons/config
       '@uilo/kit-countdown':
         specifier: ^0.2.0
         version: link:packages/data/countdown
+      '@uilo/kit-date-picker':
+        specifier: ^0.1.0
+        version: link:packages/form/date-picker
+      '@uilo/kit-date-time-picker':
+        specifier: ^0.1.0
+        version: link:packages/form/date-time-picker
       '@uilo/kit-descriptions':
         specifier: ^0.2.0
         version: link:packages/data/descriptions
@@ -101,6 +125,9 @@ importers:
       '@uilo/kit-input-number':
         specifier: ^0.2.0
         version: link:packages/form/input-number
+      '@uilo/kit-input-otp':
+        specifier: ^0.1.0
+        version: link:packages/form/input-otp
       '@uilo/kit-label':
         specifier: ^0.2.0
         version: link:packages/form/label
@@ -116,12 +143,15 @@ importers:
       '@uilo/kit-loading-overlay':
         specifier: ^0.2.0
         version: link:packages/feedback/loading-overlay
-      '@uilo/kit-location':
-        specifier: ^0.1.1
-        version: 0.1.1(vue@3.5.13(typescript@5.9.3))
+      '@uilo/kit-mentions':
+        specifier: ^0.1.0
+        version: link:packages/form/mentions
       '@uilo/kit-menu':
         specifier: ^0.2.0
         version: link:packages/navigation/menu
+      '@uilo/kit-navigation':
+        specifier: ^0.1.1
+        version: link:packages/functions/navigation
       '@uilo/kit-overlay':
         specifier: ^0.1.1
         version: link:packages/functions/overlay
@@ -170,6 +200,9 @@ importers:
       '@uilo/kit-spinner':
         specifier: ^0.2.0
         version: link:packages/feedback/spinner
+      '@uilo/kit-splitter':
+        specifier: ^0.2.0
+        version: link:packages/layout/splitter
       '@uilo/kit-stack':
         specifier: ^0.2.0
         version: link:packages/layout/stack
@@ -203,6 +236,9 @@ importers:
       '@uilo/kit-textarea':
         specifier: ^0.2.0
         version: link:packages/form/textarea
+      '@uilo/kit-time-picker':
+        specifier: ^0.1.0
+        version: link:packages/form/time-picker
       '@uilo/kit-timeline':
         specifier: ^0.2.0
         version: link:packages/data/timeline
@@ -218,9 +254,15 @@ importers:
       '@uilo/kit-tooltip':
         specifier: ^0.2.0
         version: link:packages/overlay/tooltip
+      '@uilo/kit-transfer':
+        specifier: ^0.1.0
+        version: link:packages/form/transfer
       '@uilo/kit-tree':
         specifier: ^0.2.0
         version: link:packages/data/tree
+      '@uilo/kit-tree-select':
+        specifier: ^0.1.0
+        version: link:packages/form/tree-select
       '@uilo/kit-typography':
         specifier: ^0.2.0
         version: link:packages/basic/typography
@@ -250,20 +292,20 @@ importers:
         specifier: ^2.5.0
         version: 2.5.0
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.2
+        version: 0.3.2
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/cli-skeleton':
         specifier: ^0.1.3
         version: 0.1.3
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -333,22 +375,25 @@ importers:
       '@uilo/kit-tokens':
         specifier: ^0.1.1
         version: link:../../commons/tokens
+      '@uilo/kit-unit':
+        specifier: ^0.1.0
+        version: link:../../functions/unit
     devDependencies:
       '@playwright/test':
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -364,6 +409,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -417,17 +468,17 @@ importers:
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -443,6 +494,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -499,17 +556,17 @@ importers:
         specifier: ^0.1.1
         version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/kit-icon':
         specifier: ^0.2.0
         version: link:../icon
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -525,6 +582,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -578,20 +641,20 @@ importers:
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/kit-button':
         specifier: ^0.2.0
         version: link:../button
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -607,6 +670,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -655,19 +724,22 @@ importers:
       '@uilo/kit-tokens':
         specifier: ^0.1.1
         version: link:../../commons/tokens
+      '@uilo/kit-unit':
+        specifier: ^0.1.0
+        version: link:../../functions/unit
     devDependencies:
       '@playwright/test':
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/kit-button':
         specifier: ^0.2.0
         version: link:../button
@@ -675,8 +747,8 @@ importers:
         specifier: ^0.1.1
         version: link:../../functions/clipboard
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -692,6 +764,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -748,17 +826,17 @@ importers:
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -774,6 +852,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -827,17 +911,17 @@ importers:
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.1.11
-        version: 0.1.11
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -853,6 +937,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -906,17 +996,17 @@ importers:
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.1.11
-        version: 0.1.11
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -932,6 +1022,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -982,14 +1078,14 @@ importers:
         version: link:../tokens
     devDependencies:
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@vitejs/plugin-vue':
         specifier: ^5.2.1
         version: 5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3))
@@ -999,6 +1095,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -1031,20 +1133,26 @@ importers:
         version: link:../tokens
     devDependencies:
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@vitejs/plugin-vue':
         specifier: ^5.2.1
         version: 5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3))
       '@vitest/browser':
         specifier: 2.1.9
         version: 2.1.9(@types/node@26.6.6)(playwright@1.65.1)(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -1070,17 +1178,23 @@ importers:
   packages/commons/sub-components:
     devDependencies:
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@vitest/browser':
         specifier: 2.1.9
         version: 2.1.9(@types/node@26.6.6)(playwright@1.65.1)(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -1109,14 +1223,20 @@ importers:
   packages/commons/tokens:
     devDependencies:
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       jsdom:
         specifier: ^25.0.1
         version: 25.0.1
@@ -1158,17 +1278,17 @@ importers:
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -1184,6 +1304,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -1240,20 +1366,20 @@ importers:
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/kit-button':
         specifier: ^0.2.0
         version: link:../../basic/button
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -1269,6 +1395,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -1322,17 +1454,17 @@ importers:
         specifier: ^1.65.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.1.11
-        version: 0.1.11
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -1348,6 +1480,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -1396,25 +1534,28 @@ importers:
       '@uilo/kit-tokens':
         specifier: ^0.1.1
         version: link:../../commons/tokens
+      '@uilo/kit-unit':
+        specifier: ^0.1.0
+        version: link:../../functions/unit
     devDependencies:
       '@playwright/test':
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/kit-button':
         specifier: ^0.1.1
         version: 0.1.1(vue@3.5.13(typescript@5.9.3))
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -1430,6 +1571,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -1483,17 +1630,17 @@ importers:
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -1509,6 +1656,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -1559,17 +1712,17 @@ importers:
         specifier: ^1.65.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.1.11
-        version: 0.1.11
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -1585,6 +1738,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -1636,25 +1795,28 @@ importers:
       '@uilo/kit-tokens':
         specifier: ^0.1.1
         version: link:../../commons/tokens
+      '@uilo/kit-unit':
+        specifier: ^0.1.0
+        version: link:../../functions/unit
     devDependencies:
       '@playwright/test':
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/kit-badge':
         specifier: ^0.2.0
         version: link:../../basic/badge
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -1670,6 +1832,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -1723,17 +1891,17 @@ importers:
         specifier: ^1.65.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.1.11
-        version: 0.1.11
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -1749,6 +1917,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -1800,22 +1974,25 @@ importers:
       '@uilo/kit-tokens':
         specifier: ^0.1.1
         version: link:../../commons/tokens
+      '@uilo/kit-unit':
+        specifier: ^0.1.0
+        version: link:../../functions/unit
     devDependencies:
       '@playwright/test':
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -1831,6 +2008,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -1881,17 +2064,17 @@ importers:
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -1907,6 +2090,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -1972,20 +2161,20 @@ importers:
         specifier: 1.65.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/kit-skeleton':
         specifier: ^0.2.0
         version: link:../skeleton
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -2001,6 +2190,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -2057,17 +2252,17 @@ importers:
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -2083,6 +2278,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -2145,17 +2346,17 @@ importers:
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -2171,6 +2372,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -2224,17 +2431,17 @@ importers:
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -2250,6 +2457,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -2300,17 +2513,17 @@ importers:
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -2326,6 +2539,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -2374,22 +2593,25 @@ importers:
       '@uilo/kit-tokens':
         specifier: ^0.1.1
         version: link:../../commons/tokens
+      '@uilo/kit-unit':
+        specifier: ^0.1.0
+        version: link:../../functions/unit
     devDependencies:
       '@playwright/test':
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -2405,6 +2627,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -2450,22 +2678,25 @@ importers:
       '@uilo/kit-tokens':
         specifier: ^0.1.1
         version: link:../../commons/tokens
+      '@uilo/kit-unit':
+        specifier: ^0.1.0
+        version: link:../../functions/unit
     devDependencies:
       '@playwright/test':
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -2481,6 +2712,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -2538,22 +2775,25 @@ importers:
       '@uilo/kit-tokens':
         specifier: ^0.1.1
         version: link:../../commons/tokens
+      '@uilo/kit-unit':
+        specifier: ^0.1.0
+        version: link:../../functions/unit
     devDependencies:
       '@playwright/test':
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -2569,6 +2809,303 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
+      eslint:
+        specifier: ^9.17.0
+        version: 9.39.5
+      lint-staged:
+        specifier: ^15.2.11
+        version: 15.5.2
+      playwright:
+        specifier: ^1.65.1
+        version: 1.65.1
+      prettier:
+        specifier: ^3.4.2
+        version: 3.10.1
+      simple-git-hooks:
+        specifier: ^2.11.1
+        version: 2.14.0
+      stylelint:
+        specifier: ^16.12.0
+        version: 16.26.1(typescript@5.9.3)
+      typescript:
+        specifier: ^5.7.2
+        version: 5.9.3
+      vite:
+        specifier: ^6.0.5
+        version: 6.4.6(@types/node@26.6.6)(yaml@2.9.1)
+      vitest:
+        specifier: ^2.1.8
+        version: 2.1.9(@types/node@26.6.6)(@vitest/browser@2.1.9)(jsdom@25.0.1)(msw@2.15.0(@types/node@26.6.6)(typescript@5.9.3))
+      vue:
+        specifier: 3.5.13
+        version: 3.5.13(typescript@5.9.3)
+      vue-tsc:
+        specifier: ^2.2.0
+        version: 2.2.12(typescript@5.9.3)
+
+  packages/form/auto-complete:
+    dependencies:
+      '@uilo/kit-config':
+        specifier: ^0.1.1
+        version: link:../../commons/config
+      '@uilo/kit-icon':
+        specifier: ^0.2.0
+        version: link:../../basic/icon
+      '@uilo/kit-input':
+        specifier: ^0.2.0
+        version: link:../input
+      '@uilo/kit-popover':
+        specifier: ^0.2.0
+        version: link:../../overlay/popover
+      '@uilo/kit-style':
+        specifier: ^0.1.0
+        version: link:../../commons/style
+      '@uilo/kit-sub-components':
+        specifier: ^0.1.0
+        version: link:../../commons/sub-components
+      '@uilo/kit-tokens':
+        specifier: ^0.1.1
+        version: link:../../commons/tokens
+      '@uilo/kit-unit':
+        specifier: ^0.1.0
+        version: link:../../functions/unit
+      '@uilo/kit-use-id':
+        specifier: ^0.1.1
+        version: link:../../hooks/use-id
+    devDependencies:
+      '@playwright/test':
+        specifier: ^1.49.1
+        version: 1.65.1
+      '@uilo/cli-config':
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+      '@uilo/cli-docs':
+        specifier: ^0.3.1
+        version: 0.3.1
+      '@uilo/cli-rules':
+        specifier: ^0.1.5
+        version: 0.1.5
+      '@uilo/lint-config':
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+      '@uilo/test-utils':
+        specifier: ^0.1.0
+        version: 0.1.0(@playwright/test@1.65.1)
+      '@vitejs/plugin-vue':
+        specifier: ^5.2.1
+        version: 5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3))
+      '@vitest/browser':
+        specifier: 2.1.9
+        version: 2.1.9(@types/node@26.6.6)(playwright@1.65.1)(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+      '@vitest/coverage-v8':
+        specifier: ^2.1.8
+        version: 2.1.9(@vitest/browser@2.1.9)(vitest@2.1.9)
+      '@vue/test-utils':
+        specifier: ^2.4.6
+        version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
+      eslint:
+        specifier: ^9.17.0
+        version: 9.39.5
+      lint-staged:
+        specifier: ^15.2.11
+        version: 15.5.2
+      playwright:
+        specifier: ^1.65.1
+        version: 1.65.1
+      prettier:
+        specifier: ^3.4.2
+        version: 3.10.1
+      simple-git-hooks:
+        specifier: ^2.11.1
+        version: 2.14.0
+      stylelint:
+        specifier: ^16.12.0
+        version: 16.26.1(typescript@5.9.3)
+      typescript:
+        specifier: ^5.7.2
+        version: 5.9.3
+      vite:
+        specifier: ^6.0.5
+        version: 6.4.6(@types/node@26.6.6)(yaml@2.9.1)
+      vitest:
+        specifier: ^2.1.8
+        version: 2.1.9(@types/node@26.6.6)(@vitest/browser@2.1.9)(jsdom@25.0.1)(msw@2.15.0(@types/node@26.6.6)(typescript@5.9.3))
+      vue:
+        specifier: 3.5.13
+        version: 3.5.13(typescript@5.9.3)
+      vue-tsc:
+        specifier: ^2.2.0
+        version: 2.2.12(typescript@5.9.3)
+
+  packages/form/calendar:
+    dependencies:
+      '@uilo/kit-config':
+        specifier: ^0.1.1
+        version: link:../../commons/config
+      '@uilo/kit-style':
+        specifier: ^0.1.0
+        version: link:../../commons/style
+      '@uilo/kit-tokens':
+        specifier: ^0.1.1
+        version: link:../../commons/tokens
+      '@uilo/kit-unit':
+        specifier: ^0.1.0
+        version: link:../../functions/unit
+      '@uilo/kit-use-id':
+        specifier: ^0.1.1
+        version: link:../../hooks/use-id
+    devDependencies:
+      '@playwright/test':
+        specifier: ^1.49.1
+        version: 1.65.1
+      '@uilo/cli-config':
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+      '@uilo/cli-docs':
+        specifier: ^0.3.1
+        version: 0.3.1
+      '@uilo/cli-rules':
+        specifier: ^0.1.5
+        version: 0.1.5
+      '@uilo/lint-config':
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+      '@uilo/test-utils':
+        specifier: ^0.1.0
+        version: 0.1.0(@playwright/test@1.65.1)
+      '@vitejs/plugin-vue':
+        specifier: ^5.2.1
+        version: 5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3))
+      '@vitest/browser':
+        specifier: 2.1.9
+        version: 2.1.9(@types/node@26.6.6)(playwright@1.65.1)(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+      '@vitest/coverage-v8':
+        specifier: ^2.1.8
+        version: 2.1.9(@vitest/browser@2.1.9)(vitest@2.1.9)
+      '@vue/test-utils':
+        specifier: ^2.4.6
+        version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
+      eslint:
+        specifier: ^9.17.0
+        version: 9.39.5
+      lint-staged:
+        specifier: ^15.2.11
+        version: 15.5.2
+      playwright:
+        specifier: ^1.65.1
+        version: 1.65.1
+      prettier:
+        specifier: ^3.4.2
+        version: 3.10.1
+      simple-git-hooks:
+        specifier: ^2.11.1
+        version: 2.14.0
+      stylelint:
+        specifier: ^16.12.0
+        version: 16.26.1(typescript@5.9.3)
+      typescript:
+        specifier: ^5.7.2
+        version: 5.9.3
+      vite:
+        specifier: ^6.0.5
+        version: 6.4.6(@types/node@26.6.6)(yaml@2.9.1)
+      vitest:
+        specifier: ^2.1.8
+        version: 2.1.9(@types/node@26.6.6)(@vitest/browser@2.1.9)(jsdom@25.0.1)(msw@2.15.0(@types/node@26.6.6)(typescript@5.9.3))
+      vue:
+        specifier: 3.5.13
+        version: 3.5.13(typescript@5.9.3)
+      vue-tsc:
+        specifier: ^2.2.0
+        version: 2.2.12(typescript@5.9.3)
+
+  packages/form/cascader:
+    dependencies:
+      '@uilo/kit-config':
+        specifier: ^0.1.1
+        version: link:../../commons/config
+      '@uilo/kit-drawer':
+        specifier: ^0.2.0
+        version: link:../../overlay/drawer
+      '@uilo/kit-icon':
+        specifier: ^0.2.0
+        version: link:../../basic/icon
+      '@uilo/kit-popover':
+        specifier: ^0.2.0
+        version: link:../../overlay/popover
+      '@uilo/kit-style':
+        specifier: ^0.1.0
+        version: link:../../commons/style
+      '@uilo/kit-sub-components':
+        specifier: ^0.1.0
+        version: link:../../commons/sub-components
+      '@uilo/kit-tag':
+        specifier: ^0.2.0
+        version: link:../../basic/tag
+      '@uilo/kit-tokens':
+        specifier: ^0.1.1
+        version: link:../../commons/tokens
+      '@uilo/kit-unit':
+        specifier: ^0.1.0
+        version: link:../../functions/unit
+      '@uilo/kit-use-id':
+        specifier: ^0.1.1
+        version: link:../../hooks/use-id
+    devDependencies:
+      '@playwright/test':
+        specifier: ^1.49.1
+        version: 1.65.1
+      '@uilo/cli-config':
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+      '@uilo/cli-docs':
+        specifier: ^0.3.1
+        version: 0.3.1
+      '@uilo/cli-rules':
+        specifier: ^0.1.5
+        version: 0.1.5
+      '@uilo/lint-config':
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+      '@uilo/test-utils':
+        specifier: ^0.1.0
+        version: 0.1.0(@playwright/test@1.65.1)
+      '@vitejs/plugin-vue':
+        specifier: ^5.2.1
+        version: 5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3))
+      '@vitest/browser':
+        specifier: 2.1.9
+        version: 2.1.9(@types/node@26.6.6)(playwright@1.65.1)(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+      '@vitest/coverage-v8':
+        specifier: ^2.1.8
+        version: 2.1.9(@vitest/browser@2.1.9)(vitest@2.1.9)
+      '@vue/test-utils':
+        specifier: ^2.4.6
+        version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -2619,17 +3156,17 @@ importers:
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -2645,6 +3182,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -2701,17 +3244,17 @@ importers:
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.1.11
-        version: 0.1.11
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -2727,6 +3270,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -2792,17 +3341,17 @@ importers:
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.1.11
-        version: 0.1.11
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -2818,6 +3367,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -2855,6 +3410,209 @@ importers:
         specifier: ^2.2.0
         version: 2.2.12(typescript@5.9.3)
 
+  packages/form/date-picker:
+    dependencies:
+      '@uilo/kit-calendar':
+        specifier: ^0.1.0
+        version: link:../calendar
+      '@uilo/kit-config':
+        specifier: ^0.1.1
+        version: link:../../commons/config
+      '@uilo/kit-drawer':
+        specifier: ^0.2.0
+        version: link:../../overlay/drawer
+      '@uilo/kit-icon':
+        specifier: ^0.2.0
+        version: link:../../basic/icon
+      '@uilo/kit-popover':
+        specifier: ^0.2.0
+        version: link:../../overlay/popover
+      '@uilo/kit-style':
+        specifier: ^0.1.0
+        version: link:../../commons/style
+      '@uilo/kit-sub-components':
+        specifier: ^0.1.0
+        version: link:../../commons/sub-components
+      '@uilo/kit-tokens':
+        specifier: ^0.1.1
+        version: link:../../commons/tokens
+      '@uilo/kit-unit':
+        specifier: ^0.1.0
+        version: link:../../functions/unit
+      '@uilo/kit-use-id':
+        specifier: ^0.1.1
+        version: link:../../hooks/use-id
+    devDependencies:
+      '@playwright/test':
+        specifier: ^1.49.1
+        version: 1.65.1
+      '@uilo/cli-config':
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+      '@uilo/cli-docs':
+        specifier: ^0.3.1
+        version: 0.3.1
+      '@uilo/cli-rules':
+        specifier: ^0.1.5
+        version: 0.1.5
+      '@uilo/lint-config':
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+      '@uilo/test-utils':
+        specifier: ^0.1.0
+        version: 0.1.0(@playwright/test@1.65.1)
+      '@vitejs/plugin-vue':
+        specifier: ^5.2.1
+        version: 5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3))
+      '@vitest/browser':
+        specifier: 2.1.9
+        version: 2.1.9(@types/node@26.6.6)(playwright@1.65.1)(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+      '@vitest/coverage-v8':
+        specifier: ^2.1.8
+        version: 2.1.9(@vitest/browser@2.1.9)(vitest@2.1.9)
+      '@vue/test-utils':
+        specifier: ^2.4.6
+        version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
+      eslint:
+        specifier: ^9.17.0
+        version: 9.39.5
+      lint-staged:
+        specifier: ^15.2.11
+        version: 15.5.2
+      playwright:
+        specifier: ^1.65.1
+        version: 1.65.1
+      prettier:
+        specifier: ^3.4.2
+        version: 3.10.1
+      simple-git-hooks:
+        specifier: ^2.11.1
+        version: 2.14.0
+      stylelint:
+        specifier: ^16.12.0
+        version: 16.26.1(typescript@5.9.3)
+      typescript:
+        specifier: ^5.7.2
+        version: 5.9.3
+      vite:
+        specifier: ^6.0.5
+        version: 6.4.6(@types/node@26.6.6)(yaml@2.9.1)
+      vitest:
+        specifier: ^2.1.8
+        version: 2.1.9(@types/node@26.6.6)(@vitest/browser@2.1.9)(jsdom@25.0.1)(msw@2.15.0(@types/node@26.6.6)(typescript@5.9.3))
+      vue:
+        specifier: 3.5.13
+        version: 3.5.13(typescript@5.9.3)
+      vue-tsc:
+        specifier: ^2.2.0
+        version: 2.2.12(typescript@5.9.3)
+
+  packages/form/date-time-picker:
+    dependencies:
+      '@uilo/kit-config':
+        specifier: ^0.1.1
+        version: link:../../commons/config
+      '@uilo/kit-date-picker':
+        specifier: ^0.1.0
+        version: link:../date-picker
+      '@uilo/kit-drawer':
+        specifier: ^0.2.0
+        version: link:../../overlay/drawer
+      '@uilo/kit-popover':
+        specifier: ^0.2.0
+        version: link:../../overlay/popover
+      '@uilo/kit-style':
+        specifier: ^0.1.0
+        version: link:../../commons/style
+      '@uilo/kit-time-picker':
+        specifier: ^0.1.0
+        version: link:../time-picker
+      '@uilo/kit-tokens':
+        specifier: ^0.1.1
+        version: link:../../commons/tokens
+      '@uilo/kit-unit':
+        specifier: ^0.1.0
+        version: link:../../functions/unit
+      '@uilo/kit-use-id':
+        specifier: ^0.1.1
+        version: link:../../hooks/use-id
+    devDependencies:
+      '@playwright/test':
+        specifier: ^1.49.1
+        version: 1.65.1
+      '@uilo/cli-config':
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+      '@uilo/cli-docs':
+        specifier: ^0.3.1
+        version: 0.3.1
+      '@uilo/cli-rules':
+        specifier: ^0.1.5
+        version: 0.1.5
+      '@uilo/lint-config':
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+      '@uilo/test-utils':
+        specifier: ^0.1.0
+        version: 0.1.0(@playwright/test@1.65.1)
+      '@vitejs/plugin-vue':
+        specifier: ^5.2.1
+        version: 5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3))
+      '@vitest/browser':
+        specifier: 2.1.9
+        version: 2.1.9(@types/node@26.6.6)(playwright@1.65.1)(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+      '@vitest/coverage-v8':
+        specifier: ^2.1.8
+        version: 2.1.9(@vitest/browser@2.1.9)(vitest@2.1.9)
+      '@vue/test-utils':
+        specifier: ^2.4.6
+        version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
+      eslint:
+        specifier: ^9.17.0
+        version: 9.39.5
+      lint-staged:
+        specifier: ^15.2.11
+        version: 15.5.2
+      playwright:
+        specifier: ^1.65.1
+        version: 1.65.1
+      prettier:
+        specifier: ^3.4.2
+        version: 3.10.1
+      simple-git-hooks:
+        specifier: ^2.11.1
+        version: 2.14.0
+      stylelint:
+        specifier: ^16.12.0
+        version: 16.26.1(typescript@5.9.3)
+      typescript:
+        specifier: ^5.7.2
+        version: 5.9.3
+      vite:
+        specifier: ^6.0.5
+        version: 6.4.6(@types/node@26.6.6)(yaml@2.9.1)
+      vitest:
+        specifier: ^2.1.8
+        version: 2.1.9(@types/node@26.6.6)(@vitest/browser@2.1.9)(jsdom@25.0.1)(msw@2.15.0(@types/node@26.6.6)(typescript@5.9.3))
+      vue:
+        specifier: 3.5.13
+        version: 3.5.13(typescript@5.9.3)
+      vue-tsc:
+        specifier: ^2.2.0
+        version: 2.2.12(typescript@5.9.3)
+
   packages/form/form:
     dependencies:
       '@uilo/kit-config':
@@ -2866,19 +3624,22 @@ importers:
       '@uilo/kit-tokens':
         specifier: ^0.1.1
         version: link:../../commons/tokens
+      '@uilo/kit-unit':
+        specifier: ^0.1.0
+        version: link:../../functions/unit
     devDependencies:
       '@playwright/test':
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/kit-button':
         specifier: ^0.2.0
         version: link:../../basic/button
@@ -2916,8 +3677,8 @@ importers:
         specifier: ^0.2.0
         version: link:../upload
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -2933,6 +3694,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -2981,19 +3748,22 @@ importers:
       '@uilo/kit-tokens':
         specifier: ^0.1.1
         version: link:../../commons/tokens
+      '@uilo/kit-unit':
+        specifier: ^0.1.0
+        version: link:../../functions/unit
     devDependencies:
       '@playwright/test':
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/kit-icon':
         specifier: ^0.2.0
         version: link:../../basic/icon
@@ -3004,8 +3774,8 @@ importers:
         specifier: ^0.2.0
         version: link:../textarea
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -3021,6 +3791,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -3077,14 +3853,14 @@ importers:
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/kit-form-field':
         specifier: ^0.2.0
         version: link:../form-field
@@ -3092,8 +3868,8 @@ importers:
         specifier: ^0.2.0
         version: link:../label
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -3109,6 +3885,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -3162,14 +3944,14 @@ importers:
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/kit-icon':
         specifier: ^0.2.0
         version: link:../../basic/icon
@@ -3177,8 +3959,8 @@ importers:
         specifier: ^0.2.0
         version: link:../label
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -3194,6 +3976,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -3231,6 +4019,94 @@ importers:
         specifier: ^2.2.0
         version: 2.2.12(typescript@5.9.3)
 
+  packages/form/input-otp:
+    dependencies:
+      '@uilo/kit-config':
+        specifier: ^0.1.1
+        version: link:../../commons/config
+      '@uilo/kit-style':
+        specifier: ^0.1.0
+        version: link:../../commons/style
+      '@uilo/kit-tokens':
+        specifier: ^0.1.1
+        version: link:../../commons/tokens
+      '@uilo/kit-unit':
+        specifier: ^0.1.0
+        version: link:../../functions/unit
+      '@uilo/kit-use-id':
+        specifier: ^0.1.1
+        version: link:../../hooks/use-id
+    devDependencies:
+      '@playwright/test':
+        specifier: ^1.49.1
+        version: 1.65.1
+      '@uilo/cli-config':
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+      '@uilo/cli-docs':
+        specifier: ^0.3.1
+        version: 0.3.1
+      '@uilo/cli-rules':
+        specifier: ^0.1.5
+        version: 0.1.5
+      '@uilo/lint-config':
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+      '@uilo/test-utils':
+        specifier: ^0.1.0
+        version: 0.1.0(@playwright/test@1.65.1)
+      '@vitejs/plugin-vue':
+        specifier: ^5.2.1
+        version: 5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3))
+      '@vitest/browser':
+        specifier: 2.1.9
+        version: 2.1.9(@types/node@26.6.6)(playwright@1.65.1)(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+      '@vitest/coverage-v8':
+        specifier: ^2.1.8
+        version: 2.1.9(@vitest/browser@2.1.9)(vitest@2.1.9)
+      '@vue/test-utils':
+        specifier: ^2.4.6
+        version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
+      eslint:
+        specifier: ^9.17.0
+        version: 9.39.5
+      lint-staged:
+        specifier: ^15.2.11
+        version: 15.5.2
+      playwright:
+        specifier: ^1.65.1
+        version: 1.65.1
+      prettier:
+        specifier: ^3.4.2
+        version: 3.10.1
+      simple-git-hooks:
+        specifier: ^2.11.1
+        version: 2.14.0
+      stylelint:
+        specifier: ^16.12.0
+        version: 16.26.1(typescript@5.9.3)
+      typescript:
+        specifier: ^5.7.2
+        version: 5.9.3
+      vite:
+        specifier: ^6.0.5
+        version: 6.4.6(@types/node@26.6.6)(yaml@2.9.1)
+      vitest:
+        specifier: ^2.1.8
+        version: 2.1.9(@types/node@26.6.6)(@vitest/browser@2.1.9)(jsdom@25.0.1)(msw@2.15.0(@types/node@26.6.6)(typescript@5.9.3))
+      vue:
+        specifier: 3.5.13
+        version: 3.5.13(typescript@5.9.3)
+      vue-tsc:
+        specifier: ^2.2.0
+        version: 2.2.12(typescript@5.9.3)
+
   packages/form/label:
     dependencies:
       '@uilo/kit-config':
@@ -3247,14 +4123,14 @@ importers:
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/kit-icon':
         specifier: ^0.2.0
         version: link:../../basic/icon
@@ -3262,8 +4138,8 @@ importers:
         specifier: ^0.2.0
         version: link:../input
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -3279,6 +4155,106 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
+      eslint:
+        specifier: ^9.17.0
+        version: 9.39.5
+      lint-staged:
+        specifier: ^15.2.11
+        version: 15.5.2
+      playwright:
+        specifier: ^1.65.1
+        version: 1.65.1
+      prettier:
+        specifier: ^3.4.2
+        version: 3.10.1
+      simple-git-hooks:
+        specifier: ^2.11.1
+        version: 2.14.0
+      stylelint:
+        specifier: ^16.12.0
+        version: 16.26.1(typescript@5.9.3)
+      typescript:
+        specifier: ^5.7.2
+        version: 5.9.3
+      vite:
+        specifier: ^6.0.5
+        version: 6.4.6(@types/node@26.6.6)(yaml@2.9.1)
+      vitest:
+        specifier: ^2.1.8
+        version: 2.1.9(@types/node@26.6.6)(@vitest/browser@2.1.9)(jsdom@25.0.1)(msw@2.15.0(@types/node@26.6.6)(typescript@5.9.3))
+      vue:
+        specifier: 3.5.13
+        version: 3.5.13(typescript@5.9.3)
+      vue-tsc:
+        specifier: ^2.2.0
+        version: 2.2.12(typescript@5.9.3)
+
+  packages/form/mentions:
+    dependencies:
+      '@uilo/kit-config':
+        specifier: ^0.1.1
+        version: link:../../commons/config
+      '@uilo/kit-popover':
+        specifier: ^0.2.0
+        version: link:../../overlay/popover
+      '@uilo/kit-style':
+        specifier: ^0.1.0
+        version: link:../../commons/style
+      '@uilo/kit-sub-components':
+        specifier: ^0.1.0
+        version: link:../../commons/sub-components
+      '@uilo/kit-tokens':
+        specifier: ^0.1.1
+        version: link:../../commons/tokens
+      '@uilo/kit-unit':
+        specifier: ^0.1.0
+        version: link:../../functions/unit
+      '@uilo/kit-use-id':
+        specifier: ^0.1.1
+        version: link:../../hooks/use-id
+    devDependencies:
+      '@playwright/test':
+        specifier: ^1.49.1
+        version: 1.65.1
+      '@uilo/cli-config':
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+      '@uilo/cli-docs':
+        specifier: ^0.3.1
+        version: 0.3.1
+      '@uilo/cli-rules':
+        specifier: ^0.1.5
+        version: 0.1.5
+      '@uilo/lint-config':
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+      '@uilo/test-utils':
+        specifier: ^0.1.0
+        version: 0.1.0(@playwright/test@1.65.1)
+      '@vitejs/plugin-vue':
+        specifier: ^5.2.1
+        version: 5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3))
+      '@vitest/browser':
+        specifier: 2.1.9
+        version: 2.1.9(@types/node@26.6.6)(playwright@1.65.1)(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+      '@vitest/coverage-v8':
+        specifier: ^2.1.8
+        version: 2.1.9(@vitest/browser@2.1.9)(vitest@2.1.9)
+      '@vue/test-utils':
+        specifier: ^2.4.6
+        version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -3329,17 +4305,17 @@ importers:
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -3355,6 +4331,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -3405,17 +4387,17 @@ importers:
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -3431,6 +4413,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -3481,17 +4469,17 @@ importers:
         specifier: ^1.65.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.1.11
-        version: 0.1.11
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -3507,6 +4495,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -3549,6 +4543,9 @@ importers:
       '@uilo/kit-config':
         specifier: ^0.1.1
         version: link:../../commons/config
+      '@uilo/kit-drawer':
+        specifier: ^0.2.0
+        version: link:../../overlay/drawer
       '@uilo/kit-dropdown':
         specifier: ^0.2.0
         version: link:../../overlay/dropdown
@@ -3572,14 +4569,14 @@ importers:
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/kit-button':
         specifier: ^0.2.0
         version: link:../../basic/button
@@ -3587,8 +4584,8 @@ importers:
         specifier: ^0.2.0
         version: link:../form-field
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -3604,6 +4601,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -3657,20 +4660,20 @@ importers:
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/kit-label':
         specifier: ^0.2.0
         version: link:../label
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -3686,6 +4689,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -3736,17 +4745,17 @@ importers:
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -3762,6 +4771,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -3815,14 +4830,14 @@ importers:
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/kit-button':
         specifier: ^0.2.0
         version: link:../../basic/button
@@ -3833,8 +4848,8 @@ importers:
         specifier: ^0.2.0
         version: link:../label
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -3850,6 +4865,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -3887,6 +4908,309 @@ importers:
         specifier: ^2.2.0
         version: 2.2.12(typescript@5.9.3)
 
+  packages/form/time-picker:
+    dependencies:
+      '@uilo/kit-config':
+        specifier: ^0.1.1
+        version: link:../../commons/config
+      '@uilo/kit-drawer':
+        specifier: ^0.2.0
+        version: link:../../overlay/drawer
+      '@uilo/kit-icon':
+        specifier: ^0.2.0
+        version: link:../../basic/icon
+      '@uilo/kit-popover':
+        specifier: ^0.2.0
+        version: link:../../overlay/popover
+      '@uilo/kit-style':
+        specifier: ^0.1.0
+        version: link:../../commons/style
+      '@uilo/kit-sub-components':
+        specifier: ^0.1.0
+        version: link:../../commons/sub-components
+      '@uilo/kit-tokens':
+        specifier: ^0.1.1
+        version: link:../../commons/tokens
+      '@uilo/kit-unit':
+        specifier: ^0.1.0
+        version: link:../../functions/unit
+      '@uilo/kit-use-id':
+        specifier: ^0.1.1
+        version: link:../../hooks/use-id
+    devDependencies:
+      '@playwright/test':
+        specifier: ^1.49.1
+        version: 1.65.1
+      '@uilo/cli-config':
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+      '@uilo/cli-docs':
+        specifier: ^0.3.1
+        version: 0.3.1
+      '@uilo/cli-rules':
+        specifier: ^0.1.5
+        version: 0.1.5
+      '@uilo/lint-config':
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+      '@uilo/test-utils':
+        specifier: ^0.1.0
+        version: 0.1.0(@playwright/test@1.65.1)
+      '@vitejs/plugin-vue':
+        specifier: ^5.2.1
+        version: 5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3))
+      '@vitest/browser':
+        specifier: 2.1.9
+        version: 2.1.9(@types/node@26.6.6)(playwright@1.65.1)(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+      '@vitest/coverage-v8':
+        specifier: ^2.1.8
+        version: 2.1.9(@vitest/browser@2.1.9)(vitest@2.1.9)
+      '@vue/test-utils':
+        specifier: ^2.4.6
+        version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
+      eslint:
+        specifier: ^9.17.0
+        version: 9.39.5
+      lint-staged:
+        specifier: ^15.2.11
+        version: 15.5.2
+      playwright:
+        specifier: ^1.65.1
+        version: 1.65.1
+      prettier:
+        specifier: ^3.4.2
+        version: 3.10.1
+      simple-git-hooks:
+        specifier: ^2.11.1
+        version: 2.14.0
+      stylelint:
+        specifier: ^16.12.0
+        version: 16.26.1(typescript@5.9.3)
+      typescript:
+        specifier: ^5.7.2
+        version: 5.9.3
+      vite:
+        specifier: ^6.0.5
+        version: 6.4.6(@types/node@26.6.6)(yaml@2.9.1)
+      vitest:
+        specifier: ^2.1.8
+        version: 2.1.9(@types/node@26.6.6)(@vitest/browser@2.1.9)(jsdom@25.0.1)(msw@2.15.0(@types/node@26.6.6)(typescript@5.9.3))
+      vue:
+        specifier: 3.5.13
+        version: 3.5.13(typescript@5.9.3)
+      vue-tsc:
+        specifier: ^2.2.0
+        version: 2.2.12(typescript@5.9.3)
+
+  packages/form/transfer:
+    dependencies:
+      '@uilo/kit-button':
+        specifier: ^0.2.0
+        version: link:../../basic/button
+      '@uilo/kit-checkbox':
+        specifier: ^0.2.0
+        version: link:../checkbox
+      '@uilo/kit-config':
+        specifier: ^0.1.1
+        version: link:../../commons/config
+      '@uilo/kit-icon':
+        specifier: ^0.2.0
+        version: link:../../basic/icon
+      '@uilo/kit-input':
+        specifier: ^0.2.0
+        version: link:../input
+      '@uilo/kit-style':
+        specifier: ^0.1.0
+        version: link:../../commons/style
+      '@uilo/kit-sub-components':
+        specifier: ^0.1.0
+        version: link:../../commons/sub-components
+      '@uilo/kit-tokens':
+        specifier: ^0.1.1
+        version: link:../../commons/tokens
+      '@uilo/kit-unit':
+        specifier: ^0.1.0
+        version: link:../../functions/unit
+      '@uilo/kit-use-id':
+        specifier: ^0.1.1
+        version: link:../../hooks/use-id
+    devDependencies:
+      '@playwright/test':
+        specifier: ^1.49.1
+        version: 1.65.1
+      '@uilo/cli-config':
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+      '@uilo/cli-docs':
+        specifier: ^0.3.1
+        version: 0.3.1
+      '@uilo/cli-rules':
+        specifier: ^0.1.5
+        version: 0.1.5
+      '@uilo/lint-config':
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+      '@uilo/test-utils':
+        specifier: ^0.1.0
+        version: 0.1.0(@playwright/test@1.65.1)
+      '@vitejs/plugin-vue':
+        specifier: ^5.2.1
+        version: 5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3))
+      '@vitest/browser':
+        specifier: 2.1.9
+        version: 2.1.9(@types/node@26.6.6)(playwright@1.65.1)(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+      '@vitest/coverage-v8':
+        specifier: ^2.1.8
+        version: 2.1.9(@vitest/browser@2.1.9)(vitest@2.1.9)
+      '@vue/test-utils':
+        specifier: ^2.4.6
+        version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
+      eslint:
+        specifier: ^9.17.0
+        version: 9.39.5
+      lint-staged:
+        specifier: ^15.2.11
+        version: 15.5.2
+      playwright:
+        specifier: ^1.65.1
+        version: 1.65.1
+      prettier:
+        specifier: ^3.4.2
+        version: 3.10.1
+      simple-git-hooks:
+        specifier: ^2.11.1
+        version: 2.14.0
+      stylelint:
+        specifier: ^16.12.0
+        version: 16.26.1(typescript@5.9.3)
+      typescript:
+        specifier: ^5.7.2
+        version: 5.9.3
+      vite:
+        specifier: ^6.0.5
+        version: 6.4.6(@types/node@26.6.6)(yaml@2.9.1)
+      vitest:
+        specifier: ^2.1.8
+        version: 2.1.9(@types/node@26.6.6)(@vitest/browser@2.1.9)(jsdom@25.0.1)(msw@2.15.0(@types/node@26.6.6)(typescript@5.9.3))
+      vue:
+        specifier: 3.5.13
+        version: 3.5.13(typescript@5.9.3)
+      vue-tsc:
+        specifier: ^2.2.0
+        version: 2.2.12(typescript@5.9.3)
+
+  packages/form/tree-select:
+    dependencies:
+      '@uilo/kit-config':
+        specifier: ^0.1.1
+        version: link:../../commons/config
+      '@uilo/kit-drawer':
+        specifier: ^0.2.0
+        version: link:../../overlay/drawer
+      '@uilo/kit-popover':
+        specifier: ^0.2.0
+        version: link:../../overlay/popover
+      '@uilo/kit-style':
+        specifier: ^0.1.0
+        version: link:../../commons/style
+      '@uilo/kit-sub-components':
+        specifier: ^0.1.0
+        version: link:../../commons/sub-components
+      '@uilo/kit-tag':
+        specifier: ^0.2.0
+        version: link:../../basic/tag
+      '@uilo/kit-tokens':
+        specifier: ^0.1.1
+        version: link:../../commons/tokens
+      '@uilo/kit-tree':
+        specifier: ^0.2.0
+        version: link:../../data/tree
+      '@uilo/kit-use-id':
+        specifier: ^0.1.1
+        version: link:../../hooks/use-id
+    devDependencies:
+      '@playwright/test':
+        specifier: ^1.49.1
+        version: 1.65.1
+      '@uilo/cli-config':
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+      '@uilo/cli-docs':
+        specifier: ^0.3.1
+        version: 0.3.1
+      '@uilo/cli-rules':
+        specifier: ^0.1.5
+        version: 0.1.5
+      '@uilo/lint-config':
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+      '@uilo/test-utils':
+        specifier: ^0.1.0
+        version: 0.1.0(@playwright/test@1.65.1)
+      '@vitejs/plugin-vue':
+        specifier: ^5.2.1
+        version: 5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3))
+      '@vitest/browser':
+        specifier: 2.1.9
+        version: 2.1.9(@types/node@26.6.6)(playwright@1.65.1)(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+      '@vitest/coverage-v8':
+        specifier: ^2.1.8
+        version: 2.1.9(@vitest/browser@2.1.9)(vitest@2.1.9)
+      '@vue/test-utils':
+        specifier: ^2.4.6
+        version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
+      eslint:
+        specifier: ^9.17.0
+        version: 9.39.5
+      lint-staged:
+        specifier: ^15.2.11
+        version: 15.5.2
+      playwright:
+        specifier: ^1.65.1
+        version: 1.65.1
+      prettier:
+        specifier: ^3.4.2
+        version: 3.10.1
+      simple-git-hooks:
+        specifier: ^2.11.1
+        version: 2.14.0
+      stylelint:
+        specifier: ^16.12.0
+        version: 16.26.1(typescript@5.9.3)
+      typescript:
+        specifier: ^5.7.2
+        version: 5.9.3
+      vite:
+        specifier: ^6.0.5
+        version: 6.4.6(@types/node@26.6.6)(yaml@2.9.1)
+      vitest:
+        specifier: ^2.1.8
+        version: 2.1.9(@types/node@26.6.6)(@vitest/browser@2.1.9)(jsdom@25.0.1)(msw@2.15.0(@types/node@26.6.6)(typescript@5.9.3))
+      vue:
+        specifier: 3.5.13
+        version: 3.5.13(typescript@5.9.3)
+      vue-tsc:
+        specifier: ^2.2.0
+        version: 2.2.12(typescript@5.9.3)
+
   packages/form/upload:
     dependencies:
       '@uilo/kit-config':
@@ -3903,20 +5227,20 @@ importers:
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/kit-label':
         specifier: ^0.2.0
         version: link:../label
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -3932,6 +5256,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -3979,20 +5309,26 @@ importers:
         version: link:../../commons/tokens
     devDependencies:
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@vitest/browser':
         specifier: 2.1.9
         version: 2.1.9(@types/node@26.6.6)(playwright@1.65.1)(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@vitest/coverage-v8':
         specifier: ^2.1.8
         version: 2.1.9(@vitest/browser@2.1.9)(vitest@2.1.9)
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -4025,20 +5361,26 @@ importers:
         version: link:../../commons/tokens
     devDependencies:
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@vitest/browser':
         specifier: 2.1.9
         version: 2.1.9(@types/node@26.6.6)(playwright@1.65.1)(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@vitest/coverage-v8':
         specifier: ^2.1.8
         version: 2.1.9(@vitest/browser@2.1.9)(vitest@2.1.9)
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -4071,20 +5413,26 @@ importers:
         version: link:../../commons/tokens
     devDependencies:
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@vitest/browser':
         specifier: 2.1.9
         version: 2.1.9(@types/node@26.6.6)(playwright@1.65.1)(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@vitest/coverage-v8':
         specifier: ^2.1.8
         version: 2.1.9(@vitest/browser@2.1.9)(vitest@2.1.9)
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -4120,17 +5468,23 @@ importers:
         version: link:../../commons/tokens
     devDependencies:
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@vitest/coverage-v8':
         specifier: ^2.1.8
         version: 2.1.9(@vitest/browser@2.1.9)(vitest@2.1.9)
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -4166,20 +5520,26 @@ importers:
         version: link:../../commons/tokens
     devDependencies:
       '@uilo/cli-config':
-        specifier: ^0.1.0
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/lint-config':
-        specifier: ^0.1.0
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@vitest/browser':
         specifier: 2.1.9
         version: 2.1.9(@types/node@26.6.6)(playwright@1.65.1)(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@vitest/coverage-v8':
         specifier: ^2.1.8
         version: 2.1.9(@vitest/browser@2.1.9)(vitest@2.1.9)
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -4221,20 +5581,26 @@ importers:
         version: link:../../commons/tokens
     devDependencies:
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@vitejs/plugin-vue':
         specifier: ^5.2.1
         version: 5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3))
       '@vitest/browser':
         specifier: 2.1.9
         version: 2.1.9(@types/node@26.6.6)(playwright@1.65.1)(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -4270,20 +5636,26 @@ importers:
         version: link:../../commons/tokens
     devDependencies:
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@vitest/browser':
         specifier: 2.1.9
         version: 2.1.9(@types/node@26.6.6)(playwright@1.65.1)(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@vitest/coverage-v8':
         specifier: ^2.1.8
         version: 2.1.9(@vitest/browser@2.1.9)(vitest@2.1.9)
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -4309,20 +5681,26 @@ importers:
   packages/functions/unit:
     devDependencies:
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@vitest/browser':
         specifier: 2.1.9
         version: 2.1.9(@types/node@26.6.6)(playwright@1.65.1)(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@vitest/coverage-v8':
         specifier: ^2.1.8
         version: 2.1.9(@vitest/browser@2.1.9)(vitest@2.1.9)
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -4355,20 +5733,26 @@ importers:
         version: link:../../commons/tokens
     devDependencies:
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@vitest/browser':
         specifier: 2.1.9
         version: 2.1.9(@types/node@26.6.6)(playwright@1.65.1)(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@vitest/coverage-v8':
         specifier: ^2.1.8
         version: 2.1.9(@vitest/browser@2.1.9)(vitest@2.1.9)
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -4404,17 +5788,23 @@ importers:
         version: link:../../commons/tokens
     devDependencies:
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -4444,17 +5834,23 @@ importers:
         version: link:../../commons/tokens
     devDependencies:
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -4490,20 +5886,20 @@ importers:
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/kit-menu':
         specifier: ^0.2.0
         version: link:../../navigation/menu
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -4519,6 +5915,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -4569,17 +5971,17 @@ importers:
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -4595,6 +5997,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -4645,20 +6053,20 @@ importers:
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/kit-button':
         specifier: ^0.2.0
         version: link:../../basic/button
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -4674,6 +6082,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -4730,17 +6144,17 @@ importers:
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.1.11
-        version: 0.1.11
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -4756,6 +6170,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -4809,17 +6229,17 @@ importers:
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -4835,6 +6255,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -4880,22 +6306,25 @@ importers:
       '@uilo/kit-tokens':
         specifier: ^0.1.1
         version: link:../../commons/tokens
+      '@uilo/kit-unit':
+        specifier: ^0.1.0
+        version: link:../../functions/unit
     devDependencies:
       '@playwright/test':
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -4911,6 +6340,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -4961,17 +6396,17 @@ importers:
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -4987,6 +6422,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -5032,22 +6473,25 @@ importers:
       '@uilo/kit-tokens':
         specifier: ^0.1.1
         version: link:../../commons/tokens
+      '@uilo/kit-unit':
+        specifier: ^0.1.0
+        version: link:../../functions/unit
     devDependencies:
       '@playwright/test':
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -5063,6 +6507,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -5108,22 +6558,25 @@ importers:
       '@uilo/kit-tokens':
         specifier: ^0.1.1
         version: link:../../commons/tokens
+      '@uilo/kit-unit':
+        specifier: ^0.1.0
+        version: link:../../functions/unit
     devDependencies:
       '@playwright/test':
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -5139,6 +6592,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -5193,6 +6652,9 @@ importers:
       '@uilo/kit-tokens':
         specifier: ^0.1.1
         version: link:../../commons/tokens
+      '@uilo/kit-unit':
+        specifier: ^0.1.0
+        version: link:../../functions/unit
       '@uilo/kit-use-controllable-state':
         specifier: ^0.1.1
         version: link:../../hooks/use-controllable-state
@@ -5201,17 +6663,17 @@ importers:
         specifier: 1.65.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -5227,6 +6689,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -5275,25 +6743,28 @@ importers:
       '@uilo/kit-tokens':
         specifier: ^0.1.1
         version: link:../../commons/tokens
+      '@uilo/kit-unit':
+        specifier: ^0.1.0
+        version: link:../../functions/unit
     devDependencies:
       '@playwright/test':
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/kit-button':
         specifier: ^0.2.0
         version: link:../../basic/button
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -5309,6 +6780,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -5359,17 +6836,17 @@ importers:
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -5385,6 +6862,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -5438,20 +6921,20 @@ importers:
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/kit-app-shell':
         specifier: ^0.2.0
         version: link:../../layout/app-shell
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -5467,6 +6950,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -5517,17 +7006,17 @@ importers:
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -5543,6 +7032,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -5596,17 +7091,17 @@ importers:
         specifier: ^1.65.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.1.11
-        version: 0.1.11
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -5622,6 +7117,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -5675,17 +7176,17 @@ importers:
         specifier: ^1.65.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -5701,6 +7202,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -5766,20 +7273,20 @@ importers:
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/kit-button':
         specifier: ^0.2.0
         version: link:../../basic/button
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -5795,6 +7302,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -5852,6 +7365,9 @@ importers:
       '@uilo/kit-tokens':
         specifier: ^0.1.1
         version: link:../../commons/tokens
+      '@uilo/kit-unit':
+        specifier: ^0.1.0
+        version: link:../../functions/unit
       '@uilo/kit-use-id':
         specifier: ^0.1.1
         version: link:../../hooks/use-id
@@ -5860,20 +7376,20 @@ importers:
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/kit-button':
         specifier: ^0.2.0
         version: link:../../basic/button
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -5889,6 +7405,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -5945,20 +7467,20 @@ importers:
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/kit-button':
         specifier: ^0.2.0
         version: link:../../basic/button
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -5974,6 +7496,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -6036,20 +7564,20 @@ importers:
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/kit-button':
         specifier: ^0.2.0
         version: link:../../basic/button
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -6065,6 +7593,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -6127,17 +7661,17 @@ importers:
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.1.11
-        version: 0.1.11
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -6153,6 +7687,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -6209,20 +7749,20 @@ importers:
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/kit-button':
         specifier: ^0.2.0
         version: link:../../basic/button
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -6238,6 +7778,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -6286,25 +7832,28 @@ importers:
       '@uilo/kit-tokens':
         specifier: ^0.1.1
         version: link:../../commons/tokens
+      '@uilo/kit-unit':
+        specifier: ^0.1.0
+        version: link:../../functions/unit
     devDependencies:
       '@playwright/test':
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/kit-button':
         specifier: ^0.2.0
         version: link:../../basic/button
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -6320,6 +7869,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -6371,6 +7926,9 @@ importers:
       '@uilo/kit-tokens':
         specifier: ^0.1.1
         version: link:../../commons/tokens
+      '@uilo/kit-unit':
+        specifier: ^0.1.0
+        version: link:../../functions/unit
       '@uilo/kit-use-id':
         specifier: ^0.1.1
         version: link:../../hooks/use-id
@@ -6379,20 +7937,20 @@ importers:
         specifier: ^1.49.1
         version: 1.65.1
       '@uilo/cli-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
+        specifier: ^0.1.2
+        version: 0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
       '@uilo/cli-docs':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.3.1
+        version: 0.3.1
       '@uilo/cli-rules':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.5
+        version: 0.1.5
       '@uilo/kit-button':
         specifier: ^0.2.0
         version: link:../../basic/button
       '@uilo/lint-config':
-        specifier: ^0.1.1
-        version: 0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: ^0.1.4
+        version: 0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
       '@uilo/test-utils':
         specifier: ^0.1.0
         version: 0.1.0(@playwright/test@1.65.1)
@@ -6408,6 +7966,12 @@ importers:
       '@vue/test-utils':
         specifier: ^2.4.6
         version: 2.6.0(@vue/compiler-dom@3.5.45)(@vue/server-renderer@3.5.13(vue@3.5.13(typescript@5.9.3)))(vue@3.5.13(typescript@5.9.3))
+      conventional-changelog:
+        specifier: ^8.1.3
+        version: 8.1.3
+      conventional-changelog-conventionalcommits:
+        specifier: ^10.4.1
+        version: 10.4.1
       eslint:
         specifier: ^9.17.0
         version: 9.39.5
@@ -6625,6 +8189,22 @@ packages:
 
   '@cacheable/utils@2.5.0':
     resolution: {integrity: sha512-buipgOVDkkPXNR5+xBpDw7Zk2n1EvU7qBJCNUcL7rhQ//kfpOXPAvQ511Os0vpLYJ1pZnvudNytkQt2hst3wqA==}
+
+  '@conventional-changelog/git-client@3.2.0':
+    resolution: {integrity: sha512-sD/E0vzpkoDz/dqM1Hhv0ihC4KBw6RXjefeO8SG1XrX+wGkMxe1pKeedkKDPCtr2JjuhbuS9aJNgOvnT8hbeBw==}
+    engines: {node: '>=22'}
+    peerDependencies:
+      conventional-commits-filter: ^6.0.1
+      conventional-commits-parser: ^7.1.3
+    peerDependenciesMeta:
+      conventional-commits-filter:
+        optional: true
+      conventional-commits-parser:
+        optional: true
+
+  '@conventional-changelog/template@1.4.1':
+    resolution: {integrity: sha512-mHyyEL0eIEqJ6+aF24+AdZRo4bu4W5GdUiCiCx5X7kfDY51ye8GQJ264uOINObrRSKxtSRCOWPpl9hbOy4UzxQ==}
+    engines: {node: '>=22'}
 
   '@csstools/color-helpers@5.1.0':
     resolution: {integrity: sha512-S11EXWJyy0Mz5SYvRmY8nJYTFFd1LCNV+7cXyAgQtOOuzb4EsgfqDufL+9esx72/eLhsRdGZwaldu/h+E4t4BA==}
@@ -7669,6 +9249,22 @@ packages:
   '@shikijs/vscode-textmate@10.1.0':
     resolution: {integrity: sha512-cVBuhDQjBZaNMTwBquYfPydrUP+E3hE6oYGasx8h6ZrODIM7/r+gxLDXdd66oszbrggZHEntdE6j+5gYIVyMWQ==}
 
+  '@simple-libs/child-process-utils@2.0.0':
+    resolution: {integrity: sha512-dvNoRKLijXnD0XoJAz94pbNuB5GQgDr55UhpSPhffDkTT0Cmcqh9jSCOtwfT2d4H6MI9E7c4SgtMuJXZ6F3c6A==}
+    engines: {node: '>=22'}
+
+  '@simple-libs/hosted-git-info@2.0.1':
+    resolution: {integrity: sha512-9g3q40FnLzDfR5cB4WTQnGzz4wJo0XXmzghqC9XHbCEMdvt2FY7jos7hWOy59MfAk7Y++PtgDjRc7EO9oCq5pw==}
+    engines: {node: '>=22'}
+
+  '@simple-libs/normalize-package-data@1.0.0':
+    resolution: {integrity: sha512-/EOmFBekV9tGee8gac/k+5Ox3twkypNqh5TfxA9vTkmcJkjm6f1xqrlstDNOrEhTvnYyVtU6Du2ZhY/IV1+9GA==}
+    engines: {node: '>=22'}
+
+  '@simple-libs/stream-utils@2.0.0':
+    resolution: {integrity: sha512-fCTuZK4QBa+39Oz9l4OGfJfz+GpwCp3AqO7Zch3to99xHPgstVsRFpeQ8LNd2o1Gv8raL2mCFwiaHh7bFSp5DQ==}
+    engines: {node: '>=22'}
+
   '@sonarsource/analyzer-commons-configurations@2.31.0-5284':
     resolution: {integrity: sha512-ruk3blMs9BE9RNSp9LPpWZAIjxJmq4Cp00E3cELIHz7Kym3WxdWGRlKOMYLRQ5tJg/de7jN5AtEElY3bGIfTcw==}
 
@@ -7792,18 +9388,27 @@ packages:
       vite: ^6.0.5
       vitest: ^2.1.8
 
-  '@uilo/cli-docs@0.1.11':
-    resolution: {integrity: sha512-jcNB6qWdzIw7lrT34pZZeninXVQ2D3yPIFuKOR/SvCfVFMNs7quis804LYnM1v35GzMeMvHyZf8YqI7jKLwFNQ==, tarball: http://127.0.0.1:4873/@uilo/cli-docs/-/cli-docs-0.1.11.tgz}
+  '@uilo/cli-config@0.1.2':
+    resolution: {integrity: sha512-xwNiASpJ7cq0voG0FcCWUNMeyieJbpPXZr5cCT+4njV+evOuOdVZU+dE/RHEAhn1yLwVoOJiSmZzh5a8vmStWA==, tarball: http://127.0.0.1:4873/@uilo/cli-config/-/cli-config-0.1.2.tgz}
+    engines: {node: '>=24'}
+    hasBin: true
+    peerDependencies:
+      '@vitejs/plugin-vue': ^5.2.1
+      vite: ^6.0.5
+      vitest: ^2.1.8
+
+  '@uilo/cli-docs@0.3.1':
+    resolution: {integrity: sha512-J2YuKu88pxFKCyWJrHJs+UY5QdOqZimpVwH2Hh7x8u3KRjJKTHsbm3YAlA4stbsNp+3Be9TmkiYOhCijrekxUQ==, tarball: http://127.0.0.1:4873/@uilo/cli-docs/-/cli-docs-0.3.1.tgz}
     engines: {node: '>=24'}
     hasBin: true
 
-  '@uilo/cli-docs@0.2.0':
-    resolution: {integrity: sha512-1gXvFaaex5hmK8kYp4tdtOF0zKbj3Vf3u1ZDcMiKAjwYp7qYKvdJqHBLg//JZuE0oOoAiGgHCsPwoU8Kh76Zsg==, tarball: http://127.0.0.1:4873/@uilo/cli-docs/-/cli-docs-0.2.0.tgz}
+  '@uilo/cli-docs@0.3.2':
+    resolution: {integrity: sha512-q9TabL0TySKn5hHAlmrLzM+w+VGinMDIqulcIegX0cuCWFRC3HF0nzYMt3rZAG7SXlvgujZ9zpNjc8XCvwcsIA==, tarball: http://127.0.0.1:4873/@uilo/cli-docs/-/cli-docs-0.3.2.tgz}
     engines: {node: '>=24'}
     hasBin: true
 
-  '@uilo/cli-rules@0.1.0':
-    resolution: {integrity: sha512-dkYzGujdGvaoQ4FTL4O+xizkkR1pSKqwBURtKi+u8/6qqTyYETCVmQ4X32lZgLKPaDCoddPmiUTowLu1gRjo/w==, tarball: http://127.0.0.1:4873/@uilo/cli-rules/-/cli-rules-0.1.0.tgz}
+  '@uilo/cli-rules@0.1.5':
+    resolution: {integrity: sha512-/zPV85m7GNkOxuKZXMOnjml30ujU3PhYcLYy4Y3VeBzr+0xkfGSF33R4XmhYury5Q4uFowg0pFyVg68BVZNvzg==, tarball: http://127.0.0.1:4873/@uilo/cli-rules/-/cli-rules-0.1.5.tgz}
     engines: {node: '>=24'}
     hasBin: true
 
@@ -7835,12 +9440,6 @@ packages:
     peerDependencies:
       vue: ^3.5.0
 
-  '@uilo/kit-location@0.1.1':
-    resolution: {integrity: sha512-QchMiG6ttov0y5MPraHe+ANCdV5ssqFmicMCf5kG6SIaNHvTqkptShbEDyIM7H+5KUMC2Oq8AJd4SLBa8MTbhA==, tarball: http://127.0.0.1:4873/@uilo/kit-location/-/kit-location-0.1.1.tgz}
-    engines: {node: '>=24'}
-    peerDependencies:
-      vue: ^3.5.0
-
   '@uilo/kit-overlay@0.1.1':
     resolution: {integrity: sha512-ipno6YcBx6pkmYk3a1kgi8Tfh0XfRlFko5JWaS4rGvpX8w0zhW9mnh468KSc+GdbpWtWkilHCPK5x3tZMQJfVg==, tarball: http://127.0.0.1:4873/@uilo/kit-overlay/-/kit-overlay-0.1.1.tgz}
     engines: {node: '>=24'}
@@ -7855,9 +9454,10 @@ packages:
     resolution: {integrity: sha512-poLZG0IpuCc8393vBJEqbSGvLsXjsa/6hicTk5hqJcIj1m3QW4ry3AjJyovvdXYcV8iZKdmdKRUxDXHVDoSfsQ==, tarball: http://127.0.0.1:4873/@uilo/kit-tokens/-/kit-tokens-0.1.1.tgz}
     engines: {node: '>=24'}
 
-  '@uilo/lint-config@0.1.1':
-    resolution: {integrity: sha512-YXZJCVUhV4rjB9ezk0Ef3BczXLqeTpe49t4JW1+3OZkMFqvF7iFPMescnp/jmnQS5K8AQCL+RXvnSUVyWT+lcQ==, tarball: http://127.0.0.1:4873/@uilo/lint-config/-/lint-config-0.1.1.tgz}
+  '@uilo/lint-config@0.1.4':
+    resolution: {integrity: sha512-fw1xqPm7BZ0EFHljiOMUejmi5+Wco5jTsQttv6G2pT7wld/l2bSikUOzDFXDjEzSRtW9ya75SPXa8zA0NovUiA==, tarball: http://127.0.0.1:4873/@uilo/lint-config/-/lint-config-0.1.4.tgz}
     engines: {node: '>=24'}
+    hasBin: true
 
   '@uilo/test-utils@0.1.0':
     resolution: {integrity: sha512-7/LKih1EP04ZtCB3jdkES245bFTTislHWdshPjqMOg9wK1Ky8fA24aUilyw5sBBhRcBVpeIudzaX8MAhaOMzYw==, tarball: http://127.0.0.1:4873/@uilo/test-utils/-/test-utils-0.1.0.tgz}
@@ -8240,6 +9840,10 @@ packages:
   argparse@2.0.1:
     resolution: {integrity: sha512-8+9WqebbFzpX9OR+Wa6O29asIogeRMzcGtAINdpMHHyAg10f05aSFVBbcEqGf/PXw1EjAZ+q2/bEBg3DvurK3Q==}
 
+  argue-cli@3.2.1:
+    resolution: {integrity: sha512-h8QG03KSAympQnbZe0k5h/mnQCCkoKO9rVQ0L+F99+NNTV4vm18Lq70WwIKE0aLN3mM1EUf42l960bl6Dd0jOw==}
+    engines: {node: '>=22'}
+
   aria-query@5.3.0:
     resolution: {integrity: sha512-b0P0sZPKtyu8HkeRAfCq0IfURZK+SuwMjY1UXGBU27wpAiTwQAIlq56IbIO+ytk/JjS1fMR14ee5WBBfKi5J6A==}
 
@@ -8458,6 +10062,33 @@ packages:
   consola@3.4.2:
     resolution: {integrity: sha512-5IKcdX0nnYavi6G7TtOhwkYzyjfJlatbjMjuLSfE2kYT5pMDOilZ4OvMhi637CcDICTmz3wARPoyhqyX1Y+XvA==}
     engines: {node: ^14.18.0 || >=16.10.0}
+
+  conventional-changelog-conventionalcommits@10.4.1:
+    resolution: {integrity: sha512-jS1LRFSbRoAr6JbhhRy1JYfNNUj5LM3+v49hRE03CgccsiYqgdVj/RTmrw4J1rylrqijHwdOlJWiJa61JHOgHg==}
+    engines: {node: '>=22'}
+
+  conventional-changelog-preset-loader@6.0.1:
+    resolution: {integrity: sha512-GZ8E3RQzXQb3JFy0pKl8oeSf7ENIhvAMvJr+PlWkavZOesLHHdhkfNJ4SvW35eo1Fu2+EyVxWQ1tVvtzAG2iWg==}
+    engines: {node: '>=22'}
+
+  conventional-changelog-writer@9.3.0:
+    resolution: {integrity: sha512-lxiECDlvy880e7JIYAtAhxg0wD/CGCVbZCdeua5aOlQVFTEd39zAeOzwK22i/FO4xnEOURK1gbUTETNEYW7zxQ==}
+    engines: {node: '>=22'}
+    hasBin: true
+
+  conventional-changelog@8.1.3:
+    resolution: {integrity: sha512-fOMwLCxm46znJKPB08jLxl1FD8SOZOQHktlzCVhvhhVUfq0KgQSryoYXsRRHs1aRlZPR1/QK5wztnY8sBNC2AA==}
+    engines: {node: '>=22'}
+    hasBin: true
+
+  conventional-commits-filter@6.0.1:
+    resolution: {integrity: sha512-cs+LadpH7Kpw0M3k8wurk+sOVVDAENA0iK4OBOrkL94j5lEVYRJ4j3zd2bhY9qgzyrPqthdcYT3axzRN7AliMg==}
+    engines: {node: '>=22'}
+
+  conventional-commits-parser@7.1.5:
+    resolution: {integrity: sha512-k+KGBaz5+kLad1LGWR2QbmOnFAX66AmKYfsmm4fXUjpVSFI6c6WgL9Vr8P71OXZyXpWPXS0yxKvrSPGNDCFchw==}
+    engines: {node: '>=22'}
+    hasBin: true
 
   cookie@1.1.1:
     resolution: {integrity: sha512-ei8Aos7ja0weRpFzJnEA9UHJ/7XQmqglbRwnf2ATjcB9Wq874VKH9kfjjirM6UhU2/E5fFYadylyhFldcqSidQ==}
@@ -8850,6 +10481,9 @@ packages:
   fastq@1.20.3:
     resolution: {integrity: sha512-XKv5nnLs6nLF71NgiKJLIZFLkPyIEuOselLG7ujZnGrRfQK8HpvY+WqKhAJUAdLomwVHErVS4LfxFlPq0/FTAw==}
 
+  fd-package-json@2.0.0:
+    resolution: {integrity: sha512-jKmm9YtsNXN789RS/0mSzOC1NUq9mkVd65vbSSVsKdjGvYXBuE4oWe2QOEoFeRmJg+lPuZxpmrfFclNhoRMneQ==}
+
   fdir@6.5.0:
     resolution: {integrity: sha512-tIbYtZbucOs0BRGqPJkshJUYdL+SDH7dVM8gjy+ERp3WAUjLEFJE+02kanyHtwjWOnwrKYBiwAmM0p4kLJAnXg==}
     engines: {node: '>=12.0.0'}
@@ -8970,6 +10604,7 @@ packages:
   glob@13.0.7:
     resolution: {integrity: sha512-wfsFgXQ8A3SEI9XGf7Nl3Y9l7ffSrGh7SUCT7vU/2CzYPep9kjxAn1S40F9OPKxAMGCVl7HtNlJhrCJUeUq83g==}
     engines: {node: 18 || 20 || >=22}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   global-modules@2.0.0:
     resolution: {integrity: sha512-NGbfmJBp9x8IxyJSd1P+otYK8vonoJactOogrVfFRIAEY1ukil8RSKDz2Yo7wh1oihl51l/r6W4epkeKJHqL8A==}
@@ -10426,6 +12061,10 @@ packages:
   validate-npm-package-license@3.0.4:
     resolution: {integrity: sha512-DpKm2Ui/xN7/HQKCtpZxoRWBhZ9Z0kqtygG8XCgNQ8ZlDnxuQmWhj566j8fN4Cu3/JmbhsDo7fcAJq4s9h27Ew==}
 
+  verkit@0.5.0:
+    resolution: {integrity: sha512-u4J1hr6Y+C/hit34GwL3eIcUf3wngT8TlYUjK7tk0jxydKLAq3sYvifjdTDA6U3KCKRcQCQDGf/srjxfZF3l7g==}
+    engines: {node: '>=18.12.0'}
+
   vfile-message@4.0.4:
     resolution: {integrity: sha512-66ycRswIkNmHH9PHku7ADtv5RVwgIrOcuv3J8Svz6h4qgGRrKVa+9/neuKyJZUXyOpYwLTvS+whZ4R2urHHgQg==}
 
@@ -10584,6 +12223,10 @@ packages:
   w3c-xmlserializer@5.0.0:
     resolution: {integrity: sha512-o8qghlI8NZHU1lLPrpi2+Uq7abh4GGPpYANlalzWxyWteJOCsr/P+oPBA49TOLu5FTZO4d3F9MnWJfiMo4BkmA==}
     engines: {node: '>=18'}
+
+  walk-up-path@4.0.0:
+    resolution: {integrity: sha512-3hu+tD8YzSLGuFYtPRb48vdhKMi0KQV5sn+uWr8+7dMEq/2G/dtLrdDinkLjqq5TIbIBjYJ4Ax/n3YiaW7QM8A==}
+    engines: {node: 20 || >=22}
 
   webidl-conversions@7.0.0:
     resolution: {integrity: sha512-VwddBukDzu71offAQR975unBIGqfKZpM+8ZX6ySk8nYhVoo5CYaZyzt3YBvYtRtO+aoGlqxPg/B87NGVZ/fu6g==}
@@ -10899,6 +12542,17 @@ snapshots:
     dependencies:
       hashery: 1.5.1
       keyv: 5.6.0
+
+  '@conventional-changelog/git-client@3.2.0(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.5)':
+    dependencies:
+      '@simple-libs/child-process-utils': 2.0.0
+      '@simple-libs/stream-utils': 2.0.0
+      verkit: 0.5.0
+    optionalDependencies:
+      conventional-commits-filter: 6.0.1
+      conventional-commits-parser: 7.1.5
+
+  '@conventional-changelog/template@1.4.1': {}
 
   '@csstools/color-helpers@5.1.0': {}
 
@@ -11589,6 +13243,19 @@ snapshots:
 
   '@shikijs/vscode-textmate@10.1.0': {}
 
+  '@simple-libs/child-process-utils@2.0.0':
+    dependencies:
+      '@simple-libs/stream-utils': 2.0.0
+
+  '@simple-libs/hosted-git-info@2.0.1': {}
+
+  '@simple-libs/normalize-package-data@1.0.0':
+    dependencies:
+      '@simple-libs/hosted-git-info': 2.0.1
+      semver: 7.8.6
+
+  '@simple-libs/stream-utils@2.0.0': {}
+
   '@sonarsource/analyzer-commons-configurations@2.31.0-5284': {}
 
   '@testing-library/dom@10.4.2':
@@ -11743,15 +13410,22 @@ snapshots:
       vite-plugin-lib-inject-css: 2.2.2(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))
       vitest: 2.1.9(@types/node@26.6.6)(@vitest/browser@2.1.9)(jsdom@25.0.1)(msw@2.15.0(@types/node@26.6.6)(typescript@5.9.3))
 
-  '@uilo/cli-docs@0.1.11':
+  '@uilo/cli-config@0.1.2(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)':
+    dependencies:
+      '@vitejs/plugin-vue': 5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3))
+      vite: 6.4.6(@types/node@26.6.6)(yaml@2.9.1)
+      vite-plugin-lib-inject-css: 2.2.2(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))
+      vitest: 2.1.9(@types/node@26.6.6)(@vitest/browser@2.1.9)(jsdom@25.0.1)(msw@2.15.0(@types/node@26.6.6)(typescript@5.9.3))
+
+  '@uilo/cli-docs@0.3.1':
     dependencies:
       typescript: 5.9.3
 
-  '@uilo/cli-docs@0.2.0':
+  '@uilo/cli-docs@0.3.2':
     dependencies:
       typescript: 5.9.3
 
-  '@uilo/cli-rules@0.1.0': {}
+  '@uilo/cli-rules@0.1.5': {}
 
   '@uilo/cli-skeleton@0.1.3':
     dependencies:
@@ -11778,10 +13452,6 @@ snapshots:
       '@uilo/kit-tokens': 0.1.1
       vue: 3.5.13(typescript@5.9.3)
 
-  '@uilo/kit-location@0.1.1(vue@3.5.13(typescript@5.9.3))':
-    dependencies:
-      vue: 3.5.13(typescript@5.9.3)
-
   '@uilo/kit-overlay@0.1.1(vue@3.5.13(typescript@5.9.3))':
     dependencies:
       '@uilo/kit-style': 0.1.0
@@ -11794,7 +13464,7 @@ snapshots:
 
   '@uilo/kit-tokens@0.1.1': {}
 
-  '@uilo/lint-config@0.1.1(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)':
+  '@uilo/lint-config@0.1.4(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)':
     dependencies:
       '@eslint/js': 9.39.5
       eslint: 9.39.5
@@ -12209,6 +13879,8 @@ snapshots:
 
   argparse@2.0.1: {}
 
+  argue-cli@3.2.1: {}
+
   aria-query@5.3.0:
     dependencies:
       dequal: 2.0.3
@@ -12405,6 +14077,39 @@ snapshots:
       proto-list: 1.2.4
 
   consola@3.4.2: {}
+
+  conventional-changelog-conventionalcommits@10.4.1:
+    dependencies:
+      '@conventional-changelog/template': 1.4.1
+
+  conventional-changelog-preset-loader@6.0.1: {}
+
+  conventional-changelog-writer@9.3.0:
+    dependencies:
+      '@conventional-changelog/template': 1.4.1
+      '@simple-libs/stream-utils': 2.0.0
+      argue-cli: 3.2.1
+      conventional-commits-filter: 6.0.1
+      verkit: 0.5.0
+
+  conventional-changelog@8.1.3:
+    dependencies:
+      '@conventional-changelog/git-client': 3.2.0(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.5)
+      '@simple-libs/hosted-git-info': 2.0.1
+      '@simple-libs/normalize-package-data': 1.0.0
+      argue-cli: 3.2.1
+      conventional-changelog-preset-loader: 6.0.1
+      conventional-changelog-writer: 9.3.0
+      conventional-commits-filter: 6.0.1
+      conventional-commits-parser: 7.1.5
+      fd-package-json: 2.0.0
+
+  conventional-commits-filter@6.0.1: {}
+
+  conventional-commits-parser@7.1.5:
+    dependencies:
+      '@simple-libs/stream-utils': 2.0.0
+      argue-cli: 3.2.1
 
   cookie@1.1.1: {}
 
@@ -12992,6 +14697,10 @@ snapshots:
   fastq@1.20.3:
     dependencies:
       reusify: 1.1.0
+
+  fd-package-json@2.0.0:
+    dependencies:
+      walk-up-path: 4.0.0
 
   fdir@6.5.0(picomatch@4.0.7):
     optionalDependencies:
@@ -14712,6 +16421,8 @@ snapshots:
       spdx-correct: 3.2.0
       spdx-expression-parse: 3.0.1
 
+  verkit@0.5.0: {}
+
   vfile-message@4.0.4:
     dependencies:
       '@types/unist': 3.0.3
@@ -14897,6 +16608,8 @@ snapshots:
   w3c-xmlserializer@5.0.0:
     dependencies:
       xml-name-validator: 5.0.0
+
+  walk-up-path@4.0.0: {}
 
   webidl-conversions@7.0.0: {}
 
