@@ -8,6 +8,7 @@ import githubDark from '@shikijs/themes/github-dark';
 import ts from 'typescript';
 import { defineConfig, postcssIsolateStyles } from 'vitepress';
 
+import changelogSidebar from './changelog-sidebar.json' with { type: 'json' };
 import { linkPlugin } from './markdown-links.mjs';
 import { tableComponentPlugin } from './markdown-table.mjs';
 import mobileTouchMedia from './mobile-touch-media.mjs';
@@ -346,14 +347,14 @@ const nav = {
     { text: 'Guide', link: '/guide/' },
     { text: 'Components', link: '/components/' },
     { text: 'Playground', link: '/playground' },
-    { text: 'Changelog', link: '/guide/changelog' },
+    { text: 'Changelog', link: '/changelog/' },
     { text: 'Test reports', link: '/reports/' },
   ],
   'zh-CN': [
     { text: '指南', link: '/zh-CN/guide/' },
     { text: '组件', link: '/zh-CN/components/' },
     { text: '演练场', link: '/zh-CN/playground' },
-    { text: '更新日志', link: '/zh-CN/guide/changelog' },
+    { text: '更新日志', link: '/zh-CN/changelog/' },
     { text: '测试报告', link: '/zh-CN/reports/' },
   ],
 };
@@ -396,7 +397,6 @@ const guideSidebar = {
       text: 'Resources',
       items: [
         { text: 'FAQ', link: '/guide/faq' },
-        { text: 'Changelog', link: '/guide/changelog' },
         { text: 'Contributing', link: '/guide/contributing' },
       ],
     },
@@ -438,7 +438,6 @@ const guideSidebar = {
       text: '资源',
       items: [
         { text: '常见问题', link: '/zh-CN/guide/faq' },
-        { text: '更新日志', link: '/zh-CN/guide/changelog' },
         { text: '贡献与支持', link: '/zh-CN/guide/contributing' },
       ],
     },
@@ -449,6 +448,7 @@ export default defineConfig({
   title: 'Uilo Kit',
   description: 'Uilo component library: design tokens, composition and accessibility',
   head: [
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/brand/uilo-kit-favicon.svg' }],
     [
       'meta',
       {
@@ -470,6 +470,11 @@ export default defineConfig({
     },
   },
   themeConfig: {
+    logo: {
+      light: '/brand/uilo-kit-mark.svg',
+      dark: '/brand/uilo-kit-mark-dark.svg',
+      alt: 'Uilo Kit',
+    },
     search: {
       provider: 'local',
       options: {
@@ -499,6 +504,7 @@ export default defineConfig({
         sidebar: {
           '/guide/': guideSidebar['en-US'],
           '/components/': sidebar['en-US'],
+          '/changelog/': changelogSidebar['en-US'],
           '/reports/': reportSidebar('en'),
         },
         outline: { level: [2, 3], label: 'On this page' },
@@ -536,6 +542,7 @@ export default defineConfig({
         sidebar: {
           '/zh-CN/guide/': guideSidebar['zh-CN'],
           '/zh-CN/components/': sidebar['zh-CN'],
+          '/zh-CN/changelog/': changelogSidebar['zh-CN'],
           '/zh-CN/reports/': reportSidebar('zh'),
         },
         outline: { level: [2, 3], label: '本页目录' },

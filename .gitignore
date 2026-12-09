@@ -11,7 +11,10 @@ coverage/
 tests/artifacts/
 docs/components/
 docs/zh-CN/components/
+docs/changelog/
+docs/zh-CN/changelog/
 docs/.vitepress/sidebar.json
+docs/.vitepress/changelog-sidebar.json
 docs/i18n-missing.json
 docs/.vitepress/cache/
 docs/.vitepress/dist/

@@ -1,4 +1,4 @@
-# Changelog
+# @uilo/kit
 
 ## 0.1.0
 

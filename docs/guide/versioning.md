@@ -20,7 +20,7 @@ Component packages and the aggregate package share one version. Update both toge
 
 ## Migrating between versions
 
-1. Read the release notes and the [changelog](/guide/changelog) for breaking changes.
+1. Read the release notes and the [changelog](/changelog/) for breaking changes.
 2. Upgrade every `@uilo/kit-*` package and `@uilo/kit` to the same version.
 3. Run the type check; renamed props and slots fail here first.
 4. Rebuild and check imports, theme tokens, and overlay mounting.
