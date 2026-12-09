@@ -1,0 +1,12 @@
+/*
+ * 可选细滚动条：默认不接管滚动条，避免系统 overlay 滚动条被强制变成占位滚动条，
+ * 从而改变滚动容器内容宽度。仅在容器显式声明 `data-uilo-scrollbar="thin"` 时启用。
+ * 只对精细指针设备（桌面）生效；触屏保持系统 overlay 滚动条。
+ * 不设置 `::-webkit-scrollbar`，保留浏览器原生绘制与占位行为，避免自绘样式与布局跳动。
+ */
+@media (hover: hover) and (pointer: fine) {
+  [data-uilo-scrollbar='thin'] {
+    scrollbar-width: thin;
+    scrollbar-color: var(--uilo-color-scrollbar-thumb) var(--uilo-color-scrollbar-track);
+  }
+}

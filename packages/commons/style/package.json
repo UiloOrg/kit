@@ -33,7 +33,7 @@
     "@uilo/kit-tokens": "^0.1.1"
   },
   "devDependencies": {
-    "@uilo/cli-config": "^0.1.1",
+    "@uilo/cli-config": "^0.1.2",
     "@uilo/cli-rules": "^0.1.0",
     "@uilo/lint-config": "^0.1.1",
     "@vitejs/plugin-vue": "^5.2.1",

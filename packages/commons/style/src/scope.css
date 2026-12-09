@@ -1,0 +1,38 @@
+/*
+ * 默认初始化：只作用于 Uilo 组件自身，不改变宿主站点的全局样式。
+ * 组件根与内部元素统一使用 `u-` 前缀（BEM 块名），因此按 class 前缀限定作用域。
+ * 需要全站初始化时，通过 `@uilo/kit-config` 的 `style: 'global'` 显式开启。
+ */
+:where([class^='u-'], [class*=' u-']),
+:where([class^='u-'], [class*=' u-']) *,
+:where([class^='u-'], [class*=' u-']) *::before,
+:where([class^='u-'], [class*=' u-']) *::after {
+  box-sizing: border-box;
+}
+
+:where([class^='u-'], [class*=' u-']),
+:where([class^='u-'], [class*=' u-']) * {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where([class^='u-'], [class*=' u-']) :where(button, input, optgroup, select, textarea),
+:where(button, input, optgroup, select, textarea):where([class^='u-'], [class*=' u-']) {
+  font: inherit;
+  color: inherit;
+  touch-action: manipulation;
+}
+
+:where([class^='u-'], [class*=' u-']) :where(a) {
+  color: inherit;
+  text-decoration: none;
+}
+
+:where([class^='u-'], [class*=' u-']) :where(img, svg, video, canvas) {
+  display: block;
+  max-width: 100%;
+}
+
+:where([class^='u-'], [class*=' u-']):focus-visible,
+:where([class^='u-'], [class*=' u-']) *:focus-visible {
+  outline: none;
+}

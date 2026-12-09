@@ -1,0 +1,50 @@
+/*
+ * 全站初始化：仅在根元素带 `data-uilo-style="global"` 时生效。
+ * 通过 `UiloConfigProvider :config="{ style: 'global' }"` 显式开启，默认不参与宿主站点样式。
+ */
+:root[data-uilo-style='global'] {
+  text-size-adjust: 100%;
+}
+
+:root[data-uilo-style='global'] *,
+:root[data-uilo-style='global'] *::before,
+:root[data-uilo-style='global'] *::after {
+  box-sizing: border-box;
+}
+
+:root[data-uilo-style='global'] body {
+  margin: 0;
+  color: var(--uilo-color-text-primary);
+  background: var(--uilo-color-bg-canvas);
+  font-family: var(--uilo-font-sans);
+  font-size: var(--uilo-font-size-body);
+  line-height: var(--uilo-line-height-body);
+}
+
+:root[data-uilo-style='global'] :where(*) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:root[data-uilo-style='global'] :where(button, input, optgroup, select, textarea) {
+  font: inherit;
+  color: inherit;
+  touch-action: manipulation;
+}
+
+:root[data-uilo-style='global'] :where(a) {
+  color: inherit;
+  text-decoration: none;
+}
+
+:root[data-uilo-style='global'] :where(img, svg, video, canvas) {
+  display: block;
+  max-width: 100%;
+}
+
+:root[data-uilo-style='global'] [hidden] {
+  display: none;
+}
+
+:root[data-uilo-style='global'] :focus-visible {
+  outline: none;
+}
