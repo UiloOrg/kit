@@ -1,9 +1,19 @@
 {
   "runId": "components-final2",
-  "generatedAt": "2026-12-03T09:19:07.682Z",
+  "generatedAt": "2026-12-08T09:04:56.918Z",
   "category": "layout",
   "name": "app-shell",
   "label": "layout/app-shell",
+  "displayName": {
+    "en": "UAppShell App shell",
+    "zh": "UAppShell 应用骨架"
+  },
+  "coverage": {
+    "lines": 95.7,
+    "statements": 95.7,
+    "functions": 100,
+    "branches": 86
+  },
   "verdict": "pass",
   "passed": 3,
   "failed": 0,

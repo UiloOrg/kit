@@ -1,9 +1,19 @@
 {
   "runId": "components-final2",
-  "generatedAt": "2026-12-03T09:19:07.682Z",
+  "generatedAt": "2026-12-08T09:04:56.918Z",
   "category": "basic",
   "name": "link",
   "label": "basic/link",
+  "displayName": {
+    "en": "ULink Link",
+    "zh": "ULink 链接"
+  },
+  "coverage": {
+    "lines": 100,
+    "statements": 100,
+    "functions": 87.5,
+    "branches": 94.5
+  },
   "verdict": "pass",
   "passed": 2,
   "failed": 0,

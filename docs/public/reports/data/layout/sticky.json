@@ -1,9 +1,19 @@
 {
   "runId": "components-final2",
-  "generatedAt": "2026-12-03T09:19:07.682Z",
+  "generatedAt": "2026-12-08T09:04:56.918Z",
   "category": "layout",
   "name": "sticky",
   "label": "layout/sticky",
+  "displayName": {
+    "en": "USticky Sticky",
+    "zh": "USticky 吸顶"
+  },
+  "coverage": {
+    "lines": 87.5,
+    "statements": 87.5,
+    "functions": 95,
+    "branches": 77.3
+  },
   "verdict": "pass",
   "passed": 2,
   "failed": 0,

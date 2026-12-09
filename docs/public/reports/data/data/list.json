@@ -1,9 +1,19 @@
 {
   "runId": "components-final2",
-  "generatedAt": "2026-12-03T09:19:07.682Z",
+  "generatedAt": "2026-12-08T09:04:56.918Z",
   "category": "data",
   "name": "list",
   "label": "data/list",
+  "displayName": {
+    "en": "UList List",
+    "zh": "UList 列表"
+  },
+  "coverage": {
+    "lines": 97.9,
+    "statements": 97.9,
+    "functions": 100,
+    "branches": 88.9
+  },
   "verdict": "pass",
   "passed": 2,
   "failed": 0,

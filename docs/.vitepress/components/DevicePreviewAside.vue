@@ -453,6 +453,7 @@ watch([open, available, hasExamples], async () => {
   syncGlobalState();
   await nextTick();
   ensureHost();
+  await nextTick();
   observeStage();
   if (open.value) syncFromMain(true);
 });
@@ -471,9 +472,11 @@ watch(
   },
 );
 
-onMounted(() => {
+onMounted(async () => {
   syncGlobalState();
   ensureHost();
+  await nextTick();
+  observeStage();
   window.addEventListener('scroll', onMainScroll, { passive: true });
   window.addEventListener('message', onMessage);
   window.addEventListener('resize', measure);

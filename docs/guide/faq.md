@@ -12,7 +12,7 @@ Import from the package name, not from `src` or internal paths. Only non-standar
 
 ## Locale package is not applied
 
-- Components must be wrapped by `UiloConfigProvider`;
+- Install a config instance (`app.use(createUiloConfig(...))`) or wrap the subtree with `UiloConfigProvider`;
 - switch by passing a full package (`locale: enUS`) or only `localeName`;
 - explicit props (`clear-label`, `prev-label`, …) win over the locale package.
 
@@ -20,7 +20,7 @@ See [Internationalization](/guide/i18n).
 
 ## Global `size` is ignored
 
-Only components that support size read the global `size`; explicit props win. Make sure the provider is registered and the component supports that size set.
+Only components that support size read the global `size`; explicit props win. Make sure a config instance is installed and the component supports that size set.
 
 ## Overlays are clipped
 

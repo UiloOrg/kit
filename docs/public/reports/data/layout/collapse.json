@@ -1,9 +1,19 @@
 {
   "runId": "components-final2",
-  "generatedAt": "2026-12-03T09:19:07.682Z",
+  "generatedAt": "2026-12-08T09:04:56.918Z",
   "category": "layout",
   "name": "collapse",
   "label": "layout/collapse",
+  "displayName": {
+    "en": "UCollapse Collapse",
+    "zh": "UCollapse 折叠面板"
+  },
+  "coverage": {
+    "lines": 96.1,
+    "statements": 96.1,
+    "functions": 77.8,
+    "branches": 69
+  },
   "verdict": "pass",
   "passed": 2,
   "failed": 0,

@@ -1,9 +1,14 @@
 {
   "runId": "components-final2",
-  "generatedAt": "2026-12-03T09:19:07.682Z",
+  "generatedAt": "2026-12-08T09:04:56.918Z",
   "category": "feedback",
   "name": "loading-block",
   "label": "feedback/loading-block",
+  "displayName": {
+    "en": "ULoadingBlock Loading block",
+    "zh": "ULoadingBlock 加载块"
+  },
+  "coverage": null,
   "verdict": "pass",
   "passed": 2,
   "failed": 0,

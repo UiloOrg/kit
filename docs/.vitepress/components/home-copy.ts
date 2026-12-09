@@ -209,7 +209,7 @@ export const homeCopy: Record<'zh' | 'en', HomeCopy> = {
           index: '02',
           title: 'Register',
           body: 'Set locale and density once at the app entry.',
-          code: "app.use(UiloConfigProvider, { config: { size: 'md' } })",
+          code: "app.use(createUiloConfig({ size: 'md' }))",
           language: 'ts',
         },
         {
@@ -351,7 +351,7 @@ export const homeCopy: Record<'zh' | 'en', HomeCopy> = {
           index: '02',
           title: '注册',
           body: '在应用入口统一设置语言与密度。',
-          code: "app.use(UiloConfigProvider, { config: { size: 'md' } })",
+          code: "app.use(createUiloConfig({ size: 'md' }))",
           language: 'ts',
         },
         {

@@ -169,7 +169,7 @@ export const isSizeToken = (name: string): boolean =>
 
 export const parseSizeValue = (value: string): SizeValue | null => {
   const trimmed = value.trim();
-  const unitScale = /^calc\((\d+(?:\.\d+)?) \* var\(--uilo-unit\)\)$/.exec(trimmed);
+  const unitScale = /^calc\((\d+(?:\.\d+)?) \* var\(--uilo-(?:font-)?unit\)\)$/.exec(trimmed);
   if (unitScale) return { number: Number.parseFloat(unitScale[1]), unit: 'px' };
   const match = /^(-?\d+(?:\.\d+)?)(px|rem|em|%)?$/.exec(trimmed);
   if (!match) return null;

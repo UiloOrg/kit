@@ -1,9 +1,19 @@
 {
   "runId": "components-final2",
-  "generatedAt": "2026-12-03T09:19:07.682Z",
+  "generatedAt": "2026-12-08T09:04:56.918Z",
   "category": "feedback",
   "name": "loading-overlay",
   "label": "feedback/loading-overlay",
+  "displayName": {
+    "en": "ULoadingOverlay Loading overlay",
+    "zh": "ULoadingOverlay 全屏加载"
+  },
+  "coverage": {
+    "lines": 93,
+    "statements": 93,
+    "functions": 70,
+    "branches": 87.5
+  },
   "verdict": "pass",
   "passed": 2,
   "failed": 0,

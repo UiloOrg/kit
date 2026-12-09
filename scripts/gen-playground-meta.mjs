@@ -42,12 +42,87 @@ const parseProps = (source) => {
   return props;
 };
 
-const parseExports = (source) => {
-  const components = [...source.matchAll(/export \{ default as (U[A-Za-z]+) \}/g)].map((m) => m[1]);
-  const functions = [...source.matchAll(/export (?:const|function) (\w+)/g)]
-    .map((m) => m[1])
-    .filter((name) => !components.includes(name));
-  return { components, functions };
+const resolveModule = async (srcDir, spec) => {
+  if (!spec.startsWith('.')) return null;
+  const base = join(srcDir, spec);
+  const candidates =
+    base.endsWith('.ts') || base.endsWith('.vue')
+      ? [base]
+      : [`${base}.ts`, `${base}.vue`, join(base, 'index.ts')];
+  for (const candidate of candidates) {
+    try {
+      return await read(candidate);
+    } catch {
+      continue;
+    }
+  }
+  return null;
+};
+
+const valueNames = (source) =>
+  [...source.matchAll(/export\s+(?:const|function|class|let|var|enum)\s+(\w+)/g)].map((m) => m[1]);
+
+const componentNames = (source) =>
+  [...source.matchAll(/export\s*\{\s*default\s+as\s+(U[A-Za-z0-9]+)/g)].map((m) => m[1]);
+
+const namedReExports = (source) =>
+  [...source.matchAll(/export\s*\{([^}]+)\}\s*from\s*['"]([^'"]+)['"]/g)].map((match) => ({
+    spec: match[2],
+    names: match[1]
+      .split(',')
+      .map((item) => item.trim().replace(/^type\s+/, ''))
+      .map((item) => item.split(/\s+as\s+/).pop())
+      .filter((name) => name && name !== 'default'),
+  }));
+
+const starReExports = (source) =>
+  [...source.matchAll(/export\s*\*\s*from\s*['"]([^'"]+)['"]/g)].map((match) => match[1]);
+
+const addComponents = (components, names) => {
+  for (const name of names) {
+    if (name.startsWith('U') && !components.includes(name)) components.push(name);
+  }
+};
+
+const mergeNamedExport = async ({ spec, names }, context) => {
+  const { srcDir, components, values } = context;
+  const target = await resolveModule(srcDir, spec);
+  if (!target) return;
+  addComponents(components, names);
+  if (spec.endsWith('.vue')) return;
+  const exported = valueNames(target);
+  for (const name of names) {
+    if (exported.includes(name) || name.startsWith('use') || name.startsWith('create')) {
+      values.add(name);
+    }
+  }
+};
+
+const mergeStarExport = async (spec, context) => {
+  const { srcDir, seen, components, values } = context;
+  if (seen.has(spec)) return;
+  seen.add(spec);
+  const target = await resolveModule(srcDir, spec);
+  if (!target) return;
+  const nested = await parseExports(target, srcDir, seen);
+  for (const name of nested.functions) values.add(name);
+  addComponents(components, nested.components);
+};
+
+const parseExports = async (source, srcDir, seen = new Set()) => {
+  const components = componentNames(source);
+  const values = new Set(valueNames(source));
+  const context = { srcDir, seen, components, values };
+  for (const exported of namedReExports(source)) {
+    await mergeNamedExport(exported, context);
+  }
+  for (const spec of starReExports(source)) {
+    await mergeStarExport(spec, context);
+  }
+  return {
+    components,
+    functions: [...values].filter((name) => !components.includes(name)),
+  };
 };
 
 const collect = async (dir) => {
@@ -63,7 +138,7 @@ const collect = async (dir) => {
       continue;
     }
     const pkg = JSON.parse(await read(join(pkgDir, 'package.json')));
-    const { components, functions } = parseExports(index);
+    const { components, functions } = await parseExports(index, join(pkgDir, 'src'));
     let props = [];
     let typesSource = '';
     try {
@@ -91,7 +166,7 @@ const collectFlat = async (dir, names) => {
     try {
       const pkg = JSON.parse(await read(join(pkgDir, 'package.json')));
       const index = await read(join(pkgDir, 'src', 'index.ts'));
-      const { components, functions } = parseExports(index);
+      const { components, functions } = await parseExports(index, join(pkgDir, 'src'));
       result.push({ package: pkg.name, components, functions, props: [], events: [], slots: [] });
     } catch {
       continue;
@@ -109,11 +184,17 @@ const main = async () => {
       continue;
     }
   }
-  groups.push(
-    ...(await collectFlat(join(packagesDir, 'commons'), ['tokens', 'config'])),
-    ...(await collectFlat(join(packagesDir, 'functions'), ['overlay'])),
-    ...(await collectFlat(join(packagesDir, 'hooks'), ['use-controllable-state', 'use-id'])),
-  );
+  const flatNames = async (category) => {
+    try {
+      const entries = await readdir(join(packagesDir, category), { withFileTypes: true });
+      return entries.filter((entry) => entry.isDirectory()).map((entry) => entry.name);
+    } catch {
+      return [];
+    }
+  };
+  for (const category of ['commons', 'functions', 'hooks']) {
+    groups.push(...(await collectFlat(join(packagesDir, category), await flatNames(category))));
+  }
 
   const components = groups.flatMap((group) =>
     group.components.map((name) => ({

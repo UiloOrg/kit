@@ -1,0 +1,179 @@
+{
+  "runId": "components-final2",
+  "generatedAt": "2026-12-08T09:04:56.918Z",
+  "category": "form",
+  "name": "time-picker",
+  "label": "form/time-picker",
+  "displayName": {
+    "en": "UTimePicker Time Picker",
+    "zh": "UTimePicker 时间选择器"
+  },
+  "coverage": {
+    "lines": 87,
+    "statements": 87,
+    "functions": 76.9,
+    "branches": 68.4
+  },
+  "verdict": "pass",
+  "passed": 8,
+  "failed": 0,
+  "skipped": 0,
+  "pc": 3,
+  "mobile": 5,
+  "shots": 8,
+  "thumbnail": "/reports/screenshots/form/time-picker/case-0-0.png",
+  "cases": [
+    {
+      "title": "desktop.spec.ts › 桌面端 · 打开面板并选择分钟",
+      "status": "passed",
+      "durationMs": 573,
+      "file": "tests/e2e/desktop.spec.ts",
+      "line": 6,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "01-selected",
+          "src": "/reports/screenshots/form/time-picker/case-0-0.png"
+        }
+      ]
+    },
+    {
+      "title": "desktop.spec.ts › 桌面端 · 键盘与选中带",
+      "status": "passed",
+      "durationMs": 380,
+      "file": "tests/e2e/desktop.spec.ts",
+      "line": 19,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "03-keyboard",
+          "src": "/reports/screenshots/form/time-picker/case-1-0.png"
+        }
+      ]
+    },
+    {
+      "title": "desktop.spec.ts › 桌面端 · 页面无横向溢出",
+      "status": "passed",
+      "durationMs": 283,
+      "file": "tests/e2e/desktop.spec.ts",
+      "line": 35,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "02-layout",
+          "src": "/reports/screenshots/form/time-picker/case-2-0.png"
+        }
+      ]
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 底部面板贴底且 ≤80dvh",
+      "status": "passed",
+      "durationMs": 336,
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 19,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "01-sheet",
+          "src": "/reports/screenshots/form/time-picker/case-3-0.png"
+        }
+      ]
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 选项 ≥44px 与输入字号 ≥16px",
+      "status": "passed",
+      "durationMs": 303,
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 43,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "02-touch",
+          "src": "/reports/screenshots/form/time-picker/case-4-0.png"
+        }
+      ]
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 滚轮选中带与步长提示",
+      "status": "passed",
+      "durationMs": 285,
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 63,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "03-wheel",
+          "src": "/reports/screenshots/form/time-picker/case-5-0.png"
+        }
+      ]
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 选择后确认关闭并返回焦点",
+      "status": "passed",
+      "durationMs": 347,
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 77,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "04-selected",
+          "src": "/reports/screenshots/form/time-picker/case-6-0.png"
+        }
+      ]
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 现在按钮可用",
+      "status": "passed",
+      "durationMs": 302,
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 92,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "05-now",
+          "src": "/reports/screenshots/form/time-picker/case-7-0.png"
+        }
+      ]
+    }
+  ]
+}

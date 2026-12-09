@@ -1,9 +1,19 @@
 {
   "runId": "components-final2",
-  "generatedAt": "2026-12-03T09:19:07.682Z",
+  "generatedAt": "2026-12-08T09:04:56.918Z",
   "category": "form",
   "name": "radio",
   "label": "form/radio",
+  "displayName": {
+    "en": "URadio Radio",
+    "zh": "URadio 单选框"
+  },
+  "coverage": {
+    "lines": 98,
+    "statements": 98,
+    "functions": 100,
+    "branches": 85.7
+  },
   "verdict": "pass",
   "passed": 3,
   "failed": 0,

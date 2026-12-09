@@ -37,23 +37,12 @@ export const playgroundHeadHTML = `<style>${Object.values(packageStyles)
     '<\\/style',
   )}</style><style>body { padding: var(--uilo-space-4); }</style>`;
 
+const APP_FILE = 'src/App.vue';
+
 const declarationType = (values?: string[]): string =>
   values?.length ? values.map((value) => JSON.stringify(value)).join(' | ') : 'unknown';
 
 const globalShim = [
-  'type InstanceType<T extends abstract new (...args: any) => any> = T extends abstract new (...args: any) => infer R ? R : any;',
-  'type ReturnType<T extends (...args: any) => any> = T extends (...args: any) => infer R ? R : any;',
-  'type Parameters<T extends (...args: any) => any> = T extends (...args: any) => infer P ? P : never;',
-  'type ConstructorParameters<T extends abstract new (...args: any) => any> = T extends abstract new (...args: infer P) => any ? P : never;',
-  'type NonNullable<T> = T extends null | undefined ? never : T;',
-  'type Partial<T> = { [P in keyof T]?: T[P] };',
-  'type Required<T> = { [P in keyof T]-?: T[P] };',
-  'type Readonly<T> = { readonly [P in keyof T]: T[P] };',
-  'type Record<K extends keyof any, T> = { [P in K]: T };',
-  'type Pick<T, K extends keyof T> = { [P in K]: T[P] };',
-  'type Omit<T, K extends keyof any> = Pick<T, Exclude<keyof T, K>>;',
-  'type Exclude<T, U> = T extends U ? never : T;',
-  'type Extract<T, U> = T extends U ? T : never;',
   'type UiloComponent<Props> = {',
   '  (props: Props): unknown;',
   '  new (): { $props: Props };',
@@ -66,87 +55,47 @@ const globalShim = [
   "declare module 'vue' {",
   '  export type Ref<T = unknown> = { value: T };',
   '  export type ComputedRef<T> = { readonly value: T };',
+  '  export type ShallowRef<T = unknown> = { value: T };',
+  '  export type VNode = unknown;',
+  '  export type Component = unknown;',
   '  export type DefineComponent<Props = unknown> = UiloComponent<Props>;',
   '  export function ref<T>(value: T): Ref<T>;',
   '  export function ref<T = undefined>(): Ref<T | undefined>;',
   '  export function computed<T>(getter: () => T): ComputedRef<T>;',
   '  export function reactive<T extends object>(target: T): T;',
+  '  export function shallowRef<T>(value: T): ShallowRef<T>;',
+  '  export function readonly<T>(value: T): T;',
   '  export function watch(source: unknown, callback: (...args: unknown[]) => void): void;',
+  '  export function watchEffect(callback: () => void): void;',
   '  export function onMounted(callback: () => void): void;',
   '  export function onBeforeUnmount(callback: () => void): void;',
   '  export function onUnmounted(callback: () => void): void;',
   '  export function nextTick(callback?: () => void): Promise<void>;',
   '  export function h(...args: unknown[]): unknown;',
+  '  export function provide(key: unknown, value: unknown): void;',
+  '  export function inject<T = unknown>(key: unknown, defaultValue?: T): T;',
+  '  export function toRefs<T extends object>(target: T): T;',
+  '  export function isRef(value: unknown): boolean;',
+  '  export function unref<T>(value: T): T;',
+  '  export function markRaw<T extends object>(value: T): T;',
   '}',
   '',
-  'interface PromiseLike<T> {',
-  '  then<TResult1 = T, TResult2 = never>(',
-  '    onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | null,',
-  '    onrejected?: ((reason: unknown) => TResult2 | PromiseLike<TResult2>) | null,',
-  '  ): PromiseLike<TResult1 | TResult2>;',
+  "declare module 'vue-router' {",
+  '  export function createRouter(options: any): any;',
+  '  export function createMemoryHistory(base?: string): any;',
+  '  export function createWebHistory(base?: string): any;',
+  '  export function createWebHashHistory(base?: string): any;',
+  '  export function useRouter(): any;',
+  '  export function useRoute(): any;',
+  '  export const RouterLink: any;',
+  '  export const RouterView: any;',
   '}',
   '',
-  'interface Promise<T> {',
-  '  then<TResult1 = T, TResult2 = never>(',
-  '    onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | null,',
-  '    onrejected?: ((reason: unknown) => TResult2 | PromiseLike<TResult2>) | null,',
-  '  ): Promise<TResult1 | TResult2>;',
-  '  catch<TResult = never>(',
-  '    onrejected?: ((reason: unknown) => TResult | PromiseLike<TResult>) | null,',
-  '  ): Promise<T | TResult>;',
-  '  finally(onfinally?: (() => void) | null): Promise<T>;',
+  "declare module '@number-flow/vue' {",
+  '  const NumberFlow: any;',
+  '  export default NumberFlow;',
+  '  export const NumberFlowGroup: any;',
   '}',
-  '',
-  'interface PromiseConstructor {',
-  '  new <T>(',
-  '    executor: (',
-  '      resolve: (value: T | PromiseLike<T>) => void,',
-  '      reject: (reason?: unknown) => void,',
-  '    ) => void,',
-  '  ): Promise<T>;',
-  '  resolve<T>(value: T | PromiseLike<T>): Promise<T>;',
-  '  reject<T = never>(reason?: unknown): Promise<T>;',
-  '}',
-  '',
-  'declare const Promise: PromiseConstructor;',
-  'interface HTMLElement {',
-  '  setAttribute(name: string, value: string): void;',
-  '  offsetHeight: number;',
-  '  offsetWidth: number;',
-  '  offsetTop: number;',
-  '  offsetLeft: number;',
-  '  clientHeight: number;',
-  '  clientWidth: number;',
-  '  getBoundingClientRect(): DOMRect;',
-  '}',
-  'interface DOMRect {',
-  '  top: number;',
-  '  left: number;',
-  '  bottom: number;',
-  '  right: number;',
-  '  width: number;',
-  '  height: number;',
-  '}',
-  'interface HTMLDetailsElement extends HTMLElement {',
-  '  open: boolean;',
-  '}',
-  'interface Window {',
-  '  location: { search: string };',
-  '}',
-  'declare const window: Window;',
-  'interface URLSearchParams {',
-  '  has(name: string): boolean;',
-  '}',
-  'declare const URLSearchParams: {',
-  '  new (init?: string): URLSearchParams;',
-  '};',
-  'declare function encodeURIComponent(value: string): string;',
-  'declare function setTimeout(',
-  '  handler: (...args: unknown[]) => void,',
-  '  timeout?: number,',
-  '  ...args: unknown[]',
-  '): number;',
-  'declare function clearTimeout(handle?: number): void;',
   '',
 ].join('\n');
 
@@ -157,6 +106,10 @@ const typeFiles = (): Record<string, string> => {
     lines.push(line);
     modules.set(pkg, lines);
   };
+
+  for (const [pkg, lines] of Object.entries(__UILO_TYPE_IMPORTS__)) {
+    for (const line of lines) add(pkg, line);
+  }
 
   const propsType = (props: (typeof components)[number]['props']): string =>
     props.map((prop) => `${prop.name}?: ${declarationType(prop.values)};`).join(' ');
@@ -178,15 +131,17 @@ const typeFiles = (): Record<string, string> => {
     }
   }
   for (const fn of functions) {
-    add(fn.package, `  export function ${fn.name}(...args: unknown[]): unknown;`);
+    add(fn.package, `  export const ${fn.name}: any;`);
   }
 
   const ambient = [...modules.entries()]
     .map(([pkg, lines]) => `declare module '${pkg}' {\n${lines.join('\n')}\n}`)
     .join('\n\n');
-  const files: Record<string, string> = {
-    'src/uilo.d.ts': `${globalShim}\n\n${ambient}`,
-  };
+  const files: Record<string, string> = {};
+  for (const [fileName, source] of Object.entries(__UILO_LIB_FILES__)) {
+    files[`src/typescript-lib/${fileName}`] = source;
+  }
+  files['src/uilo.d.ts'] = `${globalShim}\n\n${ambient}`;
   for (const [pkg, lines] of modules) {
     files[`src/types/${pkg.slice('@uilo/'.length)}.d.ts`] = lines.join('\n');
   }
@@ -203,7 +158,7 @@ const tsConfig = JSON.stringify(
   {
     compilerOptions: {
       target: 'ESNext',
-      lib: ['ESNext', 'DOM', 'DOM.Iterable'],
+      noLib: true,
       module: 'ESNext',
       moduleResolution: 'Bundler',
       strict: true,
@@ -216,16 +171,16 @@ const tsConfig = JSON.stringify(
 );
 
 export const applyPlaygroundConfig = (store: ReturnType<typeof useStore>): void => {
+  for (const [name, content] of Object.entries(typeFiles())) {
+    store.files[name] = new ReplFile(name, content, true);
+  }
   store.files['tsconfig.json'] = new ReplFile('tsconfig.json', tsConfig, true);
-  store.files['src/uilo.d.ts'] = new ReplFile(
-    'src/uilo.d.ts',
-    typeFiles()['src/uilo.d.ts'] ?? '',
-    true,
-  );
 };
 
 const isUiloPackage = (name: string): boolean => name.startsWith('@uilo/');
 declare const __UILO_TYPE_DECLARATIONS__: Record<string, string[]>;
+declare const __UILO_TYPE_IMPORTS__: Record<string, string[]>;
+declare const __UILO_LIB_FILES__: Record<string, string>;
 declare const __UILO_DEV_PACKAGES__: Record<string, string>;
 const dataUrl = (value: unknown): string =>
   `data:application/json,${encodeURIComponent(JSON.stringify(value))}`;
@@ -271,17 +226,17 @@ export const createPlaygroundStore = () => {
   }));
   const store = useStore({
     files: ref({
-      'src/App.vue': new ReplFile('src/App.vue', ''),
+      [APP_FILE]: new ReplFile(APP_FILE, ''),
       ...Object.fromEntries(
         Object.entries(typeFiles()).map(([name, content]) => [
           name,
-          new ReplFile(name, content, false),
+          new ReplFile(name, content, true),
         ]),
       ),
-      'tsconfig.json': new ReplFile('tsconfig.json', tsConfig, false),
+      'tsconfig.json': new ReplFile('tsconfig.json', tsConfig, true),
     }),
-    activeFilename: ref('src/App.vue'),
-    mainFile: ref('src/App.vue'),
+    activeFilename: ref(APP_FILE),
+    mainFile: ref(APP_FILE),
     builtinImportMap: mergedImportMap,
     vueVersion,
     resourceLinks,

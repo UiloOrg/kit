@@ -69,6 +69,30 @@ console.info(`组件测试（PC + 移动端）：${components.length} 个组件�
 const failures = [];
 for (const [index, component] of components.entries()) {
   const prefix = `[${index + 1}/${components.length}] ${component.category}/${component.name}`;
+  try {
+    execFileSync(
+      'pnpm',
+      [
+        '--filter',
+        component.pkgName,
+        'exec',
+        'vitest',
+        'run',
+        '--coverage',
+        '--coverage.reportsDirectory=coverage',
+        '--coverage.reporter=json-summary',
+      ],
+      {
+        cwd: root,
+        env: { ...process.env, CI: '1' },
+        stdio: 'pipe',
+        encoding: 'utf8',
+        timeout: 180_000,
+      },
+    );
+  } catch {
+    console.error(`${prefix} 覆盖率采集失败`);
+  }
   releasePort();
   waitPortFree();
   try {

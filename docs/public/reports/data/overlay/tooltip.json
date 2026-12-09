@@ -1,9 +1,19 @@
 {
   "runId": "components-final2",
-  "generatedAt": "2026-12-03T09:19:07.682Z",
+  "generatedAt": "2026-12-08T09:04:56.918Z",
   "category": "overlay",
   "name": "tooltip",
   "label": "overlay/tooltip",
+  "displayName": {
+    "en": "UTooltip Tooltip",
+    "zh": "UTooltip 文字提示"
+  },
+  "coverage": {
+    "lines": 96.5,
+    "statements": 96.5,
+    "functions": 91.3,
+    "branches": 82
+  },
   "verdict": "pass",
   "passed": 2,
   "failed": 0,

@@ -1,9 +1,19 @@
 {
   "runId": "components-final2",
-  "generatedAt": "2026-12-03T09:19:07.682Z",
+  "generatedAt": "2026-12-08T09:04:56.918Z",
   "category": "navigation",
   "name": "steps",
   "label": "navigation/steps",
+  "displayName": {
+    "en": "USteps Steps",
+    "zh": "USteps 步骤条"
+  },
+  "coverage": {
+    "lines": 100,
+    "statements": 100,
+    "functions": 100,
+    "branches": 81.8
+  },
   "verdict": "pass",
   "passed": 3,
   "failed": 0,

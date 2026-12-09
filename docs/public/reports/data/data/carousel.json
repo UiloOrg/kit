@@ -1,9 +1,19 @@
 {
   "runId": "components-final2",
-  "generatedAt": "2026-12-03T09:19:07.682Z",
+  "generatedAt": "2026-12-08T09:04:56.918Z",
   "category": "data",
   "name": "carousel",
   "label": "data/carousel",
+  "displayName": {
+    "en": "UCarousel Carousel",
+    "zh": "UCarousel 轮播"
+  },
+  "coverage": {
+    "lines": 90.2,
+    "statements": 90.2,
+    "functions": 87.1,
+    "branches": 82.9
+  },
   "verdict": "pass",
   "passed": 2,
   "failed": 0,

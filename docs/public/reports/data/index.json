@@ -1,20 +1,36 @@
 {
   "runId": "components-final2",
-  "generatedAt": "2026-12-03T09:19:07.682Z",
+  "generatedAt": "2026-12-08T09:04:56.918Z",
   "totals": {
-    "components": 66,
-    "passed": 66,
-    "failed": 0,
-    "cases": 265,
-    "pc": 67,
-    "mobile": 198,
-    "shots": 280
+    "components": 76,
+    "passed": 72,
+    "failed": 3,
+    "cases": 322,
+    "pc": 95,
+    "mobile": 227,
+    "shots": 366,
+    "coverage": {
+      "lines": 94.5,
+      "statements": 94.5,
+      "functions": 81.4,
+      "branches": 83.4
+    }
   },
   "components": [
     {
       "category": "basic",
       "name": "avatar",
       "label": "basic/avatar",
+      "displayName": {
+        "en": "UAvatar Avatar",
+        "zh": "UAvatar 头像"
+      },
+      "coverage": {
+        "lines": 97.6,
+        "statements": 97.6,
+        "functions": 100,
+        "branches": 96.8
+      },
       "verdict": "pass",
       "passed": 2,
       "failed": 0,
@@ -28,6 +44,16 @@
       "category": "basic",
       "name": "badge",
       "label": "basic/badge",
+      "displayName": {
+        "en": "UBadge Badge",
+        "zh": "UBadge 徽标"
+      },
+      "coverage": {
+        "lines": 96.4,
+        "statements": 96.4,
+        "functions": 50,
+        "branches": 94.7
+      },
       "verdict": "pass",
       "passed": 2,
       "failed": 0,
@@ -41,6 +67,16 @@
       "category": "basic",
       "name": "button",
       "label": "basic/button",
+      "displayName": {
+        "en": "UButton Button",
+        "zh": "UButton 按钮"
+      },
+      "coverage": {
+        "lines": 100,
+        "statements": 100,
+        "functions": 100,
+        "branches": 93.3
+      },
       "verdict": "pass",
       "passed": 3,
       "failed": 0,
@@ -54,6 +90,16 @@
       "category": "basic",
       "name": "button-group",
       "label": "basic/button-group",
+      "displayName": {
+        "en": "UButtonGroup Button Group",
+        "zh": "UButtonGroup 按钮组"
+      },
+      "coverage": {
+        "lines": 100,
+        "statements": 100,
+        "functions": 100,
+        "branches": 100
+      },
       "verdict": "pass",
       "passed": 3,
       "failed": 0,
@@ -67,6 +113,16 @@
       "category": "basic",
       "name": "icon",
       "label": "basic/icon",
+      "displayName": {
+        "en": "UIcon Icon",
+        "zh": "UIcon 图标"
+      },
+      "coverage": {
+        "lines": 100,
+        "statements": 100,
+        "functions": 100,
+        "branches": 100
+      },
       "verdict": "pass",
       "passed": 2,
       "failed": 0,
@@ -80,6 +136,16 @@
       "category": "basic",
       "name": "link",
       "label": "basic/link",
+      "displayName": {
+        "en": "ULink Link",
+        "zh": "ULink 链接"
+      },
+      "coverage": {
+        "lines": 100,
+        "statements": 100,
+        "functions": 87.5,
+        "branches": 94.5
+      },
       "verdict": "pass",
       "passed": 2,
       "failed": 0,
@@ -93,6 +159,16 @@
       "category": "basic",
       "name": "tag",
       "label": "basic/tag",
+      "displayName": {
+        "en": "UTag Tag",
+        "zh": "UTag 标签"
+      },
+      "coverage": {
+        "lines": 98.1,
+        "statements": 98.1,
+        "functions": 80,
+        "branches": 92.3
+      },
       "verdict": "pass",
       "passed": 2,
       "failed": 0,
@@ -106,6 +182,16 @@
       "category": "basic",
       "name": "typography",
       "label": "basic/typography",
+      "displayName": {
+        "en": "UTypography Typography",
+        "zh": "UTypography 排版"
+      },
+      "coverage": {
+        "lines": 95.5,
+        "statements": 95.5,
+        "functions": 50,
+        "branches": 85.7
+      },
       "verdict": "pass",
       "passed": 2,
       "failed": 0,
@@ -117,8 +203,87 @@
     },
     {
       "category": "form",
+      "name": "auto-complete",
+      "label": "form/auto-complete",
+      "displayName": {
+        "en": "UAutoComplete Auto Complete",
+        "zh": "UAutoComplete 自动完成"
+      },
+      "coverage": {
+        "lines": 89.1,
+        "statements": 89.1,
+        "functions": 69.2,
+        "branches": 79.4
+      },
+      "verdict": "fail",
+      "passed": 6,
+      "failed": 1,
+      "skipped": 0,
+      "pc": 4,
+      "mobile": 3,
+      "shots": 9,
+      "thumbnail": "/reports/screenshots/form/auto-complete/case-0-0.png"
+    },
+    {
+      "category": "form",
+      "name": "calendar",
+      "label": "form/calendar",
+      "displayName": {
+        "en": "UCalendar Calendar",
+        "zh": "UCalendar 日历"
+      },
+      "coverage": {
+        "lines": 90.8,
+        "statements": 90.8,
+        "functions": 73,
+        "branches": 77.3
+      },
+      "verdict": "pass",
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "pc": 3,
+      "mobile": 4,
+      "shots": 7,
+      "thumbnail": "/reports/screenshots/form/calendar/case-0-0.png"
+    },
+    {
+      "category": "form",
+      "name": "cascader",
+      "label": "form/cascader",
+      "displayName": {
+        "en": "UCascader Cascader",
+        "zh": "UCascader 级联选择"
+      },
+      "coverage": {
+        "lines": 97.9,
+        "statements": 97.9,
+        "functions": 83.9,
+        "branches": 81.1
+      },
+      "verdict": "pass",
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "pc": 5,
+      "mobile": 2,
+      "shots": 20,
+      "thumbnail": "/reports/screenshots/form/cascader/case-0-0.png"
+    },
+    {
+      "category": "form",
       "name": "checkbox",
       "label": "form/checkbox",
+      "displayName": {
+        "en": "UCheckbox Checkbox",
+        "zh": "UCheckbox 复选框"
+      },
+      "coverage": {
+        "lines": 97.9,
+        "statements": 97.9,
+        "functions": 75,
+        "branches": 93.8
+      },
       "verdict": "pass",
       "passed": 3,
       "failed": 0,
@@ -132,6 +297,16 @@
       "category": "form",
       "name": "checkbox-group",
       "label": "form/checkbox-group",
+      "displayName": {
+        "en": "UCheckboxGroup Checkbox group",
+        "zh": "UCheckboxGroup 复选框组"
+      },
+      "coverage": {
+        "lines": 90.8,
+        "statements": 90.8,
+        "functions": 88.9,
+        "branches": 81
+      },
       "verdict": "pass",
       "passed": 3,
       "failed": 0,
@@ -145,6 +320,16 @@
       "category": "form",
       "name": "color-picker",
       "label": "form/color-picker",
+      "displayName": {
+        "en": "UColorPicker Color picker",
+        "zh": "UColorPicker 颜色选择器"
+      },
+      "coverage": {
+        "lines": 80.9,
+        "statements": 80.9,
+        "functions": 58.6,
+        "branches": 74.1
+      },
       "verdict": "pass",
       "passed": 3,
       "failed": 0,
@@ -156,8 +341,64 @@
     },
     {
       "category": "form",
+      "name": "date-picker",
+      "label": "form/date-picker",
+      "displayName": {
+        "en": "UDatePicker Date Picker",
+        "zh": "UDatePicker 日期选择器"
+      },
+      "coverage": {
+        "lines": 85.3,
+        "statements": 85.3,
+        "functions": 66.7,
+        "branches": 66.4
+      },
+      "verdict": "fail",
+      "passed": 8,
+      "failed": 2,
+      "skipped": 0,
+      "pc": 5,
+      "mobile": 5,
+      "shots": 10,
+      "thumbnail": "/reports/screenshots/form/date-picker/case-0-0.png"
+    },
+    {
+      "category": "form",
+      "name": "date-time-picker",
+      "label": "form/date-time-picker",
+      "displayName": {
+        "en": "UDateTimePicker Date Time Picker",
+        "zh": "UDateTimePicker 日期时间选择器"
+      },
+      "coverage": {
+        "lines": 92.9,
+        "statements": 92.9,
+        "functions": 65.2,
+        "branches": 64.2
+      },
+      "verdict": "pass",
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "pc": 2,
+      "mobile": 3,
+      "shots": 5,
+      "thumbnail": "/reports/screenshots/form/date-time-picker/case-0-0.png"
+    },
+    {
+      "category": "form",
       "name": "form",
       "label": "form/form",
+      "displayName": {
+        "en": "UForm Form",
+        "zh": "UForm 表单"
+      },
+      "coverage": {
+        "lines": 98.6,
+        "statements": 98.6,
+        "functions": 100,
+        "branches": 85
+      },
       "verdict": "pass",
       "passed": 2,
       "failed": 0,
@@ -171,6 +412,16 @@
       "category": "form",
       "name": "form-field",
       "label": "form/form-field",
+      "displayName": {
+        "en": "UFormField Form field",
+        "zh": "UFormField 表单字段"
+      },
+      "coverage": {
+        "lines": 98.2,
+        "statements": 98.2,
+        "functions": 50,
+        "branches": 85.3
+      },
       "verdict": "pass",
       "passed": 2,
       "failed": 0,
@@ -184,6 +435,16 @@
       "category": "form",
       "name": "input",
       "label": "form/input",
+      "displayName": {
+        "en": "UInput Input",
+        "zh": "UInput 输入框"
+      },
+      "coverage": {
+        "lines": 99,
+        "statements": 99,
+        "functions": 87.5,
+        "branches": 92.5
+      },
       "verdict": "pass",
       "passed": 3,
       "failed": 0,
@@ -197,6 +458,16 @@
       "category": "form",
       "name": "input-number",
       "label": "form/input-number",
+      "displayName": {
+        "en": "UInputNumber Number input",
+        "zh": "UInputNumber 数字输入框"
+      },
+      "coverage": {
+        "lines": 92.2,
+        "statements": 92.2,
+        "functions": 80.8,
+        "branches": 90.5
+      },
       "verdict": "pass",
       "passed": 3,
       "failed": 0,
@@ -208,8 +479,41 @@
     },
     {
       "category": "form",
+      "name": "input-otp",
+      "label": "form/input-otp",
+      "displayName": {
+        "en": "UInputOtp Input OTP",
+        "zh": "UInputOtp 一次性验证码"
+      },
+      "coverage": {
+        "lines": 89.4,
+        "statements": 89.4,
+        "functions": 90.3,
+        "branches": 85.1
+      },
+      "verdict": "pass",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "pc": 2,
+      "mobile": 1,
+      "shots": 10,
+      "thumbnail": "/reports/screenshots/form/input-otp/case-0-0.png"
+    },
+    {
+      "category": "form",
       "name": "label",
       "label": "form/label",
+      "displayName": {
+        "en": "ULabel Label",
+        "zh": "ULabel 标签"
+      },
+      "coverage": {
+        "lines": 100,
+        "statements": 100,
+        "functions": 100,
+        "branches": 100
+      },
       "verdict": "pass",
       "passed": 2,
       "failed": 0,
@@ -221,8 +525,41 @@
     },
     {
       "category": "form",
+      "name": "mentions",
+      "label": "form/mentions",
+      "displayName": {
+        "en": "UMentions Mentions",
+        "zh": "UMentions 提及输入"
+      },
+      "coverage": {
+        "lines": 80,
+        "statements": 80,
+        "functions": 66.7,
+        "branches": 76.7
+      },
+      "verdict": "fail",
+      "passed": 5,
+      "failed": 1,
+      "skipped": 0,
+      "pc": 4,
+      "mobile": 2,
+      "shots": 12,
+      "thumbnail": "/reports/screenshots/form/mentions/case-0-0.png"
+    },
+    {
+      "category": "form",
       "name": "radio",
       "label": "form/radio",
+      "displayName": {
+        "en": "URadio Radio",
+        "zh": "URadio 单选框"
+      },
+      "coverage": {
+        "lines": 98,
+        "statements": 98,
+        "functions": 100,
+        "branches": 85.7
+      },
       "verdict": "pass",
       "passed": 3,
       "failed": 0,
@@ -236,6 +573,16 @@
       "category": "form",
       "name": "radio-group",
       "label": "form/radio-group",
+      "displayName": {
+        "en": "URadioGroup Radio Group",
+        "zh": "URadioGroup 单选组"
+      },
+      "coverage": {
+        "lines": 92,
+        "statements": 92,
+        "functions": 93.8,
+        "branches": 76.9
+      },
       "verdict": "pass",
       "passed": 3,
       "failed": 0,
@@ -249,6 +596,16 @@
       "category": "form",
       "name": "rate",
       "label": "form/rate",
+      "displayName": {
+        "en": "URate Rate",
+        "zh": "URate 评分"
+      },
+      "coverage": {
+        "lines": 90.9,
+        "statements": 90.9,
+        "functions": 60,
+        "branches": 88.9
+      },
       "verdict": "pass",
       "passed": 2,
       "failed": 0,
@@ -262,6 +619,16 @@
       "category": "form",
       "name": "select",
       "label": "form/select",
+      "displayName": {
+        "en": "USelect Select",
+        "zh": "USelect 选择器"
+      },
+      "coverage": {
+        "lines": 96.5,
+        "statements": 96.5,
+        "functions": 77.8,
+        "branches": 72.8
+      },
       "verdict": "pass",
       "passed": 3,
       "failed": 0,
@@ -275,6 +642,16 @@
       "category": "form",
       "name": "slider",
       "label": "form/slider",
+      "displayName": {
+        "en": "USlider Slider",
+        "zh": "USlider 滑块"
+      },
+      "coverage": {
+        "lines": 79.9,
+        "statements": 79.9,
+        "functions": 62.5,
+        "branches": 72
+      },
       "verdict": "pass",
       "passed": 2,
       "failed": 0,
@@ -288,6 +665,16 @@
       "category": "form",
       "name": "switch",
       "label": "form/switch",
+      "displayName": {
+        "en": "USwitch Switch",
+        "zh": "USwitch 开关"
+      },
+      "coverage": {
+        "lines": 98.6,
+        "statements": 98.6,
+        "functions": 80,
+        "branches": 97
+      },
       "verdict": "pass",
       "passed": 4,
       "failed": 0,
@@ -301,6 +688,16 @@
       "category": "form",
       "name": "textarea",
       "label": "form/textarea",
+      "displayName": {
+        "en": "UTextarea Textarea",
+        "zh": "UTextarea 多行输入"
+      },
+      "coverage": {
+        "lines": 99,
+        "statements": 99,
+        "functions": 92.3,
+        "branches": 86
+      },
       "verdict": "pass",
       "passed": 3,
       "failed": 0,
@@ -312,8 +709,87 @@
     },
     {
       "category": "form",
+      "name": "time-picker",
+      "label": "form/time-picker",
+      "displayName": {
+        "en": "UTimePicker Time Picker",
+        "zh": "UTimePicker 时间选择器"
+      },
+      "coverage": {
+        "lines": 87,
+        "statements": 87,
+        "functions": 76.9,
+        "branches": 68.4
+      },
+      "verdict": "pass",
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "pc": 3,
+      "mobile": 5,
+      "shots": 8,
+      "thumbnail": "/reports/screenshots/form/time-picker/case-0-0.png"
+    },
+    {
+      "category": "form",
+      "name": "transfer",
+      "label": "form/transfer",
+      "displayName": {
+        "en": "UTransfer Transfer",
+        "zh": "UTransfer 穿梭框"
+      },
+      "coverage": {
+        "lines": 98.2,
+        "statements": 98.2,
+        "functions": 89.5,
+        "branches": 79.3
+      },
+      "verdict": "skip",
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "pc": 0,
+      "mobile": 0,
+      "shots": 0,
+      "thumbnail": ""
+    },
+    {
+      "category": "form",
+      "name": "tree-select",
+      "label": "form/tree-select",
+      "displayName": {
+        "en": "UTreeSelect Tree Select",
+        "zh": "UTreeSelect 树形选择器"
+      },
+      "coverage": {
+        "lines": 98.3,
+        "statements": 98.3,
+        "functions": 59.6,
+        "branches": 69.7
+      },
+      "verdict": "pass",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "pc": 0,
+      "mobile": 4,
+      "shots": 5,
+      "thumbnail": "/reports/screenshots/form/tree-select/case-0-0.png"
+    },
+    {
+      "category": "form",
       "name": "upload",
       "label": "form/upload",
+      "displayName": {
+        "en": "UUpload Upload",
+        "zh": "UUpload 上传"
+      },
+      "coverage": {
+        "lines": 96.7,
+        "statements": 96.7,
+        "functions": 85,
+        "branches": 83.8
+      },
       "verdict": "pass",
       "passed": 3,
       "failed": 0,
@@ -327,6 +803,16 @@
       "category": "feedback",
       "name": "alert",
       "label": "feedback/alert",
+      "displayName": {
+        "en": "UAlert Alert",
+        "zh": "UAlert 提示条"
+      },
+      "coverage": {
+        "lines": 98,
+        "statements": 98,
+        "functions": 66.7,
+        "branches": 91.7
+      },
       "verdict": "pass",
       "passed": 2,
       "failed": 0,
@@ -340,6 +826,16 @@
       "category": "feedback",
       "name": "async-content",
       "label": "feedback/async-content",
+      "displayName": {
+        "en": "UAsyncContent Async Content",
+        "zh": "UAsyncContent 异步内容"
+      },
+      "coverage": {
+        "lines": 97.1,
+        "statements": 97.1,
+        "functions": 71.4,
+        "branches": 89.1
+      },
       "verdict": "pass",
       "passed": 2,
       "failed": 0,
@@ -353,6 +849,11 @@
       "category": "feedback",
       "name": "loading-block",
       "label": "feedback/loading-block",
+      "displayName": {
+        "en": "ULoadingBlock Loading block",
+        "zh": "ULoadingBlock 加载块"
+      },
+      "coverage": null,
       "verdict": "pass",
       "passed": 2,
       "failed": 0,
@@ -366,6 +867,16 @@
       "category": "feedback",
       "name": "loading-overlay",
       "label": "feedback/loading-overlay",
+      "displayName": {
+        "en": "ULoadingOverlay Loading overlay",
+        "zh": "ULoadingOverlay 全屏加载"
+      },
+      "coverage": {
+        "lines": 93,
+        "statements": 93,
+        "functions": 70,
+        "branches": 87.5
+      },
       "verdict": "pass",
       "passed": 2,
       "failed": 0,
@@ -379,6 +890,16 @@
       "category": "feedback",
       "name": "progress",
       "label": "feedback/progress",
+      "displayName": {
+        "en": "UProgress Progress",
+        "zh": "UProgress 进度条"
+      },
+      "coverage": {
+        "lines": 100,
+        "statements": 100,
+        "functions": 100,
+        "branches": 89.5
+      },
       "verdict": "pass",
       "passed": 2,
       "failed": 0,
@@ -392,6 +913,16 @@
       "category": "feedback",
       "name": "result",
       "label": "feedback/result",
+      "displayName": {
+        "en": "UResult Result",
+        "zh": "UResult 结果状态"
+      },
+      "coverage": {
+        "lines": 97.8,
+        "statements": 97.8,
+        "functions": 100,
+        "branches": 94.6
+      },
       "verdict": "pass",
       "passed": 2,
       "failed": 0,
@@ -405,6 +936,16 @@
       "category": "feedback",
       "name": "skeleton",
       "label": "feedback/skeleton",
+      "displayName": {
+        "en": "USkeleton Skeleton",
+        "zh": "USkeleton 骨架屏"
+      },
+      "coverage": {
+        "lines": 100,
+        "statements": 100,
+        "functions": 100,
+        "branches": 84.4
+      },
       "verdict": "pass",
       "passed": 2,
       "failed": 0,
@@ -418,6 +959,16 @@
       "category": "feedback",
       "name": "spinner",
       "label": "feedback/spinner",
+      "displayName": {
+        "en": "USpinner Spinner",
+        "zh": "USpinner 加载指示"
+      },
+      "coverage": {
+        "lines": 94,
+        "statements": 94,
+        "functions": 66.7,
+        "branches": 84.2
+      },
       "verdict": "pass",
       "passed": 2,
       "failed": 0,
@@ -431,6 +982,16 @@
       "category": "feedback",
       "name": "toast",
       "label": "feedback/toast",
+      "displayName": {
+        "en": "UToast Toast",
+        "zh": "UToast 轻提示"
+      },
+      "coverage": {
+        "lines": 92,
+        "statements": 92,
+        "functions": 74.1,
+        "branches": 83.3
+      },
       "verdict": "pass",
       "passed": 2,
       "failed": 0,
@@ -444,6 +1005,16 @@
       "category": "layout",
       "name": "app-shell",
       "label": "layout/app-shell",
+      "displayName": {
+        "en": "UAppShell App shell",
+        "zh": "UAppShell 应用骨架"
+      },
+      "coverage": {
+        "lines": 95.7,
+        "statements": 95.7,
+        "functions": 100,
+        "branches": 86
+      },
       "verdict": "pass",
       "passed": 3,
       "failed": 0,
@@ -457,6 +1028,16 @@
       "category": "layout",
       "name": "aspect-ratio",
       "label": "layout/aspect-ratio",
+      "displayName": {
+        "en": "UAspectRatio Aspect ratio",
+        "zh": "UAspectRatio 宽高比容器"
+      },
+      "coverage": {
+        "lines": 100,
+        "statements": 100,
+        "functions": 100,
+        "branches": 100
+      },
       "verdict": "pass",
       "passed": 2,
       "failed": 0,
@@ -470,6 +1051,16 @@
       "category": "layout",
       "name": "card",
       "label": "layout/card",
+      "displayName": {
+        "en": "UCard Card",
+        "zh": "UCard 卡片"
+      },
+      "coverage": {
+        "lines": 95.7,
+        "statements": 95.7,
+        "functions": 50,
+        "branches": 69.2
+      },
       "verdict": "pass",
       "passed": 2,
       "failed": 0,
@@ -483,6 +1074,16 @@
       "category": "layout",
       "name": "collapse",
       "label": "layout/collapse",
+      "displayName": {
+        "en": "UCollapse Collapse",
+        "zh": "UCollapse 折叠面板"
+      },
+      "coverage": {
+        "lines": 96.1,
+        "statements": 96.1,
+        "functions": 77.8,
+        "branches": 69
+      },
       "verdict": "pass",
       "passed": 2,
       "failed": 0,
@@ -496,6 +1097,16 @@
       "category": "layout",
       "name": "divider",
       "label": "layout/divider",
+      "displayName": {
+        "en": "UDivider Divider",
+        "zh": "UDivider 分割线"
+      },
+      "coverage": {
+        "lines": 100,
+        "statements": 100,
+        "functions": 100,
+        "branches": 87.5
+      },
       "verdict": "pass",
       "passed": 2,
       "failed": 0,
@@ -509,6 +1120,16 @@
       "category": "layout",
       "name": "grid",
       "label": "layout/grid",
+      "displayName": {
+        "en": "UGrid Grid",
+        "zh": "UGrid 网格布局"
+      },
+      "coverage": {
+        "lines": 100,
+        "statements": 100,
+        "functions": 100,
+        "branches": 100
+      },
       "verdict": "pass",
       "passed": 2,
       "failed": 0,
@@ -522,6 +1143,16 @@
       "category": "layout",
       "name": "splitter",
       "label": "layout/splitter",
+      "displayName": {
+        "en": "USplitter Splitter",
+        "zh": "USplitter 分割面板"
+      },
+      "coverage": {
+        "lines": 94.2,
+        "statements": 94.2,
+        "functions": 100,
+        "branches": 68.5
+      },
       "verdict": "pass",
       "passed": 2,
       "failed": 0,
@@ -535,6 +1166,16 @@
       "category": "layout",
       "name": "stack",
       "label": "layout/stack",
+      "displayName": {
+        "en": "UStack Stack",
+        "zh": "UStack 堆叠布局"
+      },
+      "coverage": {
+        "lines": 100,
+        "statements": 100,
+        "functions": 100,
+        "branches": 100
+      },
       "verdict": "pass",
       "passed": 2,
       "failed": 0,
@@ -548,6 +1189,16 @@
       "category": "layout",
       "name": "sticky",
       "label": "layout/sticky",
+      "displayName": {
+        "en": "USticky Sticky",
+        "zh": "USticky 吸顶"
+      },
+      "coverage": {
+        "lines": 87.5,
+        "statements": 87.5,
+        "functions": 95,
+        "branches": 77.3
+      },
       "verdict": "pass",
       "passed": 2,
       "failed": 0,
@@ -561,6 +1212,16 @@
       "category": "layout",
       "name": "tabs",
       "label": "layout/tabs",
+      "displayName": {
+        "en": "UTabs Tabs",
+        "zh": "UTabs 标签页"
+      },
+      "coverage": {
+        "lines": 92.3,
+        "statements": 92.3,
+        "functions": 88.9,
+        "branches": 85.1
+      },
       "verdict": "pass",
       "passed": 3,
       "failed": 0,
@@ -574,6 +1235,16 @@
       "category": "layout",
       "name": "toolbar",
       "label": "layout/toolbar",
+      "displayName": {
+        "en": "UToolbar Toolbar",
+        "zh": "UToolbar 工具栏"
+      },
+      "coverage": {
+        "lines": 100,
+        "statements": 100,
+        "functions": 100,
+        "branches": 100
+      },
       "verdict": "pass",
       "passed": 3,
       "failed": 0,
@@ -587,6 +1258,16 @@
       "category": "navigation",
       "name": "breadcrumb",
       "label": "navigation/breadcrumb",
+      "displayName": {
+        "en": "UBreadcrumb Breadcrumb",
+        "zh": "UBreadcrumb 面包屑"
+      },
+      "coverage": {
+        "lines": 92.9,
+        "statements": 92.9,
+        "functions": 100,
+        "branches": 84.6
+      },
       "verdict": "pass",
       "passed": 2,
       "failed": 0,
@@ -600,6 +1281,16 @@
       "category": "navigation",
       "name": "menu",
       "label": "navigation/menu",
+      "displayName": {
+        "en": "UMenu Menu",
+        "zh": "UMenu 菜单"
+      },
+      "coverage": {
+        "lines": 100,
+        "statements": 100,
+        "functions": 100,
+        "branches": 85.4
+      },
       "verdict": "pass",
       "passed": 3,
       "failed": 0,
@@ -613,6 +1304,16 @@
       "category": "navigation",
       "name": "pagination",
       "label": "navigation/pagination",
+      "displayName": {
+        "en": "UPagination Pagination",
+        "zh": "UPagination 分页"
+      },
+      "coverage": {
+        "lines": 97.9,
+        "statements": 97.9,
+        "functions": 66.7,
+        "branches": 80.4
+      },
       "verdict": "pass",
       "passed": 3,
       "failed": 0,
@@ -626,6 +1327,16 @@
       "category": "navigation",
       "name": "segmented",
       "label": "navigation/segmented",
+      "displayName": {
+        "en": "USegmented Segmented",
+        "zh": "USegmented 分段控制器"
+      },
+      "coverage": {
+        "lines": 81.6,
+        "statements": 81.6,
+        "functions": 90.9,
+        "branches": 72.7
+      },
       "verdict": "pass",
       "passed": 2,
       "failed": 0,
@@ -639,6 +1350,16 @@
       "category": "navigation",
       "name": "steps",
       "label": "navigation/steps",
+      "displayName": {
+        "en": "USteps Steps",
+        "zh": "USteps 步骤条"
+      },
+      "coverage": {
+        "lines": 100,
+        "statements": 100,
+        "functions": 100,
+        "branches": 81.8
+      },
       "verdict": "pass",
       "passed": 3,
       "failed": 0,
@@ -652,6 +1373,16 @@
       "category": "overlay",
       "name": "dialog",
       "label": "overlay/dialog",
+      "displayName": {
+        "en": "UDialog Dialog",
+        "zh": "UDialog 对话框"
+      },
+      "coverage": {
+        "lines": 96.8,
+        "statements": 96.8,
+        "functions": 87.5,
+        "branches": 75
+      },
       "verdict": "pass",
       "passed": 3,
       "failed": 0,
@@ -665,6 +1396,16 @@
       "category": "overlay",
       "name": "drawer",
       "label": "overlay/drawer",
+      "displayName": {
+        "en": "UDrawer Drawer",
+        "zh": "UDrawer 抽屉"
+      },
+      "coverage": {
+        "lines": 88,
+        "statements": 88,
+        "functions": 59.1,
+        "branches": 94.5
+      },
       "verdict": "pass",
       "passed": 3,
       "failed": 0,
@@ -678,6 +1419,16 @@
       "category": "overlay",
       "name": "dropdown",
       "label": "overlay/dropdown",
+      "displayName": {
+        "en": "UDropdown Dropdown",
+        "zh": "UDropdown 下拉菜单"
+      },
+      "coverage": {
+        "lines": 95.6,
+        "statements": 95.6,
+        "functions": 100,
+        "branches": 74
+      },
       "verdict": "pass",
       "passed": 2,
       "failed": 0,
@@ -691,6 +1442,16 @@
       "category": "overlay",
       "name": "image-viewer",
       "label": "overlay/image-viewer",
+      "displayName": {
+        "en": "UImageViewer Image viewer",
+        "zh": "UImageViewer 图片查看器"
+      },
+      "coverage": {
+        "lines": 99.2,
+        "statements": 99.2,
+        "functions": 82.9,
+        "branches": 79.6
+      },
       "verdict": "pass",
       "passed": 2,
       "failed": 0,
@@ -704,6 +1465,16 @@
       "category": "overlay",
       "name": "popconfirm",
       "label": "overlay/popconfirm",
+      "displayName": {
+        "en": "UPopconfirm Popconfirm",
+        "zh": "UPopconfirm 气泡确认"
+      },
+      "coverage": {
+        "lines": 99.4,
+        "statements": 99.4,
+        "functions": 81.8,
+        "branches": 83
+      },
       "verdict": "pass",
       "passed": 2,
       "failed": 0,
@@ -717,6 +1488,16 @@
       "category": "overlay",
       "name": "popover",
       "label": "overlay/popover",
+      "displayName": {
+        "en": "UPopover Popover",
+        "zh": "UPopover 气泡卡片"
+      },
+      "coverage": {
+        "lines": 73.1,
+        "statements": 73.1,
+        "functions": 42.9,
+        "branches": 64.3
+      },
       "verdict": "pass",
       "passed": 2,
       "failed": 0,
@@ -730,6 +1511,16 @@
       "category": "overlay",
       "name": "popup",
       "label": "overlay/popup",
+      "displayName": {
+        "en": "UPopup Popup",
+        "zh": "UPopup 弹层"
+      },
+      "coverage": {
+        "lines": 83.6,
+        "statements": 83.6,
+        "functions": 83.3,
+        "branches": 74.6
+      },
       "verdict": "pass",
       "passed": 3,
       "failed": 0,
@@ -743,6 +1534,16 @@
       "category": "overlay",
       "name": "tooltip",
       "label": "overlay/tooltip",
+      "displayName": {
+        "en": "UTooltip Tooltip",
+        "zh": "UTooltip 文字提示"
+      },
+      "coverage": {
+        "lines": 96.5,
+        "statements": 96.5,
+        "functions": 91.3,
+        "branches": 82
+      },
       "verdict": "pass",
       "passed": 2,
       "failed": 0,
@@ -756,6 +1557,16 @@
       "category": "data",
       "name": "carousel",
       "label": "data/carousel",
+      "displayName": {
+        "en": "UCarousel Carousel",
+        "zh": "UCarousel 轮播"
+      },
+      "coverage": {
+        "lines": 90.2,
+        "statements": 90.2,
+        "functions": 87.1,
+        "branches": 82.9
+      },
       "verdict": "pass",
       "passed": 2,
       "failed": 0,
@@ -769,6 +1580,16 @@
       "category": "data",
       "name": "countdown",
       "label": "data/countdown",
+      "displayName": {
+        "en": "UCountdown Countdown",
+        "zh": "UCountdown 倒计时"
+      },
+      "coverage": {
+        "lines": 92.1,
+        "statements": 92.1,
+        "functions": 75,
+        "branches": 90.3
+      },
       "verdict": "pass",
       "passed": 2,
       "failed": 0,
@@ -782,6 +1603,16 @@
       "category": "data",
       "name": "descriptions",
       "label": "data/descriptions",
+      "displayName": {
+        "en": "UDescriptions Descriptions",
+        "zh": "UDescriptions 描述列表"
+      },
+      "coverage": {
+        "lines": 98.2,
+        "statements": 98.2,
+        "functions": 50,
+        "branches": 68.4
+      },
       "verdict": "pass",
       "passed": 2,
       "failed": 0,
@@ -795,6 +1626,16 @@
       "category": "data",
       "name": "image",
       "label": "data/image",
+      "displayName": {
+        "en": "UImage Image",
+        "zh": "UImage 图片"
+      },
+      "coverage": {
+        "lines": 95.4,
+        "statements": 95.4,
+        "functions": 87.5,
+        "branches": 85.4
+      },
       "verdict": "pass",
       "passed": 2,
       "failed": 0,
@@ -808,6 +1649,16 @@
       "category": "data",
       "name": "list",
       "label": "data/list",
+      "displayName": {
+        "en": "UList List",
+        "zh": "UList 列表"
+      },
+      "coverage": {
+        "lines": 97.9,
+        "statements": 97.9,
+        "functions": 100,
+        "branches": 88.9
+      },
       "verdict": "pass",
       "passed": 2,
       "failed": 0,
@@ -821,6 +1672,16 @@
       "category": "data",
       "name": "statistic",
       "label": "data/statistic",
+      "displayName": {
+        "en": "UStatistic Statistic",
+        "zh": "UStatistic 统计数值"
+      },
+      "coverage": {
+        "lines": 96.8,
+        "statements": 96.8,
+        "functions": 50,
+        "branches": 77.3
+      },
       "verdict": "pass",
       "passed": 2,
       "failed": 0,
@@ -834,6 +1695,16 @@
       "category": "data",
       "name": "table",
       "label": "data/table",
+      "displayName": {
+        "en": "UTable Table",
+        "zh": "UTable 数据表格"
+      },
+      "coverage": {
+        "lines": 93.3,
+        "statements": 93.3,
+        "functions": 86.4,
+        "branches": 87.2
+      },
       "verdict": "pass",
       "passed": 3,
       "failed": 0,
@@ -847,6 +1718,16 @@
       "category": "data",
       "name": "timeline",
       "label": "data/timeline",
+      "displayName": {
+        "en": "UTimeline Timeline",
+        "zh": "UTimeline 时间轴"
+      },
+      "coverage": {
+        "lines": 94.9,
+        "statements": 94.9,
+        "functions": 50,
+        "branches": 40
+      },
       "verdict": "pass",
       "passed": 2,
       "failed": 0,
@@ -860,6 +1741,16 @@
       "category": "data",
       "name": "tree",
       "label": "data/tree",
+      "displayName": {
+        "en": "UTree Tree",
+        "zh": "UTree 树"
+      },
+      "coverage": {
+        "lines": 83.3,
+        "statements": 83.3,
+        "functions": 72.5,
+        "branches": 82.7
+      },
       "verdict": "pass",
       "passed": 2,
       "failed": 0,

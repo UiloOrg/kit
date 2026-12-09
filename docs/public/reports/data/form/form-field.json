@@ -1,9 +1,19 @@
 {
   "runId": "components-final2",
-  "generatedAt": "2026-12-03T09:19:07.682Z",
+  "generatedAt": "2026-12-08T09:04:56.918Z",
   "category": "form",
   "name": "form-field",
   "label": "form/form-field",
+  "displayName": {
+    "en": "UFormField Form field",
+    "zh": "UFormField 表单字段"
+  },
+  "coverage": {
+    "lines": 98.2,
+    "statements": 98.2,
+    "functions": 50,
+    "branches": 85.3
+  },
   "verdict": "pass",
   "passed": 2,
   "failed": 0,

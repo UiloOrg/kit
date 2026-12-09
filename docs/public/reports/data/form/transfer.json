@@ -1,0 +1,26 @@
+{
+  "runId": "components-final2",
+  "generatedAt": "2026-12-08T09:04:56.918Z",
+  "category": "form",
+  "name": "transfer",
+  "label": "form/transfer",
+  "displayName": {
+    "en": "UTransfer Transfer",
+    "zh": "UTransfer 穿梭框"
+  },
+  "coverage": {
+    "lines": 98.2,
+    "statements": 98.2,
+    "functions": 89.5,
+    "branches": 79.3
+  },
+  "verdict": "skip",
+  "passed": 0,
+  "failed": 0,
+  "skipped": 0,
+  "pc": 0,
+  "mobile": 0,
+  "shots": 0,
+  "thumbnail": "",
+  "cases": []
+}

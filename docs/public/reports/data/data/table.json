@@ -1,9 +1,19 @@
 {
   "runId": "components-final2",
-  "generatedAt": "2026-12-03T09:19:07.682Z",
+  "generatedAt": "2026-12-08T09:04:56.918Z",
   "category": "data",
   "name": "table",
   "label": "data/table",
+  "displayName": {
+    "en": "UTable Table",
+    "zh": "UTable 数据表格"
+  },
+  "coverage": {
+    "lines": 93.3,
+    "statements": 93.3,
+    "functions": 86.4,
+    "branches": 87.2
+  },
   "verdict": "pass",
   "passed": 3,
   "failed": 0,

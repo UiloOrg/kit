@@ -1,9 +1,19 @@
 {
   "runId": "components-final2",
-  "generatedAt": "2026-12-03T09:19:07.682Z",
+  "generatedAt": "2026-12-08T09:04:56.918Z",
   "category": "overlay",
   "name": "drawer",
   "label": "overlay/drawer",
+  "displayName": {
+    "en": "UDrawer Drawer",
+    "zh": "UDrawer 抽屉"
+  },
+  "coverage": {
+    "lines": 88,
+    "statements": 88,
+    "functions": 59.1,
+    "branches": 94.5
+  },
   "verdict": "pass",
   "passed": 3,
   "failed": 0,

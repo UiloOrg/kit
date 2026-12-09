@@ -1,9 +1,19 @@
 {
   "runId": "components-final2",
-  "generatedAt": "2026-12-03T09:19:07.682Z",
+  "generatedAt": "2026-12-08T09:04:56.918Z",
   "category": "navigation",
   "name": "breadcrumb",
   "label": "navigation/breadcrumb",
+  "displayName": {
+    "en": "UBreadcrumb Breadcrumb",
+    "zh": "UBreadcrumb 面包屑"
+  },
+  "coverage": {
+    "lines": 92.9,
+    "statements": 92.9,
+    "functions": 100,
+    "branches": 84.6
+  },
   "verdict": "pass",
   "passed": 2,
   "failed": 0,

@@ -1,9 +1,19 @@
 {
   "runId": "components-final2",
-  "generatedAt": "2026-12-03T09:19:07.682Z",
+  "generatedAt": "2026-12-08T09:04:56.918Z",
   "category": "form",
   "name": "checkbox-group",
   "label": "form/checkbox-group",
+  "displayName": {
+    "en": "UCheckboxGroup Checkbox group",
+    "zh": "UCheckboxGroup 复选框组"
+  },
+  "coverage": {
+    "lines": 90.8,
+    "statements": 90.8,
+    "functions": 88.9,
+    "branches": 81
+  },
   "verdict": "pass",
   "passed": 3,
   "failed": 0,

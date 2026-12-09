@@ -1,9 +1,19 @@
 {
   "runId": "components-final2",
-  "generatedAt": "2026-12-03T09:19:07.682Z",
+  "generatedAt": "2026-12-08T09:04:56.918Z",
   "category": "form",
   "name": "radio-group",
   "label": "form/radio-group",
+  "displayName": {
+    "en": "URadioGroup Radio Group",
+    "zh": "URadioGroup 单选组"
+  },
+  "coverage": {
+    "lines": 92,
+    "statements": 92,
+    "functions": 93.8,
+    "branches": 76.9
+  },
   "verdict": "pass",
   "passed": 3,
   "failed": 0,

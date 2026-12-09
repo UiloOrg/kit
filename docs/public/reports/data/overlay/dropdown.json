@@ -1,9 +1,19 @@
 {
   "runId": "components-final2",
-  "generatedAt": "2026-12-03T09:19:07.682Z",
+  "generatedAt": "2026-12-08T09:04:56.918Z",
   "category": "overlay",
   "name": "dropdown",
   "label": "overlay/dropdown",
+  "displayName": {
+    "en": "UDropdown Dropdown",
+    "zh": "UDropdown 下拉菜单"
+  },
+  "coverage": {
+    "lines": 95.6,
+    "statements": 95.6,
+    "functions": 100,
+    "branches": 74
+  },
   "verdict": "pass",
   "passed": 2,
   "failed": 0,

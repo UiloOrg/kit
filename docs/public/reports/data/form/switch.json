@@ -1,9 +1,19 @@
 {
   "runId": "components-final2",
-  "generatedAt": "2026-12-03T09:19:07.682Z",
+  "generatedAt": "2026-12-08T09:04:56.918Z",
   "category": "form",
   "name": "switch",
   "label": "form/switch",
+  "displayName": {
+    "en": "USwitch Switch",
+    "zh": "USwitch 开关"
+  },
+  "coverage": {
+    "lines": 98.6,
+    "statements": 98.6,
+    "functions": 80,
+    "branches": 97
+  },
   "verdict": "pass",
   "passed": 4,
   "failed": 0,

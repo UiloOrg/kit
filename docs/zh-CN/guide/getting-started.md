@@ -32,20 +32,18 @@ import { UCard } from '@uilo/kit-card';
 应用入口可统一设置语言、密度与浮层挂载点：
 
 ```ts
-import { UiloConfigProvider, zhCN } from '@uilo/kit-config';
+import { createUiloConfig, zhCN } from '@uilo/kit-config';
 import { createApp } from 'vue';
 
-createApp(App)
-  .use(UiloConfigProvider, { config: { locale: zhCN, localeName: 'zh-CN', size: 'md' } })
-  .mount('#app');
+const config = createUiloConfig({ locale: zhCN, localeName: 'zh-CN', size: 'md' });
+
+createApp(App).use(config).mount('#app');
 ```
 
 ## 主题
 
 ```ts
-import { setTheme } from '@uilo/kit-tokens';
-
-setTheme('system', { persistKey: 'uilo-theme' });
+config.set({ theme: 'system' });
 ```
 
 完整的主题与品牌定制见[主题定制](/zh-CN/guide/theme)。

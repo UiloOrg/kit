@@ -1,9 +1,19 @@
 {
   "runId": "components-final2",
-  "generatedAt": "2026-12-03T09:19:07.682Z",
+  "generatedAt": "2026-12-08T09:04:56.918Z",
   "category": "overlay",
   "name": "popup",
   "label": "overlay/popup",
+  "displayName": {
+    "en": "UPopup Popup",
+    "zh": "UPopup 弹层"
+  },
+  "coverage": {
+    "lines": 83.6,
+    "statements": 83.6,
+    "functions": 83.3,
+    "branches": 74.6
+  },
   "verdict": "pass",
   "passed": 3,
   "failed": 0,

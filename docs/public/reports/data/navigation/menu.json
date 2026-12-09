@@ -1,9 +1,19 @@
 {
   "runId": "components-final2",
-  "generatedAt": "2026-12-03T09:19:07.682Z",
+  "generatedAt": "2026-12-08T09:04:56.918Z",
   "category": "navigation",
   "name": "menu",
   "label": "navigation/menu",
+  "displayName": {
+    "en": "UMenu Menu",
+    "zh": "UMenu 菜单"
+  },
+  "coverage": {
+    "lines": 100,
+    "statements": 100,
+    "functions": 100,
+    "branches": 85.4
+  },
   "verdict": "pass",
   "passed": 3,
   "failed": 0,

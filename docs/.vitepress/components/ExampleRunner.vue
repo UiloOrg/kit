@@ -208,8 +208,9 @@ onBeforeUnmount(() => {
 .example-runner__title {
   margin: 0 0 var(--uilo-space-2);
   color: var(--uilo-color-text-secondary);
-  font-size: var(--uilo-font-size-12);
-  font-weight: var(--uilo-font-weight-medium);
+  font-size: var(--uilo-font-size-20);
+  font-weight: var(--uilo-font-weight-semibold);
+  line-height: var(--uilo-line-height-snug);
 }
 
 .example-runner__body {

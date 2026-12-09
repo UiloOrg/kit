@@ -1,9 +1,19 @@
 {
   "runId": "components-final2",
-  "generatedAt": "2026-12-03T09:19:07.682Z",
+  "generatedAt": "2026-12-08T09:04:56.918Z",
   "category": "overlay",
   "name": "popover",
   "label": "overlay/popover",
+  "displayName": {
+    "en": "UPopover Popover",
+    "zh": "UPopover 气泡卡片"
+  },
+  "coverage": {
+    "lines": 73.1,
+    "statements": 73.1,
+    "functions": 42.9,
+    "branches": 64.3
+  },
   "verdict": "pass",
   "passed": 2,
   "failed": 0,

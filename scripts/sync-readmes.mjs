@@ -103,6 +103,10 @@ const syncComponent = (dir, pkg) => {
 };
 
 const syncExtra = (dir, pkg) => {
+  const srcDir = join(dir, 'src');
+  const hasComponent =
+    existsSync(srcDir) && readdirSync(srcDir).some((file) => file.endsWith('.vue'));
+  if (!hasComponent) return;
   const examplesDir = join(dir, 'examples');
   const examples = existsSync(examplesDir)
     ? readdirSync(examplesDir).filter(

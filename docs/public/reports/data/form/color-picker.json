@@ -1,9 +1,19 @@
 {
   "runId": "components-final2",
-  "generatedAt": "2026-12-03T09:19:07.682Z",
+  "generatedAt": "2026-12-08T09:04:56.918Z",
   "category": "form",
   "name": "color-picker",
   "label": "form/color-picker",
+  "displayName": {
+    "en": "UColorPicker Color picker",
+    "zh": "UColorPicker 颜色选择器"
+  },
+  "coverage": {
+    "lines": 80.9,
+    "statements": 80.9,
+    "functions": 58.6,
+    "branches": 74.1
+  },
   "verdict": "pass",
   "passed": 3,
   "failed": 0,

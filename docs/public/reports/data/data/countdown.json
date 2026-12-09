@@ -1,9 +1,19 @@
 {
   "runId": "components-final2",
-  "generatedAt": "2026-12-03T09:19:07.682Z",
+  "generatedAt": "2026-12-08T09:04:56.918Z",
   "category": "data",
   "name": "countdown",
   "label": "data/countdown",
+  "displayName": {
+    "en": "UCountdown Countdown",
+    "zh": "UCountdown 倒计时"
+  },
+  "coverage": {
+    "lines": 92.1,
+    "statements": 92.1,
+    "functions": 75,
+    "branches": 90.3
+  },
   "verdict": "pass",
   "passed": 2,
   "failed": 0,

@@ -1,9 +1,19 @@
 {
   "runId": "components-final2",
-  "generatedAt": "2026-12-03T09:19:07.682Z",
+  "generatedAt": "2026-12-08T09:04:56.918Z",
   "category": "form",
   "name": "rate",
   "label": "form/rate",
+  "displayName": {
+    "en": "URate Rate",
+    "zh": "URate 评分"
+  },
+  "coverage": {
+    "lines": 90.9,
+    "statements": 90.9,
+    "functions": 60,
+    "branches": 88.9
+  },
   "verdict": "pass",
   "passed": 2,
   "failed": 0,

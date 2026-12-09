@@ -26,12 +26,11 @@ import { UButton } from '@uilo/kit-button';
 
 ```ts
 // plugins/uilo.client.ts
-import { UiloConfigProvider, zhCN } from '@uilo/kit-config';
+import { createUiloConfig, zhCN } from '@uilo/kit-config';
 
 export default defineNuxtPlugin((nuxtApp) => {
-  nuxtApp.vueApp.use(UiloConfigProvider, {
-    config: { locale: zhCN, localeName: 'zh-CN', size: 'md' },
-  });
+  const config = createUiloConfig({ locale: zhCN, localeName: 'zh-CN', size: 'md' });
+  nuxtApp.vueApp.use(config);
 });
 ```
 

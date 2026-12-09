@@ -1,9 +1,19 @@
 {
   "runId": "components-final2",
-  "generatedAt": "2026-12-03T09:19:07.682Z",
+  "generatedAt": "2026-12-08T09:04:56.918Z",
   "category": "basic",
   "name": "tag",
   "label": "basic/tag",
+  "displayName": {
+    "en": "UTag Tag",
+    "zh": "UTag 标签"
+  },
+  "coverage": {
+    "lines": 98.1,
+    "statements": 98.1,
+    "functions": 80,
+    "branches": 92.3
+  },
   "verdict": "pass",
   "passed": 2,
   "failed": 0,

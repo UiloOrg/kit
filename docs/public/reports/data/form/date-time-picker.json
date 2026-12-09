@@ -1,0 +1,122 @@
+{
+  "runId": "components-final2",
+  "generatedAt": "2026-12-08T09:04:56.918Z",
+  "category": "form",
+  "name": "date-time-picker",
+  "label": "form/date-time-picker",
+  "displayName": {
+    "en": "UDateTimePicker Date Time Picker",
+    "zh": "UDateTimePicker 日期时间选择器"
+  },
+  "coverage": {
+    "lines": 92.9,
+    "statements": 92.9,
+    "functions": 65.2,
+    "branches": 64.2
+  },
+  "verdict": "pass",
+  "passed": 5,
+  "failed": 0,
+  "skipped": 0,
+  "pc": 2,
+  "mobile": 3,
+  "shots": 5,
+  "thumbnail": "/reports/screenshots/form/date-time-picker/case-0-0.png",
+  "cases": [
+    {
+      "title": "desktop.spec.ts › 桌面端 · 同一气泡内组合日历与时间列",
+      "status": "passed",
+      "durationMs": 1383,
+      "file": "tests/e2e/desktop.spec.ts",
+      "line": 6,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "01-combined",
+          "src": "/reports/screenshots/form/date-time-picker/case-0-0.png"
+        }
+      ]
+    },
+    {
+      "title": "desktop.spec.ts › 桌面端 · 页面无横向溢出",
+      "status": "passed",
+      "durationMs": 271,
+      "file": "tests/e2e/desktop.spec.ts",
+      "line": 25,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "02-layout",
+          "src": "/reports/screenshots/form/date-time-picker/case-1-0.png"
+        }
+      ]
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 单一底部面板与日期/时间分段",
+      "status": "passed",
+      "durationMs": 327,
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 19,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "01-sheet",
+          "src": "/reports/screenshots/form/date-time-picker/case-2-0.png"
+        }
+      ]
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 触控目标 ≥44px 与输入字号 ≥16px",
+      "status": "passed",
+      "durationMs": 300,
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 46,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "02-touch",
+          "src": "/reports/screenshots/form/date-time-picker/case-3-0.png"
+        }
+      ]
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 选择并确认后关闭与返回焦点",
+      "status": "passed",
+      "durationMs": 427,
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 66,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "03-selected",
+          "src": "/reports/screenshots/form/date-time-picker/case-4-0.png"
+        }
+      ]
+    }
+  ]
+}

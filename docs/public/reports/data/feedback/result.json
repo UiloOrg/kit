@@ -1,9 +1,19 @@
 {
   "runId": "components-final2",
-  "generatedAt": "2026-12-03T09:19:07.682Z",
+  "generatedAt": "2026-12-08T09:04:56.918Z",
   "category": "feedback",
   "name": "result",
   "label": "feedback/result",
+  "displayName": {
+    "en": "UResult Result",
+    "zh": "UResult 结果状态"
+  },
+  "coverage": {
+    "lines": 97.8,
+    "statements": 97.8,
+    "functions": 100,
+    "branches": 94.6
+  },
   "verdict": "pass",
   "passed": 2,
   "failed": 0,

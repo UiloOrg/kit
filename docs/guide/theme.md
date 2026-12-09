@@ -10,14 +10,13 @@ Visuals are driven by CSS variables (`--uilo-*`), split into system themes (ligh
 
 ## Light and dark
 
-Use `setTheme` to switch between system, light, and dark; `persistKey` remembers the choice and `system` listens for OS changes.
+Use `config.set({ theme })` to switch between system, light, and dark; `persistThemeKey` remembers the choice and `system` listens for OS changes.
 
 ```ts
-import { setTheme } from '@uilo/kit-tokens';
+import { uiloConfig } from '@uilo/kit-config';
 
-const dispose = setTheme('system', { persistKey: 'uilo-theme' });
-setTheme('dark');
-dispose();
+uiloConfig.set({ theme: 'system' });
+uiloConfig.set({ theme: 'dark' });
 ```
 
 First-paint handling and the full API are covered in the [component docs](/components/theme-customize).
@@ -33,9 +32,9 @@ Brands override semantic tokens only; never touch primitives or component select
 ```
 
 ```ts
-import { setBrand } from '@uilo/kit-tokens';
+import { uiloConfig } from '@uilo/kit-config';
 
-setBrand('acme');
+uiloConfig.set({ brand: 'acme' });
 ```
 
 ## Scoped overrides
@@ -50,12 +49,12 @@ Override variables on a container when only that region should change:
 
 ## Per-token overrides
 
-Use `setTokens` at runtime for any token; keys accept the full variable name or the name without `--uilo-`, and `null` removes an override. See the component docs for every key and default.
+Use `config.set({ tokens })` at runtime for any token; keys accept the full variable name or the name without `--uilo-`, and `null` removes an override. See the component docs for every key and default.
 
 ```ts
-import { setTokens } from '@uilo/kit-tokens';
+import { uiloConfig } from '@uilo/kit-config';
 
-setTokens({ 'color-action-primary': '#2563eb' });
+uiloConfig.set({ tokens: { 'color-action-primary': '#2563eb' } });
 ```
 
 Declarative config uses the provider's `config.tokens` and supports the same scoped overrides.

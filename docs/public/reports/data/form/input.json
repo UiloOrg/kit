@@ -1,9 +1,19 @@
 {
   "runId": "components-final2",
-  "generatedAt": "2026-12-03T09:19:07.682Z",
+  "generatedAt": "2026-12-08T09:04:56.918Z",
   "category": "form",
   "name": "input",
   "label": "form/input",
+  "displayName": {
+    "en": "UInput Input",
+    "zh": "UInput 输入框"
+  },
+  "coverage": {
+    "lines": 99,
+    "statements": 99,
+    "functions": 87.5,
+    "branches": 92.5
+  },
   "verdict": "pass",
   "passed": 3,
   "failed": 0,

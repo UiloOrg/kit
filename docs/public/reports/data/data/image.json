@@ -1,9 +1,19 @@
 {
   "runId": "components-final2",
-  "generatedAt": "2026-12-03T09:19:07.682Z",
+  "generatedAt": "2026-12-08T09:04:56.918Z",
   "category": "data",
   "name": "image",
   "label": "data/image",
+  "displayName": {
+    "en": "UImage Image",
+    "zh": "UImage 图片"
+  },
+  "coverage": {
+    "lines": 95.4,
+    "statements": 95.4,
+    "functions": 87.5,
+    "branches": 85.4
+  },
   "verdict": "pass",
   "passed": 2,
   "failed": 0,

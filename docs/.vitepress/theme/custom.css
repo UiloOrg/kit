@@ -28,7 +28,7 @@
   --vp-button-alt-text: var(--uilo-color-text-primary);
   --vp-button-alt-border: var(--uilo-color-border-default);
 
-  --vp-code-font-size: 14px;
+  --vp-code-font-size: 0.875rem;
   --vp-code-line-height: 1.7;
   --vp-code-block-bg: var(--uilo-color-code-bg);
   --vp-code-block-radius: var(--uilo-radius-md);
@@ -637,6 +637,30 @@ body {
 .component-source {
   color: var(--uilo-color-action-primary);
   text-decoration: none;
+}
+
+.component-coverage {
+  font-weight: 500;
+}
+
+.component-coverage.coverage-good {
+  color: var(--uilo-color-state-success);
+}
+
+.component-coverage.coverage-warn {
+  color: var(--uilo-color-state-warning);
+}
+
+.component-coverage.coverage-bad {
+  color: var(--uilo-color-state-danger);
+}
+
+.component-coverage.coverage-none {
+  color: var(--uilo-color-text-muted);
+}
+
+.component-report-missing {
+  color: var(--uilo-color-text-muted);
 }
 
 .component-source:hover {
@@ -1323,6 +1347,11 @@ body .VPLocalSearchBox .search-keyboard-shortcuts kbd {
   padding: 0;
 }
 
+/* 设备预览会整体缩放，示例文件内分组标题跟随正文放大到可读字号 */
+.Layout.example-runner-page .demo-item__title {
+  font-size: var(--uilo-font-size-16);
+}
+
 /* 设备预览卡：位于右侧目录上方，预览常驻顶部、目录在其下方独立滚动 */
 .device-preview-aside-host {
   flex: none;
@@ -1388,4 +1417,60 @@ html[data-device-preview='true'] .VPDoc .content {
   overflow-y: auto;
   padding: var(--uilo-space-2);
   transform: translate(calc(-100% - var(--uilo-space-2) - 1px), 28px);
+}
+
+/* 移动端导航：header 与次级菜单 header 随视口收敛，字号与触控区同步放大 */
+@media (max-width: 767px) {
+  .VPNavBarTitle .title {
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  .VPNavBar .DocSearch-Button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .VPNavBar .VPNavBarHamburger {
+    width: 44px;
+    height: 44px;
+  }
+
+  .VPLocalNav .container {
+    min-height: 44px;
+  }
+
+  .VPLocalNav .menu {
+    min-height: 44px;
+    padding: 0 16px;
+    font-size: 14px;
+  }
+
+  .VPLocalNav .menu-icon {
+    margin-right: 6px;
+    font-size: 16px;
+  }
+
+  .VPLocalNav .VPLocalNavOutlineDropdown {
+    padding: 0 16px;
+  }
+
+  .VPLocalNav .VPLocalNavOutlineDropdown button {
+    min-height: 44px;
+    font-size: 14px;
+  }
+
+  .VPLocalNav .VPLocalNavOutlineDropdown .icon {
+    font-size: 16px;
+  }
+
+  .VPNavScreen .VPNavScreenMenuLink {
+    min-height: 44px;
+    padding: 10px 0;
+    font-size: 16px;
+  }
+
+  .VPNavScreen .title {
+    font-size: 16px;
+  }
 }

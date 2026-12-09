@@ -1,9 +1,19 @@
 {
   "runId": "components-final2",
-  "generatedAt": "2026-12-03T09:19:07.682Z",
+  "generatedAt": "2026-12-08T09:04:56.918Z",
   "category": "data",
   "name": "statistic",
   "label": "data/statistic",
+  "displayName": {
+    "en": "UStatistic Statistic",
+    "zh": "UStatistic 统计数值"
+  },
+  "coverage": {
+    "lines": 96.8,
+    "statements": 96.8,
+    "functions": 50,
+    "branches": 77.3
+  },
   "verdict": "pass",
   "passed": 2,
   "failed": 0,

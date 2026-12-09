@@ -12,7 +12,7 @@ import { UBadge } from '@uilo/kit-badge';
 
 ## 语言包没有生效
 
-- 组件需要被 `UiloConfigProvider` 包裹；
+- 安装配置实例（`app.use(createUiloConfig(...))`）或用 `UiloConfigProvider` 包裹子树；
 - 切换语言时传完整语言包（`locale: enUS`）或只改 `localeName`；
 - 显式 props（`clear-label`、`prev-label` 等）优先级高于语言包。
 
@@ -20,7 +20,7 @@ import { UBadge } from '@uilo/kit-badge';
 
 ## 全局 size 不生效
 
-只有支持尺寸的组件会读取全局 `size`；组件显式传入的 `size` 优先。确认已注册 Provider 且组件支持该尺寸集合。
+只有支持尺寸的组件会读取全局 `size`；组件显式传入的 `size` 优先。确认已安装配置实例且组件支持该尺寸集合。
 
 ## 浮层被父容器裁剪
 

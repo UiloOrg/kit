@@ -10,11 +10,31 @@ import {
 import { basename, extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { readComponentCoverage, readComponentDisplayName } from './component-meta.mjs';
+
 const root = fileURLToPath(new URL('..', import.meta.url));
 const categories = ['basic', 'form', 'feedback', 'layout', 'navigation', 'overlay', 'data'];
 const runId = process.env.UILO_TEST_RUN_ID ?? 'manual';
 const dataDir = join(root, 'docs', 'public', 'reports', 'data');
 const shotsRoot = join(root, 'docs', 'public', 'reports', 'screenshots');
+
+function readPreviousCoverage() {
+  const file = join(dataDir, 'index.json');
+  if (!existsSync(file)) return new Map();
+  try {
+    const index = JSON.parse(readFileSync(file, 'utf8'));
+    return new Map(
+      (index.components ?? []).map((item) => [
+        `${item.category}/${item.name}`,
+        item.coverage ?? null,
+      ]),
+    );
+  } catch {
+    return new Map();
+  }
+}
+
+const previousCoverage = readPreviousCoverage();
 
 function componentDirs() {
   const result = [];
@@ -88,6 +108,8 @@ function readComponent({ category, name, dir }) {
     category,
     name,
     label: `${category}/${name}`,
+    displayName: readComponentDisplayName(dir),
+    coverage: readComponentCoverage(dir) ?? previousCoverage.get(`${category}/${name}`) ?? null,
     verdict: failed > 0 ? 'fail' : passed === 0 ? 'skip' : 'pass',
     passed,
     failed,
@@ -114,6 +136,14 @@ if (components.length === 0) {
   process.exit(1);
 }
 
+function averageCoverage(key) {
+  const values = components
+    .map((item) => item.coverage?.[key])
+    .filter((value) => typeof value === 'number');
+  if (values.length === 0) return null;
+  return Math.round((values.reduce((sum, value) => sum + value, 0) / values.length) * 10) / 10;
+}
+
 const generatedAt = new Date().toISOString();
 const totals = {
   components: components.length,
@@ -123,6 +153,12 @@ const totals = {
   pc: components.reduce((sum, item) => sum + item.pc, 0),
   mobile: components.reduce((sum, item) => sum + item.mobile, 0),
   shots: components.reduce((sum, item) => sum + item.shots, 0),
+  coverage: {
+    lines: averageCoverage('lines'),
+    statements: averageCoverage('statements'),
+    functions: averageCoverage('functions'),
+    branches: averageCoverage('branches'),
+  },
 };
 
 for (const component of components) {
@@ -152,7 +188,7 @@ writeFileSync(
 
 console.info(`报告元数据：${join(dataDir, 'index.json')}`);
 console.info(
-  `组件 ${totals.components}，测试项 ${totals.cases}（PC ${totals.pc} / 移动 ${totals.mobile}），截图 ${totals.shots}`,
+  `组件 ${totals.components}，测试项 ${totals.cases}（PC ${totals.pc} / 移动 ${totals.mobile}），截图 ${totals.shots}，行覆盖率 ${totals.coverage.lines ?? '未采集'}%`,
 );
 console.info(
   `结论：${totals.failed === 0 ? '通过' : '未通过'}（${totals.passed}/${totals.components}）`,

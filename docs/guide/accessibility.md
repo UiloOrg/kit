@@ -32,7 +32,10 @@ Apps must also:
 Close, clear, empty text, pagination, and tree expand/collapse follow the locale package, Chinese by default:
 
 ```ts
-app.use(UiloConfigProvider, { config: { locale: enUS, localeName: 'en-US' } });
+import { createUiloConfig, enUS } from '@uilo/kit-config';
+
+const config = createUiloConfig({ locale: enUS, localeName: 'en-US' });
+app.use(config);
 ```
 
 Explicit props such as `clear-label` and `prev-label` always win.

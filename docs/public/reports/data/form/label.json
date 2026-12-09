@@ -1,9 +1,19 @@
 {
   "runId": "components-final2",
-  "generatedAt": "2026-12-03T09:19:07.682Z",
+  "generatedAt": "2026-12-08T09:04:56.918Z",
   "category": "form",
   "name": "label",
   "label": "form/label",
+  "displayName": {
+    "en": "ULabel Label",
+    "zh": "ULabel 标签"
+  },
+  "coverage": {
+    "lines": 100,
+    "statements": 100,
+    "functions": 100,
+    "branches": 100
+  },
   "verdict": "pass",
   "passed": 2,
   "failed": 0,

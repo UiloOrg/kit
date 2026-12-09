@@ -21,30 +21,29 @@
 ## 运行时切换
 
 ```ts
-import { setTheme } from '@uilo/kit-tokens';
+import { uiloConfig } from '@uilo/kit-config';
 
-const dispose = setTheme('system', { persistKey: 'uilo-theme' });
+uiloConfig.set({ theme: 'system' });
 
 // 之后可显式切换
-setTheme('dark');
-
-// 停止跟随系统偏好
-dispose();
+uiloConfig.set({ theme: 'dark' });
 ```
 
-传入 `persistKey` 后，偏好写入 `localStorage`，下次访问自动恢复。
+创建实例时传 `persistThemeKey`，偏好会写入 `localStorage`，下次访问自动恢复。
 
-## 通过 Provider 配置
+## 通过配置实例设置
 
 ```ts
-import { UiloConfigProvider } from '@uilo/kit-config';
+import { createUiloConfig } from '@uilo/kit-config';
 
-app.use(UiloConfigProvider, {
-  config: { theme: 'system', localeName: 'zh-CN' },
-});
+const config = createUiloConfig(
+  { theme: 'system', localeName: 'zh-CN' },
+  { persistThemeKey: 'uilo-theme' },
+);
+
+app.use(config);
+config.set({ theme: 'dark' });
 ```
-
-Provider 的值是初始偏好；运行时仍用 `setTheme` 更新。
 
 ## 避免首屏闪烁
 
@@ -64,7 +63,7 @@ SSR 场景在服务端渲染同样的属性，保证首份 HTML 已带偏好。
 ## Electron 与多窗口
 
 - 只有需要多窗口同步时才把偏好放到主进程；否则留在渲染进程。
-- 同步时由主进程广播，各渲染进程调用 `setTheme`。
+- 同步时由主进程广播，各渲染进程调用 `config.set({ theme })`。
 - 浮层容器保持在应用根节点，保证弹窗与下拉也使用深色表面。
 
 ## 验证

@@ -22,16 +22,15 @@ The packages ship standard ESM. Ensure your resolver handles the `exports` field
 
 ## Nuxt
 
-There is no official Nuxt module. Register the provider from a client plugin so overlays and the locale package are available on the client:
+There is no official Nuxt module. Install a config instance from a client plugin so overlays and the locale package are available on the client:
 
 ```ts
 // plugins/uilo.client.ts
-import { UiloConfigProvider, zhCN } from '@uilo/kit-config';
+import { createUiloConfig, zhCN } from '@uilo/kit-config';
 
 export default defineNuxtPlugin((nuxtApp) => {
-  nuxtApp.vueApp.use(UiloConfigProvider, {
-    config: { locale: zhCN, localeName: 'zh-CN', size: 'md' },
-  });
+  const config = createUiloConfig({ locale: zhCN, localeName: 'zh-CN', size: 'md' });
+  nuxtApp.vueApp.use(config);
 });
 ```
 

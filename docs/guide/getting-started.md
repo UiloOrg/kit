@@ -32,20 +32,18 @@ import { UCard } from '@uilo/kit-card';
 Set locale, density, and the overlay mount point once at the app entry:
 
 ```ts
-import { UiloConfigProvider, enUS } from '@uilo/kit-config';
+import { createUiloConfig, enUS } from '@uilo/kit-config';
 import { createApp } from 'vue';
 
-createApp(App)
-  .use(UiloConfigProvider, { config: { locale: enUS, localeName: 'en-US', size: 'md' } })
-  .mount('#app');
+const config = createUiloConfig({ locale: enUS, localeName: 'en-US', size: 'md' });
+
+createApp(App).use(config).mount('#app');
 ```
 
 ## Theme
 
 ```ts
-import { setTheme } from '@uilo/kit-tokens';
-
-setTheme('system', { persistKey: 'uilo-theme' });
+config.set({ theme: 'system' });
 ```
 
 See [Themes](/guide/theme) for brand and scoped overrides.

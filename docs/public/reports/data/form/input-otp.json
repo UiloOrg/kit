@@ -1,0 +1,112 @@
+{
+  "runId": "components-final2",
+  "generatedAt": "2026-12-08T09:04:56.918Z",
+  "category": "form",
+  "name": "input-otp",
+  "label": "form/input-otp",
+  "displayName": {
+    "en": "UInputOtp Input OTP",
+    "zh": "UInputOtp 一次性验证码"
+  },
+  "coverage": {
+    "lines": 89.4,
+    "statements": 89.4,
+    "functions": 90.3,
+    "branches": 85.1
+  },
+  "verdict": "pass",
+  "passed": 3,
+  "failed": 0,
+  "skipped": 0,
+  "pc": 2,
+  "mobile": 1,
+  "shots": 10,
+  "thumbnail": "/reports/screenshots/form/input-otp/case-0-0.png",
+  "cases": [
+    {
+      "title": "desktop.spec.ts › input-otp：逐格输入、回退、方向键、粘贴与状态",
+      "status": "passed",
+      "durationMs": 1253,
+      "file": "tests/e2e/desktop.spec.ts",
+      "line": 4,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "01-entry",
+          "src": "/reports/screenshots/form/input-otp/case-0-0.png"
+        },
+        {
+          "name": "02-complete",
+          "src": "/reports/screenshots/form/input-otp/case-0-1.png"
+        },
+        {
+          "name": "03-paste",
+          "src": "/reports/screenshots/form/input-otp/case-0-2.png"
+        },
+        {
+          "name": "04-states",
+          "src": "/reports/screenshots/form/input-otp/case-0-3.png"
+        },
+        {
+          "name": "05-events",
+          "src": "/reports/screenshots/form/input-otp/case-0-4.png"
+        }
+      ]
+    },
+    {
+      "title": "desktop.spec.ts › input-otp：字符遮罩、格式化、索引分隔与自动提交",
+      "status": "passed",
+      "durationMs": 451,
+      "file": "tests/e2e/desktop.spec.ts",
+      "line": 106,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "06-extended-features",
+          "src": "/reports/screenshots/form/input-otp/case-1-0.png"
+        }
+      ]
+    },
+    {
+      "title": "mobile.spec.ts › input-otp 移动端：44px 格、16px 字号与 320 宽度不溢出",
+      "status": "passed",
+      "durationMs": 549,
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 10,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "01-entry",
+          "src": "/reports/screenshots/form/input-otp/case-2-0.png"
+        },
+        {
+          "name": "02-touch",
+          "src": "/reports/screenshots/form/input-otp/case-2-1.png"
+        },
+        {
+          "name": "03-input",
+          "src": "/reports/screenshots/form/input-otp/case-2-2.png"
+        },
+        {
+          "name": "04-narrow",
+          "src": "/reports/screenshots/form/input-otp/case-2-3.png"
+        }
+      ]
+    }
+  ]
+}

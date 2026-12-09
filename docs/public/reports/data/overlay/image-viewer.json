@@ -1,9 +1,19 @@
 {
   "runId": "components-final2",
-  "generatedAt": "2026-12-03T09:19:07.682Z",
+  "generatedAt": "2026-12-08T09:04:56.918Z",
   "category": "overlay",
   "name": "image-viewer",
   "label": "overlay/image-viewer",
+  "displayName": {
+    "en": "UImageViewer Image viewer",
+    "zh": "UImageViewer 图片查看器"
+  },
+  "coverage": {
+    "lines": 99.2,
+    "statements": 99.2,
+    "functions": 82.9,
+    "branches": 79.6
+  },
   "verdict": "pass",
   "passed": 2,
   "failed": 0,

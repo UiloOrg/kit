@@ -1,9 +1,19 @@
 {
   "runId": "components-final2",
-  "generatedAt": "2026-12-03T09:19:07.682Z",
+  "generatedAt": "2026-12-08T09:04:56.918Z",
   "category": "feedback",
   "name": "alert",
   "label": "feedback/alert",
+  "displayName": {
+    "en": "UAlert Alert",
+    "zh": "UAlert 提示条"
+  },
+  "coverage": {
+    "lines": 98,
+    "statements": 98,
+    "functions": 66.7,
+    "branches": 91.7
+  },
   "verdict": "pass",
   "passed": 2,
   "failed": 0,

@@ -1,6 +1,6 @@
 import { computed, reactive, ref } from 'vue';
 
-import { setTokens } from '../../../../packages/commons/tokens/src';
+import { uiloConfig } from '../../../../packages/commons/config/src';
 import {
   tokenMeta,
   type TokenGroupKey,
@@ -115,7 +115,7 @@ export const filteredGroups = computed<TokenGroup[]>(() => {
 
 const applyToken = (name: string, value: string | null | undefined): void => {
   if (typeof document === 'undefined') return;
-  setTokens({ [name]: value ?? null });
+  uiloConfig.set({ tokens: { [name]: value ?? null } });
 };
 
 export const setOverride = (name: string, value: string): void => {

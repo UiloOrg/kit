@@ -10,14 +10,13 @@ Uilo 的视觉由 CSS 变量 `--uilo-*` 驱动，主题分为系统主题（浅/
 
 ## 深浅色
 
-用 `setTheme` 切换系统、浅色或深色；`persistKey` 记住用户选择，`system` 模式会监听系统变化。
+用 `config.set({ theme })` 切换系统、浅色或深色；`persistThemeKey` 记住用户选择，`system` 模式会监听系统变化。
 
 ```ts
-import { setTheme } from '@uilo/kit-tokens';
+import { uiloConfig } from '@uilo/kit-config';
 
-const dispose = setTheme('system', { persistKey: 'uilo-theme' });
-setTheme('dark');
-dispose();
+uiloConfig.set({ theme: 'system' });
+uiloConfig.set({ theme: 'dark' });
 ```
 
 首屏防闪烁与完整用法见[组件文档](/zh-CN/components/theme-customize)。
@@ -33,9 +32,9 @@ dispose();
 ```
 
 ```ts
-import { setBrand } from '@uilo/kit-tokens';
+import { uiloConfig } from '@uilo/kit-config';
 
-setBrand('acme');
+uiloConfig.set({ brand: 'acme' });
 ```
 
 ## 局部覆盖
@@ -50,12 +49,12 @@ setBrand('acme');
 
 ## 逐项统一定制
 
-运行时用 `setTokens` 覆盖任意 token；键可写完整变量名或省略 `--uilo-` 前缀，值为 `null` 时移除覆盖。完整键名与默认值见组件文档。
+运行时用 `config.set({ tokens })` 覆盖任意 token；键可写完整变量名或省略 `--uilo-` 前缀，值为 `null` 时移除覆盖。完整键名与默认值见组件文档。
 
 ```ts
-import { setTokens } from '@uilo/kit-tokens';
+import { uiloConfig } from '@uilo/kit-config';
 
-setTokens({ 'color-action-primary': '#2563eb' });
+uiloConfig.set({ tokens: { 'color-action-primary': '#2563eb' } });
 ```
 
 声明式配置使用 Provider 的 `config.tokens`，同样支持按容器覆盖。

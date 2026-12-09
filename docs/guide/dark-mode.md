@@ -21,30 +21,29 @@ Dark mode is a token remapping, not a second set of component styles. Switching 
 ## Switch at runtime
 
 ```ts
-import { setTheme } from '@uilo/kit-tokens';
+import { uiloConfig } from '@uilo/kit-config';
 
-const dispose = setTheme('system', { persistKey: 'uilo-theme' });
+uiloConfig.set({ theme: 'system' });
 
 // Later: switch explicitly
-setTheme('dark');
-
-// Stop following the system preference
-dispose();
+uiloConfig.set({ theme: 'dark' });
 ```
 
-With `persistKey`, the preference is stored in `localStorage` and restored on the next visit.
+Create the instance with `persistThemeKey` to store the preference in `localStorage` and restore it on the next visit.
 
-## Configure through the provider
+## Configure through the config instance
 
 ```ts
-import { UiloConfigProvider } from '@uilo/kit-config';
+import { createUiloConfig } from '@uilo/kit-config';
 
-app.use(UiloConfigProvider, {
-  config: { theme: 'system', localeName: 'zh-CN' },
-});
+const config = createUiloConfig(
+  { theme: 'system', localeName: 'zh-CN' },
+  { persistThemeKey: 'uilo-theme' },
+);
+
+app.use(config);
+config.set({ theme: 'dark' });
 ```
-
-The provider value is the initial preference; `setTheme` updates it at runtime.
 
 ## Avoid the first-paint flash
 
@@ -64,7 +63,7 @@ In SSR, render the same attribute on the server so the first HTML already carrie
 ## Electron and multiple windows
 
 - Store the preference in the renderer unless windows must stay in sync.
-- When syncing windows, send the value from the main process and call `setTheme` in each renderer.
+- When syncing windows, send the value from the main process and call `config.set({ theme })` in each renderer.
 - Keep the overlay container on the app root so dark surfaces cover dialogs and dropdowns.
 
 ## Verify

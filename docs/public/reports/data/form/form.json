@@ -1,9 +1,19 @@
 {
   "runId": "components-final2",
-  "generatedAt": "2026-12-03T09:19:07.682Z",
+  "generatedAt": "2026-12-08T09:04:56.918Z",
   "category": "form",
   "name": "form",
   "label": "form/form",
+  "displayName": {
+    "en": "UForm Form",
+    "zh": "UForm 表单"
+  },
+  "coverage": {
+    "lines": 98.6,
+    "statements": 98.6,
+    "functions": 100,
+    "branches": 85
+  },
   "verdict": "pass",
   "passed": 2,
   "failed": 0,

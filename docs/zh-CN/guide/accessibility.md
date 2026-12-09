@@ -32,7 +32,10 @@
 关闭、清除、空数据、分页与树展开/收起名称随语言包切换，默认中文：
 
 ```ts
-app.use(UiloConfigProvider, { config: { locale: enUS, localeName: 'en-US' } });
+import { createUiloConfig, enUS } from '@uilo/kit-config';
+
+const config = createUiloConfig({ locale: enUS, localeName: 'en-US' });
+app.use(config);
 ```
 
 显式 props（如 `clear-label`、`prev-label`）始终优先。

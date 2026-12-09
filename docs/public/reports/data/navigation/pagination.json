@@ -1,9 +1,19 @@
 {
   "runId": "components-final2",
-  "generatedAt": "2026-12-03T09:19:07.682Z",
+  "generatedAt": "2026-12-08T09:04:56.918Z",
   "category": "navigation",
   "name": "pagination",
   "label": "navigation/pagination",
+  "displayName": {
+    "en": "UPagination Pagination",
+    "zh": "UPagination 分页"
+  },
+  "coverage": {
+    "lines": 97.9,
+    "statements": 97.9,
+    "functions": 66.7,
+    "branches": 80.4
+  },
   "verdict": "pass",
   "passed": 3,
   "failed": 0,

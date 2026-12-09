@@ -1,9 +1,19 @@
 {
   "runId": "components-final2",
-  "generatedAt": "2026-12-03T09:19:07.682Z",
+  "generatedAt": "2026-12-08T09:04:56.918Z",
   "category": "basic",
   "name": "button-group",
   "label": "basic/button-group",
+  "displayName": {
+    "en": "UButtonGroup Button Group",
+    "zh": "UButtonGroup 按钮组"
+  },
+  "coverage": {
+    "lines": 100,
+    "statements": 100,
+    "functions": 100,
+    "branches": 100
+  },
   "verdict": "pass",
   "passed": 3,
   "failed": 0,

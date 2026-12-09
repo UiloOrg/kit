@@ -170,10 +170,25 @@ const previewStyle = computed<CSSProperties>(() => {
 
 let stageRequest = 0;
 
+const syncPreviewTouch = (): void => {
+  const frame = previewStage.value?.querySelector<HTMLIFrameElement>('iframe');
+  const doc = frame?.contentDocument;
+  if (!doc) return;
+  doc.documentElement.toggleAttribute('data-uilo-touch', responsivePreview.value);
+};
+
+const bindPreviewStage = (el: HTMLElement): void => {
+  el.removeEventListener('load', syncPreviewTouch, true);
+  el.addEventListener('load', syncPreviewTouch, true);
+  void nextTick(syncPreviewTouch);
+};
+
 const resolveStage = (attempt = 0): void => {
   const next = replHost.value?.querySelector<HTMLElement>('.output-container') ?? null;
   if (next) {
     previewStage.value = next;
+    bindPreviewStage(next);
+    syncPreviewTouch();
     return;
   }
   if (attempt >= 10) return;
@@ -322,6 +337,10 @@ watch(responsivePreview, (value) => {
   } catch {
     // 存储不可用时只保留内存状态
   }
+  void nextTick(syncPreviewTouch);
+});
+watch(previewDevice, () => {
+  void nextTick(syncPreviewTouch);
 });
 onMounted(async () => {
   loadResponsivePreview();
@@ -340,6 +359,7 @@ onMounted(async () => {
 });
 onBeforeUnmount(() => {
   cancelAnimationFrame(stageRequest);
+  previewStage.value?.removeEventListener('load', syncPreviewTouch, true);
 });
 </script>
 

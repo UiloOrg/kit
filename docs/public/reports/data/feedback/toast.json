@@ -1,9 +1,19 @@
 {
   "runId": "components-final2",
-  "generatedAt": "2026-12-03T09:19:07.682Z",
+  "generatedAt": "2026-12-08T09:04:56.918Z",
   "category": "feedback",
   "name": "toast",
   "label": "feedback/toast",
+  "displayName": {
+    "en": "UToast Toast",
+    "zh": "UToast 轻提示"
+  },
+  "coverage": {
+    "lines": 92,
+    "statements": 92,
+    "functions": 74.1,
+    "branches": 83.3
+  },
   "verdict": "pass",
   "passed": 2,
   "failed": 0,

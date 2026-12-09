@@ -1,9 +1,19 @@
 {
   "runId": "components-final2",
-  "generatedAt": "2026-12-03T09:19:07.682Z",
+  "generatedAt": "2026-12-08T09:04:56.918Z",
   "category": "form",
   "name": "select",
   "label": "form/select",
+  "displayName": {
+    "en": "USelect Select",
+    "zh": "USelect 选择器"
+  },
+  "coverage": {
+    "lines": 96.5,
+    "statements": 96.5,
+    "functions": 77.8,
+    "branches": 72.8
+  },
   "verdict": "pass",
   "passed": 3,
   "failed": 0,

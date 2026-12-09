@@ -1,5 +1,7 @@
+import { readFileSync } from 'node:fs';
 import { readdir, readFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { createRequire } from 'node:module';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import githubDark from '@shikijs/themes/github-dark';
@@ -15,8 +17,52 @@ import sidebar from './sidebar.json' with { type: 'json' };
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const repoRoot = fileURLToPath(new URL('../../../..', import.meta.url));
+const PACKAGE_JSON = 'package.json';
+const require = createRequire(join(repoRoot, PACKAGE_JSON));
 const packagesDir = join(root, 'packages');
 const CATEGORIES = ['basic', 'form', 'feedback', 'layout', 'navigation', 'overlay', 'data'];
+
+interface ReportIndexEntry {
+  category: string;
+  name: string;
+  label: string;
+  displayName: { en: string; zh: string };
+}
+
+const REPORT_CATEGORY_LABELS: Record<string, { en: string; zh: string }> = {
+  basic: { en: 'Basic', zh: '基础' },
+  form: { en: 'Form', zh: '表单' },
+  feedback: { en: 'Feedback', zh: '反馈' },
+  layout: { en: 'Layout', zh: '布局' },
+  navigation: { en: 'Navigation', zh: '导航' },
+  overlay: { en: 'Overlay', zh: '浮层' },
+  data: { en: 'Data Display', zh: '数据展示' },
+};
+
+const reportIndex = (() => {
+  try {
+    return JSON.parse(
+      readFileSync(join(root, 'docs', 'public', 'reports', 'data', 'index.json'), 'utf8'),
+    ) as { components: ReportIndexEntry[] };
+  } catch {
+    return { components: [] };
+  }
+})();
+
+const reportSidebar = (locale: 'en' | 'zh') => {
+  const prefix = locale === 'zh' ? '/zh-CN/reports' : '/reports';
+  const groups = CATEGORIES.map((category) => ({
+    text: REPORT_CATEGORY_LABELS[category][locale],
+    collapsed: false,
+    items: reportIndex.components
+      .filter((item) => item.category === category)
+      .map((item) => ({
+        text: (locale === 'zh' ? item.displayName?.zh : item.displayName?.en) || item.label,
+        link: `${prefix}/${item.category}/${item.name}`,
+      })),
+  })).filter((group) => group.items.length > 0);
+  return [{ text: locale === 'zh' ? '总览' : 'Overview', link: `${prefix}/` }, ...groups];
+};
 
 const alias = async (): Promise<Record<string, string>> => {
   const pairs: [string, string][] = [];
@@ -35,7 +81,7 @@ const alias = async (): Promise<Record<string, string>> => {
       } catch {
         continue;
       }
-      const pkg = JSON.parse(await readFile(join(dir, 'package.json'), 'utf8')) as { name: string };
+      const pkg = JSON.parse(await readFile(join(dir, PACKAGE_JSON), 'utf8')) as { name: string };
       pairs.push([`${pkg.name}/style.css`, join(dir, 'dist', 'index.css')]);
       pairs.push([pkg.name, entryFile]);
     }
@@ -119,16 +165,11 @@ const loadTypeSources = async (dir: string): Promise<[string, string][]> => {
   const entries = await readOptionalDir(srcDir);
   if (!entries) return [];
   const names = entries.map((entry) => entry.name);
-  const typeFiles = names.filter((name) => name.endsWith('.types.ts'));
-  if (typeFiles.length > 0) {
-    return Promise.all(
-      typeFiles.map(async (file) => {
-        const filePath = join(srcDir, file);
-        return [filePath, await readFile(filePath, 'utf8')] as [string, string];
-      }),
-    );
-  }
   const sources: [string, string][] = [];
+  for (const file of names.filter((name) => name.endsWith('.ts') && !name.endsWith('.d.ts'))) {
+    const filePath = join(srcDir, file);
+    sources.push([filePath, await readFile(filePath, 'utf8')]);
+  }
   for (const file of names.filter((name) => name.endsWith('.vue'))) {
     const filePath = join(srcDir, file);
     for (const block of scriptBlocks(await readFile(filePath, 'utf8'))) {
@@ -150,29 +191,149 @@ const exportedTypeTexts = (filePath: string, source: string): string[] => {
     .map((statement) => statement.getText(ast));
 };
 
-const collectFromPackage = async (dir: string, result: Record<string, string[]>): Promise<void> => {
-  const pkgJson = await readOptionalText(join(dir, 'package.json'));
-  if (!pkgJson) return;
-  const { name } = JSON.parse(pkgJson) as { name: string };
-  for (const [filePath, source] of await loadTypeSources(dir)) {
-    for (const text of exportedTypeTexts(filePath, source)) {
-      (result[name] ??= []).push(text);
+const exportedTypeNames = (text: string): string[] => {
+  const match = text.match(/^(?:export\s+)?(?:interface|type)\s+(\w+)/);
+  return match ? [match[1]] : [];
+};
+
+const collectTypeAliases = async (dir: string): Promise<string[]> => {
+  // 入口把 Props/Emits 等重命名为 <Name>Props，演练场需要同步这些公开别名。
+  const index = await readOptionalText(join(dir, 'src', 'index.ts'));
+  if (!index) return [];
+  const aliases: string[] = [];
+  for (const match of index.matchAll(/export\s+type\s*\{([^}]+)\}\s*from\s*['"][^'"]+['"]/g)) {
+    for (const item of match[1].split(',')) {
+      const parts = item
+        .trim()
+        .replace(/^type\s+/, '')
+        .split(/\s+as\s+/)
+        .map((part) => part.trim());
+      const [original, alias] = parts;
+      if (original && alias && original !== alias) {
+        aliases.push(`export type ${alias} = ${original};`);
+      }
     }
+  }
+  return aliases;
+};
+
+const collectTypeLib = async (): Promise<Record<string, string>> => {
+  // 浏览器内 TS 服务不加载标准库，需把 lib 依赖闭包按文件注入演练场。
+  const entry = 'lib.esnext.full.d.ts';
+  const libDir = dirname(require.resolve(`typescript/lib/${entry}`));
+  const ordered: string[] = [];
+  const seen = new Set<string>();
+  const collect = async (fileName: string): Promise<void> => {
+    if (seen.has(fileName)) return;
+    seen.add(fileName);
+    const source = await readFile(join(libDir, fileName), 'utf8');
+    for (const match of source.matchAll(/\/\/\/\s*<reference\s+lib="([^"]+)"/g)) {
+      await collect(`lib.${match[1]}.d.ts`);
+    }
+    ordered.push(fileName);
+  };
+  await collect(entry);
+  const entries = await Promise.all(
+    ordered.map(async (fileName) => {
+      const source = await readFile(join(libDir, fileName), 'utf8');
+      return [fileName, source.replace(/^\/\/\/\s*<reference[^\n]*\n/gm, '')] as const;
+    }),
+  );
+  return Object.fromEntries(entries);
+};
+
+const collectTypeImports = (sources: [string, string][]): string[] => {
+  // 类型搬进 `declare module` 后跨包类型必须保留 import，否则会退化成 unknown。
+  const imports = new Set<string>();
+  for (const [, source] of sources) {
+    for (const match of source.matchAll(
+      /import\s+(type\s+)?([\s\S]*?)\s+from\s*['"]([^'"]+)['"]/g,
+    )) {
+      const spec = match[3];
+      if (spec.startsWith('.')) continue;
+      const clause = match[2].trim();
+      if (match[1]) {
+        imports.add(`import type ${clause} from '${spec}';`);
+        continue;
+      }
+      const named = clause.match(/\{([\s\S]*)\}/);
+      if (!named) continue;
+      const types = named[1]
+        .split(',')
+        .map((part) => part.trim())
+        .filter((part) => part.startsWith('type '))
+        .map((part) => part.replace(/^type\s+/, ''));
+      if (types.length) imports.add(`import type { ${types.join(', ')} } from '${spec}';`);
+    }
+  }
+  return [...imports];
+};
+
+const pushTypeDeclaration = (
+  result: Record<string, string[]>,
+  pkg: string,
+  declared: Set<string>,
+  text: string,
+): void => {
+  const names = exportedTypeNames(text);
+  if (names.length && names.some((typeName) => declared.has(typeName))) return;
+  (result[pkg] ??= []).push(text);
+  for (const typeName of names) declared.add(typeName);
+};
+
+const pushTypeAliases = (
+  result: Record<string, string[]>,
+  pkg: string,
+  declared: Set<string>,
+  aliases: string[],
+): void => {
+  for (const alias of aliases) {
+    const match = alias.match(/^export type (\w+) = (\w+);$/);
+    if (!match) continue;
+    const [, aliasName, originalName] = match;
+    if (!declared.has(originalName) || declared.has(aliasName)) continue;
+    (result[pkg] ??= []).push(alias);
+    declared.add(aliasName);
   }
 };
 
-const collectTypeDeclarations = async (): Promise<Record<string, string[]>> => {
-  const result: Record<string, string[]> = {};
-  for (const category of [...CATEGORIES, 'commons', 'hooks', 'functions']) {
-    for (const dir of await packageDirs(category)) {
-      await collectFromPackage(dir, result);
+const collectFromPackage = async (
+  dir: string,
+  result: Record<string, string[]>,
+  imports: Record<string, string[]>,
+): Promise<void> => {
+  const pkgJson = await readOptionalText(join(dir, PACKAGE_JSON));
+  if (!pkgJson) return;
+  const { name } = JSON.parse(pkgJson) as { name: string };
+  const sources = await loadTypeSources(dir);
+  const declared = new Set<string>();
+  for (const [filePath, source] of sources) {
+    for (const text of exportedTypeTexts(filePath, source)) {
+      pushTypeDeclaration(result, name, declared, text);
     }
   }
-  return result;
+  pushTypeAliases(result, name, declared, await collectTypeAliases(dir));
+  const packageImports = collectTypeImports(sources);
+  if (packageImports.length) imports[name] = packageImports;
+};
+
+const collectTypeDeclarations = async (): Promise<{
+  declarations: Record<string, string[]>;
+  imports: Record<string, string[]>;
+}> => {
+  const declarations: Record<string, string[]> = {};
+  const imports: Record<string, string[]> = {};
+  for (const category of [...CATEGORIES, 'commons', 'hooks', 'functions']) {
+    for (const dir of await packageDirs(category)) {
+      await collectFromPackage(dir, declarations, imports);
+    }
+  }
+  return { declarations, imports };
 };
 
 const aliases = await alias();
-const typeDeclarations = await collectTypeDeclarations();
+const { declarations: typeDeclarations, imports: typeImports } = await collectTypeDeclarations();
+const typeLib = await collectTypeLib();
 const devPackages = Object.fromEntries(
   Object.entries(aliases)
     .filter(([name]) => !name.endsWith('/style.css'))
@@ -296,6 +457,7 @@ export default defineConfig({
       },
     ],
     ['meta', { name: 'format-detection', content: 'telephone=no, email=no, address=no' }],
+    ['meta', { name: 'text-scale', content: 'scale' }],
   ],
   srcExclude: ['agents/**', 'agents.local/**'],
   ignoreDeadLinks: [/^\/reports\//],
@@ -337,6 +499,7 @@ export default defineConfig({
         sidebar: {
           '/guide/': guideSidebar['en-US'],
           '/components/': sidebar['en-US'],
+          '/reports/': reportSidebar('en'),
         },
         outline: { level: [2, 3], label: 'On this page' },
         darkModeSwitchLabel: 'Appearance',
@@ -373,6 +536,7 @@ export default defineConfig({
         sidebar: {
           '/zh-CN/guide/': guideSidebar['zh-CN'],
           '/zh-CN/components/': sidebar['zh-CN'],
+          '/zh-CN/reports/': reportSidebar('zh'),
         },
         outline: { level: [2, 3], label: '本页目录' },
         darkModeSwitchLabel: '外观',
@@ -415,6 +579,8 @@ export default defineConfig({
     define: {
       __UILO_DEV_PACKAGES__: JSON.stringify(devPackages),
       __UILO_TYPE_DECLARATIONS__: JSON.stringify(typeDeclarations),
+      __UILO_TYPE_IMPORTS__: JSON.stringify(typeImports),
+      __UILO_LIB_FILES__: JSON.stringify(typeLib),
     },
     plugins: [replThemePlugin(), monacoNlsPlugin(), devNoCachePlugin()],
     optimizeDeps: { exclude: ['@vue/repl'] },

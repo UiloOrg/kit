@@ -64,15 +64,17 @@
 ## 运行时覆盖
 
 ```ts
-import { setTokens } from '@uilo/kit-tokens';
+import { uiloConfig } from '@uilo/kit-config';
 
-setTokens({
-  'color-action-primary': '#2563eb',
-  'radius-md': '6px',
+uiloConfig.set({
+  tokens: {
+    'color-action-primary': '#2563eb',
+    'radius-md': '6px',
+  },
 });
 ```
 
-传入根元素可限定作用范围，传 `null` 可移除覆盖。需要声明式配置时使用 Provider 的 `config.tokens`，见[主题定制](/zh-CN/guide/theme)。
+把 `tokens` 传给子配置实例可限定作用范围，设为 `null` 可移除覆盖；声明式配置使用 Provider 的 `config.tokens`，见[主题定制](/zh-CN/guide/theme)。
 
 ## 局部主题
 
@@ -86,20 +88,49 @@ setTokens({
 
 触屏设备沿用同一套 token，只在 `pointer: coarse` 断点覆盖触控相关值。文档站设备预览通过 `html[data-uilo-touch]` 模拟同一状态，移动端示例无需改组件源码即可与真机一致。
 
-| Token                         | 桌面   | 触屏      |
-| ----------------------------- | ------ | --------- |
-| `--uilo-control-height-touch` | `44px` | `2.75rem` |
-| `--uilo-font-size-input-sm`   | `12px` | `1rem`    |
-| `--uilo-font-size-input-md`   | `13px` | `1rem`    |
-| `--uilo-font-size-input-lg`   | `14px` | `1rem`    |
+| Token                         | 桌面   | 触屏              |
+| ----------------------------- | ------ | ----------------- |
+| `--uilo-control-height-touch` | `44px` | `44px`            |
+| `--uilo-font-size-12`         | `12px` | `13px`            |
+| `--uilo-font-size-13`         | `13px` | `14px`            |
+| `--uilo-font-size-14`         | `14px` | `16px`            |
+| `--uilo-font-size-input-sm`   | `12px` | `max(16px, 1rem)` |
+| `--uilo-font-size-input-md`   | `13px` | `max(16px, 1rem)` |
+| `--uilo-font-size-input-lg`   | `14px` | `max(16px, 1rem)` |
+
+小字号在触屏提升一档；`16px` 及以上保持不变。布局保持 `px`，只有字号使用 `--uilo-font-unit`（`rem`）。
 
 ## 组件尺寸刻度
 
 组件样式用 `--uilo-size-<n>` 承载内在尺寸，不再写死 px；刻度由 `--uilo-unit` 驱动：
 
 - 桌面：`--uilo-unit: 1px`，`--uilo-size-20` 解析为 `20px`。
-- 触屏：`--uilo-unit: 0.0625rem`，`--uilo-size-20` 解析为 `1.25rem`。
-- 语义长度 token（`space`、`font-size`、`icon-size`、`control-height`、`radius`、浮层/抽屉尺寸）同样基于该单位：桌面保持 `px`，触屏自动变为 `rem`。
+- 触屏：`--uilo-unit` 仍为 `1px`，`--uilo-size-20` 仍解析为 `20px`。
+- 字号 token 用 `--uilo-font-unit: 0.0625rem`；布局 token（`space`、`size`、`icon-size`、`control-height`、`radius`、浮层/抽屉尺寸）保持 `px`，不随根字号缩放。
+
+## 系统字号
+
+组件库不覆盖根字号；应用壳按平台接入：
+
+```html
+<meta name="text-scale" content="scale" />
+```
+
+```css
+html {
+  font-size: 100%; /* 不写死 16px */
+}
+
+/* 仅 iOS Safari / WKWebView */
+@supports (font: -apple-system-body) {
+  html {
+    font: -apple-system-body;
+    font-family: system-ui, sans-serif;
+  }
+}
+```
+
+Android WebView 由宿主调用 `setTextZoom()`；不要与 `env(preferred-text-scale)` 同时使用。
 
 ```css
 .u-badge {
@@ -112,7 +143,7 @@ setTokens({
 - 业务组件不硬编码颜色、间距、圆角、阴影、边框与组件内在尺寸；使用 `--uilo-size-*` 或语义 token。
 - 1px 位置微调统一用 `--uilo-pixel-offset`，不写字面量 `1px` / `-1px`。
 - 覆盖语义层，不改原始层，不写组件内部选择器。
-- 品牌主题写在 `[data-brand="..."]` 或使用 `setBrand`。
+- 品牌主题写在 `[data-brand="..."]` 或使用 `config.set({ brand })`。
 - 新增 token 必须同时提供浅色与深色映射。
 
 完整 token 列表、说明与浅深色取值以 `@uilo/kit-tokens` 为准。

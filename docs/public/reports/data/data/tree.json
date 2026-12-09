@@ -1,9 +1,19 @@
 {
   "runId": "components-final2",
-  "generatedAt": "2026-12-03T09:19:07.682Z",
+  "generatedAt": "2026-12-08T09:04:56.918Z",
   "category": "data",
   "name": "tree",
   "label": "data/tree",
+  "displayName": {
+    "en": "UTree Tree",
+    "zh": "UTree 树"
+  },
+  "coverage": {
+    "lines": 83.3,
+    "statements": 83.3,
+    "functions": 72.5,
+    "branches": 82.7
+  },
   "verdict": "pass",
   "passed": 2,
   "failed": 0,

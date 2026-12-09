@@ -1,9 +1,19 @@
 {
   "runId": "components-final2",
-  "generatedAt": "2026-12-03T09:19:07.682Z",
+  "generatedAt": "2026-12-08T09:04:56.918Z",
   "category": "layout",
   "name": "tabs",
   "label": "layout/tabs",
+  "displayName": {
+    "en": "UTabs Tabs",
+    "zh": "UTabs 标签页"
+  },
+  "coverage": {
+    "lines": 92.3,
+    "statements": 92.3,
+    "functions": 88.9,
+    "branches": 85.1
+  },
   "verdict": "pass",
   "passed": 3,
   "failed": 0,

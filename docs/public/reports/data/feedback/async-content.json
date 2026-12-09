@@ -1,9 +1,19 @@
 {
   "runId": "components-final2",
-  "generatedAt": "2026-12-03T09:19:07.682Z",
+  "generatedAt": "2026-12-08T09:04:56.918Z",
   "category": "feedback",
   "name": "async-content",
   "label": "feedback/async-content",
+  "displayName": {
+    "en": "UAsyncContent Async Content",
+    "zh": "UAsyncContent 异步内容"
+  },
+  "coverage": {
+    "lines": 97.1,
+    "statements": 97.1,
+    "functions": 71.4,
+    "branches": 89.1
+  },
   "verdict": "pass",
   "passed": 2,
   "failed": 0,

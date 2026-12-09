@@ -1,9 +1,19 @@
 {
   "runId": "components-final2",
-  "generatedAt": "2026-12-03T09:19:07.682Z",
+  "generatedAt": "2026-12-08T09:04:56.918Z",
   "category": "navigation",
   "name": "segmented",
   "label": "navigation/segmented",
+  "displayName": {
+    "en": "USegmented Segmented",
+    "zh": "USegmented 分段控制器"
+  },
+  "coverage": {
+    "lines": 81.6,
+    "statements": 81.6,
+    "functions": 90.9,
+    "branches": 72.7
+  },
   "verdict": "pass",
   "passed": 2,
   "failed": 0,

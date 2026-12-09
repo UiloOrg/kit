@@ -1,6 +1,7 @@
 import DefaultTheme from 'vitepress/theme';
 
-import '../../../packages/commons/tokens/src/styles/tokens.css';
+import { uiloConfig } from '../../../packages/commons/config/src';
+import '../../../packages/commons/style/src/style.css';
 import ContentTable from '../components/ContentTable.vue';
 
 import Layout from './UiloLayout.vue';
@@ -12,6 +13,7 @@ const syncTheme = (): void => {
 };
 
 if (typeof document !== 'undefined') {
+  uiloConfig.set({ style: 'global' });
   syncTheme();
   new MutationObserver(syncTheme).observe(document.documentElement, {
     attributes: true,

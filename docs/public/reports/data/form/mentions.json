@@ -1,0 +1,165 @@
+{
+  "runId": "components-final2",
+  "generatedAt": "2026-12-08T09:04:56.918Z",
+  "category": "form",
+  "name": "mentions",
+  "label": "form/mentions",
+  "displayName": {
+    "en": "UMentions Mentions",
+    "zh": "UMentions 提及输入"
+  },
+  "coverage": {
+    "lines": 80,
+    "statements": 80,
+    "functions": 66.7,
+    "branches": 76.7
+  },
+  "verdict": "fail",
+  "passed": 5,
+  "failed": 1,
+  "skipped": 0,
+  "pc": 4,
+  "mobile": 2,
+  "shots": 12,
+  "thumbnail": "/reports/screenshots/form/mentions/case-0-0.png",
+  "cases": [
+    {
+      "title": "desktop.spec.ts › mentions：触发、键盘、筛选与可访问性",
+      "status": "passed",
+      "durationMs": 800,
+      "file": "tests/e2e/desktop.spec.ts",
+      "line": 4,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "01-entry",
+          "src": "/reports/screenshots/form/mentions/case-0-0.png"
+        },
+        {
+          "name": "02-keyboard",
+          "src": "/reports/screenshots/form/mentions/case-0-1.png"
+        },
+        {
+          "name": "03-filter",
+          "src": "/reports/screenshots/form/mentions/case-0-2.png"
+        }
+      ]
+    },
+    {
+      "title": "desktop.spec.ts › mentions：触发字符、分隔符与多触发符",
+      "status": "passed",
+      "durationMs": 371,
+      "file": "tests/e2e/desktop.spec.ts",
+      "line": 45,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "04-trigger",
+          "src": "/reports/screenshots/form/mentions/case-1-0.png"
+        }
+      ]
+    },
+    {
+      "title": "desktop.spec.ts › mentions：禁用、只读、错误、加载与空态",
+      "status": "passed",
+      "durationMs": 340,
+      "file": "tests/e2e/desktop.spec.ts",
+      "line": 67,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "05-loading",
+          "src": "/reports/screenshots/form/mentions/case-2-0.png"
+        }
+      ]
+    },
+    {
+      "title": "desktop.spec.ts › mentions：整块删除提及",
+      "status": "passed",
+      "durationMs": 262,
+      "file": "tests/e2e/desktop.spec.ts",
+      "line": 94,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "06-whole-delete",
+          "src": "/reports/screenshots/form/mentions/case-3-0.png"
+        }
+      ]
+    },
+    {
+      "title": "mobile.spec.ts › mentions 移动端：底部面板、触控尺寸与焦点返回",
+      "status": "failed",
+      "durationMs": 482,
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 10,
+      "error": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 1\n+ Received  + 3\n\n- Array []\n+ Array [\n+   \"Cannot read properties of null (reading 'setAttribute')\",\n+ ]\n\nError: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 1\n+ Received  + 3\n\n- Array []\n+ Array [\n+   \"Cannot read properties of null (reading 'setAttribute')\",\n+ ]\n    at /Users/chujunyang/Code/personal/uilo-stack/packages/kit/packages/form/mentions/tests/e2e/mobile.spec.ts:84:18",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "01-entry",
+          "src": "/reports/screenshots/form/mentions/case-4-0.png"
+        },
+        {
+          "name": "02-sheet",
+          "src": "/reports/screenshots/form/mentions/case-4-1.png"
+        },
+        {
+          "name": "03-selected",
+          "src": "/reports/screenshots/form/mentions/case-4-2.png"
+        },
+        {
+          "name": "04-narrow",
+          "src": "/reports/screenshots/form/mentions/case-4-3.png"
+        },
+        {
+          "name": "screenshot",
+          "src": "/reports/screenshots/form/mentions/case-4-4.png"
+        }
+      ]
+    },
+    {
+      "title": "mobile.spec.ts › mentions 移动端：底部面板顶部取消",
+      "status": "passed",
+      "durationMs": 308,
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 87,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "05-sheet-cancel",
+          "src": "/reports/screenshots/form/mentions/case-5-0.png"
+        }
+      ]
+    }
+  ]
+}

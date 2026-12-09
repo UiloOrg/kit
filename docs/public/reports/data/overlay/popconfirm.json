@@ -1,9 +1,19 @@
 {
   "runId": "components-final2",
-  "generatedAt": "2026-12-03T09:19:07.682Z",
+  "generatedAt": "2026-12-08T09:04:56.918Z",
   "category": "overlay",
   "name": "popconfirm",
   "label": "overlay/popconfirm",
+  "displayName": {
+    "en": "UPopconfirm Popconfirm",
+    "zh": "UPopconfirm 气泡确认"
+  },
+  "coverage": {
+    "lines": 99.4,
+    "statements": 99.4,
+    "functions": 81.8,
+    "branches": 83
+  },
   "verdict": "pass",
   "passed": 2,
   "failed": 0,
