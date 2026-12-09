@@ -28,6 +28,9 @@
 [submodule "packages/form/select"]
 	path = packages/form/select
 	url = git@github.com:UiloOrg/kit-select.git
+[submodule "packages/form/tree-select"]
+	path = packages/form/tree-select
+	url = git@github.com:UiloOrg/kit-tree-select.git
 [submodule "packages/form/checkbox"]
 	path = packages/form/checkbox
 	url = git@github.com:UiloOrg/kit-checkbox.git
@@ -262,3 +265,30 @@
 [submodule "packages/form/color-picker"]
 	path = packages/form/color-picker
 	url = git@github.com:UiloOrg/kit-color-picker.git
+[submodule "packages/form/auto-complete"]
+	path = packages/form/auto-complete
+	url = git@github.com:UiloOrg/kit-auto-complete.git
+[submodule "packages/form/calendar"]
+	path = packages/form/calendar
+	url = git@github.com:UiloOrg/kit-calendar.git
+[submodule "packages/form/cascader"]
+	path = packages/form/cascader
+	url = git@github.com:UiloOrg/kit-cascader.git
+[submodule "packages/form/date-picker"]
+	path = packages/form/date-picker
+	url = git@github.com:UiloOrg/kit-date-picker.git
+[submodule "packages/form/date-time-picker"]
+	path = packages/form/date-time-picker
+	url = git@github.com:UiloOrg/kit-date-time-picker.git
+[submodule "packages/form/input-otp"]
+	path = packages/form/input-otp
+	url = git@github.com:UiloOrg/kit-input-otp.git
+[submodule "packages/form/mentions"]
+	path = packages/form/mentions
+	url = git@github.com:UiloOrg/kit-mentions.git
+[submodule "packages/form/time-picker"]
+	path = packages/form/time-picker
+	url = git@github.com:UiloOrg/kit-time-picker.git
+[submodule "packages/form/transfer"]
+	path = packages/form/transfer
+	url = git@github.com:UiloOrg/kit-transfer.git
