@@ -15,6 +15,9 @@ const CONTROL_SELECTORS: Record<string, string[]> = {
   'checkbox-group': ['.u-checkbox'],
   radio: ['.u-radio'],
   'radio-group': ['.u-radio-group__item'],
+  rate: ['.u-rate__star'],
+  slider: ['.u-slider__track'],
+  segmented: ['.u-segmented__item'],
   switch: ['.u-switch'],
   upload: ['.u-upload'],
   'color-picker': ['.u-color-picker__trigger'],
@@ -182,8 +185,16 @@ async function checkTable(expect: Expect, page: Page, component: string): Promis
     const head = document.querySelector<HTMLElement>('.u-table thead');
     const cell = document.querySelector<HTMLElement>('.u-table tbody td[data-label]');
     const table = document.querySelector<HTMLElement>('.u-table');
+    const headStyle = head ? getComputedStyle(head) : null;
+    const visuallyHidden = Boolean(
+      headStyle &&
+      (headStyle.display === 'none' ||
+        (headStyle.position === 'absolute' &&
+          parseFloat(headStyle.height) <= 1 &&
+          headStyle.clipPath.includes('inset(50%)'))),
+    );
     return {
-      headHidden: !head || getComputedStyle(head).display === 'none',
+      headHidden: !head || visuallyHidden,
       hasLabel: Boolean(cell && cell.dataset.label),
       overflow: table ? table.scrollWidth - table.clientWidth : 0,
     };
