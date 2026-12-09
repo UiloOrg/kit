@@ -2769,6 +2769,9 @@ importers:
       '@uilo/kit-config':
         specifier: ^0.1.1
         version: link:../../commons/config
+      '@uilo/kit-drawer':
+        specifier: ^0.2.0
+        version: link:../../overlay/drawer
       '@uilo/kit-overlay':
         specifier: ^0.1.1
         version: link:../../functions/overlay
