@@ -86,8 +86,8 @@ export interface HomeCopy {
 export const homeCopy: Record<'zh' | 'en', HomeCopy> = {
   en: {
     eyebrow: 'UILO KIT',
-    title: 'Desktop-grade Vue components,\nquiet by default.',
-    lead: 'Neutral surfaces, compact density, and one accent color. Design tokens, light and dark themes, localization, and accessibility defaults out of the box.',
+    title: 'More than a component library.\nA frontend capability suite.',
+    lead: '76 components as independent npm packages, with built-in responsive layout, pluggable routing, imperative APIs, sub-component passthrough, layered design tokens, and global defaults. Turn your UI library into infrastructure.',
     primary: 'Get started',
     secondary: 'Browse components',
     playground: 'Open playground',
@@ -95,7 +95,7 @@ export const homeCopy: Record<'zh' | 'en', HomeCopy> = {
     install: 'pnpm add @uilo/kit',
     copyLabel: 'Copy install command',
     copiedLabel: 'Copied',
-    meta: ['Vue 3.5+', 'TypeScript', '66 components', 'Light & dark'],
+    meta: ['Vue 3.5+', 'TypeScript', '76 components', 'SSR / Electron'],
     hero: {
       cardTitle: 'Install application',
       cardBody: 'Choose a version and install it into your library.',
@@ -119,7 +119,7 @@ export const homeCopy: Record<'zh' | 'en', HomeCopy> = {
     showcase: {
       eyebrow: 'Components',
       title: 'Components for real desktop screens.',
-      body: 'From status badges to tables and feedback, covering the structures common to desktop screens. Open a component page for live examples and the full API.',
+      body: 'From status badges to tables and feedback, covering the structures common to desktop screens. Every page ships with live examples and the full API.',
       all: 'Browse all components',
       cards: [
         {
@@ -159,44 +159,60 @@ export const homeCopy: Record<'zh' | 'en', HomeCopy> = {
         tableStatus: 'Status',
       },
     },
-    featuresTitle: 'Built for dense desktop work.',
-    featuresBody: 'One visual language across every screen, driven by tokens.',
+    featuresTitle: 'Not another component library.',
+    featuresBody:
+      'Components, hooks and browser capabilities built as configurable, composable, testable infrastructure.',
     features: [
       {
         icon: 'grid',
-        title: 'Desktop density',
-        body: '13px body, 28/32/36px controls and a 4px spacing base for dense workflows.',
-      },
-      {
-        icon: 'settings',
-        title: 'Design tokens',
-        body: 'Colors, spacing, radii and shadows are --uilo-* variables, not per-screen values.',
-      },
-      {
-        icon: 'list',
-        title: 'Independent packages',
-        body: 'Install one component or the aggregate package; nothing else is pulled in.',
-      },
-      {
-        icon: 'eye',
-        title: 'Light and dark',
-        body: 'One token set and two themes, with no duplicated component styles.',
-      },
-      {
-        icon: 'check',
-        title: 'Accessible defaults',
-        body: 'Visible focus, keyboard paths, semantic ARIA and reduced-motion support.',
+        title: 'Responsive to the interaction layer',
+        body: 'Container queries plus pointer detection. Layout stays in px, type in rem, and touch switches to the right surface.',
       },
       {
         icon: 'location',
-        title: 'Localized copy',
-        body: 'Close, clear, pagination and empty states follow the locale package.',
+        title: 'Routing without coupling',
+        body: 'Strategies and a plugin pipeline keep components off vue-router. External links go through the injected openExternal.',
+      },
+      {
+        icon: 'external-link',
+        title: 'Imperative APIs with full power',
+        body: 'openDialog and openImperative accept props, events, slots and exit transitions, matching declarative components.',
+      },
+      {
+        icon: 'list',
+        title: 'Sub-components you can customize',
+        body: 'subComponents passes props, events and slots with one priority model, plus template slots and exposed refs.',
+      },
+      {
+        icon: 'settings',
+        title: 'Layered design tokens',
+        body: 'Primitive to semantic to component, OKLCH color scales, per-token runtime overrides and scoped themes.',
+      },
+      {
+        icon: 'filter',
+        title: 'Global defaults for props, events and slots',
+        body: 'componentsDefault covers props, events and slots. Nested providers merge, scope and restore automatically.',
+      },
+      {
+        icon: 'download',
+        title: 'One package per capability',
+        body: 'Install a single component with its own version, tests and CI; the aggregate entry only re-exports.',
+      },
+      {
+        icon: 'check',
+        title: 'Accessible by default',
+        body: 'APG keyboard and focus patterns, ARIA semantics, focus traps and reduced-motion handling live in the component.',
+      },
+      {
+        icon: 'eye',
+        title: 'Engineered delivery',
+        body: 'Real-browser E2E, mobile audits, component reports and a docs site; built-in copy follows one locale package.',
       },
     ],
     quick: {
       eyebrow: 'Quick start',
-      title: 'Three steps to a screen.',
-      body: 'Install once, register the provider, then import what the page uses.',
+      title: 'Three steps, then scale.',
+      body: 'Install one package or the suite, set defaults once, then call components declaratively or imperatively.',
       steps: [
         {
           index: '01',
@@ -207,29 +223,29 @@ export const homeCopy: Record<'zh' | 'en', HomeCopy> = {
         },
         {
           index: '02',
-          title: 'Register',
-          body: 'Set locale and density once at the app entry.',
-          code: "app.use(createUiloConfig({ size: 'md' }))",
+          title: 'Set defaults',
+          body: 'Set density, theme and component defaults once.',
+          code: "config.set({ theme: 'dark', componentsDefault: { UButton: { props: { size: 'sm' } } } })",
           language: 'ts',
         },
         {
           index: '03',
-          title: 'Use',
-          body: 'Import components from their own package.',
-          code: "import { UButton } from '@uilo/kit-button'",
+          title: 'Call it',
+          body: 'Declarative or imperative, with the same power.',
+          code: "openDialog({ message: 'Saved', events: { confirm } })",
           language: 'ts',
         },
       ],
     },
     cta: {
-      title: 'Build your next desktop app on Uilo Kit.',
-      body: 'Design-token driven, accessible, and ready for light and dark.',
+      title: 'Turn your component library into infrastructure.',
+      body: '76 components across 7 categories, with tokens, routing, config and overlays that stay extensible.',
     },
   },
   zh: {
     eyebrow: 'UILO KIT',
-    title: '为桌面应用而生的\nVue 组件库。',
-    lead: '中性表面、紧凑密度、单一强调色。内置 Design Tokens、浅深色主题、国际化与可访问性默认值。',
+    title: '不止组件库，\n是前端能力套件。',
+    lead: '76 个组件、独立 npm 包，内置响应式、可插拔路由、命令式调用、复合组件透传、三层 Design Tokens 与全局默认配置。把组件库变成可扩展的基础设施。',
     primary: '快速开始',
     secondary: '浏览组件',
     playground: '打开演练场',
@@ -237,7 +253,7 @@ export const homeCopy: Record<'zh' | 'en', HomeCopy> = {
     install: 'pnpm add @uilo/kit',
     copyLabel: '复制安装命令',
     copiedLabel: '已复制',
-    meta: ['Vue 3.5+', 'TypeScript', '66 个组件', '浅色与深色'],
+    meta: ['Vue 3.5+', 'TypeScript', '76 个组件', 'SSR / Electron'],
     hero: {
       cardTitle: '安装应用',
       cardBody: '选择版本并安装到你的应用库。',
@@ -261,7 +277,7 @@ export const homeCopy: Record<'zh' | 'en', HomeCopy> = {
     showcase: {
       eyebrow: '组件',
       title: '为桌面界面准备好的组件。',
-      body: '从状态标识到表格与反馈，覆盖常见桌面界面结构。组件页提供可运行示例与完整 API。',
+      body: '从状态标识到表格与反馈，覆盖常见桌面界面结构。每个组件页都提供可运行示例与完整 API。',
       all: '浏览全部组件',
       cards: [
         {
@@ -301,44 +317,59 @@ export const homeCopy: Record<'zh' | 'en', HomeCopy> = {
         tableStatus: '状态',
       },
     },
-    featuresTitle: '为高密度桌面工作而设计。',
-    featuresBody: '一套视觉语言贯穿所有页面，由 token 统一驱动。',
+    featuresTitle: '不是"又一个组件库"。',
+    featuresBody: '把组件、hooks 与浏览器能力做成可配置、可组合、可测试的基础设施。',
     features: [
       {
         icon: 'grid',
-        title: '桌面紧凑',
-        body: '13px 正文、28/32/36px 控件与 4px 间距基准，面向高密度工作流。',
-      },
-      {
-        icon: 'settings',
-        title: 'Design tokens',
-        body: '颜色、间距、圆角与阴影统一为 --uilo-* 变量，不在页面里写死。',
-      },
-      {
-        icon: 'list',
-        title: '独立组件包',
-        body: '按需安装单个组件或使用聚合包，不会额外引入未使用的包。',
-      },
-      {
-        icon: 'eye',
-        title: '浅色与深色',
-        body: '一套 token、两种主题，不写重复的组件样式。',
-      },
-      {
-        icon: 'check',
-        title: '默认可访问',
-        body: '焦点可见、键盘可达、语义 ARIA，并尊重减少动效。',
+        title: '响应式深入到交互层',
+        body: '容器查询 + 指针能力判定；布局用 px、字号用 rem，触屏自动切换到合适的交互表面。',
       },
       {
         icon: 'location',
-        title: '文案国际化',
-        body: '关闭、清空、分页与空数据文案随语言包切换。',
+        title: '路由无关的 Location',
+        body: '策略 + 插件管道让组件不绑定 vue-router；外链统一走注入的 openExternal，Electron 同样适用。',
+      },
+      {
+        icon: 'external-link',
+        title: '命令式调用具备全能力',
+        body: 'openDialog / openImperative 支持 props、events、slots 与离场动画，和声明式组件能力对齐。',
+      },
+      {
+        icon: 'list',
+        title: '复合组件可深度定制',
+        body: 'subComponents 统一透传 props/events/slots，配套模板插槽与 ref，封装不牺牲灵活性。',
+      },
+      {
+        icon: 'settings',
+        title: '三层 Design Tokens',
+        body: 'Primitive → Semantic → Component，OKLCH 色阶，支持运行时逐键覆盖与作用域主题。',
+      },
+      {
+        icon: 'filter',
+        title: '全局默认覆盖 props/events/slots',
+        body: 'componentsDefault 三态默认值，Provider 递归作用域，卸载后自动回退父级。',
+      },
+      {
+        icon: 'download',
+        title: '一库一仓一包',
+        body: '每个组件独立安装、独立版本、独立测试与 CI；聚合入口只做 re-export。',
+      },
+      {
+        icon: 'check',
+        title: '可访问性默认开启',
+        body: '按 APG 实现键盘与焦点，ARIA 语义、焦点陷阱、减少动效都由组件负责。',
+      },
+      {
+        icon: 'eye',
+        title: '工程化交付',
+        body: '真实浏览器 E2E、移动端审计、组件报告与文档站；内置文案统一走语言包。',
       },
     ],
     quick: {
       eyebrow: '快速开始',
-      title: '三步跑起一个界面。',
-      body: '安装一次、注册 Provider，然后按页面导入组件。',
+      title: '三步接入，按需扩展。',
+      body: '装一个包或整个套件，设一次全局默认，再用声明式或函数式调用。',
       steps: [
         {
           index: '01',
@@ -349,23 +380,23 @@ export const homeCopy: Record<'zh' | 'en', HomeCopy> = {
         },
         {
           index: '02',
-          title: '注册',
-          body: '在应用入口统一设置语言与密度。',
-          code: "app.use(createUiloConfig({ size: 'md' }))",
+          title: '设默认',
+          body: '统一主题、密度与组件默认值。',
+          code: "config.set({ theme: 'dark', componentsDefault: { UButton: { props: { size: 'sm' } } } })",
           language: 'ts',
         },
         {
           index: '03',
-          title: '使用',
-          body: '从各自的包导入组件。',
-          code: "import { UButton } from '@uilo/kit-button'",
+          title: '调用',
+          body: '声明式或函数式，能力一致。',
+          code: "openDialog({ message: '已保存', events: { confirm } })",
           language: 'ts',
         },
       ],
     },
     cta: {
-      title: '用 Uilo Kit 构建你的下一个桌面应用。',
-      body: 'Token 驱动、默认可访问，浅色与深色开箱即用。',
+      title: '把组件库变成你的基础设施。',
+      body: '76 个组件、7 个分类，从 tokens 到 location，都可配置、可扩展、可测试。',
     },
   },
 };
