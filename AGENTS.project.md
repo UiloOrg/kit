@@ -5,20 +5,10 @@
 
 ## 差异
 
-- 定位：前端能力套件聚合仓（base-vue 对应物），不是纯组件库；`packages/<分类>/<子库>` 为独立子库，分类包含 components（UI）、hooks（组合式）、functions（浏览器工具）、commons（tokens/style/config/overlay 等基础库）。
-- functions 与组件一致：每个功能库一个独立 Git 仓 + 独立 npm 包 + submodule（如 `packages/functions/clipboard` → `@uilo/kit-clipboard`、`functions/canvas` → `@uilo/kit-canvas`、`functions/script` → `@uilo/kit-script`、`functions/env` → `@uilo/kit-env`、`functions/unit` → `@uilo/kit-unit`）；禁止做聚合包。
+- 定位：前端能力套件聚合仓（base-vue 对应物），不是纯组件库；`packages/<分类>/<子库>` 为独立子库，分类包含 UI 组件（basic/form/feedback/layout/navigation/overlay/data）、hooks（组合式）、functions（浏览器工具）、commons（tokens/style/config/overlay 等基础库）；完整清单以 `packages/<分类>` 目录与 `.gitmodules` 为准。
+- functions 与组件一致：每个功能库一个独立 Git 仓 + 独立 npm 包 + submodule（如 `packages/functions/clipboard` → `@uilo/kit-clipboard`、`functions/unit` → `@uilo/kit-unit`；完整清单以目录与 `.gitmodules` 为准）；禁止做聚合包。
 - 命令：`pnpm install`、`pnpm build`、`pnpm test`、`pnpm typecheck`、`pnpm lint`
 - 聚合入口（`src/index.ts`、`package.json`）与覆盖矩阵“已实现”表由目录扫描生成：新增/删除组件后运行 `pnpm sync:components`，禁止手改；pre-commit 与 `pnpm test:rules` 自动执行 `--check`。
-
-## 强制读取
-
-- `docs/agents/core/规则体系.md`（必读：规则分层、读取顺序、归属判定）
-- `docs/agents/core/架构与仓库.md`
-- `docs/agents/frontend/前端样式规范.md`
-- `docs/agents/frontend/组件规范.md`
-- `docs/agents/frontend/页面拆分规范.md`
-- `docs/agents/frontend/组件文档与示例.md`
-- `docs/agents/testing/测试框架.md`
 
 ## 强制红线
 

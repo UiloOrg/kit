@@ -190,6 +190,22 @@ export function checkGaps(text, packages, file) {
   return failures;
 }
 
+export function checkUiPreset(root, packages) {
+  const failures = [];
+  for (const item of packages) {
+    const file = join(root, 'packages', item.group, item.dir, 'eslint.config.mjs');
+    if (!existsSync(file)) continue;
+    const usesUi = readFileSync(file, 'utf8').includes('@uilo/lint-config/eslint/ui');
+    if (UI_GROUPS.has(item.group) && !usesUi) {
+      failures.push(`${item.group}/${item.dir} 应接入 @uilo/lint-config/eslint/ui`);
+    }
+    if (!UI_GROUPS.has(item.group) && usesUi) {
+      failures.push(`${item.group}/${item.dir} 非 UI 包不应接入 eslint/ui`);
+    }
+  }
+  return failures;
+}
+
 export function checkImplemented(text, packages, file) {
   const failures = [];
   const expected = packages
@@ -250,13 +266,15 @@ export function check({ root, packages = collectPackages(root), store = true, do
   const { doc, docFile, missing } = loadDoc(root, packages, docText, store);
   const implementedFailures = checkImplemented(doc, packages, DOC_FILE);
   const gapFailures = checkGaps(doc, packages, DOC_FILE);
+  const presetFailures = checkUiPreset(root, packages);
   const failures = store
-    ? gapFailures
+    ? [...gapFailures, ...presetFailures]
     : [
         ...(missing ? [`${DOC_FILE} 不存在`] : []),
         ...report.failures,
         ...implementedFailures,
         ...gapFailures,
+        ...presetFailures,
       ];
 
   if (store && report.drift) {
