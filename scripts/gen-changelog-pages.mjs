@@ -3,6 +3,13 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const defaultRoot = fileURLToPath(new URL('..', import.meta.url));
+const onlyOption = (() => {
+  const index = process.argv.indexOf('--only');
+  return index >= 0 ? process.argv[index + 1] : '';
+})();
+const onlySet = onlyOption
+  ? new Set(onlyOption.split(',').map((item) => item.trim()).filter(Boolean))
+  : null;
 
 const CATEGORIES = ['basic', 'form', 'feedback', 'layout', 'navigation', 'overlay', 'data'];
 const LOCALES = ['en-US', 'zh-CN'];
@@ -130,13 +137,15 @@ const writeComponentPage = (root, category, name, missing) => {
   if (!ensureMigratedChangelog(dir, pkg, name)) {
     missing.push(name);
   }
-  for (const locale of LOCALES) {
-    const display = displayName(dir, locale);
-    const heading = locale === 'zh-CN' ? `${display} 更新日志` : `${display} changelog`;
-    write(
-      join(localeRoot(root, locale), `${name}.md`),
-      page(heading, fileChangelog(dir, locale) ?? '', EMPTY[locale]),
-    );
+  if (!onlySet || onlySet.has(name)) {
+    for (const locale of LOCALES) {
+      const display = displayName(dir, locale);
+      const heading = locale === 'zh-CN' ? `${display} 更新日志` : `${display} changelog`;
+      write(
+        join(localeRoot(root, locale), `${name}.md`),
+        page(heading, fileChangelog(dir, locale) ?? '', EMPTY[locale]),
+      );
+    }
   }
   return true;
 };
@@ -161,7 +170,9 @@ const writeGroupPages = (root, category, label, missing) => {
 };
 
 export function generateChangelogPages({ root = defaultRoot } = {}) {
-  for (const locale of LOCALES) rmSync(localeRoot(root, locale), { recursive: true, force: true });
+  if (!onlySet) {
+    for (const locale of LOCALES) rmSync(localeRoot(root, locale), { recursive: true, force: true });
+  }
 
   writeLibraryPages(root);
 

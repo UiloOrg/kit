@@ -6,6 +6,13 @@ import { readComponentDisplayName } from './component-meta.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const categories = ['basic', 'form', 'feedback', 'layout', 'navigation', 'overlay', 'data'];
+const onlyOption = (() => {
+  const index = process.argv.indexOf('--only');
+  return index >= 0 ? process.argv[index + 1] : '';
+})();
+const onlySet = onlyOption
+  ? new Set(onlyOption.split(',').map((item) => item.trim()).filter(Boolean))
+  : null;
 const dataDir = join(root, 'docs', 'public', 'reports', 'data');
 const enRoot = join(root, 'docs', 'reports');
 const zhRoot = join(root, 'docs', 'zh-CN', 'reports');
@@ -79,8 +86,10 @@ import ReportDetailSummary from '@theme/components/ReportDetailSummary.vue'
 `;
 }
 
-rmSync(enRoot, { recursive: true, force: true });
-rmSync(zhRoot, { recursive: true, force: true });
+if (!onlySet) {
+  rmSync(enRoot, { recursive: true, force: true });
+  rmSync(zhRoot, { recursive: true, force: true });
+}
 
 write(
   join(enRoot, 'index.md'),
@@ -112,6 +121,7 @@ for (const category of categories) {
   }
   for (const entry of entries.filter((item) => item.isDirectory())) {
     if (!existsSync(join(dataDir, category, `${entry.name}.json`))) continue;
+    if (onlySet && !onlySet.has(entry.name)) continue;
     const displayName = readComponentDisplayName(join(categoryDir, entry.name));
     const en = displayName.en || `${category}/${entry.name}`;
     const zh = displayName.zh || en;
