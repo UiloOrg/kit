@@ -17,4 +17,5 @@
 - template / script 内联样式中的布局尺寸统一用 `@uilo/kit-unit` 的 `px()`（输出 `calc(n * var(--uilo-unit))`）；字号用 `var(--uilo-font-*)` 或 `toFontUnit()`（输出 `calc(n * var(--uilo-font-unit))`）；禁止在 `:style` 里直接写 px。
 - 响应式：布局 token px、字号 rem；禁止把 `--uilo-unit` 在触屏改 rem 做整体布局缩放；页面断点 640/768/1024/1280/1536，容器断点 320/480/640/768。
 - 组件测试只放各包 `tests/`。
+- 文档站按包差量重建：改生成 / dev / 单包发布前读 `docs/agents.project/文档站差量.md`；站点属聚合仓，子仓独立发布只更新包内产物。
 - 每个组件必须有 `AGENTS.md`、`src/i18n/en-US.json` 与中英文示例；含中文文案的示例缺少 `.en-US.vue` 时文档生成失败。
