@@ -30,10 +30,11 @@ const runDocs = (keys) => {
 const startupKeys = () => {
   const keys = new Set();
   try {
-    const out = execFileSync('git', ['-C', kitRoot, 'status', '--porcelain'], {
-      encoding: 'utf8',
-      stdio: ['ignore', 'pipe', 'ignore'],
-    });
+    const out = execFileSync(
+      'git',
+      ['-C', kitRoot, 'status', '--porcelain', '--ignore-submodules=none'],
+      { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] },
+    );
     for (const line of out.split('\n')) {
       const file = line.slice(3).trim();
       if (!file.startsWith('packages/') || IGNORE.test(file)) continue;
@@ -82,7 +83,7 @@ function schedule() {
 const watcher = chokidar.watch(packagesRoot, {
   ignoreInitial: true,
   ignored: (file) =>
-    IGNORE.test(file) || GENERATED.test(file) || !SOURCE.test(file) && !file.endsWith(sep),
+    IGNORE.test(file) || GENERATED.test(file) || (!SOURCE.test(file) && !file.endsWith(sep)),
 });
 
 watcher.on('all', (_event, file) => {
