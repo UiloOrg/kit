@@ -41,7 +41,8 @@
     "test:scripts": "node --test tests/scripts/*.test.mjs",
     "units:check": "uilo-validate-units --root packages --tokens packages/commons/tokens/src/styles/tokens.css",
     "docs:readmes": "node scripts/sync-readmes.mjs",
-    "check:global-pseudo": "node scripts/check-global-pseudo.mjs"
+    "check:global-pseudo": "node scripts/check-global-pseudo.mjs",
+    "release": "uilo-release"
   },
   "dependencies": {
     "@uilo/kit-alert": "^0.2.0",
@@ -163,7 +164,8 @@
     "vitepress": "^1.6.4",
     "vitest": "^2.1.8",
     "vue": "3.5.13",
-    "vue-router": "^4.5.0"
+    "vue-router": "^4.5.0",
+    "@uilo/cli-publish": "^0.1.0"
   },
   "simple-git-hooks": {
     "pre-commit": "pnpm exec lint-staged && node scripts/sync-components.mjs --check"
