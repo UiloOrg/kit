@@ -37,21 +37,17 @@ if (uiTargets.length > 0) {
   ]);
 }
 
-for (const target of uiTargets) {
-  run('pnpm', [
-    'exec',
-    'uilo-docs',
-    '--root',
-    join(kitRoot, 'packages', target.category, target.name),
-    '--docs',
-    join(kitRoot, 'docs'),
-    '--standalone',
-  ]);
-}
+run(process.execPath, [
+  join(kitRoot, 'scripts', 'sync-readmes.mjs'),
+  '--only',
+  targets.map((item) => item.key).join(','),
+]);
 
-run(process.execPath, [join(kitRoot, 'scripts', 'gen-changelog-pages.mjs'), '--only', names]);
 run(process.execPath, [join(kitRoot, 'scripts', 'gen-report-pages.mjs'), '--only', names]);
+run(process.execPath, [join(kitRoot, 'scripts', 'gen-changelog-pages.mjs'), '--only', names]);
+run(process.execPath, [join(kitRoot, 'scripts', 'add-component-report-links.mjs'), '--only', names]);
 run(process.execPath, [join(kitRoot, 'scripts', 'gen-playground-meta.mjs')]);
+run(process.execPath, [join(kitRoot, 'scripts', 'verify-docs.mjs')]);
 run('pnpm', [
   'exec',
   'prettier',

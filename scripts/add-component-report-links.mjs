@@ -4,6 +4,13 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const categories = ['basic', 'form', 'feedback', 'layout', 'navigation', 'overlay', 'data'];
+const onlyOption = (() => {
+  const index = process.argv.indexOf('--only');
+  return index >= 0 ? process.argv[index + 1] : '';
+})();
+const onlySet = onlyOption
+  ? new Set(onlyOption.split(',').map((item) => item.trim()).filter(Boolean))
+  : null;
 const indexFile = join(root, 'docs', 'public', 'reports', 'data', 'index.json');
 
 const LOCALES = [
@@ -108,6 +115,7 @@ for (const category of categories) {
     continue;
   }
   for (const entry of entries.filter((item) => item.isDirectory())) {
+    if (onlySet && !onlySet.has(entry.name)) continue;
     count += syncComponent(category, entry, coverage);
   }
 }

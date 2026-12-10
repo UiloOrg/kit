@@ -8,6 +8,13 @@ const kitRoot = process.cwd();
 const brandDir = join(kitRoot, 'docs', 'public', 'brand');
 const brandAssets = ['uilo-kit-lockup.svg', 'uilo-kit-lockup-dark.svg'];
 const docsBase = (process.env.UILO_DOCS_URL ?? 'https://uilo.dev').replace(/\/+$/, '');
+const onlyOption = (() => {
+  const index = process.argv.indexOf('--only');
+  return index >= 0 ? process.argv[index + 1] : '';
+})();
+const onlySet = onlyOption
+  ? new Set(onlyOption.split(',').map((item) => item.trim()).filter(Boolean))
+  : null;
 const errors = [];
 let generated = 0;
 
@@ -147,6 +154,7 @@ const walk = (root, onPackage) => {
     const dir = join(rootDir, entry.name);
     const manifestFile = join(dir, 'package.json');
     if (!existsSync(manifestFile)) continue;
+    if (onlySet && !onlySet.has(`${root}/${entry.name}`)) continue;
     onPackage(dir, JSON.parse(readFileSync(manifestFile, 'utf8')));
   }
 };
@@ -162,9 +170,11 @@ for (const root of extraRoots) {
     if (typeof pkg.uilo?.name !== 'string' && hasContent) syncExtra(dir, pkg);
   });
 }
-for (const name of ['tokens', 'sub-components']) {
-  const dir = join(kitRoot, 'packages', 'commons', name);
-  if (existsSync(join(dir, 'README.md'))) ensureBrandAssets(dir);
+if (!onlySet) {
+  for (const name of ['tokens', 'sub-components']) {
+    const dir = join(kitRoot, 'packages', 'commons', name);
+    if (existsSync(join(dir, 'README.md'))) ensureBrandAssets(dir);
+  }
 }
 
 if (errors.length > 0) {
