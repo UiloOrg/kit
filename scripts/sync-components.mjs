@@ -195,9 +195,9 @@ export function checkUiPreset(root, packages) {
   for (const item of packages) {
     const file = join(root, 'packages', item.group, item.dir, 'eslint.config.mjs');
     if (!existsSync(file)) continue;
-    const usesUi = readFileSync(file, 'utf8').includes('@uilo/lint-config/eslint/ui');
+    const usesUi = readFileSync(file, 'utf8').includes('@uilo/config/lint/eslint/ui');
     if (UI_GROUPS.has(item.group) && !usesUi) {
-      failures.push(`${item.group}/${item.dir} 应接入 @uilo/lint-config/eslint/ui`);
+      failures.push(`${item.group}/${item.dir} 应接入 @uilo/config/lint/eslint/ui`);
     }
     if (!UI_GROUPS.has(item.group) && usesUi) {
       failures.push(`${item.group}/${item.dir} 非 UI 包不应接入 eslint/ui`);

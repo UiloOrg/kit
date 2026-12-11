@@ -1,12 +1,12 @@
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 
-import base from '@uilo/lint-config/lint-staged';
+import base from '@uilo/config/lint-staged';
 
 const isDocs = (file) => file.includes('/docs/');
 const quote = (file) => JSON.stringify(file);
 const unitsScript = join(
-  dirname(createRequire(import.meta.url).resolve('@uilo/lint-config/lint-staged')),
+  dirname(createRequire(import.meta.url).resolve('@uilo/config/lint-staged')),
   'scripts/validate-units.mjs',
 );
 
