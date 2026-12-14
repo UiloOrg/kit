@@ -5,6 +5,25 @@ import { tableComponentPlugin } from '../../docs/.vitepress/markdown-table.mjs';
 
 const token = (type, content = '') => ({ type, content, level: 1 });
 
+function Token(type, tag, level) {
+  this.type = type;
+  this.tag = tag;
+  this.level = level;
+  this.content = '';
+  this.block = false;
+}
+
+const renderWithPlugin = (tokens, renderInline) => {
+  let rule;
+  const md = {
+    core: { ruler: { push: (_name, fn) => (rule = fn) } },
+    renderInline,
+  };
+  tableComponentPlugin(md);
+  rule({ tokens, Token, env: {} });
+  return tokens;
+};
+
 const renderTable = () => {
   const tokens = [
     token('table_open'),
@@ -24,23 +43,7 @@ const renderTable = () => {
     token('tbody_close'),
     token('table_close'),
   ];
-  let rule;
-  const md = {
-    core: { ruler: { push: (name, fn) => (rule = fn) } },
-    renderInline: (content) => content.replace(/`([^`]*)`/g, '<code>$1</code>'),
-  };
-  class Token {
-    constructor(type, tag, level) {
-      this.type = type;
-      this.tag = tag;
-      this.level = level;
-      this.content = '';
-      this.block = false;
-    }
-  }
-  tableComponentPlugin(md);
-  rule({ tokens, Token, env: {} });
-  return tokens;
+  return renderWithPlugin(tokens, (content) => content.replace(/`([^`]*)`/g, '<code>$1</code>'));
 };
 
 test('Markdown tables are replaced with ContentTable props', () => {
@@ -72,22 +75,7 @@ test('ContentTable props escape quotes and angle brackets', () => {
     token('tbody_close'),
     token('table_close'),
   ];
-  let rule;
-  const md = {
-    core: { ruler: { push: (name, fn) => (rule = fn) } },
-    renderInline: (content) => content,
-  };
-  class Token {
-    constructor(type, tag, level) {
-      this.type = type;
-      this.tag = tag;
-      this.level = level;
-      this.content = '';
-      this.block = false;
-    }
-  }
-  tableComponentPlugin(md);
-  rule({ tokens, Token, env: {} });
+  renderWithPlugin(tokens, (content) => content);
   assert.match(tokens[0].content, /&#39;/);
   assert.match(tokens[0].content, /&lt;b&gt;/);
 });

@@ -4,6 +4,7 @@ import { UResult } from '@uilo/kit-result';
 import { USegmented } from '@uilo/kit-segmented';
 import { UTable, type TableColumn, type TableRow } from '@uilo/kit-table';
 import { UTag } from '@uilo/kit-tag';
+import { px } from '@uilo/kit-unit';
 import { useData } from 'vitepress';
 import { computed, ref } from 'vue';
 
@@ -95,11 +96,11 @@ const filtered = computed(() => {
 });
 
 const columns = computed<TableColumn[]>(() => [
-  { key: 'status', title: '', width: '84px' },
+  { key: 'status', title: '', width: px(84) },
   { key: 'title', title: t.value.cases },
-  { key: 'device', title: t.value.device, width: '76px' },
-  { key: 'duration', title: t.value.duration, width: '88px', align: 'right' },
-  { key: 'shots', title: t.value.shots, width: '70px', align: 'right' },
+  { key: 'device', title: t.value.device, width: px(76) },
+  { key: 'duration', title: t.value.duration, width: px(88), align: 'right' },
+  { key: 'shots', title: t.value.shots, width: px(70), align: 'right' },
 ]);
 
 const rows = computed<TableRow[]>(() =>

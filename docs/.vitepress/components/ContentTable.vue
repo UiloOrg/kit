@@ -22,7 +22,8 @@ const rows = computed<TableRow[]>(() =>
   <section class="content-table">
     <UTable :columns="columns" :rows="rows" size="sm" bordered>
       <template #cell="{ column, row }">
-        <!-- 单元格来自仓库 Markdown 的 markdown-it 渲染结果。 -->
+        <!-- 单元格来自仓库 Markdown 的 markdown-it 渲染结果，非用户输入。 -->
+        <!-- eslint-disable-next-line vue/no-v-html -->
         <span v-html="String(row[column.key] ?? '')" />
       </template>
     </UTable>

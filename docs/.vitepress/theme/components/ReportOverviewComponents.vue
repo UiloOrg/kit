@@ -8,6 +8,7 @@ import { USegmented } from '@uilo/kit-segmented';
 import { USelect } from '@uilo/kit-select';
 import { UTable, type TableColumn, type TableRow } from '@uilo/kit-table';
 import { UTag } from '@uilo/kit-tag';
+import { px } from '@uilo/kit-unit';
 import { useData, withBase } from 'vitepress';
 import { computed, ref } from 'vue';
 
@@ -202,10 +203,10 @@ const sortOptions = computed(() => [
 
 const tableColumns = computed<TableColumn[]>(() => [
   { key: 'name', title: t.value.components, width: '38%' },
-  { key: 'cases', title: t.value.cases, width: '90px' },
-  { key: 'coverage', title: t.value.coverage, width: '190px' },
-  { key: 'shots', title: t.value.shots, width: '80px' },
-  { key: 'action', title: '', align: 'right', width: '130px' },
+  { key: 'cases', title: t.value.cases, width: px(90) },
+  { key: 'coverage', title: t.value.coverage, width: px(190) },
+  { key: 'shots', title: t.value.shots, width: px(80) },
+  { key: 'action', title: '', align: 'right', width: px(130) },
 ]);
 
 const tableRows = computed<TableRow[]>(() =>
