@@ -25,16 +25,7 @@ const uiTargets = targets.filter((item) => UI_GROUPS.has(item.category));
 const names = [...new Set(targets.map((item) => item.name))].join(',');
 
 if (uiTargets.length > 0) {
-  run('pnpm', [
-    'exec',
-    'uilo-docs',
-    '--root',
-    join(kitRoot, 'packages'),
-    '--docs',
-    join(kitRoot, 'docs'),
-    '--only',
-    uiTargets.map((item) => item.key).join(','),
-  ]);
+  run('pnpm', ['exec', 'uilo-docs', '--only', uiTargets.map((item) => item.key).join(',')]);
 }
 
 run(process.execPath, [
@@ -45,7 +36,11 @@ run(process.execPath, [
 
 run(process.execPath, [join(kitRoot, 'scripts', 'gen-report-pages.mjs'), '--only', names]);
 run(process.execPath, [join(kitRoot, 'scripts', 'gen-changelog-pages.mjs'), '--only', names]);
-run(process.execPath, [join(kitRoot, 'scripts', 'add-component-report-links.mjs'), '--only', names]);
+run(process.execPath, [
+  join(kitRoot, 'scripts', 'add-component-report-links.mjs'),
+  '--only',
+  names,
+]);
 run(process.execPath, [join(kitRoot, 'scripts', 'gen-playground-meta.mjs')]);
 run(process.execPath, [join(kitRoot, 'scripts', 'verify-docs.mjs')]);
 run('pnpm', [

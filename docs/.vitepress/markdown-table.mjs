@@ -20,9 +20,9 @@ const appendCell = (state, inline, context) => {
 };
 
 const closeRow = (state) => {
-  if (state.row) {
-    (state.inHead ? state.headers : state.rows).push(...state.row);
-  }
+  if (!state.row) return;
+  if (state.inHead) state.headers.push(...state.row);
+  else state.rows.push(state.row);
   state.row = null;
 };
 

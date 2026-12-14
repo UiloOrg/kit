@@ -1,3 +1,4 @@
+import { registerDocsComponents } from '@uilo/docs-theme/theme';
 import DefaultTheme from 'vitepress/theme';
 
 import { uiloConfig } from '../../../packages/commons/config/src';
@@ -25,6 +26,7 @@ export default {
   extends: DefaultTheme,
   Layout,
   enhanceApp(context) {
+    registerDocsComponents(context.app);
     context.app.component('ContentTable', ContentTable);
   },
 };

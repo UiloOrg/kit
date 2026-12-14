@@ -2,18 +2,25 @@ import { execFileSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+import { siteUrl } from '@uilo/config/docs';
+
 const componentRoots = ['basic', 'form', 'feedback', 'layout', 'navigation', 'overlay', 'data'];
 const extraRoots = ['commons', 'hooks', 'functions'];
 const kitRoot = process.cwd();
 const brandDir = join(kitRoot, 'docs', 'public', 'brand');
 const brandAssets = ['uilo-kit-lockup.svg', 'uilo-kit-lockup-dark.svg'];
-const docsBase = (process.env.UILO_DOCS_URL ?? 'https://uilo.dev').replace(/\/+$/, '');
+
 const onlyOption = (() => {
   const index = process.argv.indexOf('--only');
   return index >= 0 ? process.argv[index + 1] : '';
 })();
 const onlySet = onlyOption
-  ? new Set(onlyOption.split(',').map((item) => item.trim()).filter(Boolean))
+  ? new Set(
+      onlyOption
+        .split(',')
+        .map((item) => item.trim())
+        .filter(Boolean),
+    )
   : null;
 const errors = [];
 let generated = 0;
@@ -42,7 +49,7 @@ const auditReadme = ({ pkg, dir, file, locale, sections, slug, examples = [], au
   if (examples.length > 0 && countOf(content, /\n```vue\n/g) !== examples.length) {
     auditErrors.push(`${pkg.name}/${file}：示例源码数量与 examples/ 不一致`);
   }
-  const docsPath = `${docsBase}${locale === 'zh-CN' ? '/zh-CN' : ''}/components/${slug}`;
+  const docsPath = siteUrl('kit', `components/${slug}`, locale);
   if (!content.includes(docsPath)) {
     auditErrors.push(`${pkg.name}/${file}：缺少文档站链接 ${docsPath}`);
   }

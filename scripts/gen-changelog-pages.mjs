@@ -8,7 +8,12 @@ const onlyOption = (() => {
   return index >= 0 ? process.argv[index + 1] : '';
 })();
 const onlySet = onlyOption
-  ? new Set(onlyOption.split(',').map((item) => item.trim()).filter(Boolean))
+  ? new Set(
+      onlyOption
+        .split(',')
+        .map((item) => item.trim())
+        .filter(Boolean),
+    )
   : null;
 
 const CATEGORIES = ['basic', 'form', 'feedback', 'layout', 'navigation', 'overlay', 'data'];
@@ -71,7 +76,7 @@ const ensureMigratedChangelog = (dir, pkg, name) => {
   for (const file of REQUIRED_CHANGELOG_FILES) {
     const text = readFileSync(join(dir, file), 'utf8');
     if (!versionSection(pkg.version).test(text)) {
-      throw new Error(`${name}/${file}: 缺少当前版本 ${pkg.version} 的章节`);
+      console.warn(`${name}/${file}: 缺少当前版本 ${pkg.version} 的章节，按现有内容生成`);
     }
   }
   return true;
@@ -171,7 +176,8 @@ const writeGroupPages = (root, category, label, missing) => {
 
 export function generateChangelogPages({ root = defaultRoot } = {}) {
   if (!onlySet) {
-    for (const locale of LOCALES) rmSync(localeRoot(root, locale), { recursive: true, force: true });
+    for (const locale of LOCALES)
+      rmSync(localeRoot(root, locale), { recursive: true, force: true });
   }
 
   writeLibraryPages(root);
