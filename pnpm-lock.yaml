@@ -9437,8 +9437,8 @@ packages:
     engines: {node: '>=24'}
     hasBin: true
 
-  '@uilo/i18n@0.1.3':
-    resolution: {integrity: sha512-pBPnGbP0y+QovBSirjK8UQEG1pIndI+qtQF4yAZOGdP6VBHCMs8zyl9lsMSz+xmkJ8Rk9bxbgPpv6QwSlUwuJg==, tarball: http://127.0.0.1:4873/@uilo/i18n/-/i18n-0.1.3.tgz}
+  '@uilo/i18n@0.1.4':
+    resolution: {integrity: sha512-cIbN2KZFibWdzavysIVl3YJVUx/vU86Y2tURTz5FVB4YTdbWVEvFzhQIkoznxeSELGjWDVrQEZC+mg7ocSTkTA==, tarball: http://127.0.0.1:4873/@uilo/i18n/-/i18n-0.1.4.tgz}
     engines: {node: '>=24'}
     hasBin: true
 
@@ -14068,7 +14068,7 @@ snapshots:
       '@formatjs/icu-messageformat-parser': 2.11.4
       intl-messageformat: 10.7.18
 
-  '@uilo/i18n@0.1.3':
+  '@uilo/i18n@0.1.4':
     dependencies:
       '@formatjs/icu-messageformat-parser': 2.11.4
       intl-messageformat: 10.7.18
@@ -14700,7 +14700,7 @@ snapshots:
 
   '@uilo/kit-i18n@0.1.4(@playwright/test@1.65.1)(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(@vitejs/plugin-vue@5.2.4(vite@5.4.21(@types/node@26.6.6))(vue@3.5.13(typescript@5.9.3)))(typescript@5.9.3)(vite@5.4.21(@types/node@26.6.6))(vitest@2.1.9)(vue@3.5.13(typescript@5.9.3))':
     dependencies:
-      '@uilo/i18n': 0.1.3
+      '@uilo/i18n': 0.1.4
       '@uilo/kit-style': 0.1.2(@playwright/test@1.65.1)(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(@vitejs/plugin-vue@5.2.4(vite@5.4.21(@types/node@26.6.6))(vue@3.5.13(typescript@5.9.3)))(typescript@5.9.3)(vite@5.4.21(@types/node@26.6.6))(vitest@2.1.9)
       '@uilo/kit-tokens': 0.1.4(@playwright/test@1.65.1)(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(@vitejs/plugin-vue@5.2.4(vite@5.4.21(@types/node@26.6.6))(vue@3.5.13(typescript@5.9.3)))(typescript@5.9.3)(vite@5.4.21(@types/node@26.6.6))(vitest@2.1.9)
       vue: 3.5.13(typescript@5.9.3)
