@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -67,38 +67,45 @@ for (const category of categories) {
 
 console.info(`组件测试（PC + 移动端）：${components.length} 个组件，runId=${runId}`);
 const failures = [];
+const unitFailures = [];
 for (const [index, component] of components.entries()) {
   const prefix = `[${index + 1}/${components.length}] ${component.category}/${component.name}`;
   try {
-    execFileSync(
-      'pnpm',
-      [
-        '--filter',
-        component.pkgName,
-        'exec',
-        'vitest',
-        'run',
-        '--coverage',
-        '--coverage.reportsDirectory=coverage',
-        '--coverage.reporter=json-summary',
-      ],
-      {
-        cwd: root,
-        env: { ...process.env, CI: '1' },
-        stdio: 'pipe',
-        encoding: 'utf8',
-        timeout: 180_000,
-      },
-    );
+    execFileSync('pnpm', ['--filter', component.pkgName, 'exec', 'vitest', 'run'], {
+      cwd: root,
+      env: { ...process.env, CI: '1' },
+      stdio: 'pipe',
+      encoding: 'utf8',
+      timeout: 180_000,
+    });
   } catch {
-    console.error(`${prefix} 覆盖率采集失败`);
+    console.error(`${prefix} 单元测试失败`);
+    unitFailures.push(component);
   }
   releasePort();
   waitPortFree();
+  rmSync(
+    join(
+      root,
+      'packages',
+      component.category,
+      component.name,
+      'tests',
+      'artifacts',
+      runId,
+      'coverage',
+    ),
+    { recursive: true, force: true },
+  );
   try {
     execFileSync('pnpm', ['--filter', component.pkgName, 'exec', 'playwright', 'test'], {
       cwd: root,
-      env: { ...process.env, UILO_TEST_RUN_ID: runId, CI: '1' },
+      env: {
+        ...process.env,
+        UILO_TEST_RUN_ID: runId,
+        UILO_E2E_COVERAGE: '1',
+        CI: '1',
+      },
       stdio: 'pipe',
       encoding: 'utf8',
       timeout: 240_000,
@@ -112,12 +119,22 @@ for (const [index, component] of components.entries()) {
   }
 }
 
-console.info(`组件测试完成：通过 ${components.length - failures.length}，失败 ${failures.length}`);
-execFileSync('node', [join(root, 'scripts', 'collect-component-report.mjs')], {
-  cwd: root,
-  env: { ...process.env, UILO_TEST_RUN_ID: runId },
-  stdio: 'inherit',
-  timeout: 120_000,
-});
+const failedCount = new Set([...failures, ...unitFailures]).size;
+console.info(`组件测试完成：通过 ${components.length - failedCount}，失败 ${failedCount}`);
+if (unitFailures.length > 0) {
+  console.error(
+    `单元测试失败组件：${unitFailures.map((item) => `${item.category}/${item.name}`).join('、')}`,
+  );
+}
+try {
+  execFileSync('node', [join(root, 'scripts', 'collect-component-report.mjs')], {
+    cwd: root,
+    env: { ...process.env, UILO_TEST_RUN_ID: runId },
+    stdio: 'inherit',
+    timeout: 120_000,
+  });
+} catch {
+  process.exitCode = 1;
+}
 
-if (failures.length > 0) process.exitCode = 1;
+if (failures.length > 0 || unitFailures.length > 0) process.exitCode = 1;

@@ -1,6 +1,6 @@
 {
-  "runId": "components-final2",
-  "generatedAt": "2026-12-08T09:04:56.918Z",
+  "runId": "final-report",
+  "generatedAt": "2026-12-17T04:32:52.163Z",
   "category": "data",
   "name": "timeline",
   "label": "data/timeline",
@@ -9,10 +9,10 @@
     "zh": "UTimeline 时间轴"
   },
   "coverage": {
-    "lines": 94.9,
-    "statements": 94.9,
-    "functions": 50,
-    "branches": 40
+    "lines": 100,
+    "statements": 100,
+    "functions": 100,
+    "branches": 82.8
   },
   "verdict": "pass",
   "passed": 2,
@@ -26,7 +26,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
       "status": "passed",
-      "durationMs": 819,
+      "durationMs": 804,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "error": "",
@@ -45,7 +45,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
       "status": "skipped",
-      "durationMs": 91,
+      "durationMs": 106,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "error": "",
@@ -59,7 +59,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 组件专项行为",
       "status": "skipped",
-      "durationMs": 109,
+      "durationMs": 107,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 36,
       "error": "",
@@ -73,7 +73,7 @@
     {
       "title": "timeline.spec.ts › timeline：交替与倒序布局",
       "status": "passed",
-      "durationMs": 454,
+      "durationMs": 465,
       "file": "tests/e2e/timeline.spec.ts",
       "line": 4,
       "error": "",

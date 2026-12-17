@@ -1,6 +1,6 @@
 {
-  "runId": "components-final2",
-  "generatedAt": "2026-12-08T09:04:56.918Z",
+  "runId": "final-report",
+  "generatedAt": "2026-12-17T04:32:52.163Z",
   "category": "feedback",
   "name": "progress",
   "label": "feedback/progress",
@@ -12,7 +12,7 @@
     "lines": 100,
     "statements": 100,
     "functions": 100,
-    "branches": 89.5
+    "branches": 95.5
   },
   "verdict": "pass",
   "passed": 2,
@@ -26,7 +26,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
       "status": "passed",
-      "durationMs": 748,
+      "durationMs": 836,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "error": "",
@@ -45,7 +45,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
       "status": "skipped",
-      "durationMs": 108,
+      "durationMs": 109,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "error": "",
@@ -73,7 +73,7 @@
     {
       "title": "progress.spec.ts › progress：确定、不确定、条纹与格式化",
       "status": "passed",
-      "durationMs": 363,
+      "durationMs": 406,
       "file": "tests/e2e/progress.spec.ts",
       "line": 4,
       "error": "",

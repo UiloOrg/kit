@@ -1,6 +1,6 @@
 {
-  "runId": "components-final2",
-  "generatedAt": "2026-12-08T09:04:56.918Z",
+  "runId": "final-report",
+  "generatedAt": "2026-12-17T04:32:52.163Z",
   "category": "overlay",
   "name": "tooltip",
   "label": "overlay/tooltip",
@@ -9,24 +9,24 @@
     "zh": "UTooltip 文字提示"
   },
   "coverage": {
-    "lines": 96.5,
-    "statements": 96.5,
-    "functions": 91.3,
-    "branches": 82
+    "lines": 100,
+    "statements": 100,
+    "functions": 100,
+    "branches": 93.5
   },
   "verdict": "pass",
-  "passed": 2,
+  "passed": 3,
   "failed": 0,
   "skipped": 2,
-  "pc": 1,
+  "pc": 2,
   "mobile": 3,
-  "shots": 6,
+  "shots": 10,
   "thumbnail": "/reports/screenshots/overlay/tooltip/case-0-0.png",
   "cases": [
     {
       "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
       "status": "passed",
-      "durationMs": 724,
+      "durationMs": 850,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "error": "",
@@ -45,7 +45,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
       "status": "skipped",
-      "durationMs": 110,
+      "durationMs": 107,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "error": "",
@@ -59,7 +59,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 组件专项行为",
       "status": "skipped",
-      "durationMs": 107,
+      "durationMs": 108,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 33,
       "error": "",
@@ -73,7 +73,7 @@
     {
       "title": "tooltip.spec.ts › tooltip：位置、触发、延迟与受控状态",
       "status": "passed",
-      "durationMs": 1574,
+      "durationMs": 1654,
       "file": "tests/e2e/tooltip.spec.ts",
       "line": 4,
       "error": "",
@@ -102,6 +102,37 @@
         {
           "name": "05-controlled",
           "src": "/reports/screenshots/overlay/tooltip/case-3-4.png"
+        }
+      ]
+    },
+    {
+      "title": "tooltip.spec.ts › tooltip：初始打开、禁用关闭、关闭延迟与卸载清理",
+      "status": "passed",
+      "durationMs": 1979,
+      "file": "tests/e2e/tooltip.spec.ts",
+      "line": 44,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "06-initial-open",
+          "src": "/reports/screenshots/overlay/tooltip/case-4-0.png"
+        },
+        {
+          "name": "07-disabled-hide",
+          "src": "/reports/screenshots/overlay/tooltip/case-4-1.png"
+        },
+        {
+          "name": "08-close-delay",
+          "src": "/reports/screenshots/overlay/tooltip/case-4-2.png"
+        },
+        {
+          "name": "09-unmounted",
+          "src": "/reports/screenshots/overlay/tooltip/case-4-3.png"
         }
       ]
     }

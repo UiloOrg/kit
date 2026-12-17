@@ -1,6 +1,6 @@
 {
-  "runId": "components-final2",
-  "generatedAt": "2026-12-08T09:04:56.918Z",
+  "runId": "final-report",
+  "generatedAt": "2026-12-17T04:32:52.163Z",
   "category": "form",
   "name": "radio-group",
   "label": "form/radio-group",
@@ -9,24 +9,24 @@
     "zh": "URadioGroup 单选组"
   },
   "coverage": {
-    "lines": 92,
-    "statements": 92,
-    "functions": 93.8,
-    "branches": 76.9
+    "lines": 100,
+    "statements": 100,
+    "functions": 94.4,
+    "branches": 98.1
   },
   "verdict": "pass",
-  "passed": 3,
+  "passed": 4,
   "failed": 0,
   "skipped": 1,
-  "pc": 1,
+  "pc": 2,
   "mobile": 3,
-  "shots": 10,
+  "shots": 12,
   "thumbnail": "/reports/screenshots/form/radio-group/case-0-0.png",
   "cases": [
     {
       "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
       "status": "passed",
-      "durationMs": 776,
+      "durationMs": 865,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "error": "",
@@ -45,11 +45,11 @@
     {
       "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
       "status": "passed",
-      "durationMs": 770,
+      "durationMs": 758,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "error": "",
-      "stdout": "[mobile] radio-group touch-targets: {\"selectors\":[\".u-radio\"],\"tooSmall\":[]}\n",
+      "stdout": "[mobile] radio-group touch-targets: {\"selectors\":[\".u-radio-group__item\"],\"tooSmall\":[]}\n",
       "stderr": "",
       "annotations": [],
       "evidence": "ok",
@@ -78,7 +78,7 @@
     {
       "title": "radio-group.spec.ts › radio-group：选择、键盘、状态、尺寸、外观与自定义选项",
       "status": "passed",
-      "durationMs": 1433,
+      "durationMs": 1497,
       "file": "tests/e2e/radio-group.spec.ts",
       "line": 9,
       "error": "",
@@ -119,6 +119,29 @@
         {
           "name": "08-custom",
           "src": "/reports/screenshots/form/radio-group/case-3-7.png"
+        }
+      ]
+    },
+    {
+      "title": "radio-group.spec.ts › radio-group：只读 Home/End 与实例 focus/blur",
+      "status": "passed",
+      "durationMs": 613,
+      "file": "tests/e2e/radio-group.spec.ts",
+      "line": 89,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "09-readonly-home-end",
+          "src": "/reports/screenshots/form/radio-group/case-4-0.png"
+        },
+        {
+          "name": "10-focus-expose",
+          "src": "/reports/screenshots/form/radio-group/case-4-1.png"
         }
       ]
     }

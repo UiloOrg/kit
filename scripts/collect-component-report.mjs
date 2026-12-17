@@ -18,24 +18,6 @@ const runId = process.env.UILO_TEST_RUN_ID ?? 'manual';
 const dataDir = join(root, 'docs', 'public', 'reports', 'data');
 const shotsRoot = join(root, 'docs', 'public', 'reports', 'screenshots');
 
-function readPreviousCoverage() {
-  const file = join(dataDir, 'index.json');
-  if (!existsSync(file)) return new Map();
-  try {
-    const index = JSON.parse(readFileSync(file, 'utf8'));
-    return new Map(
-      (index.components ?? []).map((item) => [
-        `${item.category}/${item.name}`,
-        item.coverage ?? null,
-      ]),
-    );
-  } catch {
-    return new Map();
-  }
-}
-
-const previousCoverage = readPreviousCoverage();
-
 function componentDirs() {
   const result = [];
   for (const category of categories) {
@@ -109,7 +91,7 @@ function readComponent({ category, name, dir }) {
     name,
     label: `${category}/${name}`,
     displayName: readComponentDisplayName(dir),
-    coverage: readComponentCoverage(dir) ?? previousCoverage.get(`${category}/${name}`) ?? null,
+    coverage: readComponentCoverage(dir, runId),
     verdict: failed > 0 ? 'fail' : passed === 0 ? 'skip' : 'pass',
     passed,
     failed,
@@ -127,9 +109,8 @@ rmSync(shotsRoot, { recursive: true, force: true });
 mkdirSync(dataDir, { recursive: true });
 mkdirSync(shotsRoot, { recursive: true });
 
-const components = componentDirs()
-  .map((component) => readComponent(component))
-  .filter(Boolean);
+const allComponents = componentDirs();
+const components = allComponents.map((component) => readComponent(component)).filter(Boolean);
 
 if (components.length === 0) {
   console.error(`没有找到 runId=${runId} 的组件测试报告，请先运行 pnpm test:report`);
@@ -193,3 +174,22 @@ console.info(
 console.info(
   `结论：${totals.failed === 0 ? '通过' : '未通过'}（${totals.passed}/${totals.components}）`,
 );
+
+const missingReports = allComponents.filter(
+  (item) => !existsSync(join(item.dir, 'tests', 'artifacts', runId, 'report', 'report.json')),
+);
+if (missingReports.length > 0) {
+  console.error(
+    `缺少 E2E 报告：${missingReports.map((item) => `${item.category}/${item.name}`).join('、')}`,
+  );
+  process.exitCode = 1;
+}
+const coverageFailures = components.filter((item) => item.coverage?.lines !== 100);
+if (coverageFailures.length > 0) {
+  console.error('E2E 行覆盖率未达 100%：');
+  for (const item of coverageFailures) {
+    const value = typeof item.coverage?.lines === 'number' ? `${item.coverage.lines}%` : '未采集';
+    console.error(`- ${item.label}: ${value}`);
+  }
+  process.exitCode = 1;
+}

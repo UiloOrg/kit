@@ -1,6 +1,6 @@
 {
-  "runId": "components-final2",
-  "generatedAt": "2026-12-08T09:04:56.918Z",
+  "runId": "final-report",
+  "generatedAt": "2026-12-17T04:32:52.163Z",
   "category": "navigation",
   "name": "breadcrumb",
   "label": "navigation/breadcrumb",
@@ -9,24 +9,24 @@
     "zh": "UBreadcrumb 面包屑"
   },
   "coverage": {
-    "lines": 92.9,
-    "statements": 92.9,
+    "lines": 100,
+    "statements": 100,
     "functions": 100,
-    "branches": 84.6
+    "branches": 88.9
   },
   "verdict": "pass",
-  "passed": 2,
+  "passed": 3,
   "failed": 0,
   "skipped": 2,
-  "pc": 1,
+  "pc": 2,
   "mobile": 3,
-  "shots": 2,
+  "shots": 5,
   "thumbnail": "/reports/screenshots/navigation/breadcrumb/case-0-0.png",
   "cases": [
     {
       "title": "breadcrumb.spec.ts › breadcrumb：路径、图标与自定义分隔符",
       "status": "passed",
-      "durationMs": 322,
+      "durationMs": 431,
       "file": "tests/e2e/breadcrumb.spec.ts",
       "line": 4,
       "error": "",
@@ -43,9 +43,36 @@
       ]
     },
     {
+      "title": "coverage.spec.ts › breadcrumb：链接导航与无地址项保护",
+      "status": "passed",
+      "durationMs": 634,
+      "file": "tests/e2e/coverage.spec.ts",
+      "line": 4,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "01-entry",
+          "src": "/reports/screenshots/navigation/breadcrumb/case-1-0.png"
+        },
+        {
+          "name": "02-navigate",
+          "src": "/reports/screenshots/navigation/breadcrumb/case-1-1.png"
+        },
+        {
+          "name": "03-stale",
+          "src": "/reports/screenshots/navigation/breadcrumb/case-1-2.png"
+        }
+      ]
+    },
+    {
       "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
       "status": "passed",
-      "durationMs": 732,
+      "durationMs": 754,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "error": "",
@@ -57,14 +84,14 @@
       "shots": [
         {
           "name": "01-layout",
-          "src": "/reports/screenshots/navigation/breadcrumb/case-1-0.png"
+          "src": "/reports/screenshots/navigation/breadcrumb/case-2-0.png"
         }
       ]
     },
     {
       "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
       "status": "skipped",
-      "durationMs": 90,
+      "durationMs": 108,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "error": "",
@@ -78,7 +105,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 组件专项行为",
       "status": "skipped",
-      "durationMs": 103,
+      "durationMs": 107,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 36,
       "error": "",

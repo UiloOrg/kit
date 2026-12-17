@@ -1,6 +1,6 @@
 {
-  "runId": "components-final2",
-  "generatedAt": "2026-12-08T09:04:56.918Z",
+  "runId": "final-report",
+  "generatedAt": "2026-12-17T04:32:52.163Z",
   "category": "feedback",
   "name": "spinner",
   "label": "feedback/spinner",
@@ -9,26 +9,45 @@
     "zh": "USpinner 加载指示"
   },
   "coverage": {
-    "lines": 94,
-    "statements": 94,
-    "functions": 66.7,
-    "branches": 84.2
+    "lines": 100,
+    "statements": 100,
+    "functions": 100,
+    "branches": 100
   },
   "verdict": "pass",
-  "passed": 2,
+  "passed": 4,
   "failed": 0,
   "skipped": 2,
-  "pc": 1,
-  "mobile": 3,
-  "shots": 3,
+  "pc": 2,
+  "mobile": 4,
+  "shots": 5,
   "thumbnail": "/reports/screenshots/feedback/spinner/case-0-0.png",
   "cases": [
     {
+      "title": "coverage.spec.ts › spinner：像素尺寸与点状自定义颜色",
+      "status": "passed",
+      "durationMs": 660,
+      "file": "tests/e2e/coverage.spec.ts",
+      "line": 4,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "01-pixel-sizes",
+          "src": "/reports/screenshots/feedback/spinner/case-0-0.png"
+        }
+      ]
+    },
+    {
       "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
       "status": "passed",
-      "durationMs": 746,
+      "durationMs": 752,
       "file": "tests/e2e/mobile.spec.ts",
-      "line": 20,
+      "line": 21,
       "error": "",
       "stdout": "[mobile] spinner layout: {\"overflow\":0,\"tolerance\":1}\n",
       "stderr": "",
@@ -38,16 +57,16 @@
       "shots": [
         {
           "name": "01-layout",
-          "src": "/reports/screenshots/feedback/spinner/case-0-0.png"
+          "src": "/reports/screenshots/feedback/spinner/case-1-0.png"
         }
       ]
     },
     {
       "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
       "status": "skipped",
-      "durationMs": 93,
+      "durationMs": 96,
       "file": "tests/e2e/mobile.spec.ts",
-      "line": 26,
+      "line": 27,
       "error": "",
       "stdout": "",
       "stderr": "",
@@ -59,9 +78,9 @@
     {
       "title": "mobile.spec.ts › 移动端 · 组件专项行为",
       "status": "skipped",
-      "durationMs": 77,
+      "durationMs": 108,
       "file": "tests/e2e/mobile.spec.ts",
-      "line": 36,
+      "line": 34,
       "error": "",
       "stdout": "",
       "stderr": "",
@@ -71,9 +90,28 @@
       "shots": []
     },
     {
+      "title": "mobile.spec.ts › 移动端 · 示例排版：标题不被挤压换行",
+      "status": "passed",
+      "durationMs": 751,
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 41,
+      "error": "",
+      "stdout": "[mobile] spinner example-text: []\n",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "04-example-layout",
+          "src": "/reports/screenshots/feedback/spinner/case-4-0.png"
+        }
+      ]
+    },
+    {
       "title": "spinner.spec.ts › spinner：尺寸、默认文案、颜色与点状形态",
       "status": "passed",
-      "durationMs": 369,
+      "durationMs": 384,
       "file": "tests/e2e/spinner.spec.ts",
       "line": 4,
       "error": "",
@@ -85,11 +123,11 @@
       "shots": [
         {
           "name": "01-basic",
-          "src": "/reports/screenshots/feedback/spinner/case-3-0.png"
+          "src": "/reports/screenshots/feedback/spinner/case-5-0.png"
         },
         {
           "name": "02-features",
-          "src": "/reports/screenshots/feedback/spinner/case-3-1.png"
+          "src": "/reports/screenshots/feedback/spinner/case-5-1.png"
         }
       ]
     }

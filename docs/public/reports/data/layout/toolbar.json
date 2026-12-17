@@ -1,6 +1,6 @@
 {
-  "runId": "components-final2",
-  "generatedAt": "2026-12-08T09:04:56.918Z",
+  "runId": "final-report",
+  "generatedAt": "2026-12-17T04:32:52.163Z",
   "category": "layout",
   "name": "toolbar",
   "label": "layout/toolbar",
@@ -12,7 +12,7 @@
     "lines": 100,
     "statements": 100,
     "functions": 100,
-    "branches": 100
+    "branches": 82.4
   },
   "verdict": "pass",
   "passed": 3,
@@ -26,7 +26,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
       "status": "passed",
-      "durationMs": 745,
+      "durationMs": 813,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "error": "",
@@ -45,7 +45,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
       "status": "skipped",
-      "durationMs": 88,
+      "durationMs": 108,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "error": "",
@@ -59,7 +59,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 组件专项行为",
       "status": "passed",
-      "durationMs": 730,
+      "durationMs": 750,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 33,
       "error": "",
@@ -78,7 +78,7 @@
     {
       "title": "toolbar.spec.ts › toolbar：横向、纵向与可访问语义",
       "status": "passed",
-      "durationMs": 267,
+      "durationMs": 312,
       "file": "tests/e2e/toolbar.spec.ts",
       "line": 4,
       "error": "",

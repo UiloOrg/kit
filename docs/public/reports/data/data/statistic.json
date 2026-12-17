@@ -1,6 +1,6 @@
 {
-  "runId": "components-final2",
-  "generatedAt": "2026-12-08T09:04:56.918Z",
+  "runId": "final-report",
+  "generatedAt": "2026-12-17T04:32:52.163Z",
   "category": "data",
   "name": "statistic",
   "label": "data/statistic",
@@ -9,24 +9,43 @@
     "zh": "UStatistic 统计数值"
   },
   "coverage": {
-    "lines": 96.8,
-    "statements": 96.8,
-    "functions": 50,
-    "branches": 77.3
+    "lines": 100,
+    "statements": 100,
+    "functions": 100,
+    "branches": 100
   },
   "verdict": "pass",
-  "passed": 2,
+  "passed": 3,
   "failed": 0,
   "skipped": 2,
-  "pc": 1,
+  "pc": 2,
   "mobile": 3,
-  "shots": 3,
+  "shots": 4,
   "thumbnail": "/reports/screenshots/data/statistic/case-0-0.png",
   "cases": [
     {
+      "title": "coverage.spec.ts › statistic：无值与空字符串按空文本渲染",
+      "status": "passed",
+      "durationMs": 543,
+      "file": "tests/e2e/coverage.spec.ts",
+      "line": 4,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "01-empty-values",
+          "src": "/reports/screenshots/data/statistic/case-0-0.png"
+        }
+      ]
+    },
+    {
       "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
       "status": "passed",
-      "durationMs": 777,
+      "durationMs": 766,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "error": "",
@@ -38,14 +57,14 @@
       "shots": [
         {
           "name": "01-layout",
-          "src": "/reports/screenshots/data/statistic/case-0-0.png"
+          "src": "/reports/screenshots/data/statistic/case-1-0.png"
         }
       ]
     },
     {
       "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
       "status": "skipped",
-      "durationMs": 108,
+      "durationMs": 109,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "error": "",
@@ -59,7 +78,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 组件专项行为",
       "status": "skipped",
-      "durationMs": 109,
+      "durationMs": 105,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 36,
       "error": "",
@@ -73,7 +92,7 @@
     {
       "title": "statistic.spec.ts › statistic：数值与趋势渲染",
       "status": "passed",
-      "durationMs": 387,
+      "durationMs": 434,
       "file": "tests/e2e/statistic.spec.ts",
       "line": 4,
       "error": "",
@@ -85,11 +104,11 @@
       "shots": [
         {
           "name": "01-entry",
-          "src": "/reports/screenshots/data/statistic/case-3-0.png"
+          "src": "/reports/screenshots/data/statistic/case-4-0.png"
         },
         {
           "name": "02-trend",
-          "src": "/reports/screenshots/data/statistic/case-3-1.png"
+          "src": "/reports/screenshots/data/statistic/case-4-1.png"
         }
       ]
     }

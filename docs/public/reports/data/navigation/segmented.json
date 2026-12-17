@@ -1,6 +1,6 @@
 {
-  "runId": "components-final2",
-  "generatedAt": "2026-12-08T09:04:56.918Z",
+  "runId": "final-report",
+  "generatedAt": "2026-12-17T04:32:52.163Z",
   "category": "navigation",
   "name": "segmented",
   "label": "navigation/segmented",
@@ -9,20 +9,43 @@
     "zh": "USegmented 分段控制器"
   },
   "coverage": {
-    "lines": 81.6,
-    "statements": 81.6,
-    "functions": 90.9,
-    "branches": 72.7
+    "lines": 100,
+    "statements": 100,
+    "functions": 100,
+    "branches": 97.5
   },
   "verdict": "pass",
-  "passed": 2,
+  "passed": 4,
   "failed": 0,
-  "skipped": 2,
-  "pc": 1,
+  "skipped": 1,
+  "pc": 2,
   "mobile": 3,
-  "shots": 3,
+  "shots": 6,
   "thumbnail": "/reports/screenshots/navigation/segmented/case-0-0.png",
   "cases": [
+    {
+      "title": "coverage.spec.ts › segmented：键盘导航、禁用跳过与未选中默认值",
+      "status": "passed",
+      "durationMs": 801,
+      "file": "tests/e2e/coverage.spec.ts",
+      "line": 4,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "01-entry",
+          "src": "/reports/screenshots/navigation/segmented/case-0-0.png"
+        },
+        {
+          "name": "02-keyboard",
+          "src": "/reports/screenshots/navigation/segmented/case-0-1.png"
+        }
+      ]
+    },
     {
       "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
       "status": "passed",
@@ -38,28 +61,33 @@
       "shots": [
         {
           "name": "01-layout",
-          "src": "/reports/screenshots/navigation/segmented/case-0-0.png"
+          "src": "/reports/screenshots/navigation/segmented/case-1-0.png"
         }
       ]
     },
     {
       "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
-      "status": "skipped",
-      "durationMs": 106,
+      "status": "passed",
+      "durationMs": 750,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "error": "",
-      "stdout": "",
+      "stdout": "[mobile] segmented touch-targets: {\"selectors\":[\".u-segmented__item\"],\"tooSmall\":[]}\n",
       "stderr": "",
-      "annotations": ["skip: 该组件不包含可交互控件或输入"],
-      "evidence": "not-applicable",
+      "annotations": [],
+      "evidence": "ok",
       "retries": 0,
-      "shots": []
+      "shots": [
+        {
+          "name": "02-touch",
+          "src": "/reports/screenshots/navigation/segmented/case-2-0.png"
+        }
+      ]
     },
     {
       "title": "mobile.spec.ts › 移动端 · 组件专项行为",
       "status": "skipped",
-      "durationMs": 75,
+      "durationMs": 112,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 36,
       "error": "",
@@ -73,7 +101,7 @@
     {
       "title": "segmented.spec.ts › segmented：切换与禁用",
       "status": "passed",
-      "durationMs": 396,
+      "durationMs": 385,
       "file": "tests/e2e/segmented.spec.ts",
       "line": 4,
       "error": "",
@@ -85,11 +113,11 @@
       "shots": [
         {
           "name": "01-entry",
-          "src": "/reports/screenshots/navigation/segmented/case-3-0.png"
+          "src": "/reports/screenshots/navigation/segmented/case-4-0.png"
         },
         {
           "name": "02-selected",
-          "src": "/reports/screenshots/navigation/segmented/case-3-1.png"
+          "src": "/reports/screenshots/navigation/segmented/case-4-1.png"
         }
       ]
     }

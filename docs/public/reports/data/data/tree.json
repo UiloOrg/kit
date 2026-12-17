@@ -1,6 +1,6 @@
 {
-  "runId": "components-final2",
-  "generatedAt": "2026-12-08T09:04:56.918Z",
+  "runId": "final-report",
+  "generatedAt": "2026-12-17T04:32:52.163Z",
   "category": "data",
   "name": "tree",
   "label": "data/tree",
@@ -9,24 +9,89 @@
     "zh": "UTree 树"
   },
   "coverage": {
-    "lines": 83.3,
-    "statements": 83.3,
-    "functions": 72.5,
-    "branches": 82.7
+    "lines": 100,
+    "statements": 100,
+    "functions": 97.4,
+    "branches": 99.4
   },
   "verdict": "pass",
-  "passed": 2,
+  "passed": 5,
   "failed": 0,
   "skipped": 2,
-  "pc": 1,
+  "pc": 4,
   "mobile": 3,
-  "shots": 5,
+  "shots": 10,
   "thumbnail": "/reports/screenshots/data/tree/case-0-0.png",
   "cases": [
     {
+      "title": "coverage.spec.ts › tree：补全展开、选择、复选与受控分支",
+      "status": "passed",
+      "durationMs": 1723,
+      "file": "tests/e2e/coverage.spec.ts",
+      "line": 7,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "01-tree-single",
+          "src": "/reports/screenshots/data/tree/case-0-0.png"
+        },
+        {
+          "name": "02-tree-controlled",
+          "src": "/reports/screenshots/data/tree/case-0-1.png"
+        }
+      ]
+    },
+    {
+      "title": "coverage.spec.ts › tree：级联勾选、独立勾选与勾选事件",
+      "status": "passed",
+      "durationMs": 1089,
+      "file": "tests/e2e/coverage.spec.ts",
+      "line": 98,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "03-tree-check",
+          "src": "/reports/screenshots/data/tree/case-1-0.png"
+        },
+        {
+          "name": "04-tree-strict",
+          "src": "/reports/screenshots/data/tree/case-1-1.png"
+        }
+      ]
+    },
+    {
+      "title": "coverage.spec.ts › tree：键盘导航、展开收起与勾选选择",
+      "status": "passed",
+      "durationMs": 518,
+      "file": "tests/e2e/coverage.spec.ts",
+      "line": 166,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "05-tree-keyboard",
+          "src": "/reports/screenshots/data/tree/case-2-0.png"
+        }
+      ]
+    },
+    {
       "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
       "status": "passed",
-      "durationMs": 784,
+      "durationMs": 790,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "error": "",
@@ -38,16 +103,16 @@
       "shots": [
         {
           "name": "01-layout",
-          "src": "/reports/screenshots/data/tree/case-0-0.png"
+          "src": "/reports/screenshots/data/tree/case-3-0.png"
         }
       ]
     },
     {
       "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
       "status": "skipped",
-      "durationMs": 92,
+      "durationMs": 90,
       "file": "tests/e2e/mobile.spec.ts",
-      "line": 26,
+      "line": 36,
       "error": "",
       "stdout": "",
       "stderr": "",
@@ -61,7 +126,7 @@
       "status": "skipped",
       "durationMs": 107,
       "file": "tests/e2e/mobile.spec.ts",
-      "line": 36,
+      "line": 43,
       "error": "",
       "stdout": "",
       "stderr": "",
@@ -73,7 +138,7 @@
     {
       "title": "tree.spec.ts › tree：展开、受控选择、复选与空态",
       "status": "passed",
-      "durationMs": 748,
+      "durationMs": 735,
       "file": "tests/e2e/tree.spec.ts",
       "line": 4,
       "error": "",
@@ -85,19 +150,19 @@
       "shots": [
         {
           "name": "01-entry",
-          "src": "/reports/screenshots/data/tree/case-3-0.png"
+          "src": "/reports/screenshots/data/tree/case-6-0.png"
         },
         {
           "name": "02-controlled",
-          "src": "/reports/screenshots/data/tree/case-3-1.png"
+          "src": "/reports/screenshots/data/tree/case-6-1.png"
         },
         {
           "name": "03-checkable",
-          "src": "/reports/screenshots/data/tree/case-3-2.png"
+          "src": "/reports/screenshots/data/tree/case-6-2.png"
         },
         {
           "name": "04-states",
-          "src": "/reports/screenshots/data/tree/case-3-3.png"
+          "src": "/reports/screenshots/data/tree/case-6-3.png"
         }
       ]
     }

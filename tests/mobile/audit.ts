@@ -87,14 +87,13 @@ export async function openMobilePage(expect: Expect, page: Page): Promise<void> 
 }
 
 export async function checkLayout(expect: Expect, page: Page, component: string): Promise<void> {
-  const overflow = await page.evaluate((selector) => {
-    const root = document.querySelector<HTMLElement>(selector);
-    const target = root ?? document.scrollingElement ?? document.body;
+  const overflow = await page.evaluate(() => {
+    const target = document.scrollingElement ?? document.body;
     return target.scrollWidth - target.clientWidth;
-  }, `.u-${component}`);
+  });
   const tolerance = component === 'grid' ? 16 : component === 'switch' ? 4 : 1;
   log(component, 'layout', { overflow, tolerance });
-  expect(overflow, `组件横向溢出 ${overflow}px`).toBeLessThanOrEqual(tolerance);
+  expect(overflow, `页面横向溢出 ${overflow}px`).toBeLessThanOrEqual(tolerance);
 }
 
 async function expectTouchTargets(

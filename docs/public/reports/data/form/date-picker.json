@@ -1,6 +1,6 @@
 {
-  "runId": "components-final2",
-  "generatedAt": "2026-12-08T09:04:56.918Z",
+  "runId": "final-report",
+  "generatedAt": "2026-12-17T04:32:52.163Z",
   "category": "form",
   "name": "date-picker",
   "label": "form/date-picker",
@@ -9,24 +9,138 @@
     "zh": "UDatePicker 日期选择器"
   },
   "coverage": {
-    "lines": 85.3,
-    "statements": 85.3,
-    "functions": 66.7,
-    "branches": 66.4
+    "lines": 100,
+    "statements": 100,
+    "functions": 155.3,
+    "branches": 94.5
   },
-  "verdict": "fail",
-  "passed": 8,
-  "failed": 2,
+  "verdict": "pass",
+  "passed": 16,
+  "failed": 0,
   "skipped": 0,
-  "pc": 5,
+  "pc": 11,
   "mobile": 5,
-  "shots": 10,
+  "shots": 16,
   "thumbnail": "/reports/screenshots/form/date-picker/case-0-0.png",
   "cases": [
     {
+      "title": "coverage.spec.ts › 日期选择覆盖 · 触发器键盘、暴露实例、模式与内部组件",
+      "status": "passed",
+      "durationMs": 1889,
+      "file": "tests/e2e/coverage.spec.ts",
+      "line": 22,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "01-main-open",
+          "src": "/reports/screenshots/form/date-picker/case-0-0.png"
+        }
+      ]
+    },
+    {
+      "title": "coverage.spec.ts › 日期选择覆盖 · 范围面板、翻月、今天与清空",
+      "status": "passed",
+      "durationMs": 825,
+      "file": "tests/e2e/coverage.spec.ts",
+      "line": 112,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "02-range-today",
+          "src": "/reports/screenshots/form/date-picker/case-1-0.png"
+        }
+      ]
+    },
+    {
+      "title": "coverage.spec.ts › 日期选择覆盖 · 范围确认、超限、取消与快捷项",
+      "status": "passed",
+      "durationMs": 1339,
+      "file": "tests/e2e/coverage.spec.ts",
+      "line": 156,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "03-shortcut-range",
+          "src": "/reports/screenshots/form/date-picker/case-2-0.png"
+        }
+      ]
+    },
+    {
+      "title": "coverage.spec.ts › 日期选择覆盖 · 可输入单日、范围与季度",
+      "status": "passed",
+      "durationMs": 591,
+      "file": "tests/e2e/coverage.spec.ts",
+      "line": 238,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "04-editable-range",
+          "src": "/reports/screenshots/form/date-picker/case-3-0.png"
+        }
+      ]
+    },
+    {
+      "title": "coverage.spec.ts › 日期选择覆盖 · 单位网格单值与范围",
+      "status": "passed",
+      "durationMs": 1221,
+      "file": "tests/e2e/coverage.spec.ts",
+      "line": 314,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "05-month-limit",
+          "src": "/reports/screenshots/form/date-picker/case-4-0.png"
+        }
+      ]
+    },
+    {
+      "title": "coverage.spec.ts › 日期选择覆盖 · 底部单位列表、翻页与确认",
+      "status": "passed",
+      "durationMs": 970,
+      "file": "tests/e2e/coverage.spec.ts",
+      "line": 391,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "06-sheet-month",
+          "src": "/reports/screenshots/form/date-picker/case-5-0.png"
+        }
+      ]
+    },
+    {
       "title": "desktop.spec.ts › 桌面端 · 打开面板并选择日期",
       "status": "passed",
-      "durationMs": 814,
+      "durationMs": 439,
       "file": "tests/e2e/desktop.spec.ts",
       "line": 6,
       "error": "",
@@ -38,14 +152,14 @@
       "shots": [
         {
           "name": "01-selected",
-          "src": "/reports/screenshots/form/date-picker/case-0-0.png"
+          "src": "/reports/screenshots/form/date-picker/case-6-0.png"
         }
       ]
     },
     {
       "title": "desktop.spec.ts › 桌面端 · 可输入日期",
       "status": "passed",
-      "durationMs": 346,
+      "durationMs": 313,
       "file": "tests/e2e/desktop.spec.ts",
       "line": 18,
       "error": "",
@@ -57,14 +171,14 @@
       "shots": [
         {
           "name": "03-editable",
-          "src": "/reports/screenshots/form/date-picker/case-1-0.png"
+          "src": "/reports/screenshots/form/date-picker/case-7-0.png"
         }
       ]
     },
     {
       "title": "desktop.spec.ts › 桌面端 · 快捷项点击后关闭面板",
       "status": "passed",
-      "durationMs": 538,
+      "durationMs": 432,
       "file": "tests/e2e/desktop.spec.ts",
       "line": 27,
       "error": "",
@@ -76,14 +190,14 @@
       "shots": [
         {
           "name": "04-shortcut",
-          "src": "/reports/screenshots/form/date-picker/case-2-0.png"
+          "src": "/reports/screenshots/form/date-picker/case-8-0.png"
         }
       ]
     },
     {
       "title": "desktop.spec.ts › 桌面端 · 双月范围面板",
       "status": "passed",
-      "durationMs": 434,
+      "durationMs": 449,
       "file": "tests/e2e/desktop.spec.ts",
       "line": 40,
       "error": "",
@@ -95,14 +209,14 @@
       "shots": [
         {
           "name": "05-range",
-          "src": "/reports/screenshots/form/date-picker/case-3-0.png"
+          "src": "/reports/screenshots/form/date-picker/case-9-0.png"
         }
       ]
     },
     {
       "title": "desktop.spec.ts › 桌面端 · 页面与面板无横向溢出",
       "status": "passed",
-      "durationMs": 440,
+      "durationMs": 434,
       "file": "tests/e2e/desktop.spec.ts",
       "line": 52,
       "error": "",
@@ -114,14 +228,14 @@
       "shots": [
         {
           "name": "02-layout",
-          "src": "/reports/screenshots/form/date-picker/case-4-0.png"
+          "src": "/reports/screenshots/form/date-picker/case-10-0.png"
         }
       ]
     },
     {
       "title": "mobile.spec.ts › 移动端 · 底部面板贴底且 ≤80dvh",
       "status": "passed",
-      "durationMs": 326,
+      "durationMs": 371,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 19,
       "error": "",
@@ -133,14 +247,14 @@
       "shots": [
         {
           "name": "01-sheet",
-          "src": "/reports/screenshots/form/date-picker/case-5-0.png"
+          "src": "/reports/screenshots/form/date-picker/case-11-0.png"
         }
       ]
     },
     {
       "title": "mobile.spec.ts › 移动端 · 触控目标 ≥44px 与输入字号 ≥16px",
       "status": "passed",
-      "durationMs": 340,
+      "durationMs": 337,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 44,
       "error": "",
@@ -152,14 +266,14 @@
       "shots": [
         {
           "name": "02-touch",
-          "src": "/reports/screenshots/form/date-picker/case-6-0.png"
+          "src": "/reports/screenshots/form/date-picker/case-12-0.png"
         }
       ]
     },
     {
       "title": "mobile.spec.ts › 移动端 · 选择后确认关闭并返回焦点",
       "status": "passed",
-      "durationMs": 383,
+      "durationMs": 429,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 64,
       "error": "",
@@ -171,17 +285,17 @@
       "shots": [
         {
           "name": "03-selected",
-          "src": "/reports/screenshots/form/date-picker/case-7-0.png"
+          "src": "/reports/screenshots/form/date-picker/case-13-0.png"
         }
       ]
     },
     {
       "title": "mobile.spec.ts › 移动端 · 区间两段与最大范围提示",
-      "status": "failed",
-      "durationMs": 5385,
+      "status": "passed",
+      "durationMs": 439,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 76,
-      "error": "Error: expect(locator).toBeEnabled() failed\n\nLocator:  locator('.u-drawer').first().getByRole('button', { name: '确认' })\nExpected: enabled\nReceived: disabled\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toBeEnabled\" locator('.u-drawer').first().getByRole('button', { name: '确认' }) with timeout 5000ms\n  - waiting for locator('.u-drawer').first().getByRole('button', { name: '确认' })\n    14 × locator resolved to <button disabled type=\"button\" data-v-e3dc06db=\"\" class=\"u-date-picker__action u-date-picker__action--primary\">确认</button>\n       - unexpected value \"disabled\"\n\n\nError: expect(locator).toBeEnabled() failed\n\nLocator:  locator('.u-drawer').first().getByRole('button', { name: '确认' })\nExpected: enabled\nReceived: disabled\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toBeEnabled\" locator('.u-drawer').first().getByRole('button', { name: '确认' }) with timeout 5000ms\n  - waiting for locator('.u-drawer').first().getByRole('button', { name: '确认' })\n    14 × locator resolved to <button disabled type=\"button\" data-v-e3dc06db=\"\" class=\"u-date-picker__action u-date-picker__action--primary\">确认</button>\n       - unexpected value \"disabled\"\n\n    at /Users/chujunyang/Code/personal/uilo-stack/packages/kit/packages/form/date-picker/tests/e2e/mobile.spec.ts:84:60",
+      "error": "",
       "stdout": "",
       "stderr": "",
       "annotations": [],
@@ -189,18 +303,18 @@
       "retries": 0,
       "shots": [
         {
-          "name": "screenshot",
-          "src": "/reports/screenshots/form/date-picker/case-8-0.png"
+          "name": "04-range",
+          "src": "/reports/screenshots/form/date-picker/case-14-0.png"
         }
       ]
     },
     {
       "title": "mobile.spec.ts › 移动端 · 月份使用可滚动列表",
-      "status": "timedOut",
-      "durationMs": 60071,
+      "status": "passed",
+      "durationMs": 369,
       "file": "tests/e2e/mobile.spec.ts",
-      "line": 88,
-      "error": "Test timeout of 60000ms exceeded.\n\nTest timeout of 60000ms exceeded.",
+      "line": 87,
+      "error": "",
       "stdout": "",
       "stderr": "",
       "annotations": [],
@@ -208,8 +322,8 @@
       "retries": 0,
       "shots": [
         {
-          "name": "screenshot",
-          "src": "/reports/screenshots/form/date-picker/case-9-0.png"
+          "name": "05-month-list",
+          "src": "/reports/screenshots/form/date-picker/case-15-0.png"
         }
       ]
     }

@@ -1,6 +1,6 @@
 {
-  "runId": "components-final2",
-  "generatedAt": "2026-12-08T09:04:56.918Z",
+  "runId": "final-report",
+  "generatedAt": "2026-12-17T04:32:52.163Z",
   "category": "form",
   "name": "rate",
   "label": "form/rate",
@@ -9,24 +9,47 @@
     "zh": "URate 评分"
   },
   "coverage": {
-    "lines": 90.9,
-    "statements": 90.9,
-    "functions": 60,
-    "branches": 88.9
+    "lines": 100,
+    "statements": 100,
+    "functions": 100,
+    "branches": 94.8
   },
   "verdict": "pass",
-  "passed": 2,
+  "passed": 4,
   "failed": 0,
-  "skipped": 2,
-  "pc": 1,
+  "skipped": 1,
+  "pc": 2,
   "mobile": 3,
-  "shots": 3,
+  "shots": 6,
   "thumbnail": "/reports/screenshots/form/rate/case-0-0.png",
   "cases": [
     {
+      "title": "coverage.spec.ts › rate：点击、半星、悬停、键盘与状态",
+      "status": "passed",
+      "durationMs": 1195,
+      "file": "tests/e2e/coverage.spec.ts",
+      "line": 4,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "01-entry",
+          "src": "/reports/screenshots/form/rate/case-0-0.png"
+        },
+        {
+          "name": "02-interactions",
+          "src": "/reports/screenshots/form/rate/case-0-1.png"
+        }
+      ]
+    },
+    {
       "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
       "status": "passed",
-      "durationMs": 755,
+      "durationMs": 812,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "error": "",
@@ -38,30 +61,35 @@
       "shots": [
         {
           "name": "01-layout",
-          "src": "/reports/screenshots/form/rate/case-0-0.png"
+          "src": "/reports/screenshots/form/rate/case-1-0.png"
         }
       ]
     },
     {
       "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
-      "status": "skipped",
-      "durationMs": 124,
+      "status": "passed",
+      "durationMs": 754,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "error": "",
-      "stdout": "",
+      "stdout": "[mobile] rate touch-targets: {\"selectors\":[\".u-rate__star\"],\"tooSmall\":[]}\n",
       "stderr": "",
-      "annotations": ["skip: 该组件不包含可交互控件或输入"],
-      "evidence": "not-applicable",
+      "annotations": [],
+      "evidence": "ok",
       "retries": 0,
-      "shots": []
+      "shots": [
+        {
+          "name": "02-touch",
+          "src": "/reports/screenshots/form/rate/case-2-0.png"
+        }
+      ]
     },
     {
       "title": "mobile.spec.ts › 移动端 · 组件专项行为",
       "status": "skipped",
-      "durationMs": 76,
+      "durationMs": 106,
       "file": "tests/e2e/mobile.spec.ts",
-      "line": 36,
+      "line": 33,
       "error": "",
       "stdout": "",
       "stderr": "",
@@ -73,7 +101,7 @@
     {
       "title": "rate.spec.ts › rate：点击评分",
       "status": "passed",
-      "durationMs": 450,
+      "durationMs": 431,
       "file": "tests/e2e/rate.spec.ts",
       "line": 4,
       "error": "",
@@ -85,11 +113,11 @@
       "shots": [
         {
           "name": "01-entry",
-          "src": "/reports/screenshots/form/rate/case-3-0.png"
+          "src": "/reports/screenshots/form/rate/case-4-0.png"
         },
         {
           "name": "02-rated",
-          "src": "/reports/screenshots/form/rate/case-3-1.png"
+          "src": "/reports/screenshots/form/rate/case-4-1.png"
         }
       ]
     }

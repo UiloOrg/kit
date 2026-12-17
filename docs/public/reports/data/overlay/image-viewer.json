@@ -1,6 +1,6 @@
 {
-  "runId": "components-final2",
-  "generatedAt": "2026-12-08T09:04:56.918Z",
+  "runId": "final-report",
+  "generatedAt": "2026-12-17T04:32:52.163Z",
   "category": "overlay",
   "name": "image-viewer",
   "label": "overlay/image-viewer",
@@ -9,26 +9,26 @@
     "zh": "UImageViewer 图片查看器"
   },
   "coverage": {
-    "lines": 99.2,
-    "statements": 99.2,
-    "functions": 82.9,
-    "branches": 79.6
+    "lines": 100,
+    "statements": 100,
+    "functions": 100,
+    "branches": 99.3
   },
   "verdict": "pass",
-  "passed": 2,
+  "passed": 8,
   "failed": 0,
   "skipped": 2,
-  "pc": 1,
-  "mobile": 3,
-  "shots": 4,
+  "pc": 6,
+  "mobile": 4,
+  "shots": 15,
   "thumbnail": "/reports/screenshots/overlay/image-viewer/case-0-0.png",
   "cases": [
     {
-      "title": "image-viewer.spec.ts › image-viewer：打开、切换与关闭",
+      "title": "coverage.spec.ts › image-viewer 覆盖 · 打开焦点、切换、键盘与缩放旋转",
       "status": "passed",
-      "durationMs": 1095,
-      "file": "tests/e2e/image-viewer.spec.ts",
-      "line": 4,
+      "durationMs": 1839,
+      "file": "tests/e2e/coverage.spec.ts",
+      "line": 13,
       "error": "",
       "stdout": "",
       "stderr": "",
@@ -37,7 +37,7 @@
       "retries": 0,
       "shots": [
         {
-          "name": "01-open",
+          "name": "01-navigation",
           "src": "/reports/screenshots/overlay/image-viewer/case-0-0.png"
         },
         {
@@ -51,9 +51,124 @@
       ]
     },
     {
+      "title": "coverage.spec.ts › image-viewer 覆盖 · 双指缩放、拖拽平移与遮罩关闭",
+      "status": "passed",
+      "durationMs": 1523,
+      "file": "tests/e2e/coverage.spec.ts",
+      "line": 117,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "04-pan",
+          "src": "/reports/screenshots/overlay/image-viewer/case-1-0.png"
+        },
+        {
+          "name": "05-pinch",
+          "src": "/reports/screenshots/overlay/image-viewer/case-1-1.png"
+        },
+        {
+          "name": "06-result",
+          "src": "/reports/screenshots/overlay/image-viewer/case-1-2.png"
+        }
+      ]
+    },
+    {
+      "title": "coverage.spec.ts › image-viewer 覆盖 · 单图与禁用开关、关闭拦截与恢复焦点",
+      "status": "passed",
+      "durationMs": 1135,
+      "file": "tests/e2e/coverage.spec.ts",
+      "line": 228,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "07-single",
+          "src": "/reports/screenshots/overlay/image-viewer/case-2-0.png"
+        },
+        {
+          "name": "08-result",
+          "src": "/reports/screenshots/overlay/image-viewer/case-2-1.png"
+        }
+      ]
+    },
+    {
+      "title": "coverage.spec.ts › image-viewer 覆盖 · 内联模式、实例方法与空图列表",
+      "status": "passed",
+      "durationMs": 715,
+      "file": "tests/e2e/coverage.spec.ts",
+      "line": 278,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "09-inline",
+          "src": "/reports/screenshots/overlay/image-viewer/case-3-0.png"
+        }
+      ]
+    },
+    {
+      "title": "coverage.spec.ts › image-viewer 覆盖 · 卸载时恢复触发元素焦点",
+      "status": "passed",
+      "durationMs": 590,
+      "file": "tests/e2e/coverage.spec.ts",
+      "line": 311,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "10-unmount",
+          "src": "/reports/screenshots/overlay/image-viewer/case-4-0.png"
+        }
+      ]
+    },
+    {
+      "title": "image-viewer.spec.ts › image-viewer：打开、切换与关闭",
+      "status": "passed",
+      "durationMs": 1139,
+      "file": "tests/e2e/image-viewer.spec.ts",
+      "line": 4,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "01-open",
+          "src": "/reports/screenshots/overlay/image-viewer/case-5-0.png"
+        },
+        {
+          "name": "02-zoom",
+          "src": "/reports/screenshots/overlay/image-viewer/case-5-1.png"
+        },
+        {
+          "name": "03-result",
+          "src": "/reports/screenshots/overlay/image-viewer/case-5-2.png"
+        }
+      ]
+    },
+    {
       "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
       "status": "passed",
-      "durationMs": 693,
+      "durationMs": 796,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "error": "",
@@ -65,14 +180,14 @@
       "shots": [
         {
           "name": "01-layout",
-          "src": "/reports/screenshots/overlay/image-viewer/case-1-0.png"
+          "src": "/reports/screenshots/overlay/image-viewer/case-6-0.png"
         }
       ]
     },
     {
       "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
       "status": "skipped",
-      "durationMs": 76,
+      "durationMs": 103,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "error": "",
@@ -84,11 +199,30 @@
       "shots": []
     },
     {
-      "title": "mobile.spec.ts › 移动端 · 组件专项行为",
-      "status": "skipped",
-      "durationMs": 93,
+      "title": "mobile.spec.ts › 移动端 · 预览居中、留出操作区并可点击关闭",
+      "status": "passed",
+      "durationMs": 945,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 36,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "04-center",
+          "src": "/reports/screenshots/overlay/image-viewer/case-8-0.png"
+        }
+      ]
+    },
+    {
+      "title": "mobile.spec.ts › 移动端 · 组件专项行为",
+      "status": "skipped",
+      "durationMs": 107,
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 78,
       "error": "",
       "stdout": "",
       "stderr": "",

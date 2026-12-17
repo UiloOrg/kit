@@ -1,6 +1,6 @@
 {
-  "runId": "components-final2",
-  "generatedAt": "2026-12-08T09:04:56.918Z",
+  "runId": "final-report",
+  "generatedAt": "2026-12-17T04:32:52.163Z",
   "category": "form",
   "name": "input-number",
   "label": "form/input-number",
@@ -9,24 +9,47 @@
     "zh": "UInputNumber 数字输入框"
   },
   "coverage": {
-    "lines": 92.2,
-    "statements": 92.2,
-    "functions": 80.8,
-    "branches": 90.5
+    "lines": 100,
+    "statements": 100,
+    "functions": 81.5,
+    "branches": 99
   },
   "verdict": "pass",
-  "passed": 3,
+  "passed": 4,
   "failed": 0,
   "skipped": 1,
-  "pc": 1,
+  "pc": 2,
   "mobile": 3,
-  "shots": 6,
+  "shots": 8,
   "thumbnail": "/reports/screenshots/form/input-number/case-0-0.png",
   "cases": [
     {
+      "title": "coverage.spec.ts › input-number 覆盖 · 输入提交、步进、清空策略与长按重复",
+      "status": "passed",
+      "durationMs": 1859,
+      "file": "tests/e2e/coverage.spec.ts",
+      "line": 4,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "01-basic-keys",
+          "src": "/reports/screenshots/form/input-number/case-0-0.png"
+        },
+        {
+          "name": "02-coverage",
+          "src": "/reports/screenshots/form/input-number/case-0-1.png"
+        }
+      ]
+    },
+    {
       "title": "input-number.spec.ts › input-number：示例分块与清空按钮",
       "status": "passed",
-      "durationMs": 844,
+      "durationMs": 822,
       "file": "tests/e2e/input-number.spec.ts",
       "line": 4,
       "error": "",
@@ -38,26 +61,26 @@
       "shots": [
         {
           "name": "01-entry",
-          "src": "/reports/screenshots/form/input-number/case-0-0.png"
+          "src": "/reports/screenshots/form/input-number/case-1-0.png"
         },
         {
           "name": "02-cleared",
-          "src": "/reports/screenshots/form/input-number/case-0-1.png"
+          "src": "/reports/screenshots/form/input-number/case-1-1.png"
         },
         {
           "name": "03-right-controls",
-          "src": "/reports/screenshots/form/input-number/case-0-2.png"
+          "src": "/reports/screenshots/form/input-number/case-1-2.png"
         },
         {
           "name": "04-accessibility",
-          "src": "/reports/screenshots/form/input-number/case-0-3.png"
+          "src": "/reports/screenshots/form/input-number/case-1-3.png"
         }
       ]
     },
     {
       "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
       "status": "passed",
-      "durationMs": 775,
+      "durationMs": 793,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "error": "",
@@ -69,14 +92,14 @@
       "shots": [
         {
           "name": "01-layout",
-          "src": "/reports/screenshots/form/input-number/case-1-0.png"
+          "src": "/reports/screenshots/form/input-number/case-2-0.png"
         }
       ]
     },
     {
       "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
       "status": "passed",
-      "durationMs": 747,
+      "durationMs": 779,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "error": "",
@@ -88,14 +111,14 @@
       "shots": [
         {
           "name": "02-touch",
-          "src": "/reports/screenshots/form/input-number/case-2-0.png"
+          "src": "/reports/screenshots/form/input-number/case-3-0.png"
         }
       ]
     },
     {
       "title": "mobile.spec.ts › 移动端 · 组件专项行为",
       "status": "skipped",
-      "durationMs": 108,
+      "durationMs": 110,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 36,
       "error": "",

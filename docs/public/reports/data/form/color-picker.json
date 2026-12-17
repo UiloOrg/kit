@@ -1,6 +1,6 @@
 {
-  "runId": "components-final2",
-  "generatedAt": "2026-12-08T09:04:56.918Z",
+  "runId": "final-report",
+  "generatedAt": "2026-12-17T04:32:52.163Z",
   "category": "form",
   "name": "color-picker",
   "label": "form/color-picker",
@@ -9,24 +9,24 @@
     "zh": "UColorPicker 颜色选择器"
   },
   "coverage": {
-    "lines": 80.9,
-    "statements": 80.9,
-    "functions": 58.6,
-    "branches": 74.1
+    "lines": 100,
+    "statements": 100,
+    "functions": 96.9,
+    "branches": 93.8
   },
   "verdict": "pass",
-  "passed": 3,
+  "passed": 8,
   "failed": 0,
   "skipped": 1,
-  "pc": 1,
-  "mobile": 3,
-  "shots": 7,
+  "pc": 3,
+  "mobile": 6,
+  "shots": 12,
   "thumbnail": "/reports/screenshots/form/color-picker/case-0-0.png",
   "cases": [
     {
       "title": "color-picker.spec.ts › color-picker：打开、预设、十六进制与内联面板",
       "status": "passed",
-      "durationMs": 1394,
+      "durationMs": 1178,
       "file": "tests/e2e/color-picker.spec.ts",
       "line": 4,
       "error": "",
@@ -59,11 +59,53 @@
       ]
     },
     {
+      "title": "coverage.spec.ts › color-picker 覆盖 · 色板拖拽、色相分段、三位与非法十六进制",
+      "status": "passed",
+      "durationMs": 961,
+      "file": "tests/e2e/coverage.spec.ts",
+      "line": 4,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "06-sv-drag",
+          "src": "/reports/screenshots/form/color-picker/case-1-0.png"
+        },
+        {
+          "name": "07-hex-3digit",
+          "src": "/reports/screenshots/form/color-picker/case-1-1.png"
+        }
+      ]
+    },
+    {
+      "title": "coverage.spec.ts › color-picker 覆盖 · 非法初始值与实例暴露",
+      "status": "passed",
+      "durationMs": 676,
+      "file": "tests/e2e/coverage.spec.ts",
+      "line": 66,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "08-expose-open",
+          "src": "/reports/screenshots/form/color-picker/case-2-0.png"
+        }
+      ]
+    },
+    {
       "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
       "status": "passed",
       "durationMs": 797,
       "file": "tests/e2e/mobile.spec.ts",
-      "line": 20,
+      "line": 21,
       "error": "",
       "stdout": "[mobile] color-picker layout: {\"overflow\":0,\"tolerance\":1}\n",
       "stderr": "",
@@ -73,18 +115,18 @@
       "shots": [
         {
           "name": "01-layout",
-          "src": "/reports/screenshots/form/color-picker/case-1-0.png"
+          "src": "/reports/screenshots/form/color-picker/case-3-0.png"
         }
       ]
     },
     {
       "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
       "status": "passed",
-      "durationMs": 753,
+      "durationMs": 812,
       "file": "tests/e2e/mobile.spec.ts",
-      "line": 26,
+      "line": 27,
       "error": "",
-      "stdout": "[mobile] color-picker touch-targets: {\"selectors\":[\".u-color-picker\"],\"tooSmall\":[]}\n[mobile] color-picker input-font-size: []\n",
+      "stdout": "[mobile] color-picker touch-targets: {\"selectors\":[\".u-color-picker__trigger\"],\"tooSmall\":[]}\n",
       "stderr": "",
       "annotations": [],
       "evidence": "ok",
@@ -92,16 +134,16 @@
       "shots": [
         {
           "name": "02-touch",
-          "src": "/reports/screenshots/form/color-picker/case-2-0.png"
+          "src": "/reports/screenshots/form/color-picker/case-4-0.png"
         }
       ]
     },
     {
       "title": "mobile.spec.ts › 移动端 · 组件专项行为",
       "status": "skipped",
-      "durationMs": 106,
+      "durationMs": 105,
       "file": "tests/e2e/mobile.spec.ts",
-      "line": 36,
+      "line": 37,
       "error": "",
       "stdout": "",
       "stderr": "",
@@ -109,6 +151,58 @@
       "evidence": "not-applicable",
       "retries": 0,
       "shots": []
+    },
+    {
+      "title": "mobile.spec.ts › 移动端抽屉使用统一底部操作",
+      "status": "passed",
+      "durationMs": 765,
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 44,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "missing",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "mobile.spec.ts › 移动端覆盖 · 颜色面板确认与取消",
+      "status": "passed",
+      "durationMs": 510,
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 51,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "05-sheet-confirm",
+          "src": "/reports/screenshots/form/color-picker/case-7-0.png"
+        }
+      ]
+    },
+    {
+      "title": "mobile.spec.ts › Android 平板 › 平板触屏仍使用底部面板",
+      "status": "passed",
+      "durationMs": 1104,
+      "file": "tests/e2e/mobile.spec.ts",
+      "line": 92,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "04-tablet-sheet",
+          "src": "/reports/screenshots/form/color-picker/case-8-0.png"
+        }
+      ]
     }
   ]
 }

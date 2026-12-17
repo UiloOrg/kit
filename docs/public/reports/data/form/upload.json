@@ -1,6 +1,6 @@
 {
-  "runId": "components-final2",
-  "generatedAt": "2026-12-08T09:04:56.918Z",
+  "runId": "final-report",
+  "generatedAt": "2026-12-17T04:32:52.163Z",
   "category": "form",
   "name": "upload",
   "label": "form/upload",
@@ -9,24 +9,104 @@
     "zh": "UUpload 上传"
   },
   "coverage": {
-    "lines": 96.7,
-    "statements": 96.7,
-    "functions": 85,
-    "branches": 83.8
+    "lines": 100,
+    "statements": 100,
+    "functions": 100,
+    "branches": 97.5
   },
   "verdict": "pass",
-  "passed": 3,
+  "passed": 7,
   "failed": 0,
   "skipped": 1,
-  "pc": 1,
+  "pc": 5,
   "mobile": 3,
-  "shots": 8,
+  "shots": 13,
   "thumbnail": "/reports/screenshots/form/upload/case-0-0.png",
   "cases": [
     {
+      "title": "coverage.spec.ts › upload：受控校验、事件与列表交互",
+      "status": "passed",
+      "durationMs": 1010,
+      "file": "tests/e2e/coverage.spec.ts",
+      "line": 23,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "02-validation",
+          "src": "/reports/screenshots/form/upload/case-0-0.png"
+        },
+        {
+          "name": "03-events",
+          "src": "/reports/screenshots/form/upload/case-0-1.png"
+        }
+      ]
+    },
+    {
+      "title": "coverage.spec.ts › upload：禁用状态、拖拽与自定义触发器",
+      "status": "passed",
+      "durationMs": 1538,
+      "file": "tests/e2e/coverage.spec.ts",
+      "line": 96,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "04-drag",
+          "src": "/reports/screenshots/form/upload/case-1-0.png"
+        }
+      ]
+    },
+    {
+      "title": "coverage.spec.ts › upload：键盘触发文件选择与点击打开",
+      "status": "passed",
+      "durationMs": 521,
+      "file": "tests/e2e/coverage.spec.ts",
+      "line": 194,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "05-keyboard",
+          "src": "/reports/screenshots/form/upload/case-2-0.png"
+        }
+      ]
+    },
+    {
+      "title": "coverage.spec.ts › upload：MB 级文件大小展示",
+      "status": "passed",
+      "durationMs": 502,
+      "file": "tests/e2e/coverage.spec.ts",
+      "line": 238,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "06-mb",
+          "src": "/reports/screenshots/form/upload/case-3-0.png"
+        }
+      ]
+    },
+    {
       "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
       "status": "passed",
-      "durationMs": 783,
+      "durationMs": 759,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "error": "",
@@ -38,14 +118,14 @@
       "shots": [
         {
           "name": "01-layout",
-          "src": "/reports/screenshots/form/upload/case-0-0.png"
+          "src": "/reports/screenshots/form/upload/case-4-0.png"
         }
       ]
     },
     {
       "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
       "status": "passed",
-      "durationMs": 742,
+      "durationMs": 790,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "error": "",
@@ -57,14 +137,14 @@
       "shots": [
         {
           "name": "02-touch",
-          "src": "/reports/screenshots/form/upload/case-1-0.png"
+          "src": "/reports/screenshots/form/upload/case-5-0.png"
         }
       ]
     },
     {
       "title": "mobile.spec.ts › 移动端 · 组件专项行为",
       "status": "skipped",
-      "durationMs": 110,
+      "durationMs": 72,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 33,
       "error": "",
@@ -78,7 +158,7 @@
     {
       "title": "upload.spec.ts › upload：受控列表、触发器、可访问性与事件",
       "status": "passed",
-      "durationMs": 994,
+      "durationMs": 1043,
       "file": "tests/e2e/upload.spec.ts",
       "line": 10,
       "error": "",
@@ -90,27 +170,27 @@
       "shots": [
         {
           "name": "01-entry",
-          "src": "/reports/screenshots/form/upload/case-3-0.png"
+          "src": "/reports/screenshots/form/upload/case-7-0.png"
         },
         {
           "name": "02-basic",
-          "src": "/reports/screenshots/form/upload/case-3-1.png"
+          "src": "/reports/screenshots/form/upload/case-7-1.png"
         },
         {
           "name": "03-drag",
-          "src": "/reports/screenshots/form/upload/case-3-2.png"
+          "src": "/reports/screenshots/form/upload/case-7-2.png"
         },
         {
           "name": "04-trigger",
-          "src": "/reports/screenshots/form/upload/case-3-3.png"
+          "src": "/reports/screenshots/form/upload/case-7-3.png"
         },
         {
           "name": "05-accessibility",
-          "src": "/reports/screenshots/form/upload/case-3-4.png"
+          "src": "/reports/screenshots/form/upload/case-7-4.png"
         },
         {
           "name": "06-auto-upload",
-          "src": "/reports/screenshots/form/upload/case-3-5.png"
+          "src": "/reports/screenshots/form/upload/case-7-5.png"
         }
       ]
     }

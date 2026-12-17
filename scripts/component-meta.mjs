@@ -23,8 +23,8 @@ export function readComponentDisplayName(dir) {
   };
 }
 
-export function readComponentCoverage(dir) {
-  const file = join(dir, 'coverage', 'coverage-summary.json');
+export function readComponentCoverage(dir, runId = process.env.UILO_TEST_RUN_ID ?? 'manual') {
+  const file = join(dir, 'tests', 'artifacts', runId, 'coverage', 'coverage-summary.json');
   if (!existsSync(file)) return null;
   const summary = readJson(file);
   const totals = Object.fromEntries(COVERAGE_KEYS.map((key) => [key, [0, 0]]));

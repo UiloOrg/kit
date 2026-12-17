@@ -1,6 +1,6 @@
 {
-  "runId": "components-final2",
-  "generatedAt": "2026-12-08T09:04:56.918Z",
+  "runId": "final-report",
+  "generatedAt": "2026-12-17T04:32:52.163Z",
   "category": "form",
   "name": "checkbox-group",
   "label": "form/checkbox-group",
@@ -9,24 +9,24 @@
     "zh": "UCheckboxGroup 复选框组"
   },
   "coverage": {
-    "lines": 90.8,
-    "statements": 90.8,
-    "functions": 88.9,
-    "branches": 81
+    "lines": 100,
+    "statements": 100,
+    "functions": 100,
+    "branches": 97.6
   },
   "verdict": "pass",
-  "passed": 3,
+  "passed": 4,
   "failed": 0,
   "skipped": 1,
-  "pc": 1,
+  "pc": 2,
   "mobile": 3,
-  "shots": 4,
+  "shots": 6,
   "thumbnail": "/reports/screenshots/form/checkbox-group/case-0-0.png",
   "cases": [
     {
       "title": "checkbox-group.spec.ts › checkbox-group：全选与限制交互",
       "status": "passed",
-      "durationMs": 507,
+      "durationMs": 814,
       "file": "tests/e2e/checkbox-group.spec.ts",
       "line": 4,
       "error": "",
@@ -47,9 +47,32 @@
       ]
     },
     {
+      "title": "coverage.spec.ts › checkbox-group：全选、限制与自定义插槽",
+      "status": "passed",
+      "durationMs": 766,
+      "file": "tests/e2e/coverage.spec.ts",
+      "line": 4,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "01-entry",
+          "src": "/reports/screenshots/form/checkbox-group/case-1-0.png"
+        },
+        {
+          "name": "02-custom",
+          "src": "/reports/screenshots/form/checkbox-group/case-1-1.png"
+        }
+      ]
+    },
+    {
       "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
       "status": "passed",
-      "durationMs": 764,
+      "durationMs": 810,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "error": "",
@@ -61,14 +84,14 @@
       "shots": [
         {
           "name": "01-layout",
-          "src": "/reports/screenshots/form/checkbox-group/case-1-0.png"
+          "src": "/reports/screenshots/form/checkbox-group/case-2-0.png"
         }
       ]
     },
     {
       "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
       "status": "passed",
-      "durationMs": 1126,
+      "durationMs": 751,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "error": "",
@@ -80,14 +103,14 @@
       "shots": [
         {
           "name": "02-touch",
-          "src": "/reports/screenshots/form/checkbox-group/case-2-0.png"
+          "src": "/reports/screenshots/form/checkbox-group/case-3-0.png"
         }
       ]
     },
     {
       "title": "mobile.spec.ts › 移动端 · 组件专项行为",
       "status": "skipped",
-      "durationMs": 129,
+      "durationMs": 105,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 36,
       "error": "",

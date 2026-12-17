@@ -1,6 +1,6 @@
 {
-  "runId": "components-final2",
-  "generatedAt": "2026-12-08T09:04:56.918Z",
+  "runId": "final-report",
+  "generatedAt": "2026-12-17T04:32:52.163Z",
   "category": "layout",
   "name": "tabs",
   "label": "layout/tabs",
@@ -9,24 +9,81 @@
     "zh": "UTabs 标签页"
   },
   "coverage": {
-    "lines": 92.3,
-    "statements": 92.3,
-    "functions": 88.9,
-    "branches": 85.1
+    "lines": 100,
+    "statements": 100,
+    "functions": 94.1,
+    "branches": 94.9
   },
   "verdict": "pass",
-  "passed": 3,
+  "passed": 6,
   "failed": 0,
   "skipped": 1,
-  "pc": 1,
+  "pc": 4,
   "mobile": 3,
-  "shots": 5,
+  "shots": 8,
   "thumbnail": "/reports/screenshots/layout/tabs/case-0-0.png",
   "cases": [
     {
+      "title": "coverage.spec.ts › tabs：键盘导航与禁用项跳过",
+      "status": "passed",
+      "durationMs": 630,
+      "file": "tests/e2e/coverage.spec.ts",
+      "line": 4,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "02-keyboard",
+          "src": "/reports/screenshots/layout/tabs/case-0-0.png"
+        }
+      ]
+    },
+    {
+      "title": "coverage.spec.ts › tabs：滚动联动、外部面板定位、实例访问与卸载",
+      "status": "passed",
+      "durationMs": 615,
+      "file": "tests/e2e/coverage.spec.ts",
+      "line": 43,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "03-scrollspy",
+          "src": "/reports/screenshots/layout/tabs/case-1-0.png"
+        }
+      ]
+    },
+    {
+      "title": "coverage.spec.ts › tabs：show-all 展开与收起",
+      "status": "passed",
+      "durationMs": 473,
+      "file": "tests/e2e/coverage.spec.ts",
+      "line": 95,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "04-show-all",
+          "src": "/reports/screenshots/layout/tabs/case-2-0.png"
+        }
+      ]
+    },
+    {
       "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
       "status": "passed",
-      "durationMs": 827,
+      "durationMs": 788,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "error": "",
@@ -38,14 +95,14 @@
       "shots": [
         {
           "name": "01-layout",
-          "src": "/reports/screenshots/layout/tabs/case-0-0.png"
+          "src": "/reports/screenshots/layout/tabs/case-3-0.png"
         }
       ]
     },
     {
       "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
       "status": "passed",
-      "durationMs": 774,
+      "durationMs": 845,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "error": "",
@@ -57,14 +114,14 @@
       "shots": [
         {
           "name": "02-touch",
-          "src": "/reports/screenshots/layout/tabs/case-1-0.png"
+          "src": "/reports/screenshots/layout/tabs/case-4-0.png"
         }
       ]
     },
     {
       "title": "mobile.spec.ts › 移动端 · 组件专项行为",
       "status": "skipped",
-      "durationMs": 92,
+      "durationMs": 110,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 33,
       "error": "",
@@ -78,7 +135,7 @@
     {
       "title": "tabs.spec.ts › tabs：示例渲染与高级能力",
       "status": "passed",
-      "durationMs": 517,
+      "durationMs": 538,
       "file": "tests/e2e/tabs.spec.ts",
       "line": 4,
       "error": "",
@@ -90,15 +147,15 @@
       "shots": [
         {
           "name": "01-entry",
-          "src": "/reports/screenshots/layout/tabs/case-3-0.png"
+          "src": "/reports/screenshots/layout/tabs/case-6-0.png"
         },
         {
           "name": "02-keyboard",
-          "src": "/reports/screenshots/layout/tabs/case-3-1.png"
+          "src": "/reports/screenshots/layout/tabs/case-6-1.png"
         },
         {
           "name": "03-result",
-          "src": "/reports/screenshots/layout/tabs/case-3-2.png"
+          "src": "/reports/screenshots/layout/tabs/case-6-2.png"
         }
       ]
     }

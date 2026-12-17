@@ -1,6 +1,6 @@
 {
-  "runId": "components-final2",
-  "generatedAt": "2026-12-08T09:04:56.918Z",
+  "runId": "final-report",
+  "generatedAt": "2026-12-17T04:32:52.163Z",
   "category": "layout",
   "name": "collapse",
   "label": "layout/collapse",
@@ -9,24 +9,24 @@
     "zh": "UCollapse 折叠面板"
   },
   "coverage": {
-    "lines": 96.1,
-    "statements": 96.1,
-    "functions": 77.8,
-    "branches": 69
+    "lines": 100,
+    "statements": 100,
+    "functions": 100,
+    "branches": 90.2
   },
   "verdict": "pass",
-  "passed": 2,
+  "passed": 3,
   "failed": 0,
   "skipped": 2,
-  "pc": 1,
+  "pc": 2,
   "mobile": 3,
-  "shots": 3,
+  "shots": 6,
   "thumbnail": "/reports/screenshots/layout/collapse/case-0-0.png",
   "cases": [
     {
       "title": "collapse.spec.ts › collapse：展开与手风琴交互",
       "status": "passed",
-      "durationMs": 537,
+      "durationMs": 738,
       "file": "tests/e2e/collapse.spec.ts",
       "line": 4,
       "error": "",
@@ -47,9 +47,36 @@
       ]
     },
     {
+      "title": "collapse.spec.ts › collapse：多面板切换、键盘导航与动态项卸载",
+      "status": "passed",
+      "durationMs": 900,
+      "file": "tests/e2e/collapse.spec.ts",
+      "line": 19,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "05-multi-toggle",
+          "src": "/reports/screenshots/layout/collapse/case-1-0.png"
+        },
+        {
+          "name": "06-keyboard-nav",
+          "src": "/reports/screenshots/layout/collapse/case-1-1.png"
+        },
+        {
+          "name": "07-dynamic-items",
+          "src": "/reports/screenshots/layout/collapse/case-1-2.png"
+        }
+      ]
+    },
+    {
       "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
       "status": "passed",
-      "durationMs": 726,
+      "durationMs": 782,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "error": "",
@@ -61,14 +88,14 @@
       "shots": [
         {
           "name": "01-layout",
-          "src": "/reports/screenshots/layout/collapse/case-1-0.png"
+          "src": "/reports/screenshots/layout/collapse/case-2-0.png"
         }
       ]
     },
     {
       "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
       "status": "skipped",
-      "durationMs": 110,
+      "durationMs": 113,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "error": "",
@@ -82,7 +109,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 组件专项行为",
       "status": "skipped",
-      "durationMs": 91,
+      "durationMs": 97,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 36,
       "error": "",

@@ -1,6 +1,6 @@
 {
-  "runId": "components-final2",
-  "generatedAt": "2026-12-08T09:04:56.918Z",
+  "runId": "final-report",
+  "generatedAt": "2026-12-17T04:32:52.163Z",
   "category": "form",
   "name": "slider",
   "label": "form/slider",
@@ -9,24 +9,24 @@
     "zh": "USlider 滑块"
   },
   "coverage": {
-    "lines": 79.9,
-    "statements": 79.9,
-    "functions": 62.5,
-    "branches": 72
+    "lines": 100,
+    "statements": 100,
+    "functions": 100,
+    "branches": 88.2
   },
   "verdict": "pass",
-  "passed": 2,
+  "passed": 4,
   "failed": 0,
-  "skipped": 2,
-  "pc": 1,
+  "skipped": 1,
+  "pc": 2,
   "mobile": 3,
-  "shots": 6,
+  "shots": 10,
   "thumbnail": "/reports/screenshots/form/slider/case-0-0.png",
   "cases": [
     {
       "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
       "status": "passed",
-      "durationMs": 772,
+      "durationMs": 866,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "error": "",
@@ -44,24 +44,29 @@
     },
     {
       "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
-      "status": "skipped",
-      "durationMs": 106,
+      "status": "passed",
+      "durationMs": 777,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "error": "",
-      "stdout": "",
+      "stdout": "[mobile] slider touch-targets: {\"selectors\":[\".u-slider__track\"],\"tooSmall\":[]}\n",
       "stderr": "",
-      "annotations": ["skip: 该组件不包含可交互控件或输入"],
-      "evidence": "not-applicable",
+      "annotations": [],
+      "evidence": "ok",
       "retries": 0,
-      "shots": []
+      "shots": [
+        {
+          "name": "02-touch",
+          "src": "/reports/screenshots/form/slider/case-1-0.png"
+        }
+      ]
     },
     {
       "title": "mobile.spec.ts › 移动端 · 组件专项行为",
       "status": "skipped",
-      "durationMs": 108,
+      "durationMs": 107,
       "file": "tests/e2e/mobile.spec.ts",
-      "line": 36,
+      "line": 33,
       "error": "",
       "stdout": "",
       "stderr": "",
@@ -73,7 +78,7 @@
     {
       "title": "slider.spec.ts › slider：键盘、范围、尺寸与可访问性",
       "status": "passed",
-      "durationMs": 822,
+      "durationMs": 896,
       "file": "tests/e2e/slider.spec.ts",
       "line": 4,
       "error": "",
@@ -102,6 +107,33 @@
         {
           "name": "05-a11y",
           "src": "/reports/screenshots/form/slider/case-3-4.png"
+        }
+      ]
+    },
+    {
+      "title": "slider.spec.ts › slider：范围终点输入、轨道拖拽与 focus/blur 暴露",
+      "status": "passed",
+      "durationMs": 796,
+      "file": "tests/e2e/slider.spec.ts",
+      "line": 67,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "06-range-high",
+          "src": "/reports/screenshots/form/slider/case-4-0.png"
+        },
+        {
+          "name": "07-pointer-drag",
+          "src": "/reports/screenshots/form/slider/case-4-1.png"
+        },
+        {
+          "name": "08-focus-expose",
+          "src": "/reports/screenshots/form/slider/case-4-2.png"
         }
       ]
     }

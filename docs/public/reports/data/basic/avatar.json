@@ -1,6 +1,6 @@
 {
-  "runId": "components-final2",
-  "generatedAt": "2026-12-08T09:04:56.918Z",
+  "runId": "final-report",
+  "generatedAt": "2026-12-17T04:32:52.163Z",
   "category": "basic",
   "name": "avatar",
   "label": "basic/avatar",
@@ -9,24 +9,24 @@
     "zh": "UAvatar 头像"
   },
   "coverage": {
-    "lines": 97.6,
-    "statements": 97.6,
+    "lines": 100,
+    "statements": 100,
     "functions": 100,
     "branches": 96.8
   },
   "verdict": "pass",
-  "passed": 2,
+  "passed": 3,
   "failed": 0,
   "skipped": 2,
-  "pc": 1,
+  "pc": 2,
   "mobile": 3,
-  "shots": 4,
+  "shots": 6,
   "thumbnail": "/reports/screenshots/basic/avatar/case-0-0.png",
   "cases": [
     {
       "title": "avatar.spec.ts › avatar：图片、文字回退、状态与错误回退",
       "status": "passed",
-      "durationMs": 715,
+      "durationMs": 978,
       "file": "tests/e2e/avatar.spec.ts",
       "line": 4,
       "error": "",
@@ -51,9 +51,32 @@
       ]
     },
     {
+      "title": "coverage.spec.ts › avatar：图片失败后切换 src 恢复显示",
+      "status": "passed",
+      "durationMs": 642,
+      "file": "tests/e2e/coverage.spec.ts",
+      "line": 4,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "01-image-error-fallback",
+          "src": "/reports/screenshots/basic/avatar/case-1-0.png"
+        },
+        {
+          "name": "02-image-recovered",
+          "src": "/reports/screenshots/basic/avatar/case-1-1.png"
+        }
+      ]
+    },
+    {
       "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
       "status": "passed",
-      "durationMs": 766,
+      "durationMs": 792,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "error": "",
@@ -65,7 +88,7 @@
       "shots": [
         {
           "name": "01-layout",
-          "src": "/reports/screenshots/basic/avatar/case-1-0.png"
+          "src": "/reports/screenshots/basic/avatar/case-2-0.png"
         }
       ]
     },
@@ -86,7 +109,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 组件专项行为",
       "status": "skipped",
-      "durationMs": 108,
+      "durationMs": 105,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 36,
       "error": "",
