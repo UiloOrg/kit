@@ -1,9 +1,10 @@
 {
-  "runId": "final-report",
-  "generatedAt": "2026-12-17T04:32:52.163Z",
+  "runId": "components-2026-12-17T09-13-56.074Z",
+  "generatedAt": "2026-12-17T09:37:26.594Z",
   "category": "feedback",
   "name": "result",
   "label": "feedback/result",
+  "kind": "component",
   "displayName": {
     "en": "UResult Result",
     "zh": "UResult 结果状态"
@@ -12,7 +13,13 @@
     "lines": 100,
     "statements": 100,
     "functions": 75,
-    "branches": 95.6
+    "branches": 95.5
+  },
+  "unitCoverage": {
+    "lines": 100,
+    "statements": 100,
+    "functions": 100,
+    "branches": 94.7
   },
   "verdict": "pass",
   "passed": 3,
@@ -22,11 +29,18 @@
   "mobile": 3,
   "shots": 6,
   "thumbnail": "/reports/screenshots/feedback/result/case-0-0.png",
+  "unit": {
+    "cases": 13,
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0,
+    "verdict": "pass"
+  },
   "cases": [
     {
       "title": "coverage.spec.ts › result：图片失败后切换 image 恢复显示",
       "status": "passed",
-      "durationMs": 726,
+      "durationMs": 748,
       "file": "tests/e2e/coverage.spec.ts",
       "line": 4,
       "error": "",
@@ -49,7 +63,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
       "status": "passed",
-      "durationMs": 776,
+      "durationMs": 762,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "error": "",
@@ -68,7 +82,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
       "status": "skipped",
-      "durationMs": 110,
+      "durationMs": 107,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "error": "",
@@ -82,7 +96,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 组件专项行为",
       "status": "skipped",
-      "durationMs": 89,
+      "durationMs": 107,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 33,
       "error": "",
@@ -96,7 +110,7 @@
     {
       "title": "result.spec.ts › result：六种状态、图片回退与动作区",
       "status": "passed",
-      "durationMs": 583,
+      "durationMs": 602,
       "file": "tests/e2e/result.spec.ts",
       "line": 4,
       "error": "",
@@ -119,6 +133,190 @@
           "src": "/reports/screenshots/feedback/result/case-4-2.png"
         }
       ]
+    }
+  ],
+  "unitCases": [
+    {
+      "title": "UResult 渲染标题、说明与自动操作按钮并抛出 action",
+      "status": "passed",
+      "durationMs": 10.099999994039536,
+      "file": "tests/result.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UResult 默认使用空状态，静态展示无 live region",
+      "status": "passed",
+      "durationMs": 1.5999999940395355,
+      "file": "tests/result.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UResult 错误态使用 alert 语义并支持重试按钮",
+      "status": "passed",
+      "durationMs": 1.5999999940395355,
+      "file": "tests/result.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UResult 成功态使用 status 语义且不抢断播报",
+      "status": "passed",
+      "durationMs": 1,
+      "file": "tests/result.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UResult 信息与警告态使用 status 语义和对应图标",
+      "status": "passed",
+      "durationMs": 1.5,
+      "file": "tests/result.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UResult 加载态展示指示器并标记 busy，忽略图片",
+      "status": "passed",
+      "durationMs": 1.0999999940395355,
+      "file": "tests/result.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UResult 图片失败时回退状态图标",
+      "status": "passed",
+      "durationMs": 2.0999999940395355,
+      "file": "tests/result.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UResult 切换图片后清除加载失败状态",
+      "status": "passed",
+      "durationMs": 2.800000011920929,
+      "file": "tests/result.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UResult icon 插槽优先于图片与默认图标",
+      "status": "passed",
+      "durationMs": 5.5999999940395355,
+      "file": "tests/result.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UResult showIcon=false 隐藏默认图标",
+      "status": "passed",
+      "durationMs": 0.9000000059604645,
+      "file": "tests/result.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UResult action 插槽替代自动按钮",
+      "status": "passed",
+      "durationMs": 1.5,
+      "file": "tests/result.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UResult default 插槽渲染在说明之后",
+      "status": "passed",
+      "durationMs": 1.2000000178813934,
+      "file": "tests/result.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UResult 支持危险操作变体与尺寸",
+      "status": "passed",
+      "durationMs": 0.7999999821186066,
+      "file": "tests/result.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
     }
   ]
 }

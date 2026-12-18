@@ -1,9 +1,10 @@
 {
-  "runId": "final-report",
-  "generatedAt": "2026-12-17T04:32:52.163Z",
+  "runId": "components-2026-12-17T09-13-56.074Z",
+  "generatedAt": "2026-12-17T09:37:26.594Z",
   "category": "data",
   "name": "table",
   "label": "data/table",
+  "kind": "component",
   "displayName": {
     "en": "UTable Table",
     "zh": "UTable 数据表格"
@@ -12,7 +13,13 @@
     "lines": 100,
     "statements": 100,
     "functions": 95.2,
-    "branches": 97.3
+    "branches": 97.2
+  },
+  "unitCoverage": {
+    "lines": 100,
+    "statements": 100,
+    "functions": 95.2,
+    "branches": 96.7
   },
   "verdict": "pass",
   "passed": 6,
@@ -22,11 +29,18 @@
   "mobile": 4,
   "shots": 12,
   "thumbnail": "/reports/screenshots/data/table/case-0-0.png",
+  "unit": {
+    "cases": 15,
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0,
+    "verdict": "pass"
+  },
   "cases": [
     {
       "title": "coverage.spec.ts › table：空值渲染、空值排序与受控排序",
       "status": "passed",
-      "durationMs": 1236,
+      "durationMs": 2048,
       "file": "tests/e2e/coverage.spec.ts",
       "line": 4,
       "error": "",
@@ -49,7 +63,7 @@
     {
       "title": "coverage.spec.ts › table：无控选择与受控选择",
       "status": "passed",
-      "durationMs": 1094,
+      "durationMs": 2297,
       "file": "tests/e2e/coverage.spec.ts",
       "line": 81,
       "error": "",
@@ -72,7 +86,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
       "status": "passed",
-      "durationMs": 832,
+      "durationMs": 1002,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "error": "",
@@ -91,7 +105,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
       "status": "skipped",
-      "durationMs": 94,
+      "durationMs": 215,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "error": "",
@@ -105,7 +119,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 组件专项行为",
       "status": "passed",
-      "durationMs": 794,
+      "durationMs": 1004,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 33,
       "error": "",
@@ -124,7 +138,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 卡片结构：首列标题、标签值、无残留底边",
       "status": "passed",
-      "durationMs": 832,
+      "durationMs": 1104,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 40,
       "error": "",
@@ -143,7 +157,7 @@
     {
       "title": "table.spec.ts › table：示例渲染、排序、选择、固定表头与状态",
       "status": "passed",
-      "durationMs": 1144,
+      "durationMs": 1830,
       "file": "tests/e2e/table.spec.ts",
       "line": 4,
       "error": "",
@@ -174,6 +188,218 @@
           "src": "/reports/screenshots/data/table/case-6-4.png"
         }
       ]
+    }
+  ],
+  "unitCases": [
+    {
+      "title": "UTable 渲染表头与行数据",
+      "status": "passed",
+      "durationMs": 13.599999994039536,
+      "file": "tests/table.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UTable 单元格插槽可自定义内容",
+      "status": "passed",
+      "durationMs": 2.399999976158142,
+      "file": "tests/table.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UTable 空数据展示插槽文案",
+      "status": "passed",
+      "durationMs": 1.600000023841858,
+      "file": "tests/table.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UTable 空数据默认使用内置本地化文案",
+      "status": "passed",
+      "durationMs": 3.699999988079071,
+      "file": "tests/table.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UTable 加载状态与样式类名",
+      "status": "passed",
+      "durationMs": 2.7000000178813934,
+      "file": "tests/table.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UTable 点击表头按升序、降序、取消循环排序",
+      "status": "passed",
+      "durationMs": 4.299999982118607,
+      "file": "tests/table.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UTable 默认排序与受控排序字段",
+      "status": "passed",
+      "durationMs": 2.300000011920929,
+      "file": "tests/table.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UTable 选择行与全选发出选中 key 与行数据",
+      "status": "passed",
+      "durationMs": 5.0999999940395355,
+      "file": "tests/table.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UTable 受控 selectedKeys 变化时同步选中行",
+      "status": "passed",
+      "durationMs": 3.0999999940395355,
+      "file": "tests/table.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UTable 受控排序字段变化时更新内部排序状态",
+      "status": "passed",
+      "durationMs": 15.599999994039536,
+      "file": "tests/table.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UTable 支持字符串与日期排序",
+      "status": "passed",
+      "durationMs": 3.300000011920929,
+      "file": "tests/table.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UTable 排序时空值排在末尾",
+      "status": "passed",
+      "durationMs": 1.5,
+      "file": "tests/table.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UTable 取消勾选单行与取消全选",
+      "status": "passed",
+      "durationMs": 2.9000000059604645,
+      "file": "tests/table.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UTable 排序方向为空时点击表头回到升序",
+      "status": "passed",
+      "durationMs": 2.300000011920929,
+      "file": "tests/table.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UTable 固定表头、加载骨架与空态跨列",
+      "status": "passed",
+      "durationMs": 2.399999976158142,
+      "file": "tests/table.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
     }
   ]
 }

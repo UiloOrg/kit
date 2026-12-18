@@ -1,9 +1,10 @@
 {
-  "runId": "final-report",
-  "generatedAt": "2026-12-17T04:32:52.163Z",
+  "runId": "components-2026-12-17T09-13-56.074Z",
+  "generatedAt": "2026-12-17T09:37:26.594Z",
   "category": "layout",
   "name": "splitter",
   "label": "layout/splitter",
+  "kind": "component",
   "displayName": {
     "en": "USplitter Splitter",
     "zh": "USplitter 分割面板"
@@ -14,6 +15,12 @@
     "functions": 100,
     "branches": 92.1
   },
+  "unitCoverage": {
+    "lines": 100,
+    "statements": 100,
+    "functions": 100,
+    "branches": 75
+  },
   "verdict": "pass",
   "passed": 6,
   "failed": 0,
@@ -22,11 +29,18 @@
   "mobile": 3,
   "shots": 6,
   "thumbnail": "/reports/screenshots/layout/splitter/case-0-0.png",
+  "unit": {
+    "cases": 9,
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "verdict": "pass"
+  },
   "cases": [
     {
       "title": "coverage.spec.ts › splitter：指针拖拽与最小/最大约束",
       "status": "passed",
-      "durationMs": 861,
+      "durationMs": 765,
       "file": "tests/e2e/coverage.spec.ts",
       "line": 18,
       "error": "",
@@ -45,9 +59,9 @@
     {
       "title": "coverage.spec.ts › splitter：键盘方向键、Home/End 与禁用分割条",
       "status": "passed",
-      "durationMs": 451,
+      "durationMs": 442,
       "file": "tests/e2e/coverage.spec.ts",
-      "line": 89,
+      "line": 87,
       "error": "",
       "stdout": "",
       "stderr": "",
@@ -64,9 +78,9 @@
     {
       "title": "coverage.spec.ts › splitter：纵向拖拽与键盘调整",
       "status": "passed",
-      "durationMs": 501,
+      "durationMs": 562,
       "file": "tests/e2e/coverage.spec.ts",
-      "line": 148,
+      "line": 149,
       "error": "",
       "stdout": "",
       "stderr": "",
@@ -83,9 +97,9 @@
     {
       "title": "coverage.spec.ts › splitter：max 约束、resize 事件与动态移除面板",
       "status": "passed",
-      "durationMs": 454,
+      "durationMs": 517,
       "file": "tests/e2e/coverage.spec.ts",
-      "line": 208,
+      "line": 209,
       "error": "",
       "stdout": "",
       "stderr": "",
@@ -121,7 +135,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
       "status": "skipped",
-      "durationMs": 88,
+      "durationMs": 108,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "error": "",
@@ -135,7 +149,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 组件专项行为",
       "status": "skipped",
-      "durationMs": 88,
+      "durationMs": 124,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 36,
       "error": "",
@@ -149,7 +163,7 @@
     {
       "title": "splitter.spec.ts › splitter：面板、分割条与不可调整面板",
       "status": "passed",
-      "durationMs": 282,
+      "durationMs": 303,
       "file": "tests/e2e/splitter.spec.ts",
       "line": 4,
       "error": "",
@@ -164,6 +178,134 @@
           "src": "/reports/screenshots/layout/splitter/case-7-0.png"
         }
       ]
+    }
+  ],
+  "unitCases": [
+    {
+      "title": "USplitter 渲染面板与分割条，并提供可访问名称",
+      "status": "passed",
+      "durationMs": 12.099999994039536,
+      "file": "tests/splitter.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "USplitter 方向切换为 vertical 时分割条为水平方向",
+      "status": "passed",
+      "durationMs": 2,
+      "file": "tests/splitter.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "USplitter 键盘方向键按步长调整相邻面板",
+      "status": "passed",
+      "durationMs": 4.9000000059604645,
+      "file": "tests/splitter.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "USplitter 不突破面板的最小尺寸",
+      "status": "passed",
+      "durationMs": 2.800000011920929,
+      "file": "tests/splitter.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "USplitter 指针拖拽更新相邻面板尺寸",
+      "status": "passed",
+      "durationMs": 2,
+      "file": "tests/splitter.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "USplitter 面板脱离 USplitter 使用时抛出错误",
+      "status": "passed",
+      "durationMs": 2.0999999940395355,
+      "file": "tests/splitter.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "USplitter 指针捕获抛错时忽略异常并继续拖拽",
+      "status": "passed",
+      "durationMs": 2.699999988079071,
+      "file": "tests/splitter.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "USplitter Home 与 End 键将面板调整到最小与最大边界",
+      "status": "passed",
+      "durationMs": 1.7000000178813934,
+      "file": "tests/splitter.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "USplitter 相邻面板不可调整时禁用分割条",
+      "status": "passed",
+      "durationMs": 1.4000000059604645,
+      "file": "tests/splitter.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
     }
   ]
 }

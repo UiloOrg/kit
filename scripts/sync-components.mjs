@@ -1,20 +1,12 @@
 #!/usr/bin/env node
-import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
-const GROUP_ORDER = [
-  'basic',
-  'form',
-  'feedback',
-  'layout',
-  'navigation',
-  'overlay',
-  'data',
-  'commons',
-  'hooks',
-  'functions',
-];
-const UI_GROUPS = new Set(['basic', 'form', 'feedback', 'layout', 'navigation', 'overlay', 'data']);
+import { KIT_CATEGORY_IDS, KIT_COMPONENT_CATEGORY_IDS } from '../categories.ts';
+import { collectKitPackages } from './lib/kit-packages.mjs';
+
+const GROUP_ORDER = KIT_CATEGORY_IDS;
+const UI_GROUPS = new Set(KIT_COMPONENT_CATEGORY_IDS);
 const DOC_FILE = 'docs/kit-component-coverage.md';
 const IMPLEMENTED_START = '<!-- components:implemented:start -->';
 const IMPLEMENTED_END = '<!-- components:implemented:end -->';
@@ -27,19 +19,24 @@ const readJson = (file) => JSON.parse(readFileSync(file, 'utf8'));
 const writeText = (file, text) => writeFileSync(file, text.endsWith('\n') ? text : `${text}\n`);
 
 export function collectPackages(root) {
+  const identities = collectKitPackages(root);
   const packages = [];
-  for (const group of GROUP_ORDER) {
-    const groupDir = join(root, 'packages', group);
-    if (!existsSync(groupDir)) continue;
-    for (const dir of readdirSync(groupDir).sort()) {
-      const manifest = join(groupDir, dir, 'package.json');
-      if (!existsSync(manifest)) continue;
-      const { name, version } = readJson(manifest);
-      if (typeof name !== 'string' || !name.startsWith('@uilo/kit-')) {
-        throw new Error(`${group}/${dir} 的包名不是 @uilo/kit-*：${String(name)}`);
-      }
-      packages.push({ group, dir, name, version });
+  for (const identity of identities) {
+    if (!GROUP_ORDER.includes(identity.category)) continue;
+    if (
+      typeof identity.packageName !== 'string' ||
+      !identity.packageName.startsWith('@uilo/kit-')
+    ) {
+      throw new Error(
+        `${identity.category}/${identity.dir} 的包名不是 @uilo/kit-*：${String(identity.packageName)}`,
+      );
     }
+    packages.push({
+      group: identity.category,
+      dir: identity.dir,
+      name: identity.packageName,
+      version: identity.version,
+    });
   }
   return packages;
 }

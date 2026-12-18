@@ -1,14 +1,21 @@
 {
-  "runId": "final-report",
-  "generatedAt": "2026-12-17T04:32:52.163Z",
+  "runId": "components-2026-12-17T09-13-56.074Z",
+  "generatedAt": "2026-12-17T09:37:26.594Z",
   "category": "form",
   "name": "label",
   "label": "form/label",
+  "kind": "component",
   "displayName": {
     "en": "ULabel Label",
     "zh": "ULabel 标签"
   },
   "coverage": {
+    "lines": 100,
+    "statements": 100,
+    "functions": 100,
+    "branches": 100
+  },
+  "unitCoverage": {
     "lines": 100,
     "statements": 100,
     "functions": 100,
@@ -22,11 +29,18 @@
   "mobile": 3,
   "shots": 3,
   "thumbnail": "/reports/screenshots/form/label/case-0-0.png",
+  "unit": {
+    "cases": 5,
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "verdict": "pass"
+  },
   "cases": [
     {
       "title": "label.spec.ts › label：关联输入、后缀、必填标记与禁用外观",
       "status": "passed",
-      "durationMs": 787,
+      "durationMs": 626,
       "file": "tests/e2e/label.spec.ts",
       "line": 4,
       "error": "",
@@ -49,7 +63,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
       "status": "passed",
-      "durationMs": 777,
+      "durationMs": 856,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "error": "",
@@ -68,7 +82,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
       "status": "skipped",
-      "durationMs": 92,
+      "durationMs": 102,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "error": "",
@@ -82,13 +96,85 @@
     {
       "title": "mobile.spec.ts › 移动端 · 组件专项行为",
       "status": "skipped",
-      "durationMs": 109,
+      "durationMs": 114,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 36,
       "error": "",
       "stdout": "",
       "stderr": "",
       "annotations": ["skip: 该组件无移动端专项行为"],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    }
+  ],
+  "unitCases": [
+    {
+      "title": "ULabel 关联控件并标记必填",
+      "status": "passed",
+      "durationMs": 9.300000011920929,
+      "file": "tests/label.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "ULabel 默认插槽优先",
+      "status": "passed",
+      "durationMs": 5,
+      "file": "tests/label.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "ULabel advanced 支持后缀、自定义必填标记与 id",
+      "status": "passed",
+      "durationMs": 1.2000000178813934,
+      "file": "tests/label.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "ULabel advanced 禁用外观与尺寸类",
+      "status": "passed",
+      "durationMs": 1.2999999821186066,
+      "file": "tests/label.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "ULabel advanced 无效状态添加语义类",
+      "status": "passed",
+      "durationMs": 1.0999999940395355,
+      "file": "tests/label.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
       "evidence": "not-applicable",
       "retries": 0,
       "shots": []

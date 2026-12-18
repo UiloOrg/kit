@@ -2,7 +2,7 @@
 
 ## Current version
 
-The library is at `0.x` (currently `0.2.0`; the package `package.json` is the source of truth). Minor releases in `0.x` may contain breaking changes; migration notes are included in release notes.
+The library is at `0.x`; the exact version is defined in the package `package.json`, which is the source of truth. Minor releases in `0.x` may contain breaking changes; migration notes are included in release notes.
 
 ## Versioning
 

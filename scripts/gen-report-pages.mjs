@@ -2,20 +2,26 @@ import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { KIT_CATEGORIES } from '../categories.ts';
+import { reportsDataDir, reportsPagesDir } from '../docs/.vitepress/report-paths.ts';
 import { readComponentDisplayName } from './component-meta.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const categories = ['basic', 'form', 'feedback', 'layout', 'navigation', 'overlay', 'data'];
 const onlyOption = (() => {
   const index = process.argv.indexOf('--only');
   return index >= 0 ? process.argv[index + 1] : '';
 })();
 const onlySet = onlyOption
-  ? new Set(onlyOption.split(',').map((item) => item.trim()).filter(Boolean))
+  ? new Set(
+      onlyOption
+        .split(',')
+        .map((item) => item.trim())
+        .filter(Boolean),
+    )
   : null;
-const dataDir = join(root, 'docs', 'public', 'reports', 'data');
-const enRoot = join(root, 'docs', 'reports');
-const zhRoot = join(root, 'docs', 'zh-CN', 'reports');
+const dataDir = reportsDataDir(root);
+const enRoot = reportsPagesDir(root, 'en');
+const zhRoot = reportsPagesDir(root, 'zh');
 
 function write(file, content) {
   mkdirSync(dirname(file), { recursive: true });
@@ -41,7 +47,7 @@ title: ${title}
 
 <ReportOverviewAttention />
 
-## ${headings.components}
+## ${headings.list}
 
 <ReportOverviewComponents />
 
@@ -69,9 +75,13 @@ title: ${title}
 
 <ReportDetailCoverage category="${category}" name="${name}" />
 
-## ${headings.cases}
+## ${headings.unit}
 
-<ReportDetailCases category="${category}" name="${name}" />
+<ReportDetailCases category="${category}" name="${name}" kind="unit" />
+
+## ${headings.e2e}
+
+<ReportDetailCases category="${category}" name="${name}" kind="e2e" />
 
 ## ${headings.screenshots}
 
@@ -93,26 +103,26 @@ if (!onlySet) {
 
 write(
   join(enRoot, 'index.md'),
-  overviewPage('Component test reports', {
+  overviewPage('Component and library test reports', {
     overview: 'Overview',
     quality: 'Quality distribution',
     attention: 'Needs attention',
-    components: 'Components',
+    list: 'Components and libraries',
   }),
 );
 write(
   join(zhRoot, 'index.md'),
-  overviewPage('组件测试报告', {
+  overviewPage('组件与类库测试报告', {
     overview: '概览',
     quality: '质量分布',
     attention: '需要关注',
-    components: '组件列表',
+    list: '组件与类库列表',
   }),
 );
 
 let count = 0;
-for (const category of categories) {
-  const categoryDir = join(root, 'packages', category);
+for (const category of KIT_CATEGORIES) {
+  const categoryDir = join(root, category.dir);
   let entries = [];
   try {
     entries = readdirSync(categoryDir, { withFileTypes: true });
@@ -120,31 +130,33 @@ for (const category of categories) {
     continue;
   }
   for (const entry of entries.filter((item) => item.isDirectory())) {
-    if (!existsSync(join(dataDir, category, `${entry.name}.json`))) continue;
+    if (!existsSync(join(dataDir, category.id, `${entry.name}.json`))) continue;
     if (onlySet && !onlySet.has(entry.name)) continue;
     const displayName = readComponentDisplayName(join(categoryDir, entry.name));
-    const en = displayName.en || `${category}/${entry.name}`;
+    const en = displayName.en || `${category.id}/${entry.name}`;
     const zh = displayName.zh || en;
     write(
-      join(enRoot, category, `${entry.name}.md`),
-      detailPage(`${en} test report`, category, entry.name, {
+      join(enRoot, category.id, `${entry.name}.md`),
+      detailPage(`${en} test report`, category.id, entry.name, {
         overview: 'Overview',
         coverage: 'Coverage',
-        cases: 'Cases',
-        screenshots: 'Screenshots',
+        unit: 'Unit tests',
+        e2e: 'E2E tests',
+        screenshots: 'E2E screenshots',
       }),
     );
     write(
-      join(zhRoot, category, `${entry.name}.md`),
-      detailPage(`${zh}测试报告`, category, entry.name, {
+      join(zhRoot, category.id, `${entry.name}.md`),
+      detailPage(`${zh}测试报告`, category.id, entry.name, {
         overview: '概览',
         coverage: '覆盖率',
-        cases: '测试项',
-        screenshots: '截图',
+        unit: '单元测试',
+        e2e: 'E2E 测试',
+        screenshots: 'E2E 截图',
       }),
     );
     count += 2;
   }
 }
 
-console.info(`组件报告页面：总览 2 份，详情 ${count} 份`);
+console.info(`报告页面：总览 2 份，详情 ${count} 份`);

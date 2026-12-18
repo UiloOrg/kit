@@ -1,9 +1,10 @@
 {
-  "runId": "final-report",
-  "generatedAt": "2026-12-17T04:32:52.163Z",
+  "runId": "components-2026-12-17T09-13-56.074Z",
+  "generatedAt": "2026-12-17T09:37:26.594Z",
   "category": "layout",
   "name": "app-shell",
   "label": "layout/app-shell",
+  "kind": "component",
   "displayName": {
     "en": "UAppShell App shell",
     "zh": "UAppShell 应用骨架"
@@ -14,6 +15,12 @@
     "functions": 100,
     "branches": 68
   },
+  "unitCoverage": {
+    "lines": 100,
+    "statements": 100,
+    "functions": 100,
+    "branches": 91.4
+  },
   "verdict": "pass",
   "passed": 4,
   "failed": 0,
@@ -22,11 +29,18 @@
   "mobile": 4,
   "shots": 5,
   "thumbnail": "/reports/screenshots/layout/app-shell/case-0-0.png",
+  "unit": {
+    "cases": 12,
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "verdict": "pass"
+  },
   "cases": [
     {
       "title": "app-shell.spec.ts › app-shell：头部、侧栏与主内容渲染",
       "status": "passed",
-      "durationMs": 430,
+      "durationMs": 353,
       "file": "tests/e2e/app-shell.spec.ts",
       "line": 4,
       "error": "",
@@ -45,7 +59,7 @@
     {
       "title": "app-shell.spec.ts › app-shell：侧栏折叠联动图标菜单",
       "status": "passed",
-      "durationMs": 936,
+      "durationMs": 908,
       "file": "tests/e2e/app-shell.spec.ts",
       "line": 17,
       "error": "",
@@ -68,7 +82,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
       "status": "passed",
-      "durationMs": 814,
+      "durationMs": 761,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "error": "",
@@ -87,7 +101,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
       "status": "skipped",
-      "durationMs": 88,
+      "durationMs": 111,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "error": "",
@@ -101,7 +115,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 组件专项行为",
       "status": "skipped",
-      "durationMs": 106,
+      "durationMs": 109,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 36,
       "error": "",
@@ -115,7 +129,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 侧栏 overlay 模式与折叠位移",
       "status": "passed",
-      "durationMs": 1201,
+      "durationMs": 1241,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 43,
       "error": "",
@@ -130,6 +144,176 @@
           "src": "/reports/screenshots/layout/app-shell/case-5-0.png"
         }
       ]
+    }
+  ],
+  "unitCases": [
+    {
+      "title": "UAppAside 折叠使用 collapsedWidth 并派发 update:collapsed",
+      "status": "passed",
+      "durationMs": 10.099999994039536,
+      "file": "tests/app-shell.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UAppAside 折叠时优先显示 icon，其次显示文本 icon",
+      "status": "passed",
+      "durationMs": 1.9000000059604645,
+      "file": "tests/app-shell.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UAppAside 折叠按钮位置可切换，none 不渲染按钮",
+      "status": "passed",
+      "durationMs": 3,
+      "file": "tests/app-shell.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UAppAside header/footer 位置折叠后保留容器，避免内容跳动",
+      "status": "passed",
+      "durationMs": 2,
+      "file": "tests/app-shell.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UAppAside toggle 插槽自定义按钮内容，折叠后仍保留按钮",
+      "status": "passed",
+      "durationMs": 2.300000011920929,
+      "file": "tests/app-shell.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UAppAside compactTouch 下 overlay 模式以 left 与遮罩切换",
+      "status": "passed",
+      "durationMs": 2.7999999821186066,
+      "file": "tests/app-shell.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UAppShell 含页头时自动纵向排列",
+      "status": "passed",
+      "durationMs": 1.4000000059604645,
+      "file": "tests/app-shell.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UAppShell 仅侧栏与主内容时横向排列",
+      "status": "passed",
+      "durationMs": 1,
+      "file": "tests/app-shell.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UAppShell direction 可显式覆盖自动判断",
+      "status": "passed",
+      "durationMs": 0.800000011920929,
+      "file": "tests/app-shell.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UAppShell hasSider 可显式横向排列",
+      "status": "passed",
+      "durationMs": 1,
+      "file": "tests/app-shell.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UAppShell 页头与页脚高度、侧栏宽度可配置",
+      "status": "passed",
+      "durationMs": 1.399999976158142,
+      "file": "tests/app-shell.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UAppShell 根元素标签可替换",
+      "status": "passed",
+      "durationMs": 0.5,
+      "file": "tests/app-shell.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
     }
   ]
 }

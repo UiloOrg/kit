@@ -1,9 +1,10 @@
 {
-  "runId": "final-report",
-  "generatedAt": "2026-12-17T04:32:52.163Z",
+  "runId": "components-2026-12-17T09-13-56.074Z",
+  "generatedAt": "2026-12-17T09:37:26.594Z",
   "category": "overlay",
   "name": "tooltip",
   "label": "overlay/tooltip",
+  "kind": "component",
   "displayName": {
     "en": "UTooltip Tooltip",
     "zh": "UTooltip 文字提示"
@@ -14,6 +15,12 @@
     "functions": 100,
     "branches": 93.5
   },
+  "unitCoverage": {
+    "lines": 100,
+    "statements": 100,
+    "functions": 100,
+    "branches": 82.2
+  },
   "verdict": "pass",
   "passed": 3,
   "failed": 0,
@@ -22,11 +29,18 @@
   "mobile": 3,
   "shots": 10,
   "thumbnail": "/reports/screenshots/overlay/tooltip/case-0-0.png",
+  "unit": {
+    "cases": 11,
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "verdict": "pass"
+  },
   "cases": [
     {
       "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
       "status": "passed",
-      "durationMs": 850,
+      "durationMs": 967,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "error": "",
@@ -45,7 +59,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
       "status": "skipped",
-      "durationMs": 107,
+      "durationMs": 330,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "error": "",
@@ -59,7 +73,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 组件专项行为",
       "status": "skipped",
-      "durationMs": 108,
+      "durationMs": 136,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 33,
       "error": "",
@@ -73,7 +87,7 @@
     {
       "title": "tooltip.spec.ts › tooltip：位置、触发、延迟与受控状态",
       "status": "passed",
-      "durationMs": 1654,
+      "durationMs": 2002,
       "file": "tests/e2e/tooltip.spec.ts",
       "line": 4,
       "error": "",
@@ -108,7 +122,7 @@
     {
       "title": "tooltip.spec.ts › tooltip：初始打开、禁用关闭、关闭延迟与卸载清理",
       "status": "passed",
-      "durationMs": 1979,
+      "durationMs": 2226,
       "file": "tests/e2e/tooltip.spec.ts",
       "line": 44,
       "error": "",
@@ -135,6 +149,162 @@
           "src": "/reports/screenshots/overlay/tooltip/case-4-3.png"
         }
       ]
+    }
+  ],
+  "unitCases": [
+    {
+      "title": "UTooltip 全局 componentsDefault 的 update:open 处理器会执行",
+      "status": "passed",
+      "durationMs": 26.400000005960464,
+      "file": "tests/tooltip.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UTooltip 悬浮显示提示并在移出后隐藏",
+      "status": "passed",
+      "durationMs": 9.099999994039536,
+      "file": "tests/tooltip.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UTooltip 聚焦显示、Esc 关闭",
+      "status": "passed",
+      "durationMs": 4,
+      "file": "tests/tooltip.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UTooltip 失焦时关闭提示",
+      "status": "passed",
+      "durationMs": 3.0999999940395355,
+      "file": "tests/tooltip.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UTooltip 禁用时不显示",
+      "status": "passed",
+      "durationMs": 2,
+      "file": "tests/tooltip.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UTooltip 切换为禁用时关闭已打开的提示",
+      "status": "passed",
+      "durationMs": 3.399999976158142,
+      "file": "tests/tooltip.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "inline 预览 同时展示触发元素与气泡",
+      "status": "passed",
+      "durationMs": 1.7999999821186066,
+      "file": "tests/tooltip.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "inline 预览 支持打开与关闭延迟",
+      "status": "passed",
+      "durationMs": 306.5,
+      "file": "tests/tooltip.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "inline 预览 点击触发切换，并在外部按下时关闭",
+      "status": "passed",
+      "durationMs": 2.100000023841858,
+      "file": "tests/tooltip.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "inline 预览 受控 open 与箭头",
+      "status": "passed",
+      "durationMs": 2.399999976158142,
+      "file": "tests/tooltip.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "定位与箭头 按 placement 对齐并输出箭头偏移",
+      "status": "passed",
+      "durationMs": 2.9000000059604645,
+      "file": "tests/tooltip.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
     }
   ]
 }

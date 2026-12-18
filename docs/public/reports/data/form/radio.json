@@ -1,9 +1,10 @@
 {
-  "runId": "final-report",
-  "generatedAt": "2026-12-17T04:32:52.163Z",
+  "runId": "components-2026-12-17T09-13-56.074Z",
+  "generatedAt": "2026-12-17T09:37:26.594Z",
   "category": "form",
   "name": "radio",
   "label": "form/radio",
+  "kind": "component",
   "displayName": {
     "en": "URadio Radio",
     "zh": "URadio 单选框"
@@ -14,6 +15,12 @@
     "functions": 50,
     "branches": 94.1
   },
+  "unitCoverage": {
+    "lines": 100,
+    "statements": 100,
+    "functions": 100,
+    "branches": 100
+  },
   "verdict": "pass",
   "passed": 4,
   "failed": 0,
@@ -22,11 +29,18 @@
   "mobile": 3,
   "shots": 11,
   "thumbnail": "/reports/screenshots/form/radio/case-0-0.png",
+  "unit": {
+    "cases": 9,
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "verdict": "pass"
+  },
   "cases": [
     {
       "title": "coverage.spec.ts › radio：受控、非受控与只读变更事件",
       "status": "passed",
-      "durationMs": 1131,
+      "durationMs": 1686,
       "file": "tests/e2e/coverage.spec.ts",
       "line": 4,
       "error": "",
@@ -57,7 +71,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
       "status": "passed",
-      "durationMs": 811,
+      "durationMs": 857,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "error": "",
@@ -76,7 +90,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
       "status": "passed",
-      "durationMs": 814,
+      "durationMs": 781,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "error": "",
@@ -95,7 +109,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 组件专项行为",
       "status": "skipped",
-      "durationMs": 108,
+      "durationMs": 103,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 33,
       "error": "",
@@ -109,7 +123,7 @@
     {
       "title": "radio.spec.ts › radio：选择、状态、尺寸与按钮外观",
       "status": "passed",
-      "durationMs": 882,
+      "durationMs": 1060,
       "file": "tests/e2e/radio.spec.ts",
       "line": 9,
       "error": "",
@@ -140,6 +154,134 @@
           "src": "/reports/screenshots/form/radio/case-4-4.png"
         }
       ]
+    }
+  ],
+  "unitCases": [
+    {
+      "title": "URadio 受控选中态跟随 modelValue",
+      "status": "passed",
+      "durationMs": 11.699999988079071,
+      "file": "tests/radio.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "URadio 非受控 defaultChecked 与 change 事件",
+      "status": "passed",
+      "durationMs": 3.199999988079071,
+      "file": "tests/radio.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "URadio 只读时不回传且恢复选中态",
+      "status": "passed",
+      "durationMs": 1.300000011920929,
+      "file": "tests/radio.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "URadio 尺寸、外观与原生属性",
+      "status": "passed",
+      "durationMs": 1.5999999940395355,
+      "file": "tests/radio.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "URadio 禁用状态",
+      "status": "passed",
+      "durationMs": 1.7000000178813934,
+      "file": "tests/radio.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "URadio 默认插槽覆盖 label",
+      "status": "passed",
+      "durationMs": 1.5,
+      "file": "tests/radio.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "URadio 暴露 focus 与 blur",
+      "status": "passed",
+      "durationMs": 4.699999988079071,
+      "file": "tests/radio.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "URadio 入口导出组件并暴露根元素与输入元素",
+      "status": "passed",
+      "durationMs": 1.7000000178813934,
+      "file": "tests/radio.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "URadio 无标签且无默认插槽时不渲染标签区域",
+      "status": "passed",
+      "durationMs": 2.2999999821186066,
+      "file": "tests/radio.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
     }
   ]
 }

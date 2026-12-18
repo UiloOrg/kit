@@ -13,10 +13,14 @@ import { caseId, deviceOf, formatMs, isFailedStatus, statusVariant } from './rep
 
 type StatusFilter = 'all' | 'failed' | 'passed' | 'skipped';
 
-const props = defineProps<{ category: string; name: string }>();
+const props = defineProps<{ category: string; name: string; kind?: 'unit' | 'e2e' }>();
 const { data } = useDetail(props.category, props.name);
 const { lang } = useData();
 const zh = computed(() => lang.value.startsWith('zh'));
+const unitMode = computed(() => props.kind === 'unit');
+const dataCases = computed(
+  () => (unitMode.value ? data.value?.unitCases : data.value?.cases) ?? [],
+);
 
 const query = ref('');
 const statusFilter = ref<StatusFilter>('all');
@@ -41,7 +45,7 @@ const t = computed(() =>
           skipped: '跳过',
           interrupted: '中断',
         } as Record<string, string>,
-        devices: { pc: 'PC', mobile: '移动' } as Record<string, string>,
+        devices: { pc: 'PC', mobile: '移动', unit: '单元' } as Record<string, string>,
       }
     : {
         passed: 'Passed',
@@ -61,7 +65,7 @@ const t = computed(() =>
           skipped: 'Skipped',
           interrupted: 'Interrupted',
         } as Record<string, string>,
-        devices: { pc: 'PC', mobile: 'Mobile' } as Record<string, string>,
+        devices: { pc: 'PC', mobile: 'Mobile', unit: 'Unit' } as Record<string, string>,
       },
 );
 
@@ -69,7 +73,7 @@ const counts = computed(() => {
   let passed = 0;
   let failed = 0;
   let skipped = 0;
-  for (const item of data.value?.cases ?? []) {
+  for (const item of dataCases.value) {
     if (item.status === 'passed') passed += 1;
     else if (isFailedStatus(item.status)) failed += 1;
     else if (item.status === 'skipped') skipped += 1;
@@ -78,7 +82,7 @@ const counts = computed(() => {
 });
 
 const statusOptions = computed(() => [
-  { label: `${t.value.all} ${data.value?.cases.length ?? 0}`, value: 'all' },
+  { label: `${t.value.all} ${dataCases.value.length}`, value: 'all' },
   { label: `${t.value.failed} ${counts.value.failed}`, value: 'failed' },
   { label: `${t.value.passed} ${counts.value.passed}`, value: 'passed' },
   { label: `${t.value.skipped} ${counts.value.skipped}`, value: 'skipped' },
@@ -86,7 +90,7 @@ const statusOptions = computed(() => [
 
 const filtered = computed(() => {
   const keyword = query.value.trim().toLowerCase();
-  return (data.value?.cases ?? []).filter((item) => {
+  return dataCases.value.filter((item) => {
     if (statusFilter.value === 'failed' && !isFailedStatus(item.status)) return false;
     if (statusFilter.value === 'passed' && item.status !== 'passed') return false;
     if (statusFilter.value === 'skipped' && item.status !== 'skipped') return false;
@@ -98,9 +102,11 @@ const filtered = computed(() => {
 const columns = computed<TableColumn[]>(() => [
   { key: 'status', title: '', width: px(84) },
   { key: 'title', title: t.value.cases },
-  { key: 'device', title: t.value.device, width: px(76) },
+  ...(unitMode.value ? [] : [{ key: 'device', title: t.value.device, width: px(76) }]),
   { key: 'duration', title: t.value.duration, width: px(88), align: 'right' },
-  { key: 'shots', title: t.value.shots, width: px(70), align: 'right' },
+  ...(unitMode.value
+    ? []
+    : [{ key: 'shots', title: t.value.shots, width: px(70), align: 'right' }]),
 ]);
 
 const rows = computed<TableRow[]>(() =>
@@ -108,9 +114,9 @@ const rows = computed<TableRow[]>(() =>
     key: caseId(item),
     status: item.status,
     title: item.title,
-    device: t.value.devices[deviceOf(item.file)] ?? '',
+    device: unitMode.value ? t.value.devices.unit : (t.value.devices[deviceOf(item.file)] ?? ''),
     duration: formatMs(item.durationMs),
-    shots: item.shots.length,
+    shots: unitMode.value ? 0 : item.shots.length,
     href: `#${caseId(item)}`,
   })),
 );
@@ -139,7 +145,7 @@ function statusLabel(status: string): string {
         :aria-label="t.cases"
         @update:model-value="(value) => (statusFilter = String(value) as StatusFilter)"
       />
-      <span class="count">{{ filtered.length }} / {{ data.cases.length }}</span>
+      <span class="count">{{ filtered.length }} / {{ dataCases.length }}</span>
     </section>
 
     <UTable v-if="rows.length" :columns="columns" :rows="rows" row-key="key" striped>

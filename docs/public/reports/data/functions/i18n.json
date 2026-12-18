@@ -1,0 +1,150 @@
+{
+  "runId": "components-2026-12-17T09-13-56.074Z",
+  "generatedAt": "2026-12-17T09:37:26.594Z",
+  "category": "functions",
+  "name": "i18n",
+  "label": "functions/i18n",
+  "kind": "library",
+  "displayName": {
+    "en": "i18n",
+    "zh": "国际化"
+  },
+  "coverage": {
+    "lines": 100,
+    "statements": 100,
+    "functions": 100,
+    "branches": 95
+  },
+  "unitCoverage": {
+    "lines": 100,
+    "statements": 100,
+    "functions": 100,
+    "branches": 95
+  },
+  "verdict": "pass",
+  "passed": 1,
+  "failed": 0,
+  "skipped": 0,
+  "pc": 1,
+  "mobile": 0,
+  "shots": 2,
+  "thumbnail": "/reports/screenshots/functions/i18n/case-0-0.png",
+  "unit": {
+    "cases": 6,
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "verdict": "pass"
+  },
+  "cases": [
+    {
+      "title": "coverage.spec.ts › 国际化：重新导出、对象访问、回退与远程加载",
+      "status": "passed",
+      "durationMs": 756,
+      "file": "tests/e2e/coverage.spec.ts",
+      "line": 4,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "01-entry",
+          "src": "/reports/screenshots/functions/i18n/case-0-0.png"
+        },
+        {
+          "name": "02-result",
+          "src": "/reports/screenshots/functions/i18n/case-0-1.png"
+        }
+      ]
+    }
+  ],
+  "unitCases": [
+    {
+      "title": "入口导出 重新导出纯格式化与语言包核心",
+      "status": "passed",
+      "durationMs": 0.5,
+      "file": "tests/index.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "createVueI18n 对象访问与函数叶子",
+      "status": "passed",
+      "durationMs": 15.099999994039536,
+      "file": "tests/vue.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "createVueI18n 切换语言后响应式更新",
+      "status": "passed",
+      "durationMs": 1.199999988079071,
+      "file": "tests/vue.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "createVueI18n 缺失 key 与符号 key 安全返回，缺失语言回退兜底语言",
+      "status": "passed",
+      "durationMs": 0.6000000238418579,
+      "file": "tests/vue.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "createVueI18n loadLocale 无 loader 时直接返回",
+      "status": "passed",
+      "durationMs": 0.7999999821186066,
+      "file": "tests/vue.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "createVueI18n loadLocale 通过 loader 加载语言包并切换",
+      "status": "passed",
+      "durationMs": 1.9000000059604645,
+      "file": "tests/vue.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    }
+  ]
+}

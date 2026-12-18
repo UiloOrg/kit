@@ -5,17 +5,11 @@ import { UTag } from '@uilo/kit-tag';
 import { useData, withBase } from 'vitepress';
 import { computed, ref } from 'vue';
 
+import { COVERAGE_GOOD, reportDetailRoute, reportLocale } from '../../report-config.ts';
+
 import { useOverview } from './report-data';
 
-interface ComponentReport {
-  category: string;
-  name: string;
-  label: string;
-  displayName: { en: string; zh: string };
-  coverage: { lines: number | null } | null;
-  failed: number;
-  skipped: number;
-}
+import type { ComponentReport, Coverage } from './report-types';
 
 const { data } = useOverview();
 const { lang } = useData();
@@ -26,35 +20,62 @@ const t = computed(() =>
   zh.value
     ? {
         title: '需要关注',
-        reasonFail: '未通过',
-        reasonLow: '覆盖率 < 80%',
-        reasonMissing: '未采集覆盖率',
+        reasonFail: 'E2E 未通过',
+        reasonUnitFail: '单元未通过',
+        reasonLow: `E2E 覆盖率 < ${COVERAGE_GOOD}%`,
+        reasonUnitLow: `单元覆盖率 < ${COVERAGE_GOOD}%`,
+        reasonMissing: 'E2E 覆盖率未采集',
+        reasonUnitMissing: '单元覆盖率未采集',
         reasonSkipped: '含跳过用例',
         all: '展开全部',
         less: '收起',
-        empty: '没有需要关注的组件。',
+        empty: '没有需要关注的组件或类库。',
       }
     : {
         title: 'Needs attention',
-        reasonFail: 'Failed',
-        reasonLow: 'Coverage < 80%',
-        reasonMissing: 'Coverage not collected',
+        reasonFail: 'E2E failed',
+        reasonUnitFail: 'Unit failed',
+        reasonLow: `E2E coverage < ${COVERAGE_GOOD}%`,
+        reasonUnitLow: `Unit coverage < ${COVERAGE_GOOD}%`,
+        reasonMissing: 'E2E coverage not collected',
+        reasonUnitMissing: 'Unit coverage not collected',
         reasonSkipped: 'Has skipped cases',
         all: 'Show all',
         less: 'Show less',
-        empty: 'No components need attention.',
+        empty: 'No components or libraries need attention.',
       },
 );
 
+function coverageWarning(coverage: Coverage | null): number {
+  if (coverage === null) return 0;
+  const lines = coverage.lines;
+  return typeof lines === 'number' && lines < COVERAGE_GOOD ? 1 : 0;
+}
+
 function isWarning(item: ComponentReport): boolean {
-  const lines = item.coverage?.lines;
-  return item.failed > 0 || item.coverage === null || (typeof lines === 'number' && lines < 80);
+  return (
+    item.failed > 0 ||
+    item.unit.failed > 0 ||
+    item.coverage === null ||
+    item.unitCoverage === null ||
+    coverageWarning(item.coverage) > 0 ||
+    coverageWarning(item.unitCoverage) > 0 ||
+    item.skipped > 0 ||
+    item.unit.skipped > 0
+  );
 }
 
 function severity(item: ComponentReport): number {
-  if (item.failed > 0) return 0;
+  if (item.failed > 0 || item.unit.failed > 0) return 0;
   if (isWarning(item)) return 1;
   return 2;
+}
+
+function minCoverage(item: ComponentReport): number {
+  const values = [item.coverage?.lines, item.unitCoverage?.lines].filter(
+    (value): value is number => typeof value === 'number',
+  );
+  return values.length > 0 ? Math.min(...values) : 101;
 }
 
 function itemName(item: ComponentReport): string {
@@ -62,27 +83,25 @@ function itemName(item: ComponentReport): string {
 }
 
 function href(item: ComponentReport): string {
-  return withBase(`${zh.value ? '/zh-CN' : ''}/reports/${item.category}/${item.name}.html`);
+  return withBase(`${reportDetailRoute(item.category, item.name, reportLocale(zh.value))}.html`);
 }
 
 function reasons(item: ComponentReport): string[] {
   const list: string[] = [];
   if (item.failed > 0) list.push(t.value.reasonFail);
+  if (item.unit.failed > 0) list.push(t.value.reasonUnitFail);
   if (item.coverage === null) list.push(t.value.reasonMissing);
-  else if (typeof item.coverage.lines === 'number' && item.coverage.lines < 80) {
-    list.push(t.value.reasonLow);
-  }
-  if (item.skipped > 0) list.push(t.value.reasonSkipped);
+  else if (coverageWarning(item.coverage) > 0) list.push(t.value.reasonLow);
+  if (item.unitCoverage === null) list.push(t.value.reasonUnitMissing);
+  else if (coverageWarning(item.unitCoverage) > 0) list.push(t.value.reasonUnitLow);
+  if (item.skipped > 0 || item.unit.skipped > 0) list.push(t.value.reasonSkipped);
   return list;
 }
 
 const warnings = computed(() =>
-  ((data.value?.components ?? []) as ComponentReport[])
+  (data.value?.components ?? [])
     .filter(isWarning)
-    .sort(
-      (a, b) =>
-        severity(a) - severity(b) || (a.coverage?.lines ?? 101) - (b.coverage?.lines ?? 101),
-    ),
+    .sort((a, b) => severity(a) - severity(b) || minCoverage(a) - minCoverage(b)),
 );
 
 const visible = computed(() => (showAll.value ? warnings.value : warnings.value.slice(0, 6)));

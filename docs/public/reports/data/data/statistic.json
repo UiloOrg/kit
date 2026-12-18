@@ -1,9 +1,10 @@
 {
-  "runId": "final-report",
-  "generatedAt": "2026-12-17T04:32:52.163Z",
+  "runId": "components-2026-12-17T09-13-56.074Z",
+  "generatedAt": "2026-12-17T09:37:26.594Z",
   "category": "data",
   "name": "statistic",
   "label": "data/statistic",
+  "kind": "component",
   "displayName": {
     "en": "UStatistic Statistic",
     "zh": "UStatistic 统计数值"
@@ -14,6 +15,12 @@
     "functions": 100,
     "branches": 100
   },
+  "unitCoverage": {
+    "lines": 100,
+    "statements": 100,
+    "functions": 100,
+    "branches": 90.4
+  },
   "verdict": "pass",
   "passed": 3,
   "failed": 0,
@@ -22,11 +29,18 @@
   "mobile": 3,
   "shots": 4,
   "thumbnail": "/reports/screenshots/data/statistic/case-0-0.png",
+  "unit": {
+    "cases": 8,
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "verdict": "pass"
+  },
   "cases": [
     {
       "title": "coverage.spec.ts › statistic：无值与空字符串按空文本渲染",
       "status": "passed",
-      "durationMs": 543,
+      "durationMs": 468,
       "file": "tests/e2e/coverage.spec.ts",
       "line": 4,
       "error": "",
@@ -45,7 +59,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
       "status": "passed",
-      "durationMs": 766,
+      "durationMs": 772,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "error": "",
@@ -64,7 +78,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
       "status": "skipped",
-      "durationMs": 109,
+      "durationMs": 91,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "error": "",
@@ -78,7 +92,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 组件专项行为",
       "status": "skipped",
-      "durationMs": 105,
+      "durationMs": 106,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 36,
       "error": "",
@@ -92,7 +106,7 @@
     {
       "title": "statistic.spec.ts › statistic：数值与趋势渲染",
       "status": "passed",
-      "durationMs": 434,
+      "durationMs": 444,
       "file": "tests/e2e/statistic.spec.ts",
       "line": 4,
       "error": "",
@@ -111,6 +125,120 @@
           "src": "/reports/screenshots/data/statistic/case-4-1.png"
         }
       ]
+    }
+  ],
+  "unitCases": [
+    {
+      "title": "UStatistic 按千分位格式化整数",
+      "status": "passed",
+      "durationMs": 9,
+      "file": "tests/statistic.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UStatistic 支持固定精度与自定义分隔符",
+      "status": "passed",
+      "durationMs": 1.7999999821186066,
+      "file": "tests/statistic.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UStatistic 渲染前后缀与标题",
+      "status": "passed",
+      "durationMs": 1.9000000059604645,
+      "file": "tests/statistic.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UStatistic 自定义格式化优先于内置格式化",
+      "status": "passed",
+      "durationMs": 1.300000011920929,
+      "file": "tests/statistic.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UStatistic 非数字文本原样展示",
+      "status": "passed",
+      "durationMs": 1.399999976158142,
+      "file": "tests/statistic.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UStatistic 未提供数值时不渲染 NaN",
+      "status": "passed",
+      "durationMs": 1.600000023841858,
+      "file": "tests/statistic.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UStatistic 趋势提供方向类名与无障碍名称",
+      "status": "passed",
+      "durationMs": 2.699999988079071,
+      "file": "tests/statistic.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UStatistic 插槽覆盖标题、前后缀与数值",
+      "status": "passed",
+      "durationMs": 2.300000011920929,
+      "file": "tests/statistic.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
     }
   ]
 }

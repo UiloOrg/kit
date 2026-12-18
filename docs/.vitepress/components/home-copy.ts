@@ -1,3 +1,5 @@
+import { getKitHomeStats, kitVersion } from './home/kit-meta';
+
 export interface HomeFeature {
   icon: string;
   title: string;
@@ -8,7 +10,6 @@ export interface HomeStatLabels {
   components: string;
   packages: string;
   categories: string;
-  themes: string;
 }
 
 export interface HomeCardCopy {
@@ -83,11 +84,14 @@ export interface HomeCopy {
   };
 }
 
+const enStats = getKitHomeStats('en-US');
+const zhStats = getKitHomeStats('zh-CN');
+
 export const homeCopy: Record<'zh' | 'en', HomeCopy> = {
   en: {
     eyebrow: 'UILO KIT',
     title: 'More than a component library.\nA frontend capability suite.',
-    lead: '76 components as independent npm packages, with built-in responsive layout, pluggable routing, imperative APIs, sub-component passthrough, layered design tokens, and global defaults. Turn your UI library into infrastructure.',
+    lead: `${enStats.components} components as independent npm packages, with built-in responsive layout, pluggable routing, imperative APIs, sub-component passthrough, layered design tokens, and global defaults. Turn your UI library into infrastructure.`,
     primary: 'Get started',
     secondary: 'Browse components',
     playground: 'Open playground',
@@ -95,7 +99,7 @@ export const homeCopy: Record<'zh' | 'en', HomeCopy> = {
     install: 'pnpm add @uilo/kit',
     copyLabel: 'Copy install command',
     copiedLabel: 'Copied',
-    meta: ['Vue 3.5+', 'TypeScript', '76 components', 'SSR / Electron'],
+    meta: ['Vue 3.5+', 'TypeScript', `${enStats.components} components`, 'SSR / Electron'],
     hero: {
       cardTitle: 'Install application',
       cardBody: 'Choose a version and install it into your library.',
@@ -105,8 +109,8 @@ export const homeCopy: Record<'zh' | 'en', HomeCopy> = {
       cardBadge: 'Stable',
       listTitle: 'Recent installs',
       listRows: [
-        { name: 'Uilo Hub', version: '0.2.0', status: 'Installed' },
-        { name: 'Uilo Launcher', version: '0.2.0', status: 'Installed' },
+        { name: 'Uilo Hub', version: kitVersion, status: 'Installed' },
+        { name: 'Uilo Launcher', version: kitVersion, status: 'Installed' },
       ],
       progressLabel: 'Installing',
     },
@@ -114,7 +118,6 @@ export const homeCopy: Record<'zh' | 'en', HomeCopy> = {
       components: 'components',
       packages: 'packages',
       categories: 'categories',
-      themes: 'themes',
     },
     showcase: {
       eyebrow: 'Components',
@@ -239,13 +242,13 @@ export const homeCopy: Record<'zh' | 'en', HomeCopy> = {
     },
     cta: {
       title: 'Turn your component library into infrastructure.',
-      body: '76 components across 7 categories, with tokens, routing, config and overlays that stay extensible.',
+      body: `${enStats.components} components across ${enStats.categories} categories, with tokens, routing, config and overlays that stay extensible.`,
     },
   },
   zh: {
     eyebrow: 'UILO KIT',
     title: '不止组件库，\n是前端能力套件。',
-    lead: '76 个组件、独立 npm 包，内置响应式、可插拔路由、命令式调用、复合组件透传、三层 Design Tokens 与全局默认配置。把组件库变成可扩展的基础设施。',
+    lead: `${zhStats.components} 个组件、独立 npm 包，内置响应式、可插拔路由、命令式调用、复合组件透传、三层 Design Tokens 与全局默认配置。把组件库变成可扩展的基础设施。`,
     primary: '快速开始',
     secondary: '浏览组件',
     playground: '打开演练场',
@@ -253,7 +256,7 @@ export const homeCopy: Record<'zh' | 'en', HomeCopy> = {
     install: 'pnpm add @uilo/kit',
     copyLabel: '复制安装命令',
     copiedLabel: '已复制',
-    meta: ['Vue 3.5+', 'TypeScript', '76 个组件', 'SSR / Electron'],
+    meta: ['Vue 3.5+', 'TypeScript', `${zhStats.components} 个组件`, 'SSR / Electron'],
     hero: {
       cardTitle: '安装应用',
       cardBody: '选择版本并安装到你的应用库。',
@@ -263,8 +266,8 @@ export const homeCopy: Record<'zh' | 'en', HomeCopy> = {
       cardBadge: '稳定版',
       listTitle: '最近安装',
       listRows: [
-        { name: 'Uilo Hub', version: '0.2.0', status: '已安装' },
-        { name: 'Uilo Launcher', version: '0.2.0', status: '已安装' },
+        { name: 'Uilo Hub', version: kitVersion, status: '已安装' },
+        { name: 'Uilo Launcher', version: kitVersion, status: '已安装' },
       ],
       progressLabel: '安装中',
     },
@@ -272,7 +275,6 @@ export const homeCopy: Record<'zh' | 'en', HomeCopy> = {
       components: '个组件',
       packages: '个包',
       categories: '个分类',
-      themes: '套主题',
     },
     showcase: {
       eyebrow: '组件',
@@ -396,7 +398,7 @@ export const homeCopy: Record<'zh' | 'en', HomeCopy> = {
     },
     cta: {
       title: '把组件库变成你的基础设施。',
-      body: '76 个组件、7 个分类，从 tokens 到 location，都可配置、可扩展、可测试。',
+      body: `${zhStats.components} 个组件、${zhStats.categories} 个分类，从 tokens 到 location，都可配置、可扩展、可测试。`,
     },
   },
 };

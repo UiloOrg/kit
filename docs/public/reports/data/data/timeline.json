@@ -1,9 +1,10 @@
 {
-  "runId": "final-report",
-  "generatedAt": "2026-12-17T04:32:52.163Z",
+  "runId": "components-2026-12-17T09-13-56.074Z",
+  "generatedAt": "2026-12-17T09:37:26.594Z",
   "category": "data",
   "name": "timeline",
   "label": "data/timeline",
+  "kind": "component",
   "displayName": {
     "en": "UTimeline Timeline",
     "zh": "UTimeline 时间轴"
@@ -12,7 +13,13 @@
     "lines": 100,
     "statements": 100,
     "functions": 100,
-    "branches": 82.8
+    "branches": 82.7
+  },
+  "unitCoverage": {
+    "lines": 100,
+    "statements": 100,
+    "functions": 100,
+    "branches": 100
   },
   "verdict": "pass",
   "passed": 2,
@@ -22,11 +29,18 @@
   "mobile": 3,
   "shots": 3,
   "thumbnail": "/reports/screenshots/data/timeline/case-0-0.png",
+  "unit": {
+    "cases": 6,
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "verdict": "pass"
+  },
   "cases": [
     {
       "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
       "status": "passed",
-      "durationMs": 804,
+      "durationMs": 868,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "error": "",
@@ -45,7 +59,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
       "status": "skipped",
-      "durationMs": 106,
+      "durationMs": 110,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "error": "",
@@ -73,7 +87,7 @@
     {
       "title": "timeline.spec.ts › timeline：交替与倒序布局",
       "status": "passed",
-      "durationMs": 465,
+      "durationMs": 505,
       "file": "tests/e2e/timeline.spec.ts",
       "line": 4,
       "error": "",
@@ -92,6 +106,92 @@
           "src": "/reports/screenshots/data/timeline/case-3-1.png"
         }
       ]
+    }
+  ],
+  "unitCases": [
+    {
+      "title": "UTimeline 使用 ol/li 语义并渲染标题、时间与正文",
+      "status": "passed",
+      "durationMs": 12.400000005960464,
+      "file": "tests/timeline.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UTimeline 支持语义节点颜色",
+      "status": "passed",
+      "durationMs": 1.800000011920929,
+      "file": "tests/timeline.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UTimeline 支持左右、交替与倒序布局",
+      "status": "passed",
+      "durationMs": 2.7999999821186066,
+      "file": "tests/timeline.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UTimeline 支持小尺寸",
+      "status": "passed",
+      "durationMs": 2.100000023841858,
+      "file": "tests/timeline.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UTimeline 条目可独立渲染并省略空区块",
+      "status": "passed",
+      "durationMs": 2.2999999821186066,
+      "file": "tests/timeline.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UTimeline 支持自定义节点、标题与时间插槽",
+      "status": "passed",
+      "durationMs": 1.5,
+      "file": "tests/timeline.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
     }
   ]
 }

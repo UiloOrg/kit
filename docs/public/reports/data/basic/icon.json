@@ -1,9 +1,10 @@
 {
-  "runId": "final-report",
-  "generatedAt": "2026-12-17T04:32:52.163Z",
+  "runId": "components-2026-12-17T09-13-56.074Z",
+  "generatedAt": "2026-12-17T09:37:26.594Z",
   "category": "basic",
   "name": "icon",
   "label": "basic/icon",
+  "kind": "component",
   "displayName": {
     "en": "UIcon Icon",
     "zh": "UIcon 图标"
@@ -12,7 +13,13 @@
     "lines": 100,
     "statements": 100,
     "functions": 100,
-    "branches": 92.6
+    "branches": 92.5
+  },
+  "unitCoverage": {
+    "lines": 100,
+    "statements": 100,
+    "functions": 100,
+    "branches": 100
   },
   "verdict": "pass",
   "passed": 3,
@@ -22,11 +29,18 @@
   "mobile": 4,
   "shots": 6,
   "thumbnail": "/reports/screenshots/basic/icon/case-0-0.png",
+  "unit": {
+    "cases": 10,
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "verdict": "pass"
+  },
   "cases": [
     {
       "title": "icon.spec.ts › icon：预置、全量、颜色与描边",
       "status": "passed",
-      "durationMs": 920,
+      "durationMs": 1061,
       "file": "tests/e2e/icon.spec.ts",
       "line": 4,
       "error": "",
@@ -57,7 +71,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
       "status": "passed",
-      "durationMs": 783,
+      "durationMs": 840,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 21,
       "error": "",
@@ -76,7 +90,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
       "status": "skipped",
-      "durationMs": 113,
+      "durationMs": 110,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 27,
       "error": "",
@@ -90,7 +104,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 组件专项行为",
       "status": "skipped",
-      "durationMs": 107,
+      "durationMs": 91,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 34,
       "error": "",
@@ -104,7 +118,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 示例排版：标题不被挤压换行",
       "status": "passed",
-      "durationMs": 847,
+      "durationMs": 890,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 41,
       "error": "",
@@ -119,6 +133,148 @@
           "src": "/reports/screenshots/basic/icon/case-4-0.png"
         }
       ]
+    }
+  ],
+  "unitCases": [
+    {
+      "title": "UIcon 默认装饰性图标不进入可访问树",
+      "status": "passed",
+      "durationMs": 18.299999982118607,
+      "file": "tests/icon.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UIcon 提供 label 时作为图片暴露给辅助技术",
+      "status": "passed",
+      "durationMs": 2,
+      "file": "tests/icon.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UIcon 尺寸档位映射到 16 / 20 / 24px",
+      "status": "passed",
+      "durationMs": 2.300000011920929,
+      "file": "tests/icon.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UIcon 支持像素尺寸与旋转态",
+      "status": "passed",
+      "durationMs": 2.4000000059604645,
+      "file": "tests/icon.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UIcon 支持颜色与描边宽度",
+      "status": "passed",
+      "durationMs": 3.9000000059604645,
+      "file": "tests/icon.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UIcon name 渲染预置图标",
+      "status": "passed",
+      "durationMs": 3.199999988079071,
+      "file": "tests/icon.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UIcon 插槽覆盖 name",
+      "status": "passed",
+      "durationMs": 2.5999999940395355,
+      "file": "tests/icon.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "预置图标 具名组件可独立使用并透传可访问名称",
+      "status": "passed",
+      "durationMs": 2.699999988079071,
+      "file": "tests/icon.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "预置图标 注册表覆盖全部预置名称且路径非空",
+      "status": "passed",
+      "durationMs": 3.2000000178813934,
+      "file": "tests/icon.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "预置图标 未显式传 size 时跟随全局配置",
+      "status": "passed",
+      "durationMs": 4.5999999940395355,
+      "file": "tests/icon.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
     }
   ]
 }

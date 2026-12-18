@@ -1,17 +1,21 @@
 import { execFileSync } from 'node:child_process';
-import { readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { KIT_CATEGORIES } from '../categories.ts';
+import { COMPONENT_TEST_PORT, TEST_RUN_ID_ENV } from '../docs/.vitepress/report-config.ts';
+import { componentTestRunDir } from '../docs/.vitepress/report-paths.ts';
+import { sanitizeSfcTagPseudoLines } from './coverage-postprocess.mjs';
+
 const root = fileURLToPath(new URL('..', import.meta.url));
-const categories = ['basic', 'form', 'feedback', 'layout', 'navigation', 'overlay', 'data'];
 const runId =
-  process.env.UILO_TEST_RUN_ID ?? `components-${new Date().toISOString().replaceAll(':', '-')}`;
-const PORT = 4175;
+  process.env[TEST_RUN_ID_ENV] ?? `components-${new Date().toISOString().replaceAll(':', '-')}`;
+const playwrightCli = join(root, 'node_modules', 'playwright', 'cli.js');
 
 function portPids() {
   try {
-    return execFileSync('lsof', ['-ti', `tcp:${PORT}`], { encoding: 'utf8' })
+    return execFileSync('lsof', ['-ti', `tcp:${COMPONENT_TEST_PORT}`], { encoding: 'utf8' })
       .trim()
       .split('\n')
       .filter(Boolean);
@@ -37,15 +41,16 @@ function waitPortFree(timeoutMs = 15_000) {
   const started = Date.now();
   while (portPids().length > 0) {
     if (Date.now() - started > timeoutMs) {
-      throw new Error(`端口 ${PORT} 仍被占用，无法启动隔离的测试服务`);
+      throw new Error(`端口 ${COMPONENT_TEST_PORT} 仍被占用，无法启动隔离的测试服务`);
     }
     Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 200);
   }
 }
 
-const components = [];
-for (const category of categories) {
-  const categoryDir = join(root, 'packages', category);
+const items = [];
+const setupFailures = [];
+for (const category of KIT_CATEGORIES) {
+  const categoryDir = join(root, category.dir);
   let entries = [];
   try {
     entries = readdirSync(categoryDir, { withFileTypes: true });
@@ -53,56 +58,87 @@ for (const category of categories) {
     continue;
   }
   for (const entry of entries.filter((item) => item.isDirectory())) {
-    const componentDir = join(categoryDir, entry.name);
+    const itemDir = join(categoryDir, entry.name);
+    let pkg;
     try {
-      statSync(join(componentDir, 'playwright.config.ts'));
-      statSync(join(componentDir, 'tests', 'e2e'));
-      const pkg = JSON.parse(readFileSync(join(componentDir, 'package.json'), 'utf8'));
-      components.push({ category, name: entry.name, pkgName: pkg.name });
+      pkg = JSON.parse(readFileSync(join(itemDir, 'package.json'), 'utf8'));
     } catch {
-      // 没有独立 E2E 的组件跳过
+      continue;
+    }
+    try {
+      statSync(join(itemDir, 'playwright.config.ts'));
+      statSync(join(itemDir, 'tests', 'e2e'));
+      items.push({ category: category.id, name: entry.name, pkgName: pkg.name, dir: itemDir });
+    } catch {
+      setupFailures.push({ category: category.id, name: entry.name, pkgName: pkg.name });
     }
   }
 }
 
-console.info(`组件测试（PC + 移动端）：${components.length} 个组件，runId=${runId}`);
+if (setupFailures.length > 0) {
+  console.error(
+    `缺少 E2E 配置：${setupFailures.map((item) => `${item.category}/${item.name}`).join('、')}`,
+  );
+  process.exitCode = 1;
+}
+
+console.info(`组件与类库测试（单元 + E2E）：${items.length} 个，runId=${runId}`);
 const failures = [];
 const unitFailures = [];
-for (const [index, component] of components.entries()) {
-  const prefix = `[${index + 1}/${components.length}] ${component.category}/${component.name}`;
+for (const [index, item] of items.entries()) {
+  const prefix = `[${index + 1}/${items.length}] ${item.category}/${item.name}`;
+  const artifacts = componentTestRunDir(item.dir, runId);
+  const unitDir = join(artifacts, 'unit');
+  const coverageDir = join(artifacts, 'coverage');
+  rmSync(unitDir, { recursive: true, force: true });
+  rmSync(coverageDir, { recursive: true, force: true });
+  mkdirSync(join(unitDir, 'coverage'), { recursive: true });
   try {
-    execFileSync('pnpm', ['--filter', component.pkgName, 'exec', 'vitest', 'run'], {
-      cwd: root,
-      env: { ...process.env, CI: '1' },
-      stdio: 'pipe',
-      encoding: 'utf8',
-      timeout: 180_000,
-    });
-  } catch {
+    execFileSync(
+      'pnpm',
+      [
+        '--filter',
+        item.pkgName,
+        'exec',
+        'vitest',
+        'run',
+        '--reporter=json',
+        `--outputFile=${join(unitDir, 'report.json')}`,
+        '--isolate=false',
+        '--coverage',
+        `--coverage.reportsDirectory=${join(unitDir, 'coverage')}`,
+        '--coverage.reporter=json-summary',
+        '--coverage.reporter=json',
+        '--coverage.include=src/**',
+        '--coverage.exclude=**/*.d.ts',
+        '--coverage.reportOnFailure',
+      ],
+      {
+        cwd: root,
+        env: { ...process.env, CI: '1' },
+        stdio: 'pipe',
+        encoding: 'utf8',
+        timeout: 240_000,
+      },
+    );
+  } catch (error) {
     console.error(`${prefix} 单元测试失败`);
-    unitFailures.push(component);
+    unitFailures.push(item);
+    if (!existsSync(join(unitDir, 'report.json'))) {
+      const output = `${error.stdout ?? ''}${error.stderr ?? ''}`;
+      console.error(output.trim().split('\n').slice(-8).join('\n'));
+    }
   }
+  sanitizeSfcTagPseudoLines(join(unitDir, 'coverage'));
   releasePort();
   waitPortFree();
-  rmSync(
-    join(
-      root,
-      'packages',
-      component.category,
-      component.name,
-      'tests',
-      'artifacts',
-      runId,
-      'coverage',
-    ),
-    { recursive: true, force: true },
-  );
+  rmSync(coverageDir, { recursive: true, force: true });
   try {
-    execFileSync('pnpm', ['--filter', component.pkgName, 'exec', 'playwright', 'test'], {
-      cwd: root,
+    execFileSync(process.execPath, [playwrightCli, 'test'], {
+      cwd: item.dir,
       env: {
         ...process.env,
-        UILO_TEST_RUN_ID: runId,
+        [TEST_RUN_ID_ENV]: runId,
         UILO_E2E_COVERAGE: '1',
         CI: '1',
       },
@@ -115,21 +151,23 @@ for (const [index, component] of components.entries()) {
     const output = `${error.stdout ?? ''}${error.stderr ?? ''}`;
     const lastLines = output.trim().split('\n').slice(-8).join('\n');
     console.error(`${prefix} ✗\n${lastLines}`);
-    failures.push(component);
+    failures.push(item);
   }
 }
 
 const failedCount = new Set([...failures, ...unitFailures]).size;
-console.info(`组件测试完成：通过 ${components.length - failedCount}，失败 ${failedCount}`);
+console.info(
+  `测试完成：通过 ${items.length - failedCount}，失败 ${failedCount + setupFailures.length}`,
+);
 if (unitFailures.length > 0) {
   console.error(
-    `单元测试失败组件：${unitFailures.map((item) => `${item.category}/${item.name}`).join('、')}`,
+    `单元测试失败：${unitFailures.map((item) => `${item.category}/${item.name}`).join('、')}`,
   );
 }
 try {
   execFileSync('node', [join(root, 'scripts', 'collect-component-report.mjs')], {
     cwd: root,
-    env: { ...process.env, UILO_TEST_RUN_ID: runId },
+    env: { ...process.env, [TEST_RUN_ID_ENV]: runId },
     stdio: 'inherit',
     timeout: 120_000,
   });
@@ -137,4 +175,6 @@ try {
   process.exitCode = 1;
 }
 
-if (failures.length > 0 || unitFailures.length > 0) process.exitCode = 1;
+if (failures.length > 0 || unitFailures.length > 0 || setupFailures.length > 0) {
+  process.exitCode = 1;
+}

@@ -1,9 +1,10 @@
 {
-  "runId": "final-report",
-  "generatedAt": "2026-12-17T04:32:52.163Z",
+  "runId": "components-2026-12-17T09-13-56.074Z",
+  "generatedAt": "2026-12-17T09:37:26.594Z",
   "category": "layout",
   "name": "card",
   "label": "layout/card",
+  "kind": "component",
   "displayName": {
     "en": "UCard Card",
     "zh": "UCard 卡片"
@@ -14,6 +15,12 @@
     "functions": 100,
     "branches": 76.9
   },
+  "unitCoverage": {
+    "lines": 100,
+    "statements": 100,
+    "functions": 100,
+    "branches": 75
+  },
   "verdict": "pass",
   "passed": 2,
   "failed": 0,
@@ -22,11 +29,18 @@
   "mobile": 3,
   "shots": 2,
   "thumbnail": "/reports/screenshots/layout/card/case-0-0.png",
+  "unit": {
+    "cases": 3,
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "verdict": "pass"
+  },
   "cases": [
     {
       "title": "card.spec.ts › card：标题、变体、封面与悬停",
       "status": "passed",
-      "durationMs": 556,
+      "durationMs": 476,
       "file": "tests/e2e/card.spec.ts",
       "line": 4,
       "error": "",
@@ -45,7 +59,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
       "status": "passed",
-      "durationMs": 871,
+      "durationMs": 862,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "error": "",
@@ -64,7 +78,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
       "status": "skipped",
-      "durationMs": 108,
+      "durationMs": 107,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "error": "",
@@ -78,13 +92,57 @@
     {
       "title": "mobile.spec.ts › 移动端 · 组件专项行为",
       "status": "skipped",
-      "durationMs": 108,
+      "durationMs": 113,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 33,
       "error": "",
       "stdout": "",
       "stderr": "",
       "annotations": ["skip: 该组件无移动端专项行为"],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    }
+  ],
+  "unitCases": [
+    {
+      "title": "UCard 渲染标题、副标题与头/脚插槽",
+      "status": "passed",
+      "durationMs": 12.600000023841858,
+      "file": "tests/card.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UCard 应用变体与内边距类名",
+      "status": "passed",
+      "durationMs": 1.699999988079071,
+      "file": "tests/card.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UCard 渲染封面并支持悬停抬升",
+      "status": "passed",
+      "durationMs": 2.199999988079071,
+      "file": "tests/card.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
       "evidence": "not-applicable",
       "retries": 0,
       "shots": []

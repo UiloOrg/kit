@@ -1,0 +1,80 @@
+{
+  "runId": "components-2026-12-17T09-13-56.074Z",
+  "generatedAt": "2026-12-17T09:37:26.594Z",
+  "category": "hooks",
+  "name": "use-id",
+  "label": "hooks/use-id",
+  "kind": "library",
+  "displayName": {
+    "en": "Unique ID",
+    "zh": "唯一 ID"
+  },
+  "coverage": {
+    "lines": 100,
+    "statements": 100,
+    "functions": 100,
+    "branches": 100
+  },
+  "unitCoverage": {
+    "lines": 100,
+    "statements": 100,
+    "functions": 100,
+    "branches": 100
+  },
+  "verdict": "pass",
+  "passed": 1,
+  "failed": 0,
+  "skipped": 0,
+  "pc": 1,
+  "mobile": 0,
+  "shots": 2,
+  "thumbnail": "/reports/screenshots/hooks/use-id/case-0-0.png",
+  "unit": {
+    "cases": 1,
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "verdict": "pass"
+  },
+  "cases": [
+    {
+      "title": "coverage.spec.ts › useId · 覆盖默认前缀、自定义前缀与重渲染稳定性",
+      "status": "passed",
+      "durationMs": 826,
+      "file": "tests/e2e/coverage.spec.ts",
+      "line": 4,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "01-entry",
+          "src": "/reports/screenshots/hooks/use-id/case-0-0.png"
+        },
+        {
+          "name": "02-result",
+          "src": "/reports/screenshots/hooks/use-id/case-0-1.png"
+        }
+      ]
+    }
+  ],
+  "unitCases": [
+    {
+      "title": "useId 在组件内生成带前缀的稳定 id",
+      "status": "passed",
+      "durationMs": 11.199999988079071,
+      "file": "tests/use-id.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    }
+  ]
+}

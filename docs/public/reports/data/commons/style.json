@@ -1,0 +1,164 @@
+{
+  "runId": "components-2026-12-17T09-13-56.074Z",
+  "generatedAt": "2026-12-17T09:37:26.594Z",
+  "category": "commons",
+  "name": "style",
+  "label": "commons/style",
+  "kind": "library",
+  "displayName": {
+    "en": "Base style",
+    "zh": "初始化样式"
+  },
+  "coverage": {
+    "lines": 100,
+    "statements": 100,
+    "functions": 33.3,
+    "branches": 70
+  },
+  "unitCoverage": {
+    "lines": 100,
+    "statements": 100,
+    "functions": 66.6,
+    "branches": 75
+  },
+  "verdict": "pass",
+  "passed": 1,
+  "failed": 0,
+  "skipped": 0,
+  "pc": 1,
+  "mobile": 0,
+  "shots": 2,
+  "thumbnail": "/reports/screenshots/commons/style/case-0-0.png",
+  "unit": {
+    "cases": 7,
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "verdict": "pass"
+  },
+  "cases": [
+    {
+      "title": "coverage.spec.ts › 桌面 · 覆盖：初始化样式与作用域 API",
+      "status": "passed",
+      "durationMs": 845,
+      "file": "tests/e2e/coverage.spec.ts",
+      "line": 4,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "01-entry",
+          "src": "/reports/screenshots/commons/style/case-0-0.png"
+        },
+        {
+          "name": "02-result",
+          "src": "/reports/screenshots/commons/style/case-0-1.png"
+        }
+      ]
+    }
+  ],
+  "unitCases": [
+    {
+      "title": "初始化样式 始终加载 tokens 变量",
+      "status": "passed",
+      "durationMs": 2.7000000178813934,
+      "file": "tests/style.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "初始化样式 默认只初始化 kit 组件，不改宿主站点",
+      "status": "passed",
+      "durationMs": 2.7999999821186066,
+      "file": "tests/style.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "初始化样式 配置 global 后才初始化整站",
+      "status": "passed",
+      "durationMs": 2.9000000059604645,
+      "file": "tests/style.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "初始化样式 焦点外圈默认关闭",
+      "status": "passed",
+      "durationMs": 1.9000000059604645,
+      "file": "tests/style.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "初始化样式 滚动条默认不接管，仅显式 opt-in 时使用细轨",
+      "status": "passed",
+      "durationMs": 1.2000000178813934,
+      "file": "tests/style.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "初始化样式 导出样式作用域接口并可恢复",
+      "status": "passed",
+      "durationMs": 0.8999999761581421,
+      "file": "tests/style.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "初始化样式 setStyleMode 恢复到宿主原有的作用域属性",
+      "status": "passed",
+      "durationMs": 0.800000011920929,
+      "file": "tests/style.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    }
+  ]
+}

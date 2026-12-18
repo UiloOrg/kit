@@ -1,9 +1,10 @@
 {
-  "runId": "final-report",
-  "generatedAt": "2026-12-17T04:32:52.163Z",
+  "runId": "components-2026-12-17T09-13-56.074Z",
+  "generatedAt": "2026-12-17T09:37:26.594Z",
   "category": "form",
   "name": "switch",
   "label": "form/switch",
+  "kind": "component",
   "displayName": {
     "en": "USwitch Switch",
     "zh": "USwitch 开关"
@@ -14,6 +15,12 @@
     "functions": 50,
     "branches": 100
   },
+  "unitCoverage": {
+    "lines": 100,
+    "statements": 100,
+    "functions": 100,
+    "branches": 100
+  },
   "verdict": "pass",
   "passed": 5,
   "failed": 0,
@@ -22,11 +29,18 @@
   "mobile": 3,
   "shots": 12,
   "thumbnail": "/reports/screenshots/form/switch/case-0-0.png",
+  "unit": {
+    "cases": 10,
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "verdict": "pass"
+  },
   "cases": [
     {
       "title": "coverage.spec.ts › switch：beforeChange 拒绝时保持原状态并结束加载",
       "status": "passed",
-      "durationMs": 1105,
+      "durationMs": 1050,
       "file": "tests/e2e/coverage.spec.ts",
       "line": 4,
       "error": "",
@@ -53,7 +67,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
       "status": "passed",
-      "durationMs": 785,
+      "durationMs": 964,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "error": "",
@@ -72,7 +86,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
       "status": "passed",
-      "durationMs": 781,
+      "durationMs": 823,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "error": "",
@@ -91,7 +105,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 组件专项行为",
       "status": "passed",
-      "durationMs": 780,
+      "durationMs": 791,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 33,
       "error": "",
@@ -110,7 +124,7 @@
     {
       "title": "switch.spec.ts › switch：切换、状态、尺寸、颜色与异步确认",
       "status": "passed",
-      "durationMs": 1984,
+      "durationMs": 2164,
       "file": "tests/e2e/switch.spec.ts",
       "line": 7,
       "error": "",
@@ -145,6 +159,148 @@
           "src": "/reports/screenshots/form/switch/case-4-5.png"
         }
       ]
+    }
+  ],
+  "unitCases": [
+    {
+      "title": "USwitch 点击切换并暴露 switch 语义",
+      "status": "passed",
+      "durationMs": 15.799999982118607,
+      "file": "tests/switch.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "USwitch 非受控 defaultChecked 与内部状态",
+      "status": "passed",
+      "durationMs": 6.4000000059604645,
+      "file": "tests/switch.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "USwitch 禁用时忽略点击",
+      "status": "passed",
+      "durationMs": 2.4000000059604645,
+      "file": "tests/switch.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "USwitch 只读时忽略点击但保持可聚焦",
+      "status": "passed",
+      "durationMs": 1.5999999940395355,
+      "file": "tests/switch.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "USwitch 加载中阻止切换并标记 aria-busy",
+      "status": "passed",
+      "durationMs": 2.800000011920929,
+      "file": "tests/switch.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "USwitch 异步 beforeChange 通过后切换，等待期间显示 busy",
+      "status": "passed",
+      "durationMs": 3.5999999940395355,
+      "file": "tests/switch.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "USwitch beforeChange 返回 false 或 reject 时取消",
+      "status": "passed",
+      "durationMs": 3.5,
+      "file": "tests/switch.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "USwitch 支持 lg 尺寸、token 颜色与表单属性",
+      "status": "passed",
+      "durationMs": 2,
+      "file": "tests/switch.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "USwitch 支持外部标签与透传 class",
+      "status": "passed",
+      "durationMs": 1.7000000178813934,
+      "file": "tests/switch.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "USwitch 暴露 focus 与 blur",
+      "status": "passed",
+      "durationMs": 3.399999976158142,
+      "file": "tests/switch.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
     }
   ]
 }

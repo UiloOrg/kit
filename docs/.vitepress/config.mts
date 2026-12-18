@@ -8,74 +8,66 @@ import githubDark from '@shikijs/themes/github-dark';
 import ts from 'typescript';
 import { defineConfig, postcssIsolateStyles } from 'vitepress';
 
+import { KIT_CATEGORIES } from '../../categories.ts';
+
 import changelogSidebar from './changelog-sidebar.json' with { type: 'json' };
 import { linkPlugin } from './markdown-links.mjs';
 import { tableComponentPlugin } from './markdown-table.mjs';
 import mobileTouchMedia from './mobile-touch-media.mjs';
 import { monacoNlsPlugin } from './playground/monaco-nls-transform.mjs';
+import { REPORTS_ROUTE, reportDetailRoute, reportsOverviewLink } from './report-config.ts';
+import { reportsIndexFile } from './report-paths.ts';
 import { shikiTheme } from './shiki';
 import sidebar from './sidebar.json' with { type: 'json' };
+
+import type { ReportLocale } from './report-config.ts';
+import type { ReportIndex } from './theme/components/report-types.ts';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const repoRoot = fileURLToPath(new URL('../../../..', import.meta.url));
 const PACKAGE_JSON = 'package.json';
 const require = createRequire(join(repoRoot, PACKAGE_JSON));
-const packagesDir = join(root, 'packages');
-const CATEGORIES = ['basic', 'form', 'feedback', 'layout', 'navigation', 'overlay', 'data'];
-
-interface ReportIndexEntry {
-  category: string;
-  name: string;
-  label: string;
-  displayName: { en: string; zh: string };
-}
-
-const REPORT_CATEGORY_LABELS: Record<string, { en: string; zh: string }> = {
-  basic: { en: 'Basic', zh: '基础' },
-  form: { en: 'Form', zh: '表单' },
-  feedback: { en: 'Feedback', zh: '反馈' },
-  layout: { en: 'Layout', zh: '布局' },
-  navigation: { en: 'Navigation', zh: '导航' },
-  overlay: { en: 'Overlay', zh: '浮层' },
-  data: { en: 'Data Display', zh: '数据展示' },
-};
 
 const reportIndex = (() => {
   try {
-    return JSON.parse(
-      readFileSync(join(root, 'docs', 'public', 'reports', 'data', 'index.json'), 'utf8'),
-    ) as { components: ReportIndexEntry[] };
+    const parsed = JSON.parse(readFileSync(reportsIndexFile(root), 'utf8')) as {
+      components?: ReportIndex['components'];
+    };
+    return { components: parsed.components ?? [] };
   } catch {
-    return { components: [] };
+    return { components: [] as ReportIndex['components'] };
   }
 })();
 
-const reportSidebar = (locale: 'en' | 'zh') => {
-  const prefix = locale === 'zh' ? '/zh-CN/reports' : '/reports';
-  const groups = CATEGORIES.map((category) => ({
-    text: REPORT_CATEGORY_LABELS[category][locale],
+const reportSidebar = (locale: ReportLocale) => {
+  const language = locale === 'zh' ? 'zh-CN' : 'en-US';
+  const groups = KIT_CATEGORIES.map((category) => ({
+    text: category.label[language],
     collapsed: false,
     items: reportIndex.components
-      .filter((item) => item.category === category)
+      .filter((item) => item.category === category.id)
       .map((item) => ({
         text: (locale === 'zh' ? item.displayName?.zh : item.displayName?.en) || item.label,
-        link: `${prefix}/${item.category}/${item.name}`,
+        link: reportDetailRoute(item.category, item.name, locale),
       })),
   })).filter((group) => group.items.length > 0);
-  return [{ text: locale === 'zh' ? '总览' : 'Overview', link: `${prefix}/` }, ...groups];
+  return [
+    { text: locale === 'zh' ? '总览' : 'Overview', link: reportsOverviewLink(locale) },
+    ...groups,
+  ];
 };
 
 const alias = async (): Promise<Record<string, string>> => {
   const pairs: [string, string][] = [];
-  for (const category of [...CATEGORIES, 'commons', 'hooks', 'functions']) {
+  for (const category of KIT_CATEGORIES) {
     let entries;
     try {
-      entries = await readdir(join(packagesDir, category), { withFileTypes: true });
+      entries = await readdir(join(root, category.dir), { withFileTypes: true });
     } catch {
       continue;
     }
     for (const entry of entries.filter((item) => item.isDirectory())) {
-      const dir = join(packagesDir, category, entry.name);
+      const dir = join(root, category.dir, entry.name);
       const entryFile = join(dir, 'src', 'index.ts');
       try {
         await readFile(entryFile);
@@ -153,12 +145,12 @@ const readOptionalText = async (file: string): Promise<string | null> => {
   }
 };
 
-const packageDirs = async (category: string): Promise<string[]> => {
-  const entries = await readOptionalDir(join(packagesDir, category));
+const packageDirs = async (categoryDir: string): Promise<string[]> => {
+  const entries = await readOptionalDir(join(root, categoryDir));
   if (!entries) return [];
   return entries
     .filter((entry) => entry.isDirectory())
-    .map((entry) => join(packagesDir, category, entry.name));
+    .map((entry) => join(root, categoryDir, entry.name));
 };
 
 const loadTypeSources = async (dir: string): Promise<[string, string][]> => {
@@ -324,8 +316,8 @@ const collectTypeDeclarations = async (): Promise<{
 }> => {
   const declarations: Record<string, string[]> = {};
   const imports: Record<string, string[]> = {};
-  for (const category of [...CATEGORIES, 'commons', 'hooks', 'functions']) {
-    for (const dir of await packageDirs(category)) {
+  for (const category of KIT_CATEGORIES) {
+    for (const dir of await packageDirs(category.dir)) {
       await collectFromPackage(dir, declarations, imports);
     }
   }
@@ -348,14 +340,14 @@ const nav = {
     { text: 'Components', link: '/components/' },
     { text: 'Playground', link: '/playground' },
     { text: 'Changelog', link: '/changelog/' },
-    { text: 'Test reports', link: '/reports/' },
+    { text: 'Test reports', link: reportsOverviewLink('en') },
   ],
   'zh-CN': [
     { text: '指南', link: '/zh-CN/guide/' },
     { text: '组件', link: '/zh-CN/components/' },
     { text: '演练场', link: '/zh-CN/playground' },
     { text: '更新日志', link: '/zh-CN/changelog/' },
-    { text: '测试报告', link: '/zh-CN/reports/' },
+    { text: '测试报告', link: reportsOverviewLink('zh') },
   ],
 };
 
@@ -460,7 +452,7 @@ export default defineConfig({
     ['meta', { name: 'text-scale', content: 'scale' }],
   ],
   srcExclude: ['agents/**', 'agents.local/**'],
-  ignoreDeadLinks: [/^\/reports\//],
+  ignoreDeadLinks: [new RegExp(`^${REPORTS_ROUTE}/`)],
   markdown: {
     theme: shikiTheme,
     lineNumbers: false,
@@ -505,7 +497,7 @@ export default defineConfig({
           '/guide/': guideSidebar['en-US'],
           '/components/': sidebar['en-US'],
           '/changelog/': changelogSidebar['en-US'],
-          '/reports/': reportSidebar('en'),
+          [reportsOverviewLink('en')]: reportSidebar('en'),
         },
         outline: { level: [2, 3], label: 'On this page' },
         darkModeSwitchLabel: 'Appearance',
@@ -543,7 +535,7 @@ export default defineConfig({
           '/zh-CN/guide/': guideSidebar['zh-CN'],
           '/zh-CN/components/': sidebar['zh-CN'],
           '/zh-CN/changelog/': changelogSidebar['zh-CN'],
-          '/zh-CN/reports/': reportSidebar('zh'),
+          [reportsOverviewLink('zh')]: reportSidebar('zh'),
         },
         outline: { level: [2, 3], label: '本页目录' },
         darkModeSwitchLabel: '外观',

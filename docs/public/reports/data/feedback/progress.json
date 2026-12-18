@@ -1,9 +1,10 @@
 {
-  "runId": "final-report",
-  "generatedAt": "2026-12-17T04:32:52.163Z",
+  "runId": "components-2026-12-17T09-13-56.074Z",
+  "generatedAt": "2026-12-17T09:37:26.594Z",
   "category": "feedback",
   "name": "progress",
   "label": "feedback/progress",
+  "kind": "component",
   "displayName": {
     "en": "UProgress Progress",
     "zh": "UProgress 进度条"
@@ -12,7 +13,13 @@
     "lines": 100,
     "statements": 100,
     "functions": 100,
-    "branches": 95.5
+    "branches": 95.4
+  },
+  "unitCoverage": {
+    "lines": 100,
+    "statements": 100,
+    "functions": 100,
+    "branches": 89.4
   },
   "verdict": "pass",
   "passed": 2,
@@ -22,11 +29,18 @@
   "mobile": 3,
   "shots": 3,
   "thumbnail": "/reports/screenshots/feedback/progress/case-0-0.png",
+  "unit": {
+    "cases": 5,
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "verdict": "pass"
+  },
   "cases": [
     {
       "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
       "status": "passed",
-      "durationMs": 836,
+      "durationMs": 876,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "error": "",
@@ -73,7 +87,7 @@
     {
       "title": "progress.spec.ts › progress：确定、不确定、条纹与格式化",
       "status": "passed",
-      "durationMs": 406,
+      "durationMs": 460,
       "file": "tests/e2e/progress.spec.ts",
       "line": 4,
       "error": "",
@@ -92,6 +106,78 @@
           "src": "/reports/screenshots/feedback/progress/case-3-1.png"
         }
       ]
+    }
+  ],
+  "unitCases": [
+    {
+      "title": "UProgress 暴露进度语义",
+      "status": "passed",
+      "durationMs": 8.099999994039536,
+      "file": "tests/progress.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UProgress 显示百分比",
+      "status": "passed",
+      "durationMs": 1.199999988079071,
+      "file": "tests/progress.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UProgress 夹紧越界值并支持格式化文本",
+      "status": "passed",
+      "durationMs": 1,
+      "file": "tests/progress.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UProgress 不确定进度移除 valuenow 并标记 busy",
+      "status": "passed",
+      "durationMs": 1.800000011920929,
+      "file": "tests/progress.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UProgress 支持条纹与流动条纹",
+      "status": "passed",
+      "durationMs": 1.199999988079071,
+      "file": "tests/progress.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
     }
   ]
 }

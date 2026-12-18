@@ -1,9 +1,10 @@
 {
-  "runId": "final-report",
-  "generatedAt": "2026-12-17T04:32:52.163Z",
+  "runId": "components-2026-12-17T09-13-56.074Z",
+  "generatedAt": "2026-12-17T09:37:26.594Z",
   "category": "basic",
   "name": "badge",
   "label": "basic/badge",
+  "kind": "component",
   "displayName": {
     "en": "UBadge Badge",
     "zh": "UBadge 徽标"
@@ -12,7 +13,13 @@
     "lines": 100,
     "statements": 100,
     "functions": 100,
-    "branches": 96.6
+    "branches": 96.5
+  },
+  "unitCoverage": {
+    "lines": 100,
+    "statements": 100,
+    "functions": 100,
+    "branches": 100
   },
   "verdict": "pass",
   "passed": 3,
@@ -22,11 +29,18 @@
   "mobile": 4,
   "shots": 5,
   "thumbnail": "/reports/screenshots/basic/badge/case-0-0.png",
+  "unit": {
+    "cases": 6,
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "verdict": "pass"
+  },
   "cases": [
     {
       "title": "badge.spec.ts › badge：语义、数值、显隐、圆点与提示",
       "status": "passed",
-      "durationMs": 658,
+      "durationMs": 647,
       "file": "tests/e2e/badge.spec.ts",
       "line": 4,
       "error": "",
@@ -53,7 +67,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
       "status": "passed",
-      "durationMs": 798,
+      "durationMs": 787,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 21,
       "error": "",
@@ -72,7 +86,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
       "status": "skipped",
-      "durationMs": 94,
+      "durationMs": 505,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 27,
       "error": "",
@@ -86,7 +100,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 组件专项行为",
       "status": "skipped",
-      "durationMs": 108,
+      "durationMs": 198,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 34,
       "error": "",
@@ -100,7 +114,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 示例排版：标题不被挤压换行",
       "status": "passed",
-      "durationMs": 778,
+      "durationMs": 1062,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 41,
       "error": "",
@@ -115,6 +129,92 @@
           "src": "/reports/screenshots/basic/badge/case-4-0.png"
         }
       ]
+    }
+  ],
+  "unitCases": [
+    {
+      "title": "UBadge 渲染文本与语义类名",
+      "status": "passed",
+      "durationMs": 8.699999988079071,
+      "file": "tests/badge.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UBadge 圆点模式提供可访问名称",
+      "status": "passed",
+      "durationMs": 1.0999999940395355,
+      "file": "tests/badge.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UBadge 无文本圆点按装饰性内容处理",
+      "status": "passed",
+      "durationMs": 1,
+      "file": "tests/badge.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UBadge 支持原生 title",
+      "status": "passed",
+      "durationMs": 1.5999999940395355,
+      "file": "tests/badge.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UBadge 数字值支持上限、0 与隐藏",
+      "status": "passed",
+      "durationMs": 1.9000000059604645,
+      "file": "tests/badge.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UBadge 自定义背景色",
+      "status": "passed",
+      "durationMs": 1.5,
+      "file": "tests/badge.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
     }
   ]
 }

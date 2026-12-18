@@ -1,30 +1,38 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
+import { readdirSync, readFileSync, realpathSync } from 'node:fs';
 import { mkdir, mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { describe, it } from 'node:test';
 
+import { KIT_CATEGORIES } from '../../categories.ts';
+
 const kitRoot = resolve(import.meta.dirname, '../..');
-const generator = resolve(kitRoot, '../cli/packages/docs/src/generate.mjs');
+const generator = realpathSync(resolve(kitRoot, 'node_modules/@uilo/cli-docs/src/generate.mjs'));
 const packageRoot = join(kitRoot, 'packages');
 
-const EXTRAS = [
-  ['commons/style', 'kit-style'],
-  ['commons/config', 'kit-config'],
-  ['functions/overlay', 'kit-overlay'],
-  ['hooks/use-controllable-state', 'kit-use-controllable-state'],
-  ['hooks/use-id', 'kit-use-id'],
-  ['hooks/use-async-action', 'kit-use-async-action'],
-  ['functions/clipboard', 'kit-clipboard'],
-  ['functions/canvas', 'kit-canvas'],
-  ['functions/script', 'kit-script'],
-  ['functions/env', 'kit-env'],
-  ['functions/navigation', 'kit-navigation'],
-  ['functions/i18n', 'kit-i18n'],
-];
+const EXTRAS = KIT_CATEGORIES.filter((category) => category.kind === 'library').flatMap(
+  (category) => {
+    const categoryDir = join(kitRoot, category.dir);
+    return readdirSync(categoryDir, { withFileTypes: true })
+      .filter((entry) => entry.isDirectory())
+      .map((entry) => {
+        const dir = `${category.id}/${entry.name}`;
+        const manifest = JSON.parse(
+          readFileSync(join(categoryDir, entry.name, 'package.json'), 'utf8'),
+        );
+        return [dir, String(manifest.name).replace(/^@uilo\//, '')];
+      });
+  },
+);
 
 describe('非组件文档', () => {
+  it('库包清单由 categories.ts 的 library 分类目录扫描得到', () => {
+    assert.ok(EXTRAS.length > 0);
+    assert.equal(new Set(EXTRAS.map(([dir]) => dir)).size, EXTRAS.length);
+  });
+
   it('每个非组件包都有中英文文档源且只写正文', async () => {
     const headings = (text) => (text.match(/^## /gm) ?? []).length;
     for (const [dir, slug] of EXTRAS) {
@@ -69,8 +77,8 @@ describe('非组件文档', () => {
       const en = await readFile(join(docs, 'components', `${slug}.md`), 'utf8');
       const zh = await readFile(join(docs, 'zh-CN', 'components', `${slug}.md`), 'utf8');
 
-      assert.match(en, /^---\ntitle: .+ @uilo\/kit-[\w-]+\n---/);
-      assert.match(zh, /^---\ntitle: .+ @uilo\/kit-[\w-]+\n---/);
+      assert.match(en, /^---\ntitle: "?.+ @uilo\/kit-[\w-]+"?\n---/);
+      assert.match(zh, /^---\ntitle: "?.+ @uilo\/kit-[\w-]+"?\n---/);
       assert.match(en, /## Install\n\n```bash\npnpm add @uilo\/kit-[\w-]+\n```/);
       assert.match(zh, /## 安装\n\n```bash\npnpm add @uilo\/kit-[\w-]+\n```/);
       assert.match(en, /## Usage/);

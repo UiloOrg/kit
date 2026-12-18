@@ -1,9 +1,10 @@
 {
-  "runId": "final-report",
-  "generatedAt": "2026-12-17T04:32:52.163Z",
+  "runId": "components-2026-12-17T09-13-56.074Z",
+  "generatedAt": "2026-12-17T09:37:26.594Z",
   "category": "layout",
   "name": "tabs",
   "label": "layout/tabs",
+  "kind": "component",
   "displayName": {
     "en": "UTabs Tabs",
     "zh": "UTabs 标签页"
@@ -12,7 +13,13 @@
     "lines": 100,
     "statements": 100,
     "functions": 94.1,
-    "branches": 94.9
+    "branches": 94.8
+  },
+  "unitCoverage": {
+    "lines": 100,
+    "statements": 100,
+    "functions": 94.1,
+    "branches": 87.2
   },
   "verdict": "pass",
   "passed": 6,
@@ -22,11 +29,18 @@
   "mobile": 3,
   "shots": 8,
   "thumbnail": "/reports/screenshots/layout/tabs/case-0-0.png",
+  "unit": {
+    "cases": 14,
+    "passed": 14,
+    "failed": 0,
+    "skipped": 0,
+    "verdict": "pass"
+  },
   "cases": [
     {
       "title": "coverage.spec.ts › tabs：键盘导航与禁用项跳过",
       "status": "passed",
-      "durationMs": 630,
+      "durationMs": 546,
       "file": "tests/e2e/coverage.spec.ts",
       "line": 4,
       "error": "",
@@ -45,7 +59,7 @@
     {
       "title": "coverage.spec.ts › tabs：滚动联动、外部面板定位、实例访问与卸载",
       "status": "passed",
-      "durationMs": 615,
+      "durationMs": 610,
       "file": "tests/e2e/coverage.spec.ts",
       "line": 43,
       "error": "",
@@ -64,7 +78,7 @@
     {
       "title": "coverage.spec.ts › tabs：show-all 展开与收起",
       "status": "passed",
-      "durationMs": 473,
+      "durationMs": 586,
       "file": "tests/e2e/coverage.spec.ts",
       "line": 95,
       "error": "",
@@ -83,7 +97,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
       "status": "passed",
-      "durationMs": 788,
+      "durationMs": 804,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "error": "",
@@ -102,7 +116,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
       "status": "passed",
-      "durationMs": 845,
+      "durationMs": 820,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "error": "",
@@ -121,7 +135,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 组件专项行为",
       "status": "skipped",
-      "durationMs": 110,
+      "durationMs": 150,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 33,
       "error": "",
@@ -135,7 +149,7 @@
     {
       "title": "tabs.spec.ts › tabs：示例渲染与高级能力",
       "status": "passed",
-      "durationMs": 538,
+      "durationMs": 710,
       "file": "tests/e2e/tabs.spec.ts",
       "line": 4,
       "error": "",
@@ -158,6 +172,204 @@
           "src": "/reports/screenshots/layout/tabs/case-6-2.png"
         }
       ]
+    }
+  ],
+  "unitCases": [
+    {
+      "title": "UTabs 默认激活首个可用项并渲染面板",
+      "status": "passed",
+      "durationMs": 13.099999994039536,
+      "file": "tests/tabs.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UTabs 点击切换并发出双向绑定事件",
+      "status": "passed",
+      "durationMs": 4.199999988079071,
+      "file": "tests/tabs.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UTabs 禁用项不可点击",
+      "status": "passed",
+      "durationMs": 1.800000011920929,
+      "file": "tests/tabs.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UTabs 形态、均分与吸顶样式生效",
+      "status": "passed",
+      "durationMs": 3.0999999940395355,
+      "file": "tests/tabs.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UTabs 支持居中、标签间距与右侧操作区",
+      "status": "passed",
+      "durationMs": 2.0999999940395355,
+      "file": "tests/tabs.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UTabs subComponents 配置内部吸顶并暴露实例",
+      "status": "passed",
+      "durationMs": 4,
+      "file": "tests/tabs.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UTabs 方向键与 Home/End 切换并跳过禁用项",
+      "status": "passed",
+      "durationMs": 14.800000011920929,
+      "file": "tests/tabs.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UTabs 溢出时展示全部切换并发出状态事件",
+      "status": "passed",
+      "durationMs": 57.900000005960464,
+      "file": "tests/tabs.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UTabs 展开后收起按钮保持可见并可收回",
+      "status": "passed",
+      "durationMs": 57.29999998211861,
+      "file": "tests/tabs.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UTabs 动画时长写入 CSS 变量",
+      "status": "passed",
+      "durationMs": 2.199999988079071,
+      "file": "tests/tabs.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UTabs scrollspy 按面板位置更新激活项",
+      "status": "passed",
+      "durationMs": 54.19999998807907,
+      "file": "tests/tabs.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UTabs scrollspy 模式下点击切换滚动到面板并扣除吸顶偏移",
+      "status": "passed",
+      "durationMs": 4,
+      "file": "tests/tabs.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UTabs 卸载时断开观察并取消挂起的滚动帧",
+      "status": "passed",
+      "durationMs": 2.800000011920929,
+      "file": "tests/tabs.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UTabs 图标、下划线与全部插槽可自定义",
+      "status": "passed",
+      "durationMs": 1.800000011920929,
+      "file": "tests/tabs.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
     }
   ]
 }

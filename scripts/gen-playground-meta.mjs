@@ -1,48 +1,17 @@
 #!/usr/bin/env node
-import { readdir, readFile, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { existsSync } from 'node:fs';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const root = new URL('../', import.meta.url).pathname;
-const packagesDir = join(root, 'packages');
-const categories = ['basic', 'form', 'feedback', 'layout', 'navigation', 'overlay', 'data'];
+import { createComponentApiResolver } from './lib/component-api.mjs';
+import { collectKitPackages } from './lib/kit-packages.mjs';
+
+const defaultRoot = fileURLToPath(new URL('..', import.meta.url));
 
 const read = (file) => readFile(file, 'utf8');
 
-const parseMembers = (source, name) => {
-  const match = source.match(new RegExp(`export interface ${name} \\{([\\s\\S]*?)\\n\\}`));
-  if (!match) return [];
-  return [...match[1].matchAll(/^\s{2}(?:['"]([^'"]+)['"]|(\w+))\??:/gm)].map(
-    (item) => item[1] ?? item[2],
-  );
-};
-
-const parseTypeValues = (source, type) => {
-  const literals = [...type.matchAll(/'([^']+)'|"([^"]+)"/g)].map((item) => item[1] ?? item[2]);
-  if (literals.length) return [...new Set(literals)];
-  if (type === 'boolean') return ['true', 'false'];
-  if (!/^[A-Za-z_$][\w$]*$/.test(type)) return [];
-  const alias = source.match(new RegExp(`export type ${type} = ([^;]+);`));
-  const values = [...(alias?.[1] ?? '').matchAll(/'([^']+)'|"([^"]+)"/g)].map(
-    (item) => item[1] ?? item[2],
-  );
-  return [...new Set(values)];
-};
-
-const parseProps = (source) => {
-  const match = source.match(/export interface Props \{([\s\S]*?)\n\}/);
-  if (!match) return [];
-  const props = [];
-  for (const line of match[1].split('\n')) {
-    const member = line.match(/^\s{2}(\w+)\??:\s*([^;]+);/);
-    if (!member) continue;
-    const type = member[2].trim().replace(/\s+/g, ' ');
-    const values = parseTypeValues(source, type);
-    props.push(values.length ? { name: member[1], type, values } : { name: member[1], type });
-  }
-  return props;
-};
-
-const resolveModule = async (srcDir, spec) => {
+const resolveModulePath = (srcDir, spec) => {
   if (!spec.startsWith('.')) return null;
   const base = join(srcDir, spec);
   const candidates =
@@ -50,13 +19,19 @@ const resolveModule = async (srcDir, spec) => {
       ? [base]
       : [`${base}.ts`, `${base}.vue`, join(base, 'index.ts')];
   for (const candidate of candidates) {
-    try {
-      return await read(candidate);
-    } catch {
-      continue;
-    }
+    if (existsSync(candidate)) return candidate;
   }
   return null;
+};
+
+const resolveModule = async (srcDir, spec) => {
+  const file = resolveModulePath(srcDir, spec);
+  if (!file) return null;
+  try {
+    return await read(file);
+  } catch {
+    return null;
+  }
 };
 
 const valueNames = (source) =>
@@ -77,6 +52,23 @@ const namedReExports = (source) =>
 
 const starReExports = (source) =>
   [...source.matchAll(/export\s*\*\s*from\s*['"]([^'"]+)['"]/g)].map((match) => match[1]);
+
+const collectComponentFiles = (source, srcDir, componentFiles) => {
+  for (const match of source.matchAll(/export\s*\{([^}]+)\}\s*from\s*['"]([^'"]+\.vue)['"]/g)) {
+    const file = resolveModulePath(srcDir, match[2]);
+    if (!file) continue;
+    for (const item of match[1].split(',')) {
+      const name = item
+        .trim()
+        .replace(/^type\s+/, '')
+        .split(/\s+as\s+/)
+        .pop();
+      if (name && name.startsWith('U') && !componentFiles.has(name)) {
+        componentFiles.set(name, file);
+      }
+    }
+  }
+};
 
 const addComponents = (components, names) => {
   for (const name of names) {
@@ -99,20 +91,21 @@ const mergeNamedExport = async ({ spec, names }, context) => {
 };
 
 const mergeStarExport = async (spec, context) => {
-  const { srcDir, seen, components, values } = context;
+  const { srcDir, seen, components, values, componentFiles } = context;
   if (seen.has(spec)) return;
   seen.add(spec);
   const target = await resolveModule(srcDir, spec);
   if (!target) return;
-  const nested = await parseExports(target, srcDir, seen);
+  const nested = await parseExports(target, srcDir, seen, componentFiles);
   for (const name of nested.functions) values.add(name);
   addComponents(components, nested.components);
 };
 
-const parseExports = async (source, srcDir, seen = new Set()) => {
+const parseExports = async (source, srcDir, seen = new Set(), componentFiles = new Map()) => {
   const components = componentNames(source);
   const values = new Set(valueNames(source));
-  const context = { srcDir, seen, components, values };
+  const context = { srcDir, seen, components, values, componentFiles };
+  collectComponentFiles(source, srcDir, componentFiles);
   for (const exported of namedReExports(source)) {
     await mergeNamedExport(exported, context);
   }
@@ -122,93 +115,59 @@ const parseExports = async (source, srcDir, seen = new Set()) => {
   return {
     components,
     functions: [...values].filter((name) => !components.includes(name)),
+    componentFiles,
   };
 };
 
-const collect = async (dir) => {
-  const entries = await readdir(dir, { withFileTypes: true });
-  const result = [];
-  for (const entry of entries.filter((item) => item.isDirectory())) {
-    const pkgDir = join(dir, entry.name);
-    const indexFile = join(pkgDir, 'src', 'index.ts');
-    let index;
-    try {
-      index = await read(indexFile);
-    } catch {
-      continue;
-    }
-    const pkg = JSON.parse(await read(join(pkgDir, 'package.json')));
-    const { components, functions } = await parseExports(index, join(pkgDir, 'src'));
-    let props = [];
-    let typesSource = '';
-    try {
-      const typesFile = (await readdir(join(pkgDir, 'src'))).find((file) =>
-        file.endsWith('.types.ts'),
-      );
-      if (typesFile) {
-        typesSource = await read(join(pkgDir, 'src', typesFile));
-        props = parseProps(typesSource);
-      }
-    } catch {
-      props = [];
-    }
-    const events = parseMembers(typesSource, 'Emits');
-    const slots = parseMembers(typesSource, 'Slots');
-    result.push({ package: pkg.name, components, functions, props, events, slots });
-  }
-  return result;
-};
+const emptyApi = () => ({ props: [], events: [], slots: [] });
 
-const collectFlat = async (dir, names) => {
-  const result = [];
-  for (const name of names) {
-    const pkgDir = join(dir, name);
-    try {
-      const pkg = JSON.parse(await read(join(pkgDir, 'package.json')));
-      const index = await read(join(pkgDir, 'src', 'index.ts'));
-      const { components, functions } = await parseExports(index, join(pkgDir, 'src'));
-      result.push({ package: pkg.name, components, functions, props: [], events: [], slots: [] });
-    } catch {
-      continue;
-    }
+const collectPackage = async (identity, resolver) => {
+  const pkgDir = identity.path;
+  const srcDir = join(pkgDir, 'src');
+  let index;
+  try {
+    index = await read(join(srcDir, 'index.ts'));
+  } catch {
+    return null;
   }
-  return result;
-};
-
-const main = async () => {
-  const groups = [];
-  for (const category of categories) {
-    try {
-      groups.push(...(await collect(join(packagesDir, category))));
-    } catch {
-      continue;
-    }
-  }
-  const flatNames = async (category) => {
-    try {
-      const entries = await readdir(join(packagesDir, category), { withFileTypes: true });
-      return entries.filter((entry) => entry.isDirectory()).map((entry) => entry.name);
-    } catch {
-      return [];
-    }
-  };
-  for (const category of ['commons', 'functions', 'hooks']) {
-    groups.push(...(await collectFlat(join(packagesDir, category), await flatNames(category))));
-  }
-
-  const components = groups.flatMap((group) =>
-    group.components.map((name) => ({
+  const componentFiles = new Map();
+  const { components, functions } = await parseExports(index, srcDir, new Set(), componentFiles);
+  const componentMeta = components.map((name) => {
+    const direct = join(srcDir, `${name}.vue`);
+    const file = componentFiles.get(name) ?? (existsSync(direct) ? direct : null);
+    const api = file ? resolver.extract(file) : emptyApi();
+    return {
       name,
-      package: group.package,
-      props: group.props,
-      events: group.events,
-      slots: group.slots,
-    })),
-  );
+      package: identity.packageName,
+      props: api.props,
+      events: api.events,
+      slots: api.slots,
+    };
+  });
+  return { package: identity.packageName, components: componentMeta, functions };
+};
+
+export async function generatePlaygroundMeta({ root = defaultRoot } = {}) {
+  const resolver = createComponentApiResolver({ root });
+  const identities = collectKitPackages(root);
+  const groups = [];
+  for (const identity of identities) {
+    const group = await collectPackage(identity, resolver);
+    if (group) groups.push(group);
+  }
+
+  const components = groups.flatMap((group) => group.components);
   const functions = groups.flatMap((group) =>
     group.functions.map((name) => ({ name, package: group.package })),
   );
   const packages = [...new Set(groups.map((group) => group.package))].sort();
+  const packageMeta = identities.map((identity) => ({
+    package: identity.packageName,
+    category: identity.category,
+    dir: identity.dir,
+    slug: identity.slug,
+    kind: identity.kind,
+  }));
 
   const lines = [
     '// 由 scripts/gen-playground-meta.mjs 生成，禁止手改。',
@@ -226,11 +185,21 @@ const main = async () => {
     '  slots: string[];',
     '}',
     '',
+    'export interface PackageMeta {',
+    '  package: string;',
+    '  category: string;',
+    '  dir: string;',
+    '  slug: string;',
+    "  kind: 'component' | 'library';",
+    '}',
+    '',
     `export const components: ComponentMeta[] = ${JSON.stringify(components, null, 2)};`,
     '',
     `export const functions: { name: string; package: string }[] = ${JSON.stringify(functions, null, 2)};`,
     '',
     `export const packages: string[] = ${JSON.stringify(packages, null, 2)};`,
+    '',
+    `export const packageMeta: PackageMeta[] = ${JSON.stringify(packageMeta, null, 2)};`,
     '',
     `export const vueApis: string[] = ${JSON.stringify(
       [
@@ -253,11 +222,13 @@ const main = async () => {
     )};`,
     '',
   ];
-  await writeFile(
-    join(root, 'docs', '.vitepress', 'playground', 'meta.ts'),
-    `${lines.join('\n')}\n`,
-  );
+  const metaFile = join(root, 'docs', '.vitepress', 'playground', 'meta.ts');
+  await mkdir(dirname(metaFile), { recursive: true });
+  await writeFile(metaFile, `${lines.join('\n')}\n`);
   console.log(`[playground] 生成 ${components.length} 个组件、${functions.length} 个函数提示`);
-};
+  return { components, functions, packages, packageMeta, metaFile };
+}
 
-await main();
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  await generatePlaygroundMeta();
+}

@@ -4,8 +4,8 @@ import { join } from 'node:path';
 
 import { siteUrl } from '@uilo/config/docs';
 
-const componentRoots = ['basic', 'form', 'feedback', 'layout', 'navigation', 'overlay', 'data'];
-const extraRoots = ['commons', 'hooks', 'functions'];
+import { collectKitPackages } from './lib/kit-packages.mjs';
+
 const kitRoot = process.cwd();
 const brandDir = join(kitRoot, 'docs', 'public', 'brand');
 const brandAssets = ['uilo-kit-lockup.svg', 'uilo-kit-lockup-dark.svg'];
@@ -24,12 +24,6 @@ const onlySet = onlyOption
   : null;
 const errors = [];
 let generated = 0;
-
-const slugOf = (name) =>
-  name
-    .replace(/^U/, '')
-    .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
-    .toLowerCase();
 
 const countOf = (text, pattern) => (text.match(pattern) ?? []).length;
 
@@ -100,6 +94,23 @@ const ensureBrandAssets = (dir) => {
   for (const file of brandAssets) copyFileSync(join(brandDir, file), join(target, file));
 };
 
+const generateRootReadme = () => {
+  const command = useDocsBin ? process.execPath : 'pnpm';
+  const args = useDocsBin
+    ? [docsBin, '--root', '.', '--standalone']
+    : ['exec', 'uilo-docs', '--root', '.', '--standalone'];
+  try {
+    execFileSync(command, args, {
+      cwd: kitRoot,
+      stdio: 'ignore',
+      timeout: 120_000,
+    });
+    generated += 1;
+  } catch (error) {
+    errors.push(`@uilo/kit：根 README 生成失败（${error.message}）`);
+  }
+};
+
 const syncReadme = (dir, pkg, { slug, sections, examples = [] }) => {
   ensureBrandAssets(dir);
   if (!generate(dir, pkg)) return;
@@ -120,31 +131,28 @@ const syncReadme = (dir, pkg, { slug, sections, examples = [] }) => {
   }
 };
 
-const syncComponent = (dir, pkg) => {
+const examplesOf = (dir) => {
   const examplesDir = join(dir, 'examples');
-  const examples = existsSync(examplesDir)
+  return existsSync(examplesDir)
     ? readdirSync(examplesDir).filter(
         (file) =>
           file.endsWith('.vue') && !file.endsWith('.en-US.vue') && !file.endsWith('.zh-CN.vue'),
       )
     : [];
-  syncReadme(dir, pkg, {
-    slug: slugOf(pkg.uilo.name),
+};
+
+const syncComponent = (identity) => {
+  syncReadme(identity.path, identity.manifest, {
+    slug: identity.slug,
     sections: componentSections,
-    examples,
+    examples: examplesOf(identity.path),
   });
 };
 
-const syncExtra = (dir, pkg) => {
-  const examplesDir = join(dir, 'examples');
-  const examples = existsSync(examplesDir)
-    ? readdirSync(examplesDir).filter(
-        (file) =>
-          file.endsWith('.vue') && !file.endsWith('.en-US.vue') && !file.endsWith('.zh-CN.vue'),
-      )
-    : [];
-  syncReadme(dir, pkg, {
-    slug: pkg.name.replace(/^@[^/]+\//, ''),
+const syncExtra = (identity) => {
+  const examples = examplesOf(identity.path);
+  syncReadme(identity.path, identity.manifest, {
+    slug: identity.slug,
     sections: (locale) => [
       ...extraSections(locale),
       ...(examples.length > 0 ? [locale === 'en-US' ? '## Examples' : '## 示例'] : []),
@@ -153,29 +161,16 @@ const syncExtra = (dir, pkg) => {
   });
 };
 
-const walk = (root, onPackage) => {
-  const rootDir = join(kitRoot, 'packages', root);
-  if (!existsSync(rootDir)) return;
-  for (const entry of readdirSync(rootDir, { withFileTypes: true })) {
-    if (!entry.isDirectory()) continue;
-    const dir = join(rootDir, entry.name);
-    const manifestFile = join(dir, 'package.json');
-    if (!existsSync(manifestFile)) continue;
-    if (onlySet && !onlySet.has(`${root}/${entry.name}`)) continue;
-    onPackage(dir, JSON.parse(readFileSync(manifestFile, 'utf8')));
-  }
-};
+if (!onlySet) generateRootReadme();
 
-for (const root of componentRoots) {
-  walk(root, (dir, pkg) => {
-    if (typeof pkg.uilo?.name === 'string') syncComponent(dir, pkg);
-  });
-}
-for (const root of extraRoots) {
-  walk(root, (dir, pkg) => {
-    const hasContent = existsSync(join(dir, 'content', 'zh-CN.md'));
-    if (typeof pkg.uilo?.name !== 'string' && hasContent) syncExtra(dir, pkg);
-  });
+for (const identity of collectKitPackages(kitRoot)) {
+  if (onlySet && !onlySet.has(`${identity.category}/${identity.dir}`)) continue;
+  if (identity.kind === 'component') {
+    syncComponent(identity);
+    continue;
+  }
+  const hasContent = existsSync(join(identity.path, 'content', 'zh-CN.md'));
+  if (hasContent) syncExtra(identity);
 }
 if (!onlySet) {
   for (const name of ['tokens', 'sub-components']) {

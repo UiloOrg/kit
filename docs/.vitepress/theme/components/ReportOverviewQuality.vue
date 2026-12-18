@@ -1,80 +1,73 @@
 <script setup lang="ts">
-import { UButton } from '@uilo/kit-button';
 import { useData } from 'vitepress';
-import { computed, ref } from 'vue';
+import { computed } from 'vue';
+
+import {
+  COVERAGE_BANDS,
+  COVERAGE_FULL,
+  COVERAGE_GOOD,
+  COVERAGE_WARN,
+  LINES_COVERAGE_TARGET,
+  coverageBandOf,
+  type CoverageBandId,
+} from '../../report-config.ts';
 
 import { useOverview } from './report-data';
-import { formatPct, type Coverage } from './report-utils';
+import { formatPct } from './report-utils';
 
-interface ComponentReport {
-  label: string;
-  displayName: { en: string; zh: string };
-  coverage: Coverage | null;
-  verdict: 'pass' | 'fail' | 'skip';
-  failed: number;
-}
+import type { ComponentReport } from './report-types';
 
-type BandId = 'low' | 'mid' | 'high' | 'full' | 'none';
+type CoverageField = 'coverage' | 'unitCoverage';
 
 const { data } = useOverview();
 const { lang } = useData();
 const zh = computed(() => lang.value.startsWith('zh'));
-const band = ref<BandId | 'all'>('all');
 
 const t = computed(() =>
   zh.value
     ? {
-        statusDist: '组件状态',
-        coverageDist: '覆盖率分布',
+        statusDist: '组件与类库状态',
+        unitDist: '单元覆盖率分布',
+        e2eDist: 'E2E 覆盖率分布',
         passed: '通过',
         failed: '失败',
         skipped: '跳过',
         minCoverage: '最低',
-        all: '全部',
         bands: {
-          low: '< 60%',
-          mid: '60–79%',
-          high: '80–94%',
-          full: '95–100%',
+          low: `< ${COVERAGE_WARN}%`,
+          mid: `${COVERAGE_WARN}–${COVERAGE_GOOD - 1}%`,
+          high: `${COVERAGE_GOOD}–${COVERAGE_FULL - 1}%`,
+          full: `${COVERAGE_FULL}–${LINES_COVERAGE_TARGET}%`,
           none: '未采集',
-        } as Record<BandId, string>,
+        } as Record<CoverageBandId, string>,
       }
     : {
-        statusDist: 'Component status',
-        coverageDist: 'Coverage distribution',
+        statusDist: 'Component & library status',
+        unitDist: 'Unit coverage distribution',
+        e2eDist: 'E2E coverage distribution',
         passed: 'Passed',
         failed: 'Failed',
         skipped: 'Skipped',
         minCoverage: 'Lowest',
-        all: 'All',
         bands: {
-          low: '< 60%',
-          mid: '60–79%',
-          high: '80–94%',
-          full: '95–100%',
+          low: `< ${COVERAGE_WARN}%`,
+          mid: `${COVERAGE_WARN}–${COVERAGE_GOOD - 1}%`,
+          high: `${COVERAGE_GOOD}–${COVERAGE_FULL - 1}%`,
+          full: `${COVERAGE_FULL}–${LINES_COVERAGE_TARGET}%`,
           none: 'Not collected',
-        } as Record<BandId, string>,
+        } as Record<CoverageBandId, string>,
       },
 );
 
-const bands: { id: BandId; min: number; max: number }[] = [
-  { id: 'low', min: 0, max: 59.9 },
-  { id: 'mid', min: 60, max: 79.9 },
-  { id: 'high', min: 80, max: 94.9 },
-  { id: 'full', min: 95, max: 100 },
-];
-
-function bandOf(item: ComponentReport): BandId {
-  const value = item.coverage?.lines;
-  if (typeof value !== 'number') return 'none';
-  return bands.find((entry) => value >= entry.min && value <= entry.max)?.id ?? 'none';
+function bandOf(item: ComponentReport, field: CoverageField): CoverageBandId {
+  return coverageBandOf(item[field]?.lines);
 }
 
 function itemName(item: ComponentReport): string {
   return (zh.value ? item.displayName?.zh : item.displayName?.en) || item.label;
 }
 
-const components = computed(() => (data.value?.components ?? []) as ComponentReport[]);
+const components = computed<ComponentReport[]>(() => data.value?.components ?? []);
 
 const statusCounts = computed(() => {
   const counts = { pass: 0, fail: 0, skip: 0 };
@@ -82,24 +75,38 @@ const statusCounts = computed(() => {
   return counts;
 });
 
-const buckets = computed(() => {
-  const counts: Record<BandId, number> = { low: 0, mid: 0, high: 0, full: 0, none: 0 };
-  for (const item of components.value) counts[bandOf(item)] += 1;
+function coverageChart(field: CoverageField, title: string) {
+  const counts: Record<CoverageBandId, number> = { low: 0, mid: 0, high: 0, full: 0, none: 0 };
+  for (const item of components.value) counts[bandOf(item, field)] += 1;
   const max = Math.max(1, ...Object.values(counts));
-  return [...bands, { id: 'none' as BandId, min: 0, max: 0 }].map((entry) => ({
+  const buckets = [...COVERAGE_BANDS, { id: 'none' as const, min: 0, max: 0 }].map((entry) => ({
     ...entry,
     count: counts[entry.id],
     height: Math.round((counts[entry.id] / max) * 100),
   }));
-});
+  const measured = components.value.filter((item) => typeof item[field]?.lines === 'number');
+  const lowest =
+    measured.length === 0
+      ? null
+      : measured.reduce((min, item) =>
+          (item[field]?.lines ?? LINES_COVERAGE_TARGET) <
+          (min[field]?.lines ?? LINES_COVERAGE_TARGET)
+            ? item
+            : min,
+        );
+  return {
+    id: field,
+    title,
+    buckets,
+    lowest,
+    lowText: lowest ? `${itemName(lowest)} · ${formatPct(lowest[field]?.lines)}` : '—',
+  };
+}
 
-const lowest = computed(() => {
-  const list = components.value.filter((item) => typeof item.coverage?.lines === 'number');
-  if (list.length === 0) return null;
-  return list.reduce((min, item) =>
-    (item.coverage?.lines ?? 100) < (min.coverage?.lines ?? 100) ? item : min,
-  );
-});
+const coverageCharts = computed(() => [
+  coverageChart('unitCoverage', t.value.unitDist),
+  coverageChart('coverage', t.value.e2eDist),
+]);
 </script>
 
 <template>
@@ -107,10 +114,6 @@ const lowest = computed(() => {
     <article class="chart">
       <header>
         <h3>{{ t.statusDist }}</h3>
-        <span>
-          {{ t.minCoverage }}
-          {{ lowest ? `${itemName(lowest)} · ${formatPct(lowest.coverage?.lines)}` : '—' }}
-        </span>
       </header>
       <div class="stack" role="img" :aria-label="t.statusDist">
         <span v-if="statusCounts.pass" class="seg pass" :style="{ flexGrow: statusCounts.pass }" />
@@ -124,25 +127,23 @@ const lowest = computed(() => {
       </div>
     </article>
 
-    <article class="chart">
+    <article v-for="chart in coverageCharts" :key="chart.id" class="chart">
       <header>
-        <h3>{{ t.coverageDist }}</h3>
-        <UButton v-if="band !== 'all'" link size="sm" @click="band = 'all'">{{ t.all }}</UButton>
+        <h3>{{ chart.title }}</h3>
+        <span>{{ t.minCoverage }} {{ chart.lowText }}</span>
       </header>
       <div class="bars">
-        <button
-          v-for="entry in buckets"
+        <div
+          v-for="entry in chart.buckets"
           :key="entry.id"
-          type="button"
           class="bar"
-          :class="[entry.id, { active: band === entry.id }]"
-          :aria-pressed="band === entry.id"
-          @click="band = band === entry.id ? 'all' : entry.id"
+          :class="entry.id"
+          :aria-label="`${t.bands[entry.id]} ${entry.count}`"
         >
           <span class="bar-fill" :style="{ height: `${Math.max(entry.height, 4)}%` }" />
           <b>{{ entry.count }}</b>
           <small>{{ t.bands[entry.id] }}</small>
-        </button>
+        </div>
       </div>
     </article>
   </div>
@@ -151,7 +152,7 @@ const lowest = computed(() => {
 <style scoped>
 .charts {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 12px;
 }
 
@@ -243,18 +244,7 @@ const lowest = computed(() => {
   padding: 4px;
   border: 1px solid transparent;
   border-radius: 8px;
-  background: none;
   color: var(--vp-c-text-2);
-  cursor: pointer;
-}
-
-.bar:hover {
-  border-color: var(--vp-c-divider);
-}
-
-.bar.active {
-  border-color: var(--vp-c-brand-1);
-  background: var(--vp-c-bg);
 }
 
 .bar-fill {

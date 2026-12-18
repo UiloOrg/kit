@@ -1,14 +1,21 @@
 {
-  "runId": "final-report",
-  "generatedAt": "2026-12-17T04:32:52.163Z",
+  "runId": "components-2026-12-17T09-13-56.074Z",
+  "generatedAt": "2026-12-17T09:37:26.594Z",
   "category": "basic",
   "name": "typography",
   "label": "basic/typography",
+  "kind": "component",
   "displayName": {
     "en": "UTypography Typography",
     "zh": "UTypography 排版"
   },
   "coverage": {
+    "lines": 100,
+    "statements": 100,
+    "functions": 100,
+    "branches": 100
+  },
+  "unitCoverage": {
     "lines": 100,
     "statements": 100,
     "functions": 100,
@@ -22,11 +29,18 @@
   "mobile": 3,
   "shots": 3,
   "thumbnail": "/reports/screenshots/basic/typography/case-0-0.png",
+  "unit": {
+    "cases": 7,
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "verdict": "pass"
+  },
   "cases": [
     {
       "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
       "status": "passed",
-      "durationMs": 917,
+      "durationMs": 852,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "error": "",
@@ -45,7 +59,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
       "status": "skipped",
-      "durationMs": 106,
+      "durationMs": 123,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "error": "",
@@ -59,7 +73,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 组件专项行为",
       "status": "skipped",
-      "durationMs": 91,
+      "durationMs": 106,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 36,
       "error": "",
@@ -73,7 +87,7 @@
     {
       "title": "typography.spec.ts › typography：层级与截断渲染",
       "status": "passed",
-      "durationMs": 491,
+      "durationMs": 477,
       "file": "tests/e2e/typography.spec.ts",
       "line": 4,
       "error": "",
@@ -92,6 +106,106 @@
           "src": "/reports/screenshots/basic/typography/case-3-1.png"
         }
       ]
+    }
+  ],
+  "unitCases": [
+    {
+      "title": "UTypography 默认渲染段落、正文变体与主要色调",
+      "status": "passed",
+      "durationMs": 23.900000005960464,
+      "file": "tests/typography.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UTypography 支持语义标签与标题变体",
+      "status": "passed",
+      "durationMs": 55.400000005960464,
+      "file": "tests/typography.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UTypography 支持全部色调与对齐",
+      "status": "passed",
+      "durationMs": 32.29999998211861,
+      "file": "tests/typography.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UTypography 显式字重覆盖变体默认值",
+      "status": "passed",
+      "durationMs": 18.100000023841858,
+      "file": "tests/typography.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UTypography 单行截断添加类名",
+      "status": "passed",
+      "durationMs": 10.299999982118607,
+      "file": "tests/typography.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UTypography 多行截断写入行数样式",
+      "status": "passed",
+      "durationMs": 34.400000005960464,
+      "file": "tests/typography.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UTypography clamp 为 0 时不截断",
+      "status": "passed",
+      "durationMs": 6.699999988079071,
+      "file": "tests/typography.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
     }
   ]
 }

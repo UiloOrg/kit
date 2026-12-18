@@ -1,9 +1,10 @@
 {
-  "runId": "final-report",
-  "generatedAt": "2026-12-17T04:32:52.163Z",
+  "runId": "components-2026-12-17T09-13-56.074Z",
+  "generatedAt": "2026-12-17T09:37:26.594Z",
   "category": "overlay",
   "name": "popconfirm",
   "label": "overlay/popconfirm",
+  "kind": "component",
   "displayName": {
     "en": "UPopconfirm Popconfirm",
     "zh": "UPopconfirm 气泡确认"
@@ -14,6 +15,12 @@
     "functions": 90,
     "branches": 80
   },
+  "unitCoverage": {
+    "lines": 100,
+    "statements": 100,
+    "functions": 90,
+    "branches": 84.6
+  },
   "verdict": "pass",
   "passed": 3,
   "failed": 0,
@@ -22,11 +29,18 @@
   "mobile": 3,
   "shots": 10,
   "thumbnail": "/reports/screenshots/overlay/popconfirm/case-0-0.png",
+  "unit": {
+    "cases": 11,
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "verdict": "pass"
+  },
   "cases": [
     {
       "title": "coverage.spec.ts › popconfirm：无焦点触发器、取消与键盘关闭",
       "status": "passed",
-      "durationMs": 1194,
+      "durationMs": 1177,
       "file": "tests/e2e/coverage.spec.ts",
       "line": 4,
       "error": "",
@@ -61,7 +75,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
       "status": "passed",
-      "durationMs": 760,
+      "durationMs": 793,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "error": "",
@@ -80,7 +94,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
       "status": "skipped",
-      "durationMs": 90,
+      "durationMs": 109,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "error": "",
@@ -94,7 +108,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 组件专项行为",
       "status": "skipped",
-      "durationMs": 106,
+      "durationMs": 107,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 36,
       "error": "",
@@ -108,7 +122,7 @@
     {
       "title": "popconfirm.spec.ts › popconfirm：打开与确认",
       "status": "passed",
-      "durationMs": 803,
+      "durationMs": 873,
       "file": "tests/e2e/popconfirm.spec.ts",
       "line": 4,
       "error": "",
@@ -135,6 +149,162 @@
           "src": "/reports/screenshots/overlay/popconfirm/case-4-3.png"
         }
       ]
+    }
+  ],
+  "unitCases": [
+    {
+      "title": "UPopconfirm 点击触发元素打开面板并建立 ARIA 关联",
+      "status": "passed",
+      "durationMs": 33.900000005960464,
+      "file": "tests/popconfirm.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UPopconfirm 确认后派发事件并关闭",
+      "status": "passed",
+      "durationMs": 5.5999999940395355,
+      "file": "tests/popconfirm.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UPopconfirm 取消后派发事件并关闭",
+      "status": "passed",
+      "durationMs": 4.300000011920929,
+      "file": "tests/popconfirm.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UPopconfirm 受控时不在内部关闭",
+      "status": "passed",
+      "durationMs": 3.9000000059604645,
+      "file": "tests/popconfirm.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UPopconfirm 禁用时点击触发元素不打开",
+      "status": "passed",
+      "durationMs": 1.2999999821186066,
+      "file": "tests/popconfirm.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UPopconfirm manual 模式只由 open 控制",
+      "status": "passed",
+      "durationMs": 0.9000000059604645,
+      "file": "tests/popconfirm.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UPopconfirm 面板内 Esc 关闭并恢复焦点",
+      "status": "passed",
+      "durationMs": 2.9000000059604645,
+      "file": "tests/popconfirm.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UPopconfirm 危险操作初始聚焦取消按钮",
+      "status": "passed",
+      "durationMs": 2.699999988079071,
+      "file": "tests/popconfirm.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UPopconfirm icon 为 none 时不渲染图标",
+      "status": "passed",
+      "durationMs": 2.800000011920929,
+      "file": "tests/popconfirm.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UPopconfirm 容器自动回收后再次打开会重建挂载点",
+      "status": "passed",
+      "durationMs": 28.5,
+      "file": "tests/popconfirm.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UPopconfirm 自定义标题、说明与操作插槽",
+      "status": "passed",
+      "durationMs": 5,
+      "file": "tests/popconfirm.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
     }
   ]
 }

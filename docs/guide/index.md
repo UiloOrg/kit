@@ -1,6 +1,6 @@
 # Guide
 
-Uilo Kit is a frontend capability suite for Vue 3, not just a collection of components. It ships 76 UI components alongside hooks, browser functions and foundations, and each capability is an independent npm package.
+Uilo Kit is a frontend capability suite for Vue 3, not just a collection of components. It ships UI components alongside composables, browser functions and foundation libraries, and each capability is an independent npm package.
 
 The difference is what sits underneath the components: responsive behavior that reacts to input, routing that does not couple components to vue-router, imperative APIs with the same power as declarative ones, sub-components you can customize, layered design tokens, and global defaults that cover props, events and slots.
 
@@ -50,12 +50,12 @@ Declarative and imperative calls share the same props, events and slots. Theme, 
 
 ## Packages
 
-| Group       | What it contains                                      |
-| ----------- | ----------------------------------------------------- |
-| Components  | 76 packages across seven categories                   |
-| Composables | Async action, controllable state, stable ids          |
-| Functions   | Clipboard, canvas, env, location, script, units, i18n |
-| Foundations | Tokens, config, style, overlay, sub-components        |
+| Group       | What it contains                                                                    |
+| ----------- | ----------------------------------------------------------------------------------- |
+| Components  | Component packages organized by category in the [components overview](/components/) |
+| Composables | Hooks for async actions, controllable state and stable ids                          |
+| Functions   | Clipboard, canvas, env, i18n, location, overlay, script and units                   |
+| Foundations | Tokens, styles, config and sub-component passthrough                                |
 
 ## Requirements
 

@@ -1,0 +1,192 @@
+{
+  "runId": "components-2026-12-17T09-13-56.074Z",
+  "generatedAt": "2026-12-17T09:37:26.594Z",
+  "category": "commons",
+  "name": "sub-components",
+  "label": "commons/sub-components",
+  "kind": "library",
+  "displayName": {
+    "en": "Sub-components pass-through",
+    "zh": "复合组件透传"
+  },
+  "coverage": {
+    "lines": 100,
+    "statements": 100,
+    "functions": 40,
+    "branches": 81.8
+  },
+  "unitCoverage": {
+    "lines": 100,
+    "statements": 100,
+    "functions": 100,
+    "branches": 90
+  },
+  "verdict": "pass",
+  "passed": 1,
+  "failed": 0,
+  "skipped": 0,
+  "pc": 1,
+  "mobile": 0,
+  "shots": 2,
+  "thumbnail": "/reports/screenshots/commons/sub-components/case-0-0.png",
+  "unit": {
+    "cases": 9,
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "verdict": "pass"
+  },
+  "cases": [
+    {
+      "title": "coverage.spec.ts › 桌面 · 覆盖：props 合并与事件串联",
+      "status": "passed",
+      "durationMs": 684,
+      "file": "tests/e2e/coverage.spec.ts",
+      "line": 4,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "01-entry",
+          "src": "/reports/screenshots/commons/sub-components/case-0-0.png"
+        },
+        {
+          "name": "02-result",
+          "src": "/reports/screenshots/commons/sub-components/case-0-1.png"
+        }
+      ]
+    }
+  ],
+  "unitCases": [
+    {
+      "title": "入口导出 导出复合组件透传工具",
+      "status": "passed",
+      "durationMs": 0.5999999940395355,
+      "file": "tests/index.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "mergeSubEvents 组件自身处理器先于调用方追加的处理器执行",
+      "status": "passed",
+      "durationMs": 2,
+      "file": "tests/merge-events.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "mergeSubEvents 只有内部处理器时保持原样",
+      "status": "passed",
+      "durationMs": 2.2000000178813934,
+      "file": "tests/merge-events.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "mergeSubEvents 只有调用方处理器时仍执行",
+      "status": "passed",
+      "durationMs": 0.5999999940395355,
+      "file": "tests/merge-events.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "mergeSubEvents 未声明的事件不生成空处理器",
+      "status": "passed",
+      "durationMs": 0.5,
+      "file": "tests/merge-events.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "mergeSubProps 外层自有值覆盖内部配置",
+      "status": "passed",
+      "durationMs": 0.5,
+      "file": "tests/merge-props.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "mergeSubProps 没有内部配置时返回自身值的副本",
+      "status": "passed",
+      "durationMs": 0.3999999761581421,
+      "file": "tests/merge-props.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "mergeSubProps 不修改入参",
+      "status": "passed",
+      "durationMs": 0.4000000059604645,
+      "file": "tests/merge-props.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "EventHandlers 处理器参数来自 emits 声明",
+      "status": "passed",
+      "durationMs": 0.7000000178813934,
+      "file": "tests/types.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    }
+  ]
+}

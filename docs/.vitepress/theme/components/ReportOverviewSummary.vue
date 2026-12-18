@@ -15,34 +15,38 @@ const zh = computed(() => lang.value.startsWith('zh'));
 const t = computed(() =>
   zh.value
     ? {
-        components: '组件',
+        items: '组件与类库',
         passed: '通过',
         failed: '失败',
-        cases: '测试项',
+        unitCases: '单元用例',
+        e2eCases: 'E2E 用例',
         shots: '截图',
-        coverage: '平均覆盖率',
-        allPass: '全部组件通过',
-        hasFail: '有组件未通过',
-        allPassDetail: (cases: number, shots: number) =>
-          `共 ${cases} 个测试项、${shots} 张截图，未发现失败。`,
-        hasFailDetail: (failed: number, cases: number) =>
-          `共 ${failed} 个组件失败，${cases} 个测试项需要排查。`,
+        unitCoverage: '平均单元覆盖率',
+        e2eCoverage: '平均 E2E 覆盖率',
+        allPass: '全部组件与类库通过',
+        hasFail: '存在未通过项',
+        allPassDetail: (unitCases: number, e2eCases: number, shots: number) =>
+          `共 ${unitCases} 个单元用例、${e2eCases} 个 E2E 用例、${shots} 张截图，未发现失败。`,
+        hasFailDetail: (failedItems: number, failedCases: number) =>
+          `${failedItems} 个组件或类库未通过，${failedCases} 个用例失败需要排查。`,
         empty: '暂无报告数据，请先运行 pnpm test:report。',
         loading: '加载中…',
       }
     : {
-        components: 'Components',
+        items: 'Components & libraries',
         passed: 'Passed',
         failed: 'Failed',
-        cases: 'Cases',
+        unitCases: 'Unit cases',
+        e2eCases: 'E2E cases',
         shots: 'Screenshots',
-        coverage: 'Average coverage',
-        allPass: 'All components passed',
-        hasFail: 'Some components failed',
-        allPassDetail: (cases: number, shots: number) =>
-          `${cases} cases and ${shots} screenshots, no failures.`,
-        hasFailDetail: (failed: number, cases: number) =>
-          `${failed} components failed across ${cases} cases.`,
+        unitCoverage: 'Avg. unit coverage',
+        e2eCoverage: 'Avg. E2E coverage',
+        allPass: 'All components and libraries passed',
+        hasFail: 'Some items failed',
+        allPassDetail: (unitCases: number, e2eCases: number, shots: number) =>
+          `${unitCases} unit cases, ${e2eCases} E2E cases and ${shots} screenshots, no failures.`,
+        hasFailDetail: (failedItems: number, failedCases: number) =>
+          `${failedItems} components or libraries failed across ${failedCases} failed cases.`,
         empty: 'No report data. Run pnpm test:report first.',
         loading: 'Loading…',
       },
@@ -55,13 +59,13 @@ const conclusion = computed(() => {
     return {
       tone: 'bad' as Tone,
       title: t.value.hasFail,
-      detail: t.value.hasFailDetail(totals.failed, totals.cases),
+      detail: t.value.hasFailDetail(totals.failed, totals.unitFailed + totals.e2eFailed),
     };
   }
   return {
     tone: 'good' as Tone,
     title: t.value.allPass,
-    detail: t.value.allPassDetail(totals.cases, totals.shots),
+    detail: t.value.allPassDetail(totals.unitCases, totals.cases, totals.shots),
   };
 });
 
@@ -69,7 +73,7 @@ const kpis = computed(() => {
   const totals = data.value?.totals;
   if (!totals) return [];
   return [
-    { id: 'components', title: t.value.components, value: totals.components, tone: 'none' },
+    { id: 'items', title: t.value.items, value: totals.components, tone: 'none' },
     { id: 'passed', title: t.value.passed, value: totals.passed, tone: 'good' },
     {
       id: 'failed',
@@ -77,11 +81,18 @@ const kpis = computed(() => {
       value: totals.failed,
       tone: totals.failed > 0 ? 'bad' : 'none',
     },
-    { id: 'cases', title: t.value.cases, value: totals.cases, tone: 'none' },
+    { id: 'unitCases', title: t.value.unitCases, value: totals.unitCases, tone: 'none' },
+    { id: 'e2eCases', title: t.value.e2eCases, value: totals.cases, tone: 'none' },
     { id: 'shots', title: t.value.shots, value: totals.shots, tone: 'none' },
     {
-      id: 'coverage',
-      title: t.value.coverage,
+      id: 'unitCoverage',
+      title: t.value.unitCoverage,
+      value: formatPct(totals.unitCoverage?.lines),
+      tone: coverageTone(totals.unitCoverage?.lines),
+    },
+    {
+      id: 'e2eCoverage',
+      title: t.value.e2eCoverage,
       value: formatPct(totals.coverage?.lines),
       tone: coverageTone(totals.coverage?.lines),
     },
@@ -110,7 +121,7 @@ const kpis = computed(() => {
 <style scoped>
 .kpis {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
   gap: 8px;
   margin-top: 12px;
 }

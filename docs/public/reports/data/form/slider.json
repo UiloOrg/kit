@@ -1,9 +1,10 @@
 {
-  "runId": "final-report",
-  "generatedAt": "2026-12-17T04:32:52.163Z",
+  "runId": "components-2026-12-17T09-13-56.074Z",
+  "generatedAt": "2026-12-17T09:37:26.594Z",
   "category": "form",
   "name": "slider",
   "label": "form/slider",
+  "kind": "component",
   "displayName": {
     "en": "USlider Slider",
     "zh": "USlider 滑块"
@@ -12,7 +13,13 @@
     "lines": 100,
     "statements": 100,
     "functions": 100,
-    "branches": 88.2
+    "branches": 88.1
+  },
+  "unitCoverage": {
+    "lines": 100,
+    "statements": 100,
+    "functions": 100,
+    "branches": 80.8
   },
   "verdict": "pass",
   "passed": 4,
@@ -22,11 +29,18 @@
   "mobile": 3,
   "shots": 10,
   "thumbnail": "/reports/screenshots/form/slider/case-0-0.png",
+  "unit": {
+    "cases": 10,
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "verdict": "pass"
+  },
   "cases": [
     {
       "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
       "status": "passed",
-      "durationMs": 866,
+      "durationMs": 839,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "error": "",
@@ -45,7 +59,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
       "status": "passed",
-      "durationMs": 777,
+      "durationMs": 795,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "error": "",
@@ -64,7 +78,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 组件专项行为",
       "status": "skipped",
-      "durationMs": 107,
+      "durationMs": 124,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 33,
       "error": "",
@@ -78,7 +92,7 @@
     {
       "title": "slider.spec.ts › slider：键盘、范围、尺寸与可访问性",
       "status": "passed",
-      "durationMs": 896,
+      "durationMs": 1152,
       "file": "tests/e2e/slider.spec.ts",
       "line": 4,
       "error": "",
@@ -113,7 +127,7 @@
     {
       "title": "slider.spec.ts › slider：范围终点输入、轨道拖拽与 focus/blur 暴露",
       "status": "passed",
-      "durationMs": 796,
+      "durationMs": 934,
       "file": "tests/e2e/slider.spec.ts",
       "line": 67,
       "error": "",
@@ -136,6 +150,148 @@
           "src": "/reports/screenshots/form/slider/case-4-2.png"
         }
       ]
+    }
+  ],
+  "unitCases": [
+    {
+      "title": "USlider 显示当前值",
+      "status": "passed",
+      "durationMs": 13.900000005960464,
+      "file": "tests/slider.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "USlider 输入后回传数值",
+      "status": "passed",
+      "durationMs": 2.699999988079071,
+      "file": "tests/slider.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "USlider range and accessibility 范围模式渲染双滑块并格式化输出",
+      "status": "passed",
+      "durationMs": 2,
+      "file": "tests/slider.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "USlider range and accessibility 范围端点不会交叉",
+      "status": "passed",
+      "durationMs": 1.5,
+      "file": "tests/slider.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "USlider range and accessibility 数组值自动进入范围模式并渲染隐藏表单值",
+      "status": "passed",
+      "durationMs": 2.2999999821186066,
+      "file": "tests/slider.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "USlider range and accessibility 支持尺寸、错误态与禁用态",
+      "status": "passed",
+      "durationMs": 1.5999999940395355,
+      "file": "tests/slider.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "USlider range and accessibility 暴露 focus 与 blur",
+      "status": "passed",
+      "durationMs": 4.0999999940395355,
+      "file": "tests/slider.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "USlider pointer interaction 单值轨道按下、拖动与抬起按步长提交",
+      "status": "passed",
+      "durationMs": 3.300000011920929,
+      "file": "tests/slider.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "USlider pointer interaction 忽略内部输入与禁用态，并在零宽度和无效步长下回退",
+      "status": "passed",
+      "durationMs": 2.7999999821186066,
+      "file": "tests/slider.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "USlider pointer interaction 范围模式按距离选择起点或终点并保持顺序",
+      "status": "passed",
+      "durationMs": 2.2000000178813934,
+      "file": "tests/slider.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
     }
   ]
 }

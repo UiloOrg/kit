@@ -16,6 +16,8 @@ import {
   type CSSProperties,
 } from 'vue';
 
+import { docSlugOf } from '../../../scripts/lib/kit-package-identity.mjs';
+import { packageMeta } from '../playground/meta';
 import { applyMonacoNls } from '../playground/monaco-nls';
 import {
   applyPlaygroundConfig,
@@ -65,16 +67,6 @@ const readmeEn = import.meta.glob('../../../packages/*/*/README.md', {
   import: 'default',
   eager: true,
 }) as Record<string, string>;
-
-interface PackageJson {
-  name?: string;
-  uilo?: { name?: string; titles?: Record<string, string> };
-}
-
-const packageJson = import.meta.glob('../../../packages/*/*/package.json', {
-  import: 'default',
-  eager: true,
-}) as Record<string, PackageJson>;
 
 const locale = computed(() => (lang.value.startsWith('en') ? 'en' : 'zh'));
 watch(locale, applyMonacoNls, { immediate: true });
@@ -226,16 +218,10 @@ const i18nFor = (entry: Entry): Record<string, string> => {
   return i18nMessages[`../../../packages/${category}/${name}/src/i18n/${file}`] ?? {};
 };
 
-const packageFor = (entry: Entry): PackageJson | undefined => {
-  const [category, name] = entry.group.split('/');
-  return packageJson[`../../../packages/${category}/${name}/package.json`];
-};
-
-/** 组件页用目录名作 slug，非组件页用包名去 scope（如 kit-canvas）。 */
+/** 文档 slug 来自生成元数据（组件为目录名，类库为 kit-* 包 slug）。 */
 const docSlug = (entry: Entry): string => {
-  const pkg = packageFor(entry);
-  if (typeof pkg?.uilo?.name === 'string') return entry.name;
-  return pkg?.name?.replace('@uilo/', '') ?? entry.name;
+  const [category, dir] = entry.group.split('/');
+  return docSlugOf(packageMeta, category, dir);
 };
 
 const packageTitle = (entry: Entry): string | undefined => i18nFor(entry)['meta.title'];

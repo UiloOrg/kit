@@ -1,7 +1,9 @@
 import { File as ReplFile, useStore, useVueImportMap } from '@vue/repl';
 import { computed, ref } from 'vue';
 
-import { components, functions } from './meta';
+import { packageNameOf } from '../../../scripts/lib/kit-package-identity.mjs';
+
+import { components, functions, packageMeta } from './meta';
 
 const packageModules = import.meta.glob('../../../packages/*/*/dist/index.js', {
   query: '?raw',
@@ -20,8 +22,8 @@ const packageStyles = import.meta.glob('../../../packages/*/*/dist/index.css', {
 }) as Record<string, string>;
 
 const packageName = (path: string): string | undefined => {
-  const match = path.match(/packages\/[^/]+\/([^/]+)\/dist\/index\.js$/);
-  return match ? `@uilo/kit-${match[1]}` : undefined;
+  const match = path.match(/packages\/([^/]+)\/([^/]+)\/dist\/index\.js$/);
+  return match ? packageNameOf(packageMeta, match[1], match[2]) : undefined;
 };
 
 const dataModule = (source: string): string =>

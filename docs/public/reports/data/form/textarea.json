@@ -1,9 +1,10 @@
 {
-  "runId": "final-report",
-  "generatedAt": "2026-12-17T04:32:52.163Z",
+  "runId": "components-2026-12-17T09-13-56.074Z",
+  "generatedAt": "2026-12-17T09:37:26.594Z",
   "category": "form",
   "name": "textarea",
   "label": "form/textarea",
+  "kind": "component",
   "displayName": {
     "en": "UTextarea Textarea",
     "zh": "UTextarea 多行输入"
@@ -12,7 +13,13 @@
     "lines": 100,
     "statements": 100,
     "functions": 75,
-    "branches": 92.6
+    "branches": 92.5
+  },
+  "unitCoverage": {
+    "lines": 100,
+    "statements": 100,
+    "functions": 100,
+    "branches": 87.7
   },
   "verdict": "pass",
   "passed": 3,
@@ -22,11 +29,18 @@
   "mobile": 3,
   "shots": 7,
   "thumbnail": "/reports/screenshots/form/textarea/case-0-0.png",
+  "unit": {
+    "cases": 7,
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "verdict": "pass"
+  },
   "cases": [
     {
       "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
       "status": "passed",
-      "durationMs": 835,
+      "durationMs": 875,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "error": "",
@@ -45,7 +59,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
       "status": "passed",
-      "durationMs": 785,
+      "durationMs": 801,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "error": "",
@@ -78,7 +92,7 @@
     {
       "title": "textarea.spec.ts › textarea：计数、自动高度、尺寸与可访问性",
       "status": "passed",
-      "durationMs": 885,
+      "durationMs": 1150,
       "file": "tests/e2e/textarea.spec.ts",
       "line": 4,
       "error": "",
@@ -109,6 +123,106 @@
           "src": "/reports/screenshots/form/textarea/case-3-4.png"
         }
       ]
+    }
+  ],
+  "unitCases": [
+    {
+      "title": "UTextarea 双向绑定并显示字数",
+      "status": "passed",
+      "durationMs": 12.599999994039536,
+      "file": "tests/textarea.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UTextarea 透传行数与禁用/无效态",
+      "status": "passed",
+      "durationMs": 1.800000011920929,
+      "file": "tests/textarea.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UTextarea advanced 透传原生属性并支持 ARIA 关联",
+      "status": "passed",
+      "durationMs": 1.9000000059604645,
+      "file": "tests/textarea.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UTextarea advanced showCount 可独立显示或隐藏计数",
+      "status": "passed",
+      "durationMs": 1.9000000059604645,
+      "file": "tests/textarea.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UTextarea advanced 自动高度随内容增长并禁用缩放",
+      "status": "passed",
+      "durationMs": 58.900000005960464,
+      "file": "tests/textarea.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UTextarea advanced 尺寸、只读与后缀插槽",
+      "status": "passed",
+      "durationMs": 5.299999982118607,
+      "file": "tests/textarea.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UTextarea advanced 暴露 focus、select 与 blur",
+      "status": "passed",
+      "durationMs": 2.2000000178813934,
+      "file": "tests/textarea.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
     }
   ]
 }

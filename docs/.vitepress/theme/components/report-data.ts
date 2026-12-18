@@ -1,6 +1,8 @@
 import { withBase } from 'vitepress';
 import { ref, type Ref } from 'vue';
 
+import { reportDataRoute } from '../../report-config.ts';
+
 import type { Report, ReportIndex } from './report-types';
 
 const isClient = typeof window !== 'undefined';
@@ -11,7 +13,7 @@ let overviewStarted = false;
 
 async function loadOverview(): Promise<void> {
   try {
-    const response = await fetch(withBase('/reports/data/index.json'));
+    const response = await fetch(withBase(reportDataRoute('index.json')));
     if (!response.ok) throw new Error(String(response.status));
     overview.value = (await response.json()) as ReportIndex;
   } catch {
@@ -37,7 +39,7 @@ const details = new Map<string, DetailEntry>();
 
 async function loadDetail(entry: DetailEntry, category: string, name: string): Promise<void> {
   try {
-    const response = await fetch(withBase(`/reports/data/${category}/${name}.json`));
+    const response = await fetch(withBase(reportDataRoute(`${category}/${name}.json`)));
     if (!response.ok) throw new Error(String(response.status));
     entry.data.value = (await response.json()) as Report;
   } catch {

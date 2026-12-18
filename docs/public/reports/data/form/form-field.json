@@ -1,9 +1,10 @@
 {
-  "runId": "final-report",
-  "generatedAt": "2026-12-17T04:32:52.163Z",
+  "runId": "components-2026-12-17T09-13-56.074Z",
+  "generatedAt": "2026-12-17T09:37:26.594Z",
   "category": "form",
   "name": "form-field",
   "label": "form/form-field",
+  "kind": "component",
   "displayName": {
     "en": "UFormField Form field",
     "zh": "UFormField 表单字段"
@@ -14,6 +15,12 @@
     "functions": 100,
     "branches": 100
   },
+  "unitCoverage": {
+    "lines": 100,
+    "statements": 100,
+    "functions": 100,
+    "branches": 87.8
+  },
   "verdict": "pass",
   "passed": 3,
   "failed": 0,
@@ -22,11 +29,18 @@
   "mobile": 3,
   "shots": 5,
   "thumbnail": "/reports/screenshots/form/form-field/case-0-0.png",
+  "unit": {
+    "cases": 6,
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "verdict": "pass"
+  },
   "cases": [
     {
       "title": "coverage.spec.ts › form-field：labelWidth 数值与字符串宽度变量",
       "status": "passed",
-      "durationMs": 638,
+      "durationMs": 469,
       "file": "tests/e2e/coverage.spec.ts",
       "line": 4,
       "error": "",
@@ -45,7 +59,7 @@
     {
       "title": "form-field.spec.ts › form-field：标签、提示、错误与可访问性关联",
       "status": "passed",
-      "durationMs": 594,
+      "durationMs": 678,
       "file": "tests/e2e/form-field.spec.ts",
       "line": 4,
       "error": "",
@@ -72,7 +86,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
       "status": "passed",
-      "durationMs": 773,
+      "durationMs": 787,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "error": "",
@@ -91,7 +105,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
       "status": "skipped",
-      "durationMs": 106,
+      "durationMs": 88,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "error": "",
@@ -105,13 +119,99 @@
     {
       "title": "mobile.spec.ts › 移动端 · 组件专项行为",
       "status": "skipped",
-      "durationMs": 112,
+      "durationMs": 129,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 36,
       "error": "",
       "stdout": "",
       "stderr": "",
       "annotations": ["skip: 该组件无移动端专项行为"],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    }
+  ],
+  "unitCases": [
+    {
+      "title": "UFormField 渲染标签、必填标记与插槽",
+      "status": "passed",
+      "durationMs": 15,
+      "file": "tests/form-field.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UFormField 错误优先于提示并使用 alert 语义",
+      "status": "passed",
+      "durationMs": 2,
+      "file": "tests/form-field.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UFormField accessibility scope 作用域提供 describedBy、labelledBy、required 与 invalid",
+      "status": "passed",
+      "durationMs": 1.5999999940395355,
+      "file": "tests/form-field.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UFormField accessibility scope 错误与禁用状态传入作用域并设置 alert",
+      "status": "passed",
+      "durationMs": 1.7999999821186066,
+      "file": "tests/form-field.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UFormField accessibility scope 支持标签后缀、自定义必填标记与无标签作用域",
+      "status": "passed",
+      "durationMs": 1.7000000178813934,
+      "file": "tests/form-field.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UFormField accessibility scope 字段级标签宽度与对齐覆盖表单上下文",
+      "status": "passed",
+      "durationMs": 1.2999999821186066,
+      "file": "tests/form-field.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
       "evidence": "not-applicable",
       "retries": 0,
       "shots": []

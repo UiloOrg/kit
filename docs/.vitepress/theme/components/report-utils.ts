@@ -1,22 +1,25 @@
-export interface Coverage {
-  lines: number | null;
-  statements: number | null;
-  functions: number | null;
-  branches: number | null;
-}
+import { KIT_CATEGORY_IDS, kitCategoryLabel } from '../../../../categories.ts';
+import {
+  COVERAGE_GOOD,
+  COVERAGE_WARN,
+  MOBILE_SPEC_PATTERN,
+  MOBILE_VIEWPORT,
+  PC_VIEWPORT,
+  viewportLabel,
+} from '../../report-config.ts';
 
 export type Tone = 'good' | 'warn' | 'bad' | 'none';
 export type Device = 'pc' | 'mobile';
 
 export const DEVICE_VIEWPORT: Record<Device, string> = {
-  pc: '1440×900',
-  mobile: '390×844',
+  pc: viewportLabel(PC_VIEWPORT),
+  mobile: viewportLabel(MOBILE_VIEWPORT),
 };
 
 export function coverageTone(value: number | null | undefined): Tone {
   if (typeof value !== 'number') return 'none';
-  if (value >= 80) return 'good';
-  if (value >= 60) return 'warn';
+  if (value >= COVERAGE_GOOD) return 'good';
+  if (value >= COVERAGE_WARN) return 'warn';
   return 'bad';
 }
 
@@ -30,31 +33,13 @@ export function formatMs(ms: number): string {
 }
 
 export function deviceOf(file: string): Device {
-  return /mobile\.spec/i.test(file) ? 'mobile' : 'pc';
+  return MOBILE_SPEC_PATTERN.test(file) ? 'mobile' : 'pc';
 }
 
-export const REPORT_CATEGORIES = [
-  'basic',
-  'form',
-  'feedback',
-  'layout',
-  'navigation',
-  'overlay',
-  'data',
-] as const;
-
-const REPORT_CATEGORY_LABELS: Record<string, { en: string; zh: string }> = {
-  basic: { en: 'Basic', zh: '基础' },
-  form: { en: 'Form', zh: '表单' },
-  feedback: { en: 'Feedback', zh: '反馈' },
-  layout: { en: 'Layout', zh: '布局' },
-  navigation: { en: 'Navigation', zh: '导航' },
-  overlay: { en: 'Overlay', zh: '浮层' },
-  data: { en: 'Data Display', zh: '数据展示' },
-};
+export const REPORT_CATEGORIES: readonly string[] = KIT_CATEGORY_IDS;
 
 export function categoryLabel(category: string, zh: boolean): string {
-  return REPORT_CATEGORY_LABELS[category]?.[zh ? 'zh' : 'en'] ?? category;
+  return kitCategoryLabel(category, zh ? 'zh-CN' : 'en-US');
 }
 
 export interface ReportMenuItem {

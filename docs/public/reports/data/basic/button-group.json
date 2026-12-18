@@ -1,9 +1,10 @@
 {
-  "runId": "final-report",
-  "generatedAt": "2026-12-17T04:32:52.163Z",
+  "runId": "components-2026-12-17T09-13-56.074Z",
+  "generatedAt": "2026-12-17T09:37:26.594Z",
   "category": "basic",
   "name": "button-group",
   "label": "basic/button-group",
+  "kind": "component",
   "displayName": {
     "en": "UButtonGroup Button Group",
     "zh": "UButtonGroup 按钮组"
@@ -14,6 +15,12 @@
     "functions": 100,
     "branches": 96
   },
+  "unitCoverage": {
+    "lines": 100,
+    "statements": 100,
+    "functions": 100,
+    "branches": 100
+  },
   "verdict": "pass",
   "passed": 3,
   "failed": 0,
@@ -22,11 +29,18 @@
   "mobile": 3,
   "shots": 4,
   "thumbnail": "/reports/screenshots/basic/button-group/case-0-0.png",
+  "unit": {
+    "cases": 5,
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "verdict": "pass"
+  },
   "cases": [
     {
       "title": "button-group.spec.ts › button-group：分组语义、尺寸、层级、纵向与满宽",
       "status": "passed",
-      "durationMs": 638,
+      "durationMs": 939,
       "file": "tests/e2e/button-group.spec.ts",
       "line": 4,
       "error": "",
@@ -49,7 +63,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
       "status": "passed",
-      "durationMs": 772,
+      "durationMs": 815,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "error": "",
@@ -68,7 +82,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
       "status": "passed",
-      "durationMs": 822,
+      "durationMs": 756,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "error": "",
@@ -87,13 +101,85 @@
     {
       "title": "mobile.spec.ts › 移动端 · 组件专项行为",
       "status": "skipped",
-      "durationMs": 93,
+      "durationMs": 107,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 36,
       "error": "",
       "stdout": "",
       "stderr": "",
       "annotations": ["skip: 该组件无移动端专项行为"],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    }
+  ],
+  "unitCases": [
+    {
+      "title": "UButtonGroup 提供分组语义与可访问名称",
+      "status": "passed",
+      "durationMs": 12,
+      "file": "tests/button-group.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UButtonGroup 尺寸与层级下发给子按钮",
+      "status": "passed",
+      "durationMs": 3.5999999940395355,
+      "file": "tests/button-group.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UButtonGroup 子按钮显式属性优先于组",
+      "status": "passed",
+      "durationMs": 5.300000011920929,
+      "file": "tests/button-group.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UButtonGroup 支持纵向排列",
+      "status": "passed",
+      "durationMs": 16.399999976158142,
+      "file": "tests/button-group.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UButtonGroup 支持占满父容器宽度",
+      "status": "passed",
+      "durationMs": 10.5,
+      "file": "tests/button-group.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
       "evidence": "not-applicable",
       "retries": 0,
       "shots": []

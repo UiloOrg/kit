@@ -12,30 +12,25 @@ import { px } from '@uilo/kit-unit';
 import { useData, withBase } from 'vitepress';
 import { computed, ref } from 'vue';
 
+import {
+  COVERAGE_GOOD,
+  LINES_COVERAGE_TARGET,
+  reportDetailRoute,
+  reportLocale,
+} from '../../report-config.ts';
+
 import { useOverview } from './report-data';
 import {
+  REPORT_CATEGORIES,
+  categoryLabel,
   coverageTone,
   formatPct,
   progressVariant,
   statusVariant,
-  type Coverage,
   type Tone,
 } from './report-utils';
 
-interface ComponentReport {
-  category: string;
-  name: string;
-  label: string;
-  displayName: { en: string; zh: string };
-  coverage: Coverage | null;
-  verdict: 'pass' | 'fail' | 'skip';
-  passed: number;
-  failed: number;
-  skipped: number;
-  pc: number;
-  mobile: number;
-  shots: number;
-}
+import type { ComponentReport, Coverage } from './report-types';
 
 type StatusFilter = 'all' | 'fail' | 'skipped' | 'warn';
 type SortId = 'attention' | 'coverage' | 'name';
@@ -53,17 +48,21 @@ const view = ref<'cards' | 'list'>('list');
 const t = computed(() =>
   zh.value
     ? {
-        components: '组件',
+        components: '组件与类库',
         passed: '通过',
         failed: '失败',
         notRun: '未运行',
-        cases: '测试项',
+        cases: '用例',
+        unitCases: '单元用例',
+        e2eCases: 'E2E 用例',
+        unitCoverage: '单元覆盖率',
+        e2eCoverage: 'E2E 覆盖率',
         pc: 'PC',
         mobile: '移动',
         shots: '截图',
         coverage: '覆盖率',
         coverageMissing: '未采集',
-        search: '搜索组件',
+        search: '搜索组件或类库',
         all: '全部',
         filterFail: '失败',
         filterSkipped: '含跳过',
@@ -75,22 +74,26 @@ const t = computed(() =>
         cards: '卡片',
         list: '列表',
         reset: '重置筛选',
-        matched: (n: number, total: number) => `匹配 ${n} / ${total} 个组件`,
+        matched: (n: number, total: number) => `匹配 ${n} / ${total} 个组件与类库`,
         open: '查看报告',
-        empty: '没有匹配的组件。',
+        empty: '没有匹配的组件或类库。',
       }
     : {
-        components: 'Components',
+        components: 'Components & libraries',
         passed: 'Passed',
         failed: 'Failed',
         notRun: 'Not run',
         cases: 'Cases',
+        unitCases: 'Unit cases',
+        e2eCases: 'E2E cases',
+        unitCoverage: 'Unit coverage',
+        e2eCoverage: 'E2E coverage',
         pc: 'PC',
         mobile: 'Mobile',
         shots: 'Screenshots',
         coverage: 'Coverage',
         coverageMissing: 'Not collected',
-        search: 'Search components',
+        search: 'Search components or libraries',
         all: 'All',
         filterFail: 'Failed',
         filterSkipped: 'Has skipped',
@@ -102,9 +105,9 @@ const t = computed(() =>
         cards: 'Cards',
         list: 'List',
         reset: 'Reset filters',
-        matched: (n: number, total: number) => `Showing ${n} of ${total} components`,
+        matched: (n: number, total: number) => `Showing ${n} of ${total} components and libraries`,
         open: 'Open report',
-        empty: 'No matching components.',
+        empty: 'No matching components or libraries.',
       },
 );
 
@@ -119,21 +122,38 @@ function verdictText(verdict: string): string {
 }
 
 function href(item: ComponentReport): string {
-  return withBase(`${zh.value ? '/zh-CN' : ''}/reports/${item.category}/${item.name}.html`);
+  return withBase(`${reportDetailRoute(item.category, item.name, reportLocale(zh.value))}.html`);
+}
+
+function coverageWarning(coverage: Coverage | null): boolean {
+  if (coverage === null) return true;
+  const lines = coverage.lines;
+  return typeof lines !== 'number' || lines < COVERAGE_GOOD;
 }
 
 function isWarning(item: ComponentReport): boolean {
-  const lines = item.coverage?.lines;
-  return item.failed > 0 || item.coverage === null || (typeof lines === 'number' && lines < 80);
+  return (
+    item.failed > 0 ||
+    item.unit.failed > 0 ||
+    coverageWarning(item.coverage) ||
+    coverageWarning(item.unitCoverage)
+  );
 }
 
 function severity(item: ComponentReport): number {
-  if (item.failed > 0) return 0;
+  if (item.failed > 0 || item.unit.failed > 0) return 0;
   if (isWarning(item)) return 1;
   return 2;
 }
 
-const components = computed(() => (data.value?.components ?? []) as ComponentReport[]);
+function minCoverage(item: ComponentReport): number {
+  const values = [item.coverage?.lines, item.unitCoverage?.lines].filter(
+    (value): value is number => typeof value === 'number',
+  );
+  return values.length > 0 ? Math.min(...values) : LINES_COVERAGE_TARGET + 1;
+}
+
+const components = computed<ComponentReport[]>(() => data.value?.components ?? []);
 
 const categoryCounts = computed(() => {
   const counts = new Map<string, number>();
@@ -142,7 +162,11 @@ const categoryCounts = computed(() => {
   }
   return [...counts.entries()]
     .map(([id, count]) => ({ id, count }))
-    .sort((a, b) => a.id.localeCompare(b.id));
+    .sort(
+      (a, b) =>
+        REPORT_CATEGORIES.indexOf(a.id) - REPORT_CATEGORIES.indexOf(b.id) ||
+        a.id.localeCompare(b.id),
+    );
 });
 
 function matchesCategory(item: ComponentReport): boolean {
@@ -151,7 +175,7 @@ function matchesCategory(item: ComponentReport): boolean {
 
 function matchesStatus(item: ComponentReport): boolean {
   if (status.value === 'fail') return item.verdict === 'fail';
-  if (status.value === 'skipped') return item.skipped > 0;
+  if (status.value === 'skipped') return item.skipped > 0 || item.unit.skipped > 0;
   if (status.value === 'warn') return isWarning(item);
   return true;
 }
@@ -176,11 +200,9 @@ const sorted = computed(() => {
     return list.sort((a, b) => itemName(a).localeCompare(itemName(b), zh.value ? 'zh' : 'en'));
   }
   if (sortBy.value === 'coverage') {
-    return list.sort((a, b) => (a.coverage?.lines ?? 101) - (b.coverage?.lines ?? 101));
+    return list.sort((a, b) => minCoverage(a) - minCoverage(b));
   }
-  return list.sort(
-    (a, b) => severity(a) - severity(b) || (a.coverage?.lines ?? 101) - (b.coverage?.lines ?? 101),
-  );
+  return list.sort((a, b) => severity(a) - severity(b) || minCoverage(a) - minCoverage(b));
 });
 
 const statusOptions = computed(() => [
@@ -202,11 +224,13 @@ const sortOptions = computed(() => [
 ]);
 
 const tableColumns = computed<TableColumn[]>(() => [
-  { key: 'name', title: t.value.components, width: '38%' },
-  { key: 'cases', title: t.value.cases, width: px(90) },
-  { key: 'coverage', title: t.value.coverage, width: px(190) },
-  { key: 'shots', title: t.value.shots, width: px(80) },
-  { key: 'action', title: '', align: 'right', width: px(130) },
+  { key: 'name', title: t.value.components, width: '28%' },
+  { key: 'unitCases', title: t.value.unitCases, width: px(78), align: 'right' },
+  { key: 'e2eCases', title: t.value.e2eCases, width: px(78), align: 'right' },
+  { key: 'unitCoverage', title: t.value.unitCoverage, width: px(150) },
+  { key: 'e2eCoverage', title: t.value.e2eCoverage, width: px(150) },
+  { key: 'shots', title: t.value.shots, width: px(70), align: 'right' },
+  { key: 'action', title: '', align: 'right', width: px(110) },
 ]);
 
 const tableRows = computed<TableRow[]>(() =>
@@ -215,16 +239,14 @@ const tableRows = computed<TableRow[]>(() =>
     name: itemName(item),
     label: item.label,
     verdict: item.verdict,
-    cases: item.passed + item.failed + item.skipped,
-    coverage: item.coverage?.lines ?? null,
+    unitCases: item.unit.cases,
+    e2eCases: item.passed + item.failed + item.skipped,
+    unitCoverage: typeof item.unitCoverage?.lines === 'number' ? item.unitCoverage.lines : null,
+    e2eCoverage: typeof item.coverage?.lines === 'number' ? item.coverage.lines : null,
     shots: item.shots,
     href: href(item),
   })),
 );
-
-function rowCoverage(row: TableRow): number | null {
-  return typeof row.coverage === 'number' ? row.coverage : null;
-}
 
 function toneClass(tone: Tone): string {
   return `tone-${tone}`;
@@ -266,7 +288,7 @@ function resetFilters(): void {
           :class="{ active: category === entry.id }"
           @click="category = entry.id"
         >
-          {{ entry.id }} {{ entry.count }}
+          {{ categoryLabel(entry.id, zh) }} {{ entry.count }}
         </button>
       </div>
       <USegmented
@@ -324,20 +346,32 @@ function resetFilters(): void {
           </UTag>
         </div>
         <p class="pkg">{{ item.label }}</p>
+        <div class="coverage-row" :class="toneClass(coverageTone(item.unitCoverage?.lines))">
+          <span>{{ t.unitCoverage }}</span>
+          <b>{{ formatPct(item.unitCoverage?.lines) }}</b>
+          <UProgress
+            v-if="item.unitCoverage"
+            :value="item.unitCoverage.lines ?? 0"
+            :variant="progressVariant(item.unitCoverage.lines)"
+            size="sm"
+            :label="`${itemName(item)} ${t.unitCoverage}`"
+          />
+        </div>
         <div class="coverage-row" :class="toneClass(coverageTone(item.coverage?.lines))">
-          <span>{{ t.coverage }}</span>
-          <b>{{ item.coverage ? formatPct(item.coverage.lines) : t.coverageMissing }}</b>
+          <span>{{ t.e2eCoverage }}</span>
+          <b>{{ formatPct(item.coverage?.lines) }}</b>
           <UProgress
             v-if="item.coverage"
             :value="item.coverage.lines ?? 0"
             :variant="progressVariant(item.coverage.lines)"
             size="sm"
-            :label="`${itemName(item)} ${t.coverage}`"
+            :label="`${itemName(item)} ${t.e2eCoverage}`"
           />
         </div>
         <p class="card-foot">
-          {{ t.cases }} {{ item.passed + item.failed + item.skipped }} · {{ t.pc }} {{ item.pc }} ·
-          {{ t.mobile }} {{ item.mobile }} · {{ t.shots }} {{ item.shots }}
+          {{ t.unitCases }} {{ item.unit.cases }} · {{ t.e2eCases }}
+          {{ item.passed + item.failed + item.skipped }} · {{ t.pc }} {{ item.pc }} · {{ t.mobile }}
+          {{ item.mobile }} · {{ t.shots }} {{ item.shots }}
         </p>
         <template #footer>
           <UButton tag="a" :href="href(item)" variant="secondary" size="sm" block>
@@ -356,14 +390,17 @@ function resetFilters(): void {
           <strong>{{ value }}</strong>
           <small>{{ row.label }}</small>
         </span>
-        <span v-else-if="column.key === 'coverage'" class="table-coverage">
+        <span
+          v-else-if="column.key === 'unitCoverage' || column.key === 'e2eCoverage'"
+          class="table-coverage"
+        >
           <UProgress
-            :value="rowCoverage(row) ?? 0"
-            :variant="progressVariant(rowCoverage(row))"
+            :value="typeof value === 'number' ? value : 0"
+            :variant="progressVariant(typeof value === 'number' ? value : null)"
             size="sm"
-            :label="`${value} ${t.coverage}`"
+            :label="`${value} ${column.title}`"
           />
-          <b>{{ formatPct(rowCoverage(row)) }}</b>
+          <b>{{ formatPct(typeof value === 'number' ? value : null) }}</b>
         </span>
         <UButton
           v-else-if="column.key === 'action'"

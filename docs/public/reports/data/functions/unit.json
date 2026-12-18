@@ -1,0 +1,192 @@
+{
+  "runId": "components-2026-12-17T09-13-56.074Z",
+  "generatedAt": "2026-12-17T09:37:26.594Z",
+  "category": "functions",
+  "name": "unit",
+  "label": "functions/unit",
+  "kind": "library",
+  "displayName": {
+    "en": "Responsive units",
+    "zh": "响应式单位"
+  },
+  "coverage": {
+    "lines": 100,
+    "statements": 100,
+    "functions": 62.5,
+    "branches": 86.3
+  },
+  "unitCoverage": {
+    "lines": 100,
+    "statements": 100,
+    "functions": 100,
+    "branches": 85.7
+  },
+  "verdict": "pass",
+  "passed": 1,
+  "failed": 0,
+  "skipped": 0,
+  "pc": 1,
+  "mobile": 0,
+  "shots": 2,
+  "thumbnail": "/reports/screenshots/functions/unit/case-0-0.png",
+  "unit": {
+    "cases": 9,
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "verdict": "pass"
+  },
+  "cases": [
+    {
+      "title": "coverage.spec.ts › 单位换算：px、字号、触屏识别与真实视口/根字号",
+      "status": "passed",
+      "durationMs": 1091,
+      "file": "tests/e2e/coverage.spec.ts",
+      "line": 4,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "01-entry",
+          "src": "/reports/screenshots/functions/unit/case-0-0.png"
+        },
+        {
+          "name": "02-result",
+          "src": "/reports/screenshots/functions/unit/case-0-1.png"
+        }
+      ]
+    }
+  ],
+  "unitCases": [
+    {
+      "title": "parsePx 解析数字与 px 字符串",
+      "status": "passed",
+      "durationMs": 2.100000023841858,
+      "file": "tests/unit.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "parsePx 拒绝非法单位",
+      "status": "passed",
+      "durationMs": 1,
+      "file": "tests/unit.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "px / toUnit 布局尺寸输出 --uilo-unit 表达式",
+      "status": "passed",
+      "durationMs": 0.5,
+      "file": "tests/unit.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "px / toUnit 触屏环境不改变布局单位",
+      "status": "passed",
+      "durationMs": 0.5,
+      "file": "tests/unit.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "toFontUnit 默认输出 --uilo-font-unit 表达式",
+      "status": "passed",
+      "durationMs": 0.5,
+      "file": "tests/unit.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "toFontUnit 支持自定义根字号与精度",
+      "status": "passed",
+      "durationMs": 0.29999998211860657,
+      "file": "tests/unit.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "toFontUnit 非法根字号报错",
+      "status": "passed",
+      "durationMs": 0.30000001192092896,
+      "file": "tests/unit.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "isMobileUnitMode data-uilo-touch 按属性存在判断，data-uilo-mobile=off 可关闭",
+      "status": "passed",
+      "durationMs": 0.4000000059604645,
+      "file": "tests/unit.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "isMobileUnitMode 无触屏标记时按 pointer: coarse 媒体查询判断",
+      "status": "passed",
+      "durationMs": 0.800000011920929,
+      "file": "tests/unit.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    }
+  ]
+}

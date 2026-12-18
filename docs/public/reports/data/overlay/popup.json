@@ -1,9 +1,10 @@
 {
-  "runId": "final-report",
-  "generatedAt": "2026-12-17T04:32:52.163Z",
+  "runId": "components-2026-12-17T09-13-56.074Z",
+  "generatedAt": "2026-12-17T09:37:26.594Z",
   "category": "overlay",
   "name": "popup",
   "label": "overlay/popup",
+  "kind": "component",
   "displayName": {
     "en": "UPopup Popup",
     "zh": "UPopup 弹层"
@@ -11,8 +12,14 @@
   "coverage": {
     "lines": 100,
     "statements": 100,
-    "functions": 91.7,
-    "branches": 98.6
+    "functions": 91.6,
+    "branches": 98.5
+  },
+  "unitCoverage": {
+    "lines": 100,
+    "statements": 100,
+    "functions": 91.6,
+    "branches": 83.3
   },
   "verdict": "pass",
   "passed": 7,
@@ -22,11 +29,18 @@
   "mobile": 3,
   "shots": 12,
   "thumbnail": "/reports/screenshots/overlay/popup/case-0-0.png",
+  "unit": {
+    "cases": 16,
+    "passed": 16,
+    "failed": 0,
+    "skipped": 0,
+    "verdict": "pass"
+  },
   "cases": [
     {
       "title": "coverage.spec.ts › popup 覆盖 · 打开焦点、Tab 循环、遮罩与 Esc 关闭",
       "status": "passed",
-      "durationMs": 1498,
+      "durationMs": 1536,
       "file": "tests/e2e/coverage.spec.ts",
       "line": 15,
       "error": "",
@@ -49,7 +63,7 @@
     {
       "title": "coverage.spec.ts › popup 覆盖 · beforeClose 拦截、并发请求与异步关闭",
       "status": "passed",
-      "durationMs": 1447,
+      "durationMs": 2093,
       "file": "tests/e2e/coverage.spec.ts",
       "line": 57,
       "error": "",
@@ -76,7 +90,7 @@
     {
       "title": "coverage.spec.ts › popup 覆盖 · 面板焦点与无焦点元素的 Tab 处理",
       "status": "passed",
-      "durationMs": 1169,
+      "durationMs": 1275,
       "file": "tests/e2e/coverage.spec.ts",
       "line": 102,
       "error": "",
@@ -99,7 +113,7 @@
     {
       "title": "coverage.spec.ts › popup 覆盖 · 宽高尺寸与卸载清理",
       "status": "passed",
-      "durationMs": 1802,
+      "durationMs": 1360,
       "file": "tests/e2e/coverage.spec.ts",
       "line": 135,
       "error": "",
@@ -122,7 +136,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
       "status": "passed",
-      "durationMs": 779,
+      "durationMs": 764,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "error": "",
@@ -141,7 +155,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
       "status": "skipped",
-      "durationMs": 106,
+      "durationMs": 127,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "error": "",
@@ -155,7 +169,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 组件专项行为",
       "status": "passed",
-      "durationMs": 816,
+      "durationMs": 1001,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 33,
       "error": "",
@@ -174,7 +188,7 @@
     {
       "title": "popup.spec.ts › popup：示例渲染",
       "status": "passed",
-      "durationMs": 264,
+      "durationMs": 358,
       "file": "tests/e2e/popup.spec.ts",
       "line": 4,
       "error": "",
@@ -189,6 +203,232 @@
           "src": "/reports/screenshots/overlay/popup/case-7-0.png"
         }
       ]
+    }
+  ],
+  "unitCases": [
+    {
+      "title": "UPopup 渲染遮罩、面板与可访问语义",
+      "status": "passed",
+      "durationMs": 19.399999976158142,
+      "file": "tests/popup.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UPopup 透传 aria-describedby 与 aria-atomic",
+      "status": "passed",
+      "durationMs": 2.7999999821186066,
+      "file": "tests/popup.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UPopup 遮罩与面板为兄弟节点，遮罩不参与面板位移",
+      "status": "passed",
+      "durationMs": 4,
+      "file": "tests/popup.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UPopup 多个弹层按实例递增层级，后开实例整体覆盖前一个",
+      "status": "passed",
+      "durationMs": 4.200000017881393,
+      "file": "tests/popup.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UPopup 点击遮罩请求关闭",
+      "status": "passed",
+      "durationMs": 3.2999999821186066,
+      "file": "tests/popup.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UPopup Esc 请求关闭",
+      "status": "passed",
+      "durationMs": 2.2000000178813934,
+      "file": "tests/popup.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UPopup beforeClose 返回 false 时阻止关闭",
+      "status": "passed",
+      "durationMs": 2.7999999821186066,
+      "file": "tests/popup.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UPopup 打开时锁定页面滚动，关闭后恢复",
+      "status": "passed",
+      "durationMs": 5.700000017881393,
+      "file": "tests/popup.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UPopup 打开后把焦点移入面板",
+      "status": "passed",
+      "durationMs": 55.099999994039536,
+      "file": "tests/popup.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UPopup inline 模式不渲染遮罩、不锁定滚动，也不参与页面层级",
+      "status": "passed",
+      "durationMs": 2.9000000059604645,
+      "file": "tests/popup.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UPopup 面板支持数字与字符串宽高",
+      "status": "passed",
+      "durationMs": 4,
+      "file": "tests/popup.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UPopup Tab 焦点陷阱在首尾元素间循环",
+      "status": "passed",
+      "durationMs": 55.29999998211861,
+      "file": "tests/popup.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UPopup 没有可聚焦元素时 Tab 焦点停留在面板",
+      "status": "passed",
+      "durationMs": 53.80000001192093,
+      "file": "tests/popup.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UPopup 过渡事件 关闭后发出 closed 供函数式层卸载",
+      "status": "passed",
+      "durationMs": 3.2000000178813934,
+      "file": "tests/popup.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UPopup 过渡事件 关闭过渡时长大于零时延迟发出 closed",
+      "status": "passed",
+      "durationMs": 154.59999999403954,
+      "file": "tests/popup.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UPopup 过渡事件 未显式传 size 时跟随全局配置",
+      "status": "passed",
+      "durationMs": 3.699999988079071,
+      "file": "tests/popup.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
     }
   ]
 }

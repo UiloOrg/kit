@@ -1,9 +1,10 @@
 {
-  "runId": "final-report",
-  "generatedAt": "2026-12-17T04:32:52.163Z",
+  "runId": "components-2026-12-17T09-13-56.074Z",
+  "generatedAt": "2026-12-17T09:37:26.594Z",
   "category": "feedback",
   "name": "alert",
   "label": "feedback/alert",
+  "kind": "component",
   "displayName": {
     "en": "UAlert Alert",
     "zh": "UAlert 提示条"
@@ -12,7 +13,13 @@
     "lines": 100,
     "statements": 100,
     "functions": 100,
-    "branches": 97.1
+    "branches": 97
+  },
+  "unitCoverage": {
+    "lines": 100,
+    "statements": 100,
+    "functions": 100,
+    "branches": 100
   },
   "verdict": "pass",
   "passed": 3,
@@ -22,11 +29,18 @@
   "mobile": 3,
   "shots": 4,
   "thumbnail": "/reports/screenshots/feedback/alert/case-0-0.png",
+  "unit": {
+    "cases": 8,
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "verdict": "pass"
+  },
   "cases": [
     {
       "title": "alert.spec.ts › alert：类型、图标、操作区、关闭文本与布局",
       "status": "passed",
-      "durationMs": 599,
+      "durationMs": 704,
       "file": "tests/e2e/alert.spec.ts",
       "line": 4,
       "error": "",
@@ -45,7 +59,7 @@
     {
       "title": "coverage.spec.ts › alert：关闭按钮触发 close 且可隐藏",
       "status": "passed",
-      "durationMs": 604,
+      "durationMs": 702,
       "file": "tests/e2e/coverage.spec.ts",
       "line": 4,
       "error": "",
@@ -68,7 +82,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
       "status": "passed",
-      "durationMs": 776,
+      "durationMs": 787,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "error": "",
@@ -87,7 +101,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
       "status": "skipped",
-      "durationMs": 109,
+      "durationMs": 261,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "error": "",
@@ -101,13 +115,127 @@
     {
       "title": "mobile.spec.ts › 移动端 · 组件专项行为",
       "status": "skipped",
-      "durationMs": 110,
+      "durationMs": 131,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 33,
       "error": "",
       "stdout": "",
       "stderr": "",
       "annotations": ["skip: 该组件无移动端专项行为"],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    }
+  ],
+  "unitCases": [
+    {
+      "title": "UAlert 渲染变体、标题与默认插槽",
+      "status": "passed",
+      "durationMs": 18.19999998807907,
+      "file": "tests/alert.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UAlert 可关闭时触发 close",
+      "status": "passed",
+      "durationMs": 4.700000017881393,
+      "file": "tests/alert.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UAlert 全局 componentsDefault 的 close 处理器会执行",
+      "status": "passed",
+      "durationMs": 5,
+      "file": "tests/alert.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UAlert 关闭按钮使用内置本地化名称",
+      "status": "passed",
+      "durationMs": 2.199999988079071,
+      "file": "tests/alert.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UAlert 支持图标、操作区与关闭文本",
+      "status": "passed",
+      "durationMs": 2.9000000059604645,
+      "file": "tests/alert.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UAlert 图标插槽优先于内置图标",
+      "status": "passed",
+      "durationMs": 1.800000011920929,
+      "file": "tests/alert.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UAlert 支持描述与自定义关闭图标",
+      "status": "passed",
+      "durationMs": 1.7999999821186066,
+      "file": "tests/alert.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UAlert 支持 filled、banner、center 与 status 角色",
+      "status": "passed",
+      "durationMs": 1.5999999940395355,
+      "file": "tests/alert.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
       "evidence": "not-applicable",
       "retries": 0,
       "shots": []

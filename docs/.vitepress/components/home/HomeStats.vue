@@ -7,7 +7,6 @@ defineProps<{
     components: number;
     packages: number;
     categories: number;
-    themes: number;
   };
 }>();
 </script>
@@ -26,17 +25,13 @@ defineProps<{
       <dt>{{ labels.categories }}</dt>
       <dd>{{ values.categories }}</dd>
     </div>
-    <div class="home-stat">
-      <dt>{{ labels.themes }}</dt>
-      <dd>{{ values.themes }}</dd>
-    </div>
   </dl>
 </template>
 
 <style scoped>
 .home-stats {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   margin: 0;
   padding: 0;
   border: 1px solid var(--uilo-color-border-subtle);

@@ -1,9 +1,10 @@
 {
-  "runId": "final-report",
-  "generatedAt": "2026-12-17T04:32:52.163Z",
+  "runId": "components-2026-12-17T09-13-56.074Z",
+  "generatedAt": "2026-12-17T09:37:26.594Z",
   "category": "layout",
   "name": "toolbar",
   "label": "layout/toolbar",
+  "kind": "component",
   "displayName": {
     "en": "UToolbar Toolbar",
     "zh": "UToolbar 工具栏"
@@ -12,7 +13,13 @@
     "lines": 100,
     "statements": 100,
     "functions": 100,
-    "branches": 82.4
+    "branches": 82.3
+  },
+  "unitCoverage": {
+    "lines": 100,
+    "statements": 100,
+    "functions": 100,
+    "branches": 100
   },
   "verdict": "pass",
   "passed": 3,
@@ -22,11 +29,18 @@
   "mobile": 3,
   "shots": 3,
   "thumbnail": "/reports/screenshots/layout/toolbar/case-0-0.png",
+  "unit": {
+    "cases": 3,
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "verdict": "pass"
+  },
   "cases": [
     {
       "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
       "status": "passed",
-      "durationMs": 813,
+      "durationMs": 825,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "error": "",
@@ -45,7 +59,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
       "status": "skipped",
-      "durationMs": 108,
+      "durationMs": 126,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "error": "",
@@ -59,7 +73,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 组件专项行为",
       "status": "passed",
-      "durationMs": 750,
+      "durationMs": 769,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 33,
       "error": "",
@@ -78,7 +92,7 @@
     {
       "title": "toolbar.spec.ts › toolbar：横向、纵向与可访问语义",
       "status": "passed",
-      "durationMs": 312,
+      "durationMs": 340,
       "file": "tests/e2e/toolbar.spec.ts",
       "line": 4,
       "error": "",
@@ -93,6 +107,50 @@
           "src": "/reports/screenshots/layout/toolbar/case-3-0.png"
         }
       ]
+    }
+  ],
+  "unitCases": [
+    {
+      "title": "UToolbar 暴露工具栏语义",
+      "status": "passed",
+      "durationMs": 9.800000011920929,
+      "file": "tests/toolbar.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UToolbar 渲染两侧插槽",
+      "status": "passed",
+      "durationMs": 6.0999999940395355,
+      "file": "tests/toolbar.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "UToolbar 支持纵向与吸顶偏移",
+      "status": "passed",
+      "durationMs": 2.699999988079071,
+      "file": "tests/toolbar.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
     }
   ]
 }

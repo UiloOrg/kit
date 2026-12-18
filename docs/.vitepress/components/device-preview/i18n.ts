@@ -1,3 +1,5 @@
+import { MOBILE_VIEWPORT } from '../../report-config.ts';
+
 export interface DevicePreset {
   id: 'android-phone' | 'android-tablet' | 'iphone' | 'ipad';
   labelKey: 'androidPhone' | 'androidTablet' | 'iphone' | 'ipad';
@@ -87,8 +89,8 @@ export const IPHONE_PRESET: DevicePreset = {
   id: 'iphone',
   labelKey: 'iphone',
   fullLabel: 'iPhone',
-  width: 390,
-  height: 844,
+  width: MOBILE_VIEWPORT.width,
+  height: MOBILE_VIEWPORT.height,
   dpr: 3,
   homeIndicator: true,
 };

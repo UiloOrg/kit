@@ -1,9 +1,10 @@
 {
-  "runId": "final-report",
-  "generatedAt": "2026-12-17T04:32:52.163Z",
+  "runId": "components-2026-12-17T09-13-56.074Z",
+  "generatedAt": "2026-12-17T09:37:26.594Z",
   "category": "navigation",
   "name": "segmented",
   "label": "navigation/segmented",
+  "kind": "component",
   "displayName": {
     "en": "USegmented Segmented",
     "zh": "USegmented 分段控制器"
@@ -14,6 +15,12 @@
     "functions": 100,
     "branches": 97.5
   },
+  "unitCoverage": {
+    "lines": 100,
+    "statements": 100,
+    "functions": 100,
+    "branches": 87.1
+  },
   "verdict": "pass",
   "passed": 4,
   "failed": 0,
@@ -22,11 +29,18 @@
   "mobile": 3,
   "shots": 6,
   "thumbnail": "/reports/screenshots/navigation/segmented/case-0-0.png",
+  "unit": {
+    "cases": 10,
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "verdict": "pass"
+  },
   "cases": [
     {
       "title": "coverage.spec.ts › segmented：键盘导航、禁用跳过与未选中默认值",
       "status": "passed",
-      "durationMs": 801,
+      "durationMs": 704,
       "file": "tests/e2e/coverage.spec.ts",
       "line": 4,
       "error": "",
@@ -49,7 +63,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
       "status": "passed",
-      "durationMs": 780,
+      "durationMs": 776,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "error": "",
@@ -101,7 +115,7 @@
     {
       "title": "segmented.spec.ts › segmented：切换与禁用",
       "status": "passed",
-      "durationMs": 385,
+      "durationMs": 402,
       "file": "tests/e2e/segmented.spec.ts",
       "line": 4,
       "error": "",
@@ -120,6 +134,148 @@
           "src": "/reports/screenshots/navigation/segmented/case-4-1.png"
         }
       ]
+    }
+  ],
+  "unitCases": [
+    {
+      "title": "USegmented 渲染 radiogroup 与选项",
+      "status": "passed",
+      "durationMs": 9.699999988079071,
+      "file": "tests/segmented.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "USegmented 点击选项派发事件",
+      "status": "passed",
+      "durationMs": 2.800000011920929,
+      "file": "tests/segmented.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "USegmented 受控时不在内部切换",
+      "status": "passed",
+      "durationMs": 1.5999999940395355,
+      "file": "tests/segmented.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "USegmented 非受控时内部切换",
+      "status": "passed",
+      "durationMs": 2,
+      "file": "tests/segmented.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "USegmented 禁用选项与整组不可点击",
+      "status": "passed",
+      "durationMs": 1.300000011920929,
+      "file": "tests/segmented.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "USegmented roving tabindex 只让选中项可聚焦",
+      "status": "passed",
+      "durationMs": 1.4000000059604645,
+      "file": "tests/segmented.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "USegmented 方向键切换并移动焦点",
+      "status": "passed",
+      "durationMs": 8.799999982118607,
+      "file": "tests/segmented.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "USegmented 左方向键与上方向键反向切换并跳过禁用项",
+      "status": "passed",
+      "durationMs": 3,
+      "file": "tests/segmented.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "USegmented Home 与 End 定位到首尾可用项并跳过禁用项",
+      "status": "passed",
+      "durationMs": 3.100000023841858,
+      "file": "tests/segmented.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "USegmented 自定义选项插槽",
+      "status": "passed",
+      "durationMs": 1.7999999821186066,
+      "file": "tests/segmented.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
     }
   ]
 }

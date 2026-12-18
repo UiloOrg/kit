@@ -9,6 +9,9 @@ import {
   type Component,
 } from 'vue';
 
+import { dirOfSlug } from '../../../scripts/lib/kit-package-identity.mjs';
+import { packageMeta } from '../playground/meta';
+
 import { installPreviewDpr } from './preview-dpr';
 import { installPreviewTouch } from './preview-touch';
 import './preview-touch.css';
@@ -59,8 +62,8 @@ const locale = ref('zh-CN');
 const entries = shallowRef<RunnerEntry[]>([]);
 const files = new Map<string, ExampleFile>();
 
-/** 组件页 slug 与包目录同名；functions/hooks/commons 的页面 slug 带 `kit-` 前缀。 */
-const exampleDir = (): string => exampleName.value || component.value.replace(/^kit-/, '');
+/** 由生成元数据把文档 slug 映射回真实包目录。 */
+const exampleDir = (): string => dirOfSlug(packageMeta, component.value) ?? exampleName.value;
 
 const sourceOf = (): string | undefined => {
   const docs = locale.value === 'en-US' ? docsEn : docsZh;

@@ -2,12 +2,14 @@ import { readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { KIT_CATEGORIES } from '../categories.ts';
+import { MOBILE_SPEC_FILENAME, MOBILE_VIEWPORT } from '../docs/.vitepress/report-config.ts';
+
 const root = fileURLToPath(new URL('..', import.meta.url));
-const categories = ['basic', 'form', 'feedback', 'layout', 'navigation', 'overlay', 'data'];
 
 const components = [];
-for (const category of categories) {
-  const categoryDir = join(root, 'packages', category);
+for (const category of KIT_CATEGORIES.filter((item) => item.kind === 'component')) {
+  const categoryDir = join(root, category.dir);
   let entries = [];
   try {
     entries = readdirSync(categoryDir, { withFileTypes: true });
@@ -20,7 +22,7 @@ for (const category of categories) {
     try {
       statSync(join(componentDir, 'playwright.config.ts'));
       statSync(e2eDir);
-      components.push({ category, name: entry.name, e2eDir });
+      components.push({ category: category.id, name: entry.name, e2eDir });
     } catch {
       // 该组件没有独立 E2E，跳过
     }
@@ -44,7 +46,7 @@ import {
 } from '${relativeSpec}';
 
 test.use({
-  viewport: { width: 390, height: 844 },
+  viewport: { width: ${MOBILE_VIEWPORT.width}, height: ${MOBILE_VIEWPORT.height} },
   deviceScaleFactor: 2,
   hasTouch: true,
 });
@@ -72,7 +74,7 @@ test('移动端 · 组件专项行为', async ({ page }, testInfo) => {
   await captureFor(page, testInfo, '${selector}', '03-special');
 });
 `;
-  writeFileSync(join(component.e2eDir, 'mobile.spec.ts'), spec, 'utf8');
+  writeFileSync(join(component.e2eDir, MOBILE_SPEC_FILENAME), spec, 'utf8');
 }
 
 console.info(`生成 ${components.length} 个组件的移动端测试`);

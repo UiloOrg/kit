@@ -1,0 +1,136 @@
+{
+  "runId": "components-2026-12-17T09-13-56.074Z",
+  "generatedAt": "2026-12-17T09:37:26.594Z",
+  "category": "functions",
+  "name": "clipboard",
+  "label": "functions/clipboard",
+  "kind": "library",
+  "displayName": {
+    "en": "Clipboard",
+    "zh": "剪贴板"
+  },
+  "coverage": {
+    "lines": 100,
+    "statements": 100,
+    "functions": 50,
+    "branches": 92.8
+  },
+  "unitCoverage": {
+    "lines": 100,
+    "statements": 100,
+    "functions": 100,
+    "branches": 100
+  },
+  "verdict": "pass",
+  "passed": 1,
+  "failed": 0,
+  "skipped": 0,
+  "pc": 1,
+  "mobile": 0,
+  "shots": 2,
+  "thumbnail": "/reports/screenshots/functions/clipboard/case-0-0.png",
+  "unit": {
+    "cases": 5,
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "verdict": "pass"
+  },
+  "cases": [
+    {
+      "title": "coverage.spec.ts › 剪贴板：Clipboard API、回退复制与异常分支",
+      "status": "passed",
+      "durationMs": 640,
+      "file": "tests/e2e/coverage.spec.ts",
+      "line": 4,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "01-entry",
+          "src": "/reports/screenshots/functions/clipboard/case-0-0.png"
+        },
+        {
+          "name": "02-result",
+          "src": "/reports/screenshots/functions/clipboard/case-0-1.png"
+        }
+      ]
+    }
+  ],
+  "unitCases": [
+    {
+      "title": "copyText 优先使用 Clipboard API",
+      "status": "passed",
+      "durationMs": 4,
+      "file": "tests/clipboard.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "copyText Clipboard API 失败时回退 execCommand",
+      "status": "passed",
+      "durationMs": 4.600000023841858,
+      "file": "tests/clipboard.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "copyText 两种方式都失败时抛出异常",
+      "status": "passed",
+      "durationMs": 2.0999999940395355,
+      "file": "tests/clipboard.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "readText 读取 Clipboard API 文本",
+      "status": "passed",
+      "durationMs": 1.0999999940395355,
+      "file": "tests/clipboard.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "readText 不支持时抛出异常",
+      "status": "passed",
+      "durationMs": 0.6000000238418579,
+      "file": "tests/clipboard.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    }
+  ]
+}

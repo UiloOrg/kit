@@ -1,0 +1,164 @@
+{
+  "runId": "components-2026-12-17T09-13-56.074Z",
+  "generatedAt": "2026-12-17T09:37:26.594Z",
+  "category": "functions",
+  "name": "script",
+  "label": "functions/script",
+  "kind": "library",
+  "displayName": {
+    "en": "Script loader",
+    "zh": "脚本加载"
+  },
+  "coverage": {
+    "lines": 100,
+    "statements": 100,
+    "functions": 62.5,
+    "branches": 95.8
+  },
+  "unitCoverage": {
+    "lines": 100,
+    "statements": 100,
+    "functions": 100,
+    "branches": 91.6
+  },
+  "verdict": "pass",
+  "passed": 1,
+  "failed": 0,
+  "skipped": 0,
+  "pc": 1,
+  "mobile": 0,
+  "shots": 2,
+  "thumbnail": "/reports/screenshots/functions/script/case-0-0.png",
+  "unit": {
+    "cases": 7,
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "verdict": "pass"
+  },
+  "cases": [
+    {
+      "title": "coverage.spec.ts › 脚本注入：加载、去重、属性、缓存清理、错误与超时",
+      "status": "passed",
+      "durationMs": 899,
+      "file": "tests/e2e/coverage.spec.ts",
+      "line": 4,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "01-entry",
+          "src": "/reports/screenshots/functions/script/case-0-0.png"
+        },
+        {
+          "name": "02-result",
+          "src": "/reports/screenshots/functions/script/case-0-1.png"
+        }
+      ]
+    }
+  ],
+  "unitCases": [
+    {
+      "title": "loadScript 注入脚本并等待加载完成",
+      "status": "passed",
+      "durationMs": 2.2999999821186066,
+      "file": "tests/script.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "loadScript 同一地址并发调用复用同一个 Promise",
+      "status": "passed",
+      "durationMs": 0.7999999821186066,
+      "file": "tests/script.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "loadScript 超时后拒绝并移除脚本",
+      "status": "passed",
+      "durationMs": 13.099999994039536,
+      "file": "tests/script.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "loadScript 空地址直接拒绝",
+      "status": "passed",
+      "durationMs": 0.7000000178813934,
+      "file": "tests/script.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "loadScript 拒绝事件处理属性",
+      "status": "passed",
+      "durationMs": 0.5,
+      "file": "tests/script.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "loadScript 写入允许的属性",
+      "status": "passed",
+      "durationMs": 0.5,
+      "file": "tests/script.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "loadScript 加载失败时拒绝并清理处理器",
+      "status": "passed",
+      "durationMs": 0.699999988079071,
+      "file": "tests/script.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    }
+  ]
+}

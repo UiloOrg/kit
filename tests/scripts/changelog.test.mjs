@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, it } from 'node:test';
 
+import { kitCategoryLabel } from '../../categories.ts';
 import { generateChangelogPages } from '../../scripts/gen-changelog-pages.mjs';
 
 const writeJson = async (file, value) => {
@@ -53,23 +54,23 @@ describe('更新日志页面生成', () => {
     assert.equal(missing.length, 0);
 
     const zh = await readFile(join(root, 'docs', 'zh-CN', 'changelog', 'button.md'), 'utf8');
-    assert.match(zh, /^---\ntitle: 按钮 UButton 更新日志\n---/);
-    assert.match(zh, /# 按钮 UButton 更新日志/);
+    assert.match(zh, /^---\ntitle: UButton 按钮 更新日志\n---/);
+    assert.match(zh, /# UButton 按钮 更新日志/);
     assert.match(zh, /新增 label 属性/);
     assert.doesNotMatch(zh, /Add the label prop/);
     assert.doesNotMatch(zh, /# 更新日志\n/, '原 H1 应被剥离');
 
     const en = await readFile(join(root, 'docs', 'changelog', 'button.md'), 'utf8');
-    assert.match(en, /# Button UButton changelog/);
+    assert.match(en, /# UButton Button changelog/);
     assert.match(en, /Add the label prop/);
     assert.doesNotMatch(en, /新增 label 属性/);
 
     assert.equal(sidebar['zh-CN'][0].text, '组件库');
     assert.deepEqual(
       sidebar['zh-CN'].slice(1).map((group) => group.text),
-      ['基础', '表单'],
+      [kitCategoryLabel('basic', 'zh-CN'), kitCategoryLabel('form', 'zh-CN')],
     );
-    assert.equal(sidebar['en-US'][1].text, 'Basic');
+    assert.equal(sidebar['en-US'][1].text, kitCategoryLabel('basic', 'en-US'));
     assert.equal(sidebar['zh-CN'][1].items[0].link, '/zh-CN/changelog/button');
     assert.equal(sidebar['en-US'][1].items[0].link, '/changelog/button');
   });
@@ -103,7 +104,7 @@ describe('更新日志页面生成', () => {
     );
   });
 
-  it('已迁移组件必须包含当前版本章节', async (t) => {
+  it('已迁移组件缺少当前版本章节时告警并按现有内容生成', async (t) => {
     const root = await mkdtemp(join(tmpdir(), 'uilo-changelog-'));
     t.after(() => rm(root, { recursive: true, force: true }));
     await makePackage(root, 'basic', 'tag', {
@@ -113,8 +114,14 @@ describe('更新日志页面生成', () => {
       changelogEn: '# Changelog\n\n## 0.1.0\n\n- Old change\n',
       changelogZh: '# 更新日志\n\n## 0.1.0\n\n- 旧变更\n',
     });
+    const warn = t.mock.method(console, 'warn', () => undefined);
 
-    assert.throws(() => generateChangelogPages({ root }), /缺少当前版本 0\.2\.0 的章节/);
+    generateChangelogPages({ root });
+    assert.match(String(warn.mock.calls[0]?.arguments[0]), /缺少当前版本 0\.2\.0 的章节/);
+    assert.match(
+      await readFile(join(root, 'docs', 'zh-CN', 'changelog', 'tag.md'), 'utf8'),
+      /旧变更/,
+    );
   });
 
   it('组件库总览按语言读取根 CHANGELOG', async (t) => {

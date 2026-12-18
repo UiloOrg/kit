@@ -1,9 +1,10 @@
 {
-  "runId": "final-report",
-  "generatedAt": "2026-12-17T04:32:52.163Z",
+  "runId": "components-2026-12-17T09-13-56.074Z",
+  "generatedAt": "2026-12-17T09:37:26.594Z",
   "category": "form",
   "name": "radio-group",
   "label": "form/radio-group",
+  "kind": "component",
   "displayName": {
     "en": "URadioGroup Radio Group",
     "zh": "URadioGroup 单选组"
@@ -12,7 +13,13 @@
     "lines": 100,
     "statements": 100,
     "functions": 94.4,
-    "branches": 98.1
+    "branches": 98
+  },
+  "unitCoverage": {
+    "lines": 100,
+    "statements": 100,
+    "functions": 100,
+    "branches": 88.2
   },
   "verdict": "pass",
   "passed": 4,
@@ -22,11 +29,18 @@
   "mobile": 3,
   "shots": 12,
   "thumbnail": "/reports/screenshots/form/radio-group/case-0-0.png",
+  "unit": {
+    "cases": 12,
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "verdict": "pass"
+  },
   "cases": [
     {
       "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
       "status": "passed",
-      "durationMs": 865,
+      "durationMs": 871,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 20,
       "error": "",
@@ -45,7 +59,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
       "status": "passed",
-      "durationMs": 758,
+      "durationMs": 850,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 26,
       "error": "",
@@ -64,7 +78,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 组件专项行为",
       "status": "skipped",
-      "durationMs": 108,
+      "durationMs": 126,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 36,
       "error": "",
@@ -78,7 +92,7 @@
     {
       "title": "radio-group.spec.ts › radio-group：选择、键盘、状态、尺寸、外观与自定义选项",
       "status": "passed",
-      "durationMs": 1497,
+      "durationMs": 1903,
       "file": "tests/e2e/radio-group.spec.ts",
       "line": 9,
       "error": "",
@@ -125,7 +139,7 @@
     {
       "title": "radio-group.spec.ts › radio-group：只读 Home/End 与实例 focus/blur",
       "status": "passed",
-      "durationMs": 613,
+      "durationMs": 733,
       "file": "tests/e2e/radio-group.spec.ts",
       "line": 89,
       "error": "",
@@ -144,6 +158,176 @@
           "src": "/reports/screenshots/form/radio-group/case-4-1.png"
         }
       ]
+    }
+  ],
+  "unitCases": [
+    {
+      "title": "URadioGroup 渲染全部选项与分组语义",
+      "status": "passed",
+      "durationMs": 18.900000005960464,
+      "file": "tests/radio-group.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "URadioGroup 未传 name 时自动生成同名输入",
+      "status": "passed",
+      "durationMs": 2.899999976158142,
+      "file": "tests/radio-group.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "URadioGroup 多个实例自动生成互不相同的 name",
+      "status": "passed",
+      "durationMs": 3.2000000178813934,
+      "file": "tests/radio-group.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "URadioGroup 受控选择后回传值",
+      "status": "passed",
+      "durationMs": 5.4000000059604645,
+      "file": "tests/radio-group.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "URadioGroup 非受控 defaultValue 与内部选中",
+      "status": "passed",
+      "durationMs": 3.5999999940395355,
+      "file": "tests/radio-group.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "URadioGroup 整体禁用、单项禁用与只读都不回传",
+      "status": "passed",
+      "durationMs": 2.9000000059604645,
+      "file": "tests/radio-group.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "URadioGroup 只读时方向键只移动焦点",
+      "status": "passed",
+      "durationMs": 6.399999976158142,
+      "file": "tests/radio-group.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "URadioGroup 尺寸、外观与 ARIA 关联",
+      "status": "passed",
+      "durationMs": 9.400000005960464,
+      "file": "tests/radio-group.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "URadioGroup 自定义选项插槽",
+      "status": "passed",
+      "durationMs": 3.300000011920929,
+      "file": "tests/radio-group.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "URadioGroup focus 定位到当前选中项",
+      "status": "passed",
+      "durationMs": 3.2999999821186066,
+      "file": "tests/radio-group.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "URadioGroup 只读时 Home 与 End 聚焦首尾可用项并跳过禁用项",
+      "status": "passed",
+      "durationMs": 3.199999988079071,
+      "file": "tests/radio-group.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "URadioGroup 只读时无其他可用项则保持焦点，空格阻止默认行为",
+      "status": "passed",
+      "durationMs": 2.800000011920929,
+      "file": "tests/radio-group.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
     }
   ]
 }

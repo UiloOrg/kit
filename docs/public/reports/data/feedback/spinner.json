@@ -1,14 +1,21 @@
 {
-  "runId": "final-report",
-  "generatedAt": "2026-12-17T04:32:52.163Z",
+  "runId": "components-2026-12-17T09-13-56.074Z",
+  "generatedAt": "2026-12-17T09:37:26.594Z",
   "category": "feedback",
   "name": "spinner",
   "label": "feedback/spinner",
+  "kind": "component",
   "displayName": {
     "en": "USpinner Spinner",
     "zh": "USpinner 加载指示"
   },
   "coverage": {
+    "lines": 100,
+    "statements": 100,
+    "functions": 100,
+    "branches": 100
+  },
+  "unitCoverage": {
     "lines": 100,
     "statements": 100,
     "functions": 100,
@@ -22,11 +29,18 @@
   "mobile": 4,
   "shots": 5,
   "thumbnail": "/reports/screenshots/feedback/spinner/case-0-0.png",
+  "unit": {
+    "cases": 4,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "verdict": "pass"
+  },
   "cases": [
     {
       "title": "coverage.spec.ts › spinner：像素尺寸与点状自定义颜色",
       "status": "passed",
-      "durationMs": 660,
+      "durationMs": 445,
       "file": "tests/e2e/coverage.spec.ts",
       "line": 4,
       "error": "",
@@ -45,7 +59,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 布局：无横向溢出",
       "status": "passed",
-      "durationMs": 752,
+      "durationMs": 781,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 21,
       "error": "",
@@ -64,7 +78,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 触控与输入字号：≥44px / ≥16px",
       "status": "skipped",
-      "durationMs": 96,
+      "durationMs": 110,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 27,
       "error": "",
@@ -78,7 +92,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 组件专项行为",
       "status": "skipped",
-      "durationMs": 108,
+      "durationMs": 107,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 34,
       "error": "",
@@ -92,7 +106,7 @@
     {
       "title": "mobile.spec.ts › 移动端 · 示例排版：标题不被挤压换行",
       "status": "passed",
-      "durationMs": 751,
+      "durationMs": 761,
       "file": "tests/e2e/mobile.spec.ts",
       "line": 41,
       "error": "",
@@ -111,7 +125,7 @@
     {
       "title": "spinner.spec.ts › spinner：尺寸、默认文案、颜色与点状形态",
       "status": "passed",
-      "durationMs": 384,
+      "durationMs": 425,
       "file": "tests/e2e/spinner.spec.ts",
       "line": 4,
       "error": "",
@@ -130,6 +144,64 @@
           "src": "/reports/screenshots/feedback/spinner/case-5-1.png"
         }
       ]
+    }
+  ],
+  "unitCases": [
+    {
+      "title": "USpinner 暴露 status 语义与尺寸",
+      "status": "passed",
+      "durationMs": 9.199999988079071,
+      "file": "tests/spinner.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "USpinner 未传 label 时使用当前语言默认文案",
+      "status": "passed",
+      "durationMs": 4.800000011920929,
+      "file": "tests/spinner.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "USpinner 支持点状形态、token 颜色与像素尺寸",
+      "status": "passed",
+      "durationMs": 1.699999988079071,
+      "file": "tests/spinner.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "USpinner 线状形态支持像素尺寸与自定义颜色",
+      "status": "passed",
+      "durationMs": 0.9000000059604645,
+      "file": "tests/spinner.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
     }
   ]
 }

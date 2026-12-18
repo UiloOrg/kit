@@ -1,9 +1,8 @@
-Aggregate entry for the Uilo frontend suite: components, hooks, browser functions and foundation libraries. Every child library is an independent Git repository and npm package (`@uilo/kit-*`) that can be installed alone or through this package.
+Aggregate entry for the Uilo frontend suite: components, composables (hooks), browser functions and commons libraries. Every child library is an independent Git repository and npm package (`@uilo/kit-*`) that can be installed alone or through this package.
 
-- Component groups: basic, form, feedback, layout, navigation, overlay, data
-- Foundations: `@uilo/kit-tokens`, `@uilo/kit-config`, `@uilo/kit-overlay`
-- Hooks: `@uilo/kit-use-id`, `@uilo/kit-use-controllable-state`
-- Functions: `@uilo/kit-env`, `@uilo/kit-unit` and more
+- Component categories: Basic, Form, Feedback, Layout, Navigation, Overlay, Data
+- Library categories: Commons, Functions, Hooks
+- See the [components overview](https://uiloorg.github.io/kit/components/) for the complete package list by category
 
 ## Install on demand
 

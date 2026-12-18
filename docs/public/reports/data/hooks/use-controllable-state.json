@@ -1,0 +1,94 @@
+{
+  "runId": "components-2026-12-17T09-13-56.074Z",
+  "generatedAt": "2026-12-17T09:37:26.594Z",
+  "category": "hooks",
+  "name": "use-controllable-state",
+  "label": "hooks/use-controllable-state",
+  "kind": "library",
+  "displayName": {
+    "en": "Controllable state",
+    "zh": "受控状态"
+  },
+  "coverage": {
+    "lines": 100,
+    "statements": 100,
+    "functions": 100,
+    "branches": 100
+  },
+  "unitCoverage": {
+    "lines": 100,
+    "statements": 100,
+    "functions": 100,
+    "branches": 100
+  },
+  "verdict": "pass",
+  "passed": 1,
+  "failed": 0,
+  "skipped": 0,
+  "pc": 1,
+  "mobile": 0,
+  "shots": 2,
+  "thumbnail": "/reports/screenshots/hooks/use-controllable-state/case-0-0.png",
+  "unit": {
+    "cases": 2,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "verdict": "pass"
+  },
+  "cases": [
+    {
+      "title": "coverage.spec.ts › useControllableState · 覆盖受控、非受控与监听分支",
+      "status": "passed",
+      "durationMs": 783,
+      "file": "tests/e2e/coverage.spec.ts",
+      "line": 4,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "ok",
+      "retries": 0,
+      "shots": [
+        {
+          "name": "01-entry",
+          "src": "/reports/screenshots/hooks/use-controllable-state/case-0-0.png"
+        },
+        {
+          "name": "02-result",
+          "src": "/reports/screenshots/hooks/use-controllable-state/case-0-1.png"
+        }
+      ]
+    }
+  ],
+  "unitCases": [
+    {
+      "title": "useControllableState 非受控时更新内部值并通知",
+      "status": "passed",
+      "durationMs": 3.7999999821186066,
+      "file": "tests/use-controllable-state.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    },
+    {
+      "title": "useControllableState 受控时以内层值为准",
+      "status": "passed",
+      "durationMs": 1.199999988079071,
+      "file": "tests/use-controllable-state.test.ts",
+      "line": 0,
+      "error": "",
+      "stdout": "",
+      "stderr": "",
+      "annotations": [],
+      "evidence": "not-applicable",
+      "retries": 0,
+      "shots": []
+    }
+  ]
+}

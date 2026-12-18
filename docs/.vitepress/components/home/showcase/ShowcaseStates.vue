@@ -2,6 +2,8 @@
 import { UBadge } from '@uilo/kit-badge';
 import { UTag } from '@uilo/kit-tag';
 
+import { kitVersion } from '../kit-meta';
+
 import type { HomeCopy } from '../../home-copy';
 
 defineProps<{
@@ -12,7 +14,7 @@ defineProps<{
 <template>
   <div class="showcase-states">
     <div class="showcase-states__tags">
-      <UTag>v0.2.0</UTag>
+      <UTag>v{{ kitVersion }}</UTag>
       <UTag variant="brand">Desktop</UTag>
       <UTag variant="info">Beta</UTag>
     </div>
