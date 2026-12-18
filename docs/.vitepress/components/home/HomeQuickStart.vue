@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import DocCode from '../DocCode.vue';
+import { DocCode } from '@uilo/docs-theme/theme';
 
 import type { HomeCopy } from '../home-copy';
 

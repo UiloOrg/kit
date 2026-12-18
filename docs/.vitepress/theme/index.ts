@@ -1,9 +1,8 @@
-import { registerDocsComponents } from '@uilo/docs-theme/theme';
-import DefaultTheme from 'vitepress/theme';
+import SharedTheme from '@uilo/docs-theme/theme';
 
 import { uiloConfig } from '../../../packages/commons/config/src';
 import '../../../packages/commons/style/src/style.css';
-import ContentTable from '../components/ContentTable.vue';
+import ExampleBlock from '../components/ExampleBlock.vue';
 
 import Layout from './UiloLayout.vue';
 import './custom.css';
@@ -23,10 +22,10 @@ if (typeof document !== 'undefined') {
 }
 
 export default {
-  extends: DefaultTheme,
+  ...SharedTheme,
   Layout,
-  enhanceApp(context) {
-    registerDocsComponents(context.app);
-    context.app.component('ContentTable', ContentTable);
+  enhanceApp(context: Parameters<NonNullable<typeof SharedTheme.enhanceApp>>[0]) {
+    SharedTheme.enhanceApp?.(context);
+    context.app.component('ExampleBlock', ExampleBlock);
   },
 };

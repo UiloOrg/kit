@@ -5,29 +5,25 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import githubDark from '@shikijs/themes/github-dark';
+import { defineDocsSiteConfig } from '@uilo/docs-theme/config';
 import ts from 'typescript';
-import { defineConfig, postcssIsolateStyles } from 'vitepress';
+import { postcssIsolateStyles } from 'vitepress';
 
 import { KIT_CATEGORIES } from '../../categories.ts';
 
 import changelogSidebar from './changelog-sidebar.json' with { type: 'json' };
-import { linkPlugin } from './markdown-links.mjs';
-import { tableComponentPlugin } from './markdown-table.mjs';
 import mobileTouchMedia from './mobile-touch-media.mjs';
 import { monacoNlsPlugin } from './playground/monaco-nls-transform.mjs';
 import { REPORTS_ROUTE, reportDetailRoute, reportsOverviewLink } from './report-config.ts';
 import { reportsIndexFile } from './report-paths.ts';
-import { shikiTheme } from './shiki';
 import sidebar from './sidebar.json' with { type: 'json' };
 
 import type { ReportLocale } from './report-config.ts';
 import type { ReportIndex } from './theme/components/report-types.ts';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
-const repoRoot = fileURLToPath(new URL('../../../..', import.meta.url));
 const PACKAGE_JSON = 'package.json';
-const require = createRequire(join(repoRoot, PACKAGE_JSON));
-
+const require = createRequire(join(root, PACKAGE_JSON));
 const reportIndex = (() => {
   try {
     const parsed = JSON.parse(readFileSync(reportsIndexFile(root), 'utf8')) as {
@@ -436,131 +432,43 @@ const guideSidebar = {
   ],
 };
 
-export default defineConfig({
+export default defineDocsSiteConfig({
+  siteId: 'kit',
   title: 'Uilo Kit',
-  description: 'Uilo component library: design tokens, composition and accessibility',
-  head: [
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/brand/uilo-kit-favicon.svg' }],
-    [
-      'meta',
-      {
-        name: 'viewport',
-        content: 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no',
-      },
-    ],
-    ['meta', { name: 'format-detection', content: 'telephone=no, email=no, address=no' }],
-    ['meta', { name: 'text-scale', content: 'scale' }],
-  ],
-  srcExclude: ['agents/**', 'agents.local/**'],
-  ignoreDeadLinks: [new RegExp(`^${REPORTS_ROUTE}/`)],
-  markdown: {
-    theme: shikiTheme,
-    lineNumbers: false,
-    config: (md) => {
-      md.use(tableComponentPlugin);
-      md.use(linkPlugin);
+  description: {
+    'en-US': 'Uilo component library: design tokens, composition and accessibility',
+    'zh-CN': 'Uilo 基础组件库：设计 token、组件组合与可访问性',
+  },
+  nav,
+  sidebar: {
+    'en-US': {
+      '/guide/': guideSidebar['en-US'],
+      '/components/': sidebar['en-US'],
+      '/changelog/': changelogSidebar['en-US'],
+      [reportsOverviewLink('en')]: reportSidebar('en'),
+    },
+    'zh-CN': {
+      '/zh-CN/guide/': guideSidebar['zh-CN'],
+      '/zh-CN/components/': sidebar['zh-CN'],
+      '/zh-CN/changelog/': changelogSidebar['zh-CN'],
+      [reportsOverviewLink('zh')]: reportSidebar('zh'),
     },
   },
+  favicon: 'brand/uilo-kit-favicon.svg',
+  footer: {
+    message: {
+      'en-US': 'Desktop component library built with Vue 3 and TypeScript.',
+      'zh-CN': '桌面端基础组件库，基于 Vue 3 与 TypeScript。',
+    },
+  },
+  ignoreDeadLinks: [new RegExp(`^${REPORTS_ROUTE}/`)],
   themeConfig: {
     logo: {
       light: '/brand/uilo-kit-mark.svg',
       dark: '/brand/uilo-kit-mark-dark.svg',
       alt: 'Uilo Kit',
     },
-    search: {
-      provider: 'local',
-      options: {
-        locales: {
-          root: {
-            translations: {
-              button: { buttonText: 'Search', buttonAriaLabel: 'Search' },
-            },
-          },
-          'zh-CN': {
-            translations: {
-              button: { buttonText: '搜索', buttonAriaLabel: '搜索' },
-            },
-          },
-        },
-      },
-    },
     socialLinks: [{ icon: 'github', link: 'https://github.com/UiloOrg/kit' }],
-  },
-  locales: {
-    root: {
-      label: 'English',
-      lang: 'en-US',
-      description: 'Uilo component library: design tokens, composition and accessibility',
-      themeConfig: {
-        nav: nav['en-US'],
-        sidebar: {
-          '/guide/': guideSidebar['en-US'],
-          '/components/': sidebar['en-US'],
-          '/changelog/': changelogSidebar['en-US'],
-          [reportsOverviewLink('en')]: reportSidebar('en'),
-        },
-        outline: { level: [2, 3], label: 'On this page' },
-        darkModeSwitchLabel: 'Appearance',
-        darkModeSwitchTitle: 'Switch to dark mode',
-        lightModeSwitchTitle: 'Switch to light mode',
-        sidebarMenuLabel: 'Menu',
-        returnToTopLabel: 'Return to top',
-        docFooter: { prev: 'Previous page', next: 'Next page' },
-        lastUpdated: { text: 'Last updated' },
-        editLink: {
-          pattern: 'https://github.com/UiloOrg/kit/edit/main/docs/:path',
-          text: 'Edit this page on GitHub',
-        },
-        footer: {
-          message: 'Desktop component library built with Vue 3 and TypeScript.',
-          copyright: '© 2026 UiloOrg',
-        },
-        notFound: {
-          title: 'Page not found',
-          quote:
-            "But if you don't change your direction, and if you keep looking, you may end up where you are heading.",
-          linkLabel: 'Go to home',
-          linkText: 'Take me home',
-        },
-      },
-    },
-    'zh-CN': {
-      label: '简体中文',
-      lang: 'zh-CN',
-      link: '/zh-CN/',
-      description: 'Uilo 基础组件库：设计 token、组件组合与可访问性',
-      themeConfig: {
-        nav: nav['zh-CN'],
-        sidebar: {
-          '/zh-CN/guide/': guideSidebar['zh-CN'],
-          '/zh-CN/components/': sidebar['zh-CN'],
-          '/zh-CN/changelog/': changelogSidebar['zh-CN'],
-          [reportsOverviewLink('zh')]: reportSidebar('zh'),
-        },
-        outline: { level: [2, 3], label: '本页目录' },
-        darkModeSwitchLabel: '外观',
-        darkModeSwitchTitle: '切换到深色模式',
-        lightModeSwitchTitle: '切换到浅色模式',
-        sidebarMenuLabel: '菜单',
-        returnToTopLabel: '回到顶部',
-        docFooter: { prev: '上一页', next: '下一页' },
-        lastUpdated: { text: '最后更新于' },
-        editLink: {
-          pattern: 'https://github.com/UiloOrg/kit/edit/main/docs/:path',
-          text: '在 GitHub 编辑此页',
-        },
-        footer: {
-          message: '桌面端基础组件库，基于 Vue 3 与 TypeScript。',
-          copyright: '© 2026 UiloOrg',
-        },
-        notFound: {
-          title: '页面不存在',
-          quote: '如果方向不变、继续寻找，你可能会回到出发的地方。',
-          linkLabel: '返回首页',
-          linkText: '回到首页',
-        },
-      },
-    },
   },
   vite: {
     css: {
@@ -584,7 +492,7 @@ export default defineConfig({
     plugins: [replThemePlugin(), monacoNlsPlugin(), devNoCachePlugin()],
     optimizeDeps: { exclude: ['@vue/repl'] },
     server: {
-      fs: { allow: [repoRoot] },
+      fs: { allow: [root] },
     },
     ssr: { noExternal: ['@vue/repl'] },
   },

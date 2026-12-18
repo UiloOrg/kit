@@ -1,22 +1,15 @@
 #!/usr/bin/env node
 import { execFileSync, spawn } from 'node:child_process';
-import { join, relative, sep } from 'node:path';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import chokidar from 'chokidar';
 
+import { GENERATED, IGNORE, SOURCE, ignoredWatchPath, pkgKeyAt } from './lib/docs-dev-filter.mjs';
+
 const kitRoot = fileURLToPath(new URL('..', import.meta.url));
 const packagesRoot = join(kitRoot, 'packages');
-const IGNORE = /(?:^|[\\/])(node_modules|dist|coverage|\.turbo)(?:[\\/]|$)/;
-const GENERATED =
-  /(?:^|[\\/])(README[^\\/]*|CHANGELOG[^\\/]*)\.md$|[\\/]docs[\\/]|[\\/]\.vitepress[\\/]/;
-const SOURCE = /\.(vue|ts|tsx|js|mjs|cjs|json|css|scss|less|md)$/;
-
-const pkgOf = (file) => {
-  const rel = relative(packagesRoot, file).split(sep);
-  if (rel[0] === '..' || !rel[0] || !rel[1]) return '';
-  return `${rel[0]}/${rel[1]}`;
-};
+const pkgOf = (file) => pkgKeyAt(packagesRoot, file);
 
 const runDocs = (keys) => {
   if (!keys) return;
@@ -24,6 +17,7 @@ const runDocs = (keys) => {
   execFileSync(process.execPath, [join(kitRoot, 'scripts', 'docs-package.mjs'), '--only', keys], {
     cwd: kitRoot,
     stdio: 'inherit',
+    timeout: 30 * 60 * 1000,
   });
 };
 
@@ -82,8 +76,7 @@ function schedule() {
 
 const watcher = chokidar.watch(packagesRoot, {
   ignoreInitial: true,
-  ignored: (file) =>
-    IGNORE.test(file) || GENERATED.test(file) || (!SOURCE.test(file) && !file.endsWith(sep)),
+  ignored: ignoredWatchPath,
 });
 
 watcher.on('all', (_event, file) => {
@@ -106,4 +99,4 @@ site.on('exit', (code) => {
   process.exit(code ?? 0);
 });
 
-console.log('[docs-dev] 监听中：http://localhost:6069');
+console.log('[docs-dev] 监听中：http://localhost:6069/kit/');

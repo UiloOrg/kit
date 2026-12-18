@@ -1,10 +1,9 @@
 <script setup lang="ts">
-import { useData } from 'vitepress';
+import { withLocale } from '@uilo/docs-theme/locale-path';
+import { DocCode } from '@uilo/docs-theme/theme';
+import { useData, withBase } from 'vitepress';
 import { computed, ref } from 'vue';
 
-import { withLocale } from '../locale-path';
-
-import DocCode from './DocCode.vue';
 import { devicePreviewMessages } from './device-preview/i18n';
 import { devicePreviewMode } from './device-preview/store';
 
@@ -32,7 +31,7 @@ const previewMessages = computed(() => devicePreviewMessages(lang.value));
 
 const playground = computed(() => {
   if (props.playground === false) return false;
-  const prefix = withLocale('/playground', lang.value);
+  const prefix = withBase(withLocale('/playground', lang.value));
   const params = new URLSearchParams();
   if (props.component) params.set('component', props.component);
   if (props.example) params.set('example', props.example);

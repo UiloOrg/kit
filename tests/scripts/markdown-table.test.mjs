@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { tableComponentPlugin } from '../../docs/.vitepress/markdown-table.mjs';
+import { tableComponentPlugin } from '@uilo/docs-theme/markdown-table';
 
 const token = (type, content = '') => ({ type, content, level: 1 });
 

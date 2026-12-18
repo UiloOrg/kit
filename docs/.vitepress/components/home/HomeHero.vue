@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { useLocalePath } from '../../locale-path';
-import DocCode from '../DocCode.vue';
+import { useLocalePath } from '@uilo/docs-theme/locale-path';
+import { DocCode } from '@uilo/docs-theme/theme';
+import { withBase } from 'vitepress';
 
 import InstallPreviewCard from './InstallPreviewCard.vue';
 
@@ -12,6 +13,8 @@ defineProps<{
 }>();
 
 const localePath = useLocalePath();
+const markLight = withBase('/brand/uilo-kit-mark.svg');
+const markDark = withBase('/brand/uilo-kit-mark-dark.svg');
 </script>
 
 <template>
@@ -20,7 +23,7 @@ const localePath = useLocalePath();
       <div class="home-eyebrow-row">
         <img
           class="home-mark home-mark--light"
-          src="/brand/uilo-kit-mark.svg"
+          :src="markLight"
           alt=""
           aria-hidden="true"
           width="24"
@@ -28,7 +31,7 @@ const localePath = useLocalePath();
         />
         <img
           class="home-mark home-mark--dark"
-          src="/brand/uilo-kit-mark-dark.svg"
+          :src="markDark"
           alt=""
           aria-hidden="true"
           width="24"

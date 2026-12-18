@@ -20,7 +20,7 @@ const links = Math.max(
 const failures = [];
 if (!index.includes('component-gallery') || cards < MIN_COMPONENTS) {
   failures.push(
-    `组件总览不是卡片布局（component-card ${cards} 个）；请确认 @uilo/cli-docs >= 0.1.1 后重跑 docs:gen`,
+    `组件总览不是卡片布局（component-card ${cards} 个）；请确认 @uilo/cli-docs >= 0.4.8 后重跑 docs:gen`,
   );
 }
 if (links < MIN_COMPONENTS) {

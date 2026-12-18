@@ -143,12 +143,13 @@
     "@lezer/highlight": "^1.2.0",
     "@playwright/test": "^1.49.1",
     "@shikijs/themes": "^2.5.0",
-    "@uilo/cli-docs": "^0.4.8",
+    "@uilo/cli-ci": "^0.1.0",
+    "@uilo/cli-docs": "^0.4.9",
     "@uilo/cli-publish": "^0.1.2",
     "@uilo/cli-rules": "^0.2.0",
     "@uilo/cli-skeleton": "^0.1.5",
-    "@uilo/config": "^0.2.14",
-    "@uilo/docs-theme": "^0.1.10",
+    "@uilo/config": "^0.2.18",
+    "@uilo/docs-theme": "^0.1.13",
     "@uilo/test-utils": "^0.1.2",
     "@vitejs/plugin-vue": "^5.2.1",
     "@vitest/browser": "2.1.9",
@@ -170,8 +171,7 @@
     "vitepress": "^1.6.4",
     "vitest": "^2.1.8",
     "vue": "3.5.13",
-    "vue-router": "^4.5.0",
-    "@uilo/cli-ci": "^0.1.0"
+    "vue-router": "^4.5.0"
   },
   "simple-git-hooks": {
     "pre-commit": "pnpm exec lint-staged && node scripts/sync-components.mjs --check"

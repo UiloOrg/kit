@@ -9,7 +9,7 @@ const config = readFileSync(join(docsRoot, '.vitepress/config.mts'), 'utf8');
 
 const sidebarBlock = config.slice(
   config.indexOf('const guideSidebar = {'),
-  config.indexOf('export default defineConfig', config.indexOf('const guideSidebar = {')),
+  config.indexOf('export default defineDocsSiteConfig', config.indexOf('const guideSidebar = {')),
 );
 
 const zhStart = sidebarBlock.indexOf("'zh-CN': [");
@@ -70,7 +70,12 @@ describe('指南文档', () => {
     for (const file of readdirSync(join(docsRoot, 'zh-CN/guide'))) {
       if (!file.endsWith('.md')) continue;
       for (const link of markdownLinks(readFileSync(join(docsRoot, 'zh-CN/guide', file), 'utf8'))) {
-        assert.match(link, /^\/zh-CN\//, `中文指南链接缺少语言前缀：${file} -> ${link}`);
+        assert.doesNotMatch(link, /^\/kit\//, `中文指南链接不应包含站点 base：${file} -> ${link}`);
+        assert.doesNotMatch(
+          link,
+          /^\/zh-CN\/zh-CN\//,
+          `中文指南链接出现重复语言前缀：${file} -> ${link}`,
+        );
       }
     }
   });

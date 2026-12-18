@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { linkPlugin } from '../../docs/.vitepress/markdown-links.mjs';
+import { linkPlugin } from '@uilo/docs-theme/markdown-links';
 
 class Token {
   constructor(type, attrs = {}) {

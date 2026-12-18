@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useLocalePath } from '../../locale-path';
+import { useLocalePath } from '@uilo/docs-theme/locale-path';
 
 import ShowcaseFeedback from './showcase/ShowcaseFeedback.vue';
 import ShowcaseForm from './showcase/ShowcaseForm.vue';
