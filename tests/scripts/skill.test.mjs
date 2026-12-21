@@ -56,7 +56,7 @@ const makeComponent = async (
 
 [English](README.md) | 简体中文
 
-<!-- 自动生成，请勿手改；修改包内 \`content/zh-CN.md\` 后运行 \`pnpm docs:gen\`。 -->
+> 自动生成，请修改包内 \`content/zh-CN.md\` 后运行 \`pnpm docs:gen\`。
 
 ${zhDescription}
 
@@ -86,7 +86,7 @@ import { ${category === 'functions' ? 'copyText' : 'UButton'} } from '${name}';
 
 English | [简体中文](README.zh-CN.md)
 
-<!-- Auto-generated. Do not edit; update \`content/zh-CN.md\` in this package, then run \`pnpm docs:gen\`. -->
+> Auto-generated. Edit content before regenerating.
 
 ${description}
 

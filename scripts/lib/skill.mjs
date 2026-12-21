@@ -99,7 +99,6 @@ const stripGeneratedNote = (text) =>
     .split(/\r?\n/)
     .filter((line) => !/^>\s*自动生成/.test(line.trim()))
     .filter((line) => !/^>\s*Auto-generated/i.test(line.trim()))
-    .filter((line) => !/^<!--\s*(?:自动生成|Auto-generated)/.test(line.trim()))
     .filter(
       (line) =>
         !/^-\s*(Category|Since|Repository|Documentation)\s*:/i.test(line.trim()) &&
