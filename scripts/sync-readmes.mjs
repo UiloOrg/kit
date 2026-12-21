@@ -64,8 +64,8 @@ const generate = (dir, pkg) => {
   try {
     const command = useDocsBin ? process.execPath : 'pnpm';
     const args = useDocsBin
-      ? [docsBin, '--root', '.', '--standalone']
-      : ['exec', 'uilo-docs', '--root', '.', '--standalone'];
+      ? [docsBin, 'readme', '--root', '.']
+      : ['exec', 'uilo-docs', 'readme', '--root', '.'];
     execFileSync(command, args, {
       cwd: dir,
       stdio: 'ignore',
@@ -97,8 +97,8 @@ const ensureBrandAssets = (dir) => {
 const generateRootReadme = () => {
   const command = useDocsBin ? process.execPath : 'pnpm';
   const args = useDocsBin
-    ? [docsBin, '--root', '.', '--standalone']
-    : ['exec', 'uilo-docs', '--root', '.', '--standalone'];
+    ? [docsBin, 'readme', '--root', '.']
+    : ['exec', 'uilo-docs', 'readme', '--root', '.'];
   try {
     execFileSync(command, args, {
       cwd: kitRoot,
