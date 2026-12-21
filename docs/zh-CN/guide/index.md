@@ -69,7 +69,8 @@ openDialog({
 1. [安装](/guide/installation)聚合包或单个组件。
 2. [快速开始](/guide/getting-started)用几行代码跑起一个界面。
 3. [框架集成](/guide/integrations) Vite、Nuxt、Electron、SSR。
-4. 浏览[组件总览](/components/)，打开[演练场](/playground)。
+4. 为编码代理接入 [AI 组件库 Skill](/guide/agent-skill)。
+5. 浏览[组件总览](/components/)，打开[演练场](/playground)。
 
 ## 基础
 

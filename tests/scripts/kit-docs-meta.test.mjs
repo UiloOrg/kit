@@ -237,6 +237,7 @@ describe('文档生成编排', () => {
       'uilo-docs',
       'verify-docs',
       'sync-readmes',
+      'skill',
       'gen-report-pages',
       'gen-changelog-pages',
       'add-component-report-links',

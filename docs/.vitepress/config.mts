@@ -360,6 +360,7 @@ const guideSidebar = {
         { text: 'Installation', link: '/guide/installation' },
         { text: 'Quick start', link: '/guide/getting-started' },
         { text: 'Integrations', link: '/guide/integrations' },
+        { text: 'AI agent skill', link: '/guide/agent-skill' },
       ],
     },
     {
@@ -401,6 +402,7 @@ const guideSidebar = {
         { text: '安装', link: '/zh-CN/guide/installation' },
         { text: '快速开始', link: '/zh-CN/guide/getting-started' },
         { text: '框架集成', link: '/zh-CN/guide/integrations' },
+        { text: 'AI 组件库 Skill', link: '/zh-CN/guide/agent-skill' },
       ],
     },
     {

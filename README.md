@@ -2,9 +2,11 @@
 
 English | [简体中文](https://github.com/UiloOrg/kit/blob/main/README.zh-CN.md)
 
-> Auto-generated. Edit `content/zh-CN.md` in this package, then run `pnpm docs:gen`.
+<!-- Auto-generated. Do not edit; update `content/zh-CN.md` in this package, then run `pnpm docs:gen`. -->
 
-Aggregate entry for the Uilo frontend suite: components, composables (hooks), browser functions and commons libraries. Every child library is an independent Git repository and npm package (`@uilo/kit-*`) that can be installed alone or through this package.
+Uilo Kit component and capability library: components, functions and composables.
+
+**When to use**：Use when building or editing pages, forms, tables, dialogs, navigation or styles in a project that uses @uilo/kit.
 
 - Category: UI Kit
 - Since: 0.2.1
@@ -20,6 +22,27 @@ Aggregate entry for the Uilo frontend suite: components, composables (hooks), br
 ```bash
 pnpm add @uilo/kit-button
 ```
+
+## AI agent skill
+
+`@uilo/kit` ships English and Chinese Agent Skills–compatible component library skills under `skills/uilo-kit` and `skills/uilo-kit-zh-cn`: each `SKILL.md` indexes every component and capability, and each `resources/*.md` file is a sub-skill with its own APIs and examples.
+
+```bash
+pnpm add @uilo/kit
+mkdir -p .kilo/skills
+cp -R node_modules/@uilo/kit/skills/uilo-kit .kilo/skills/          # English
+cp -R node_modules/@uilo/kit/skills/uilo-kit-zh-cn .kilo/skills/   # Chinese
+```
+
+Or link them so they follow package upgrades:
+
+```bash
+mkdir -p .kilo/skills
+ln -sfn ../../node_modules/@uilo/kit/skills/uilo-kit .kilo/skills/uilo-kit
+ln -sfn ../../node_modules/@uilo/kit/skills/uilo-kit-zh-cn .kilo/skills/uilo-kit-zh-cn
+```
+
+Copy the version you need (or both) into your agent's project skills directory if it is not `.kilo/skills`. See the [AI agent skill guide](https://uiloorg.github.io/kit/guide/agent-skill) for details and verification.
 
 ## Documentation
 

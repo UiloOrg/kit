@@ -78,6 +78,14 @@ export interface HomeCopy {
     body: string;
     steps: HomeStep[];
   };
+  skill: {
+    eyebrow: string;
+    title: string;
+    body: string;
+    code: string;
+    link: string;
+    linkLabel: string;
+  };
   cta: {
     title: string;
     body: string;
@@ -240,6 +248,14 @@ export const homeCopy: Record<'zh' | 'en', HomeCopy> = {
         },
       ],
     },
+    skill: {
+      eyebrow: 'AI agent skill',
+      title: 'Every component, ready for coding agents.',
+      body: 'The package ships English and Chinese Agent Skills–compatible skills. Each SKILL.md indexes every component and capability, and each resources/*.md file is a sub-skill with its own APIs and examples. Copy one or both into your agent skills directory and let agents open only the components they need.',
+      code: 'pnpm add @uilo/kit\nmkdir -p .kilo/skills\ncp -R node_modules/@uilo/kit/skills/uilo-kit .kilo/skills/          # English\ncp -R node_modules/@uilo/kit/skills/uilo-kit-zh-cn .kilo/skills/   # Chinese',
+      link: '/guide/agent-skill',
+      linkLabel: 'Integration guide',
+    },
     cta: {
       title: 'Turn your component library into infrastructure.',
       body: `${enStats.components} components across ${enStats.categories} categories, with tokens, routing, config and overlays that stay extensible.`,
@@ -395,6 +411,14 @@ export const homeCopy: Record<'zh' | 'en', HomeCopy> = {
           language: 'ts',
         },
       ],
+    },
+    skill: {
+      eyebrow: 'AI 组件库 Skill',
+      title: '每个组件都准备好给编码代理使用。',
+      body: '包内自带中英双语、兼容 Agent Skills 规范的组件库 skill：各版本 SKILL.md 都按分类索引全部组件与能力，每个 resources/*.md 都是带完整 API 与示例的子技能。复制英文版、中文版或两者到代理 skills 目录后，代理只按需打开相关组件。',
+      code: 'pnpm add @uilo/kit\nmkdir -p .kilo/skills\ncp -R node_modules/@uilo/kit/skills/uilo-kit .kilo/skills/          # English\ncp -R node_modules/@uilo/kit/skills/uilo-kit-zh-cn .kilo/skills/   # 中文',
+      link: '/guide/agent-skill',
+      linkLabel: '查看接入方案',
     },
     cta: {
       title: '把组件库变成你的基础设施。',

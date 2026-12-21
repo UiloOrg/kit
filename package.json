@@ -12,7 +12,8 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "skills"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
@@ -24,7 +25,9 @@
     "prepare": "simple-git-hooks",
     "format:check": "prettier --check .",
     "ci": "uilo-ci",
-    "test:rules": "uilo-rules check --only rules,agents,components --categories basic,form,feedback,layout,navigation,overlay,data && node scripts/sync-components.mjs --check && node scripts/check-global-pseudo.mjs",
+    "test:rules": "uilo-rules check --only rules,agents,components --categories basic,form,feedback,layout,navigation,overlay,data && node scripts/sync-components.mjs --check && node scripts/gen-skill.mjs --check && node scripts/check-global-pseudo.mjs",
+    "skill:gen": "node scripts/gen-skill.mjs",
+    "skill:check": "node scripts/gen-skill.mjs --check",
     "docs:gen": "node scripts/lib/docs-pipeline.mjs",
     "docs:dev": "node scripts/docs-dev.mjs",
     "docs:build": "pnpm docs:gen && vitepress build docs",

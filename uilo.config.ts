@@ -207,6 +207,16 @@ export default defineUiloConfig({
       sitePath: '/',
       category: { 'zh-CN': '组件库', 'en-US': 'UI Kit' },
       since: '0.2.1',
+      summary: {
+        'zh-CN': 'Uilo 前端组件与能力库：覆盖组件、函数与组合式函数。',
+        'en-US':
+          'Uilo Kit component and capability library: components, functions and composables.',
+      },
+      whenToUse: {
+        'zh-CN': '在使用 @uilo/kit 构建或修改页面、表单、表格、弹窗、导航与样式时使用。',
+        'en-US':
+          'Use when building or editing pages, forms, tables, dialogs, navigation or styles in a project that uses @uilo/kit.',
+      },
     },
     site: {
       siteId: 'kit',

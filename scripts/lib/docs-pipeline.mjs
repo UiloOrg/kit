@@ -56,6 +56,7 @@ export function buildDocsPipelineSteps({ kitRoot = defaultRoot, only = [] } = {}
     },
     scriptStep('verify-docs', kitRoot, 'verify-docs.mjs'),
     scriptStep('sync-readmes', kitRoot, 'sync-readmes.mjs', withOnly(onlyKeys)),
+    scriptStep('skill', kitRoot, 'gen-skill.mjs'),
     scriptStep('gen-report-pages', kitRoot, 'gen-report-pages.mjs', withOnly(onlyNames)),
     scriptStep('gen-changelog-pages', kitRoot, 'gen-changelog-pages.mjs', withOnly(onlyNames)),
     scriptStep(

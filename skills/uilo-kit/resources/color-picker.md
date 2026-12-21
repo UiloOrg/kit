@@ -1,0 +1,146 @@
+---
+name: uilo-kit-color-picker
+description: "Pick colors visually with a saturation panel, hue slider, hex input and presets."
+---
+# UColorPicker Color picker
+
+- Package: `@uilo/kit-color-picker`
+- Since: 0.1.0
+- Docs: https://uiloorg.github.io/kit/components/color-picker
+- Category: Form
+
+Pick colors visually with a saturation panel, hue slider, hex input and presets.
+
+## Install
+
+```bash
+pnpm add @uilo/kit-color-picker
+```
+
+## Usage
+
+```ts
+import { UColorPicker } from '@uilo/kit-color-picker';
+```
+
+## Examples
+
+### Basic
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue';
+
+import { UColorPicker } from '@uilo/kit-color-picker';
+
+const color = ref('#5e6ad2');
+</script>
+
+<template>
+  <div class="demo">
+    <UColorPicker v-model="color" label="Brand color" />
+    <code>{{ color }}</code>
+  </div>
+</template>
+
+<style scoped>
+.demo {
+  display: flex;
+  align-items: center;
+  gap: var(--uilo-space-3);
+}
+
+code {
+  color: var(--uilo-color-text-secondary);
+  font-family: var(--uilo-font-mono);
+  font-size: var(--uilo-font-size-12);
+}
+</style>
+```
+
+### Inline panel
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue';
+
+import { UColorPicker } from '@uilo/kit-color-picker';
+
+const color = ref('#0ea5e9');
+</script>
+
+<template>
+  <UColorPicker v-model="color" inline label="Brand color" />
+</template>
+```
+
+## API
+
+### Props
+
+| Prop             | Type                             | Default                                                                                    | Description                                             |
+| ---------------- | -------------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------- |
+| `modelValue?`    | `string`                         | `—`                                                                                        | —                                                       |
+| `defaultValue?`  | `string`                         | `'#5e6ad2'`                                                                                | —                                                       |
+| `size?`          | `ColorPickerSize`                | `'md'`                                                                                     | —                                                       |
+| `disabled?`      | `boolean`                        | `false`                                                                                    | —                                                       |
+| `inline?`        | `boolean`                        | `false`                                                                                    | —                                                       |
+| `showValue?`     | `boolean`                        | `true`                                                                                     | —                                                       |
+| `presets?`       | `string[]`                       | `['#5e6ad2', '#0ea5e9', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#64748b', '#0f172a']` | —                                                       |
+| `label?`         | `string`                         | `''`                                                                                       | —                                                       |
+| `placement?`     | `Placement`                      | `'bottom'`                                                                                 | —                                                       |
+| `appendTo?`      | `OverlayTarget`                  | `—`                                                                                        | —                                                       |
+| `mobileMode?`    | `'auto' \| 'popover' \| 'sheet'` | `—`                                                                                        | Mobile panel mode; `auto` follows the input capability. |
+| `subComponents?` | `SubComponents`                  | `{}`                                                                                       | —                                                       |
+
+### Events
+
+| Event               | Payload           | Description |
+| ------------------- | ----------------- | ----------- |
+| `update:modelValue` | `[value: string]` | —           |
+| `change`            | `[value: string]` | —           |
+
+### Exposed API
+
+| Method          | Type                                           | Description |
+| --------------- | ---------------------------------------------- | ----------- |
+| `open`          | `() => void`                                   | —           |
+| `close`         | `() => void`                                   | —           |
+| `subComponents` | `{ popover: ComponentPublicInstance \| null }` | —           |
+
+### Type definitions
+
+#### `ColorPickerSize`
+
+Color picker size.
+
+```ts
+'sm' | 'md' | 'lg';
+```
+
+#### `SubComponents`
+
+Internal component configuration.
+
+| Field      | Type                     | Default | Description       |
+| ---------- | ------------------------ | ------- | ----------------- |
+| `popover?` | `ColorPickerPopoverPart` | `—`     | Internal popover. |
+| `drawer?`  | `ColorPickerDrawerPart`  | `—`     | Internal drawer.  |
+
+#### `ColorPickerPopoverPart`
+
+Internal popover configuration.
+
+| Field     | Type                          | Default | Description     |
+| --------- | ----------------------------- | ------- | --------------- |
+| `props?`  | `Partial<PopoverProps>`       | `—`     | Popover props.  |
+| `events?` | `EventHandlers<PopoverEmits>` | `—`     | Popover events. |
+
+#### `ColorPickerDrawerPart`
+
+Internal drawer configuration.
+
+| Field     | Type                         | Default | Description |
+| --------- | ---------------------------- | ------- | ----------- |
+| `props?`  | `Partial<MobileDrawerProps>` | `—`     | —           |
+| `events?` | `EventHandlers<DrawerEmits>` | `—`     | —           |

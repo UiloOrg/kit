@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { useLocalePath } from '@uilo/docs-theme/locale-path';
 import { DocCode } from '@uilo/docs-theme/theme';
 import { withBase } from 'vitepress';
+
+import { useLocalePath } from '../use-locale-path';
 
 import InstallPreviewCard from './InstallPreviewCard.vue';
 

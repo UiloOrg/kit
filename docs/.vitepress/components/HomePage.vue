@@ -7,6 +7,7 @@ import HomeFeatures from './home/HomeFeatures.vue';
 import HomeHero from './home/HomeHero.vue';
 import HomeQuickStart from './home/HomeQuickStart.vue';
 import HomeShowcase from './home/HomeShowcase.vue';
+import HomeSkill from './home/HomeSkill.vue';
 import HomeStats from './home/HomeStats.vue';
 import { getKitHomeStats, kitVersion } from './home/kit-meta';
 import { homeCopy } from './home-copy';
@@ -25,6 +26,7 @@ const stats = computed(() => getKitHomeStats(isEn.value ? 'en-US' : 'zh-CN'));
     <HomeFeatures :title="copy.featuresTitle" :body="copy.featuresBody" :features="copy.features" />
     <HomeShowcase :copy="copy.showcase" />
     <HomeQuickStart :copy="copy.quick" />
+    <HomeSkill :copy="copy.skill" />
     <HomeCta :copy="copy.cta" :primary="copy.primary" :secondary="copy.secondary" />
   </div>
 </template>
