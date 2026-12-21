@@ -31,6 +31,18 @@ ln -sfn ../../node_modules/@uilo/kit/skills/uilo-kit-zh-cn .kilo/skills/uilo-kit
 
 如果使用的代理工具不读取 `.kilo/skills`，按需要把英文版、中文版或两者复制到其项目 skills 目录即可。完整步骤与验证方式见 [AI 组件库 Skill 指南](https://uiloorg.github.io/kit/zh-CN/guide/agent-skill)。
 
+也可以不通过 npm 包，直接从 GitHub 仓库获取 skill：
+
+```bash
+git clone --depth 1 https://github.com/UiloOrg/kit.git /tmp/uilo-kit
+mkdir -p .kilo/skills
+cp -R /tmp/uilo-kit/skills/uilo-kit .kilo/skills/
+cp -R /tmp/uilo-kit/skills/uilo-kit-zh-cn .kilo/skills/
+rm -rf /tmp/uilo-kit
+```
+
+指定分支或 tag 的用法与校验方式见 [AI 组件库 Skill 指南](https://uiloorg.github.io/kit/zh-CN/guide/agent-skill)。
+
 ## 文档站
 
 组件 API、示例、演练场与主题定制见 https://uiloorg.github.io/kit/ 。

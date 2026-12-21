@@ -2,8 +2,6 @@
 
 [English](https://github.com/UiloOrg/kit/blob/main/README.md) | 简体中文
 
-<!-- 自动生成，请勿手改；修改包内 `content/zh-CN.md` 后运行 `pnpm docs:gen`。 -->
-
 Uilo 前端组件与能力库：覆盖组件、函数与组合式函数。
 
 **何时使用**：在使用 @uilo/kit 构建或修改页面、表单、表格、弹窗、导航与样式时使用。
@@ -43,6 +41,18 @@ ln -sfn ../../node_modules/@uilo/kit/skills/uilo-kit-zh-cn .kilo/skills/uilo-kit
 ```
 
 如果使用的代理工具不读取 `.kilo/skills`，按需要把英文版、中文版或两者复制到其项目 skills 目录即可。完整步骤与验证方式见 [AI 组件库 Skill 指南](https://uiloorg.github.io/kit/zh-CN/guide/agent-skill)。
+
+也可以不通过 npm 包，直接从 GitHub 仓库获取 skill：
+
+```bash
+git clone --depth 1 https://github.com/UiloOrg/kit.git /tmp/uilo-kit
+mkdir -p .kilo/skills
+cp -R /tmp/uilo-kit/skills/uilo-kit .kilo/skills/
+cp -R /tmp/uilo-kit/skills/uilo-kit-zh-cn .kilo/skills/
+rm -rf /tmp/uilo-kit
+```
+
+指定分支或 tag 的用法与校验方式见 [AI 组件库 Skill 指南](https://uiloorg.github.io/kit/zh-CN/guide/agent-skill)。
 
 ## 文档站
 

@@ -61,6 +61,20 @@ ls .kilo/skills/uilo-kit-zh-cn/resources | head
 
 复制方式在升级 `@uilo/kit` 后需要重跑第 2 步；软链会自动跟随更新。
 
+### 或者从 GitHub 获取
+
+如果不想从 npm 包里取 skill，可以直接克隆仓库再复制 skill 目录：
+
+```bash
+git clone --depth 1 https://github.com/UiloOrg/kit.git /tmp/uilo-kit
+mkdir -p .kilo/skills
+cp -R /tmp/uilo-kit/skills/uilo-kit .kilo/skills/
+cp -R /tmp/uilo-kit/skills/uilo-kit-zh-cn .kilo/skills/
+rm -rf /tmp/uilo-kit
+```
+
+校验命令与上面相同；需要指定分支或 tag 时给 `git clone` 加上 `--branch <name>`。
+
 ## 使用方式
 
 在项目中开启新的代理会话，直接描述界面需求，例如：

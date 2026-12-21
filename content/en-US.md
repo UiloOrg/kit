@@ -31,6 +31,18 @@ ln -sfn ../../node_modules/@uilo/kit/skills/uilo-kit-zh-cn .kilo/skills/uilo-kit
 
 Copy the version you need (or both) into your agent's project skills directory if it is not `.kilo/skills`. See the [AI agent skill guide](https://uiloorg.github.io/kit/guide/agent-skill) for details and verification.
 
+Or copy the skills from the GitHub repository without using the npm package:
+
+```bash
+git clone --depth 1 https://github.com/UiloOrg/kit.git /tmp/uilo-kit
+mkdir -p .kilo/skills
+cp -R /tmp/uilo-kit/skills/uilo-kit .kilo/skills/
+cp -R /tmp/uilo-kit/skills/uilo-kit-zh-cn .kilo/skills/
+rm -rf /tmp/uilo-kit
+```
+
+See the [AI agent skill guide](https://uiloorg.github.io/kit/guide/agent-skill) for branch/tag usage and verification.
+
 ## Documentation
 
 Component APIs, examples, playground and theme customization: https://uiloorg.github.io/kit/ .

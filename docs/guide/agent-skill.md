@@ -61,6 +61,20 @@ ls .kilo/skills/uilo-kit-zh-cn/resources | head
 
 If you copy the folder, rerun step 2 after upgrading `@uilo/kit`; a symlink picks up updates automatically.
 
+### Alternative: get the skill from GitHub
+
+If you do not want to take the skill from the npm package, clone the repository and copy the skill folders:
+
+```bash
+git clone --depth 1 https://github.com/UiloOrg/kit.git /tmp/uilo-kit
+mkdir -p .kilo/skills
+cp -R /tmp/uilo-kit/skills/uilo-kit .kilo/skills/
+cp -R /tmp/uilo-kit/skills/uilo-kit-zh-cn .kilo/skills/
+rm -rf /tmp/uilo-kit
+```
+
+Use the same verification commands as above. To use a specific branch or tag, add `--branch <name>` to `git clone`.
+
 ## Use it
 
 Start a fresh agent session in your project and ask for UI work, for example:
