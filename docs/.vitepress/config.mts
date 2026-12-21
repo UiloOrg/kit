@@ -5,6 +5,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import githubDark from '@shikijs/themes/github-dark';
+import { mergeDocsNav, readDocsNav } from '@uilo/config/docs-site';
 import { defineDocsSiteConfig } from '@uilo/docs-theme/config';
 import ts from 'typescript';
 import { postcssIsolateStyles } from 'vitepress';
@@ -330,22 +331,25 @@ const devPackages = Object.fromEntries(
 );
 devPackages['@uilo/kit'] = `/@fs${join(root, 'src', 'index.ts')}`;
 
-const nav = {
-  'en-US': [
-    { text: 'Guide', link: '/guide/' },
-    { text: 'Components', link: '/components/' },
-    { text: 'Playground', link: '/playground' },
-    { text: 'Changelog', link: '/changelog/' },
-    { text: 'Test reports', link: reportsOverviewLink('en') },
-  ],
-  'zh-CN': [
-    { text: '指南', link: '/zh-CN/guide/' },
-    { text: '组件', link: '/zh-CN/components/' },
-    { text: '演练场', link: '/zh-CN/playground' },
-    { text: '更新日志', link: '/zh-CN/changelog/' },
-    { text: '测试报告', link: reportsOverviewLink('zh') },
-  ],
-};
+const nav = mergeDocsNav(
+  {
+    'en-US': [
+      { text: 'Guide', link: '/guide/' },
+      { text: 'Components', link: '/components/' },
+      { text: 'Playground', link: '/playground' },
+      { text: 'Changelog', link: '/changelog/' },
+      { text: 'Test reports', link: reportsOverviewLink('en') },
+    ],
+    'zh-CN': [
+      { text: '指南', link: '/zh-CN/guide/' },
+      { text: '组件', link: '/zh-CN/components/' },
+      { text: '演练场', link: '/zh-CN/playground' },
+      { text: '更新日志', link: '/zh-CN/changelog/' },
+      { text: '测试报告', link: reportsOverviewLink('zh') },
+    ],
+  },
+  readDocsNav(new URL('./nav.json', import.meta.url)),
+);
 
 const guideSidebar = {
   'en-US': [
