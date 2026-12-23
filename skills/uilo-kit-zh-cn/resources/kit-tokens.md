@@ -163,7 +163,7 @@ applyTokens(tokens: TokenOverrides, root?: HTMLElement): (() => void)
 返回恢复函数，适合局部或品牌覆盖。
 
 ```ts
-(Partial<Record<TokenKey, string>>) & (Record<string, string | undefined>);
+Partial<Record<TokenKey, string>> & Record<string, string | undefined>;
 ```
 
 #### `SetTokenOverrides`
@@ -171,7 +171,7 @@ applyTokens(tokens: TokenOverrides, root?: HTMLElement): (() => void)
 setTokens 的覆盖对象；值为 null 时移除覆盖。
 
 ```ts
-(Partial<Record<TokenKey, string | null>>) & (Record<string, string | null | undefined>);
+Partial<Record<TokenKey, string | null>> & Record<string, string | null | undefined>;
 ```
 
 #### `SetTokensOptions`

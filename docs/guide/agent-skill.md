@@ -1,97 +1,142 @@
 # AI agent skill
 
-`@uilo/kit` ships Agent Skills–compatible component library skills in English and Chinese. Each root `SKILL.md` indexes every component and capability, and each package has a sub-skill under `resources/<slug>.md` with its install command, examples and API. Coding agents can locate and open only the components they need instead of guessing APIs from memory.
+> Integration instructions for coding agents. The executor is the agent: complete setup, generation and verification from this page before writing application code; do not merely repeat the steps to a human.
 
-## What is included
+`@uilo/kit` ships Agent Skills component-library skills in English and Chinese:
+
+- English: `skills/uilo-kit`; Chinese: `skills/uilo-kit-zh-cn`; both are published in `@uilo/kit`.
+- The root `SKILL.md` holds trigger metadata and an index grouped by category; `resources/<slug>.md` files are component/capability sub-skills with install commands, examples and API.
+- The agent reads `SKILL.md` first, then opens only the `resources/*.md` entries that match the task. Never guess component APIs from memory.
+
+## Skill layout
 
 ```text
 skills/
-├── uilo-kit/                # English skill (default)
-│   ├── SKILL.md             # Trigger description + index grouped by category
+├── uilo-kit/
+│   ├── SKILL.md             # trigger description + index
 │   └── resources/
-│       ├── button.md        # Sub-skill: UButton install, examples, API
-│       ├── badge.md
+│       ├── button.md        # sub-skill: UButton install, examples, API
 │       └── ...
-└── uilo-kit-zh-cn/          # Chinese skill
+└── uilo-kit-zh-cn/
     ├── SKILL.md
     └── resources/
         └── ...
 ```
 
-- The English skill lives in `skills/uilo-kit` and the Chinese translation in `skills/uilo-kit-zh-cn`; both have the same component coverage and resource structure.
-- The root skill lists every component and library with its package name, summary and relative resource link.
-- Every resource file is a sub-skill with its own `name` and `description` frontmatter, generated from the package README, `package.json` and i18n metadata.
-- The skill is generated and checked by `pnpm skill:gen` / `pnpm skill:check` in this repository, following the same Skill frontmatter and generated index convention as the rules index, so it stays aligned with the package docs.
+## Integrate with `uilo-rules` (recommended)
 
-## Install into your project
+### 0. Agent constraints
 
-Both skills are published inside the `@uilo/kit` package at `node_modules/@uilo/kit/skills/`: `uilo-kit` for English and `uilo-kit-zh-cn` for Chinese.
+- Check whether the project already installs `@uilo/kit` and `@uilo/cli-rules`; install them if missing.
+- Expose the skills under a scannable project directory (such as `skills/`). `uilo-rules` skips `node_modules`, so never point a rules source directly at `node_modules/@uilo/kit/skills`.
+- Preserve existing `uilo.config.*` settings and merge only the `rules` field; do not overwrite `docs`, `cli` or other configuration.
+- `AGENTS.md` / `CLAUDE.md` are generated outputs. Do not edit them by hand; add them to `.gitignore`.
 
-### 1. Install the package
+### 1. Install dependencies
 
 ```bash
 pnpm add @uilo/kit
+pnpm add -D @uilo/cli-rules @uilo/config
 ```
 
-### 2. Copy the skill into your agent skills directory
+### 2. Expose the skill directories
 
-Kilo Code reads project skills from `.kilo/skills/<name>/SKILL.md`. Other Agent Skills–compatible tools may use a different project skills directory; copy the same folder there. Copy the version you need, or copy both so agents can answer in either language:
+Prefer relative symlinks so package upgrades propagate; copy the same directories if symlinks are unsupported:
 
 ```bash
-mkdir -p .kilo/skills
-cp -R node_modules/@uilo/kit/skills/uilo-kit .kilo/skills/          # English
-cp -R node_modules/@uilo/kit/skills/uilo-kit-zh-cn .kilo/skills/   # Chinese
+mkdir -p skills
+ln -sfn ../node_modules/@uilo/kit/skills/uilo-kit skills/uilo-kit
+ln -sfn ../node_modules/@uilo/kit/skills/uilo-kit-zh-cn skills/uilo-kit-zh-cn
 ```
 
-To follow package upgrades automatically, link the folders instead of copying them:
+### 3. Add the skill source to `uilo.config.ts`
+
+```ts
+import { composeConfig, ops, append } from '@uilo/config';
+import { defineUiloConfig } from '@uilo/config/docs';
+import { defaultRules } from '@uilo/config/rules';
+
+export default defineUiloConfig({
+  rules: composeConfig(defaultRules, {
+    outputs: ['AGENTS.md', 'CLAUDE.md'],
+    sources: ops(
+      append({
+        name: 'Uilo Kit Skill',
+        desc: 'Use the description to decide whether Uilo Kit applies; when matched, read `<id>/SKILL.md` under the base directory and referenced files under its `resources/`; otherwise do not read.',
+        glob: 'skills/*/SKILL.md',
+      }),
+    ),
+  }),
+});
+```
+
+### 4. Build and verify
 
 ```bash
-mkdir -p .kilo/skills
-ln -sfn ../../node_modules/@uilo/kit/skills/uilo-kit .kilo/skills/uilo-kit
-ln -sfn ../../node_modules/@uilo/kit/skills/uilo-kit-zh-cn .kilo/skills/uilo-kit-zh-cn
+pnpm exec uilo-rules build
+pnpm exec uilo-rules check
 ```
 
-### 3. Verify
+Add generated files to `.gitignore`:
+
+```gitignore
+/AGENTS.md
+/CLAUDE.md
+```
+
+Acceptance checks:
+
+- Both commands exit with code `0`.
+- The `Uilo Kit Skill` group in `AGENTS.md` / `CLAUDE.md` contains the `uilo-kit` and `uilo-kit-zh-cn` descriptions and index entries.
+- A fresh session can locate `skills/uilo-kit{,-zh-cn}/SKILL.md` from the index and open the matching `resources/*.md`.
+
+### 5. Agent reading order
+
+1. Read the active agent entry file (`AGENTS.md` or `CLAUDE.md`).
+2. Choose English or Chinese from the descriptions in the `Uilo Kit Skill` group.
+3. Open `skills/<id>/SKILL.md` and read only the matching `resources/<slug>.md` entries.
+4. Write code using the package names, examples and APIs in those sub-skills; import by package name and consume only `--uilo-*` design tokens.
+
+## Mainstream agents
+
+Complete the `uilo-rules` integration above first. Then add native skill directories for your agent if needed; rules-index discovery works without them.
+
+| Agent                                      | Rules entry                                             | Native skills directory                                         | Action                                                                                                           |
+| ------------------------------------------ | ------------------------------------------------------- | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Kilo Code                                  | `AGENTS.md`                                             | `.kilo/skills/<name>/SKILL.md`; also loads `.agents/skills/`    | Generate `AGENTS.md`; symlink `skills/uilo-kit*` into `.kilo/skills/` or `.agents/skills/` for native discovery  |
+| Claude Code                                | `CLAUDE.md`                                             | `.claude/skills/<name>/SKILL.md` (directory symlinks supported) | `outputs` already includes `CLAUDE.md`; symlink into `.claude/skills/` for native discovery                      |
+| Agents reading `AGENTS.md` (such as Codex) | `AGENTS.md`                                             | The agent's own project skills directory                        | Read the generated `AGENTS.md`; symlink `skills/uilo-kit*` if it has native skills discovery                     |
+| Other skill/rule tools                     | Point project instructions at `AGENTS.md` / `CLAUDE.md` | Per tool configuration                                          | Do not copy rule bodies; configure the tool entry to read generated rules or symlink its native skills directory |
+
+Native directory symlink example (pick the agent you use):
 
 ```bash
-test -f .kilo/skills/uilo-kit/SKILL.md && test -f .kilo/skills/uilo-kit-zh-cn/SKILL.md && echo "skills ready"
-ls .kilo/skills/uilo-kit/resources | head
-ls .kilo/skills/uilo-kit-zh-cn/resources | head
+mkdir -p .kilo/skills .claude/skills
+ln -sfn ../../skills/uilo-kit .kilo/skills/uilo-kit
+ln -sfn ../../skills/uilo-kit-zh-cn .kilo/skills/uilo-kit-zh-cn
+ln -sfn ../../skills/uilo-kit .claude/skills/uilo-kit
+ln -sfn ../../skills/uilo-kit-zh-cn .claude/skills/uilo-kit-zh-cn
 ```
 
-If you copy the folder, rerun step 2 after upgrading `@uilo/kit`; a symlink picks up updates automatically.
+## Alternative: get the skill from GitHub
 
-### Alternative: get the skill from GitHub
-
-If you do not want to take the skill from the npm package, clone the repository and copy the skill folders:
+If you do not use the npm package, clone the repository, copy the skills into `skills/`, then scan them with the rules config above:
 
 ```bash
 git clone --depth 1 https://github.com/UiloOrg/kit.git /tmp/uilo-kit
-mkdir -p .kilo/skills
-cp -R /tmp/uilo-kit/skills/uilo-kit .kilo/skills/
-cp -R /tmp/uilo-kit/skills/uilo-kit-zh-cn .kilo/skills/
+mkdir -p skills
+cp -R /tmp/uilo-kit/skills/uilo-kit skills/
+cp -R /tmp/uilo-kit/skills/uilo-kit-zh-cn skills/
 rm -rf /tmp/uilo-kit
 ```
 
-Use the same verification commands as above. To use a specific branch or tag, add `--branch <name>` to `git clone`.
+## Maintainers: regenerate the skill
 
-## Use it
-
-Start a fresh agent session in your project and ask for UI work, for example:
-
-```text
-Build a settings form with an email input, a language select and a save button using Uilo Kit.
-```
-
-The agent loads `SKILL.md` for the user's language, locates the indexed resources and reads the relevant `resources/*.md` files before writing code. Examples import by package name (`@uilo/kit-button` or `@uilo/kit`), consume `--uilo-*` design tokens, and use components for overlays and dialogs.
-
-## Regenerate the skill
-
-For maintainers of this repository, the skill is generated from package directories and docs:
+After rule sources or package docs change, maintainers regenerate:
 
 ```bash
 pnpm --filter @uilo/kit skill:gen
 pnpm --filter @uilo/kit skill:check
 ```
 
-`pnpm docs:gen` also regenerates the skill after syncing package READMEs. Do not edit `skills/uilo-kit` by hand; update the package README, i18n copy or `package.json`, then regenerate and commit the result.
+`pnpm docs:gen` also syncs package READMEs and regenerates the skills. Never edit `skills/uilo-kit*` by hand; update package READMEs, i18n copy or `package.json`, then regenerate and commit the outputs.

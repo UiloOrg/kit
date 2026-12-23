@@ -1117,7 +1117,7 @@ const value = ref('hz');
 Input node; standard fields may be omitted when fieldNames is used.
 
 ```ts
-TreeSelectNode | (Record<string, unknown>);
+TreeSelectNode | Record<string, unknown>;
 ```
 
 #### `TreeSelectFieldNames`

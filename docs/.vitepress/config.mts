@@ -445,6 +445,7 @@ export default defineDocsSiteConfig({
     'en-US': 'Uilo component library: design tokens, composition and accessibility',
     'zh-CN': 'Uilo 基础组件库：设计 token、组件组合与可访问性',
   },
+  editLink: false,
   nav,
   sidebar: {
     'en-US': {

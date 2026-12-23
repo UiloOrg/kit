@@ -145,13 +145,13 @@ applyTokens(tokens: TokenOverrides, root?: HTMLElement): (() => void)
 #### `TokenOverrides`
 
 ```ts
-(Partial<Record<TokenKey, string>>) & (Record<string, string | undefined>);
+Partial<Record<TokenKey, string>> & Record<string, string | undefined>;
 ```
 
 #### `SetTokenOverrides`
 
 ```ts
-(Partial<Record<TokenKey, string | null>>) & (Record<string, string | null | undefined>);
+Partial<Record<TokenKey, string | null>> & Record<string, string | null | undefined>;
 ```
 
 #### `SetTokensOptions`

@@ -1117,7 +1117,7 @@ const value = ref('hz');
 树形选择输入节点；使用 fieldNames 时可省略标准字段。
 
 ```ts
-TreeSelectNode | (Record<string, unknown>);
+TreeSelectNode | Record<string, unknown>;
 ```
 
 #### `TreeSelectFieldNames`
