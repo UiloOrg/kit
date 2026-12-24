@@ -206,7 +206,6 @@ export default defineUiloConfig({
       siteId: 'kit',
       sitePath: '/',
       category: { 'zh-CN': '组件库', 'en-US': 'UI Kit' },
-      since: '0.2.1',
       summary: {
         'zh-CN': 'Uilo 前端组件与能力库：覆盖组件、函数与组合式函数。',
         'en-US':

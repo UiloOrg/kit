@@ -7,7 +7,6 @@ Uilo 前端组件与能力库：覆盖组件、函数与组合式函数。
 **何时使用**：在使用 @uilo/kit 构建或修改页面、表单、表格、弹窗、导航与样式时使用。
 
 - 分类：组件库
-- 起始版本：0.2.1
 - 仓库：[UiloOrg/kit](https://github.com/UiloOrg/kit)
 - 文档：[uiloorg.github.io/kit/zh-CN/](https://uiloorg.github.io/kit/zh-CN/)
 

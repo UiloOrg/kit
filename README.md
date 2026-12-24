@@ -7,7 +7,6 @@ Uilo Kit component and capability library: components, functions and composables
 **When to use**：Use when building or editing pages, forms, tables, dialogs, navigation or styles in a project that uses @uilo/kit.
 
 - Category: UI Kit
-- Since: 0.2.1
 - Repository: [UiloOrg/kit](https://github.com/UiloOrg/kit)
 - Documentation: [uiloorg.github.io/kit/](https://uiloorg.github.io/kit/)
 

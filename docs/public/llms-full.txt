@@ -16,7 +16,7 @@
 
 Page-level semantic notice with icons, actions, dismissible lifecycle, filled/banner and centered layouts.
 
-<p class="component-meta">Feedback · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-alert">Source</DocLink></p>
+<p class="component-meta">Feedback · <DocLink href="https://github.com/UiloOrg/kit-alert">Source</DocLink></p>
 
 ## Install
 
@@ -48,7 +48,7 @@ import { UAlert } from '@uilo/kit-alert';
 
 Page-level skeleton composed of header, aside, main and footer; stacks vertically when a header or footer is present, otherwise lays out horizontally.
 
-<p class="component-meta">Layout · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-app-shell">Source</DocLink></p>
+<p class="component-meta">Layout · <DocLink href="https://github.com/UiloOrg/kit-app-shell">Source</DocLink></p>
 
 ## Install
 
@@ -118,7 +118,7 @@ import { UAppShell } from '@uilo/kit-app-shell';
 
 Constrains content to a fixed aspect ratio; height follows the container width.
 
-<p class="component-meta">Layout · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-aspect-ratio">Source</DocLink></p>
+<p class="component-meta">Layout · <DocLink href="https://github.com/UiloOrg/kit-aspect-ratio">Source</DocLink></p>
 
 ## Install
 
@@ -156,7 +156,7 @@ import { UAspectRatio } from '@uilo/kit-aspect-ratio';
 
 Orchestrates loading, success and error states for async pages or blocks.
 
-<p class="component-meta">Feedback · Since 0.1.1 · <DocLink href="https://github.com/UiloOrg/kit-async-content">Source</DocLink></p>
+<p class="component-meta">Feedback · <DocLink href="https://github.com/UiloOrg/kit-async-content">Source</DocLink></p>
 
 ## Install
 
@@ -214,7 +214,7 @@ import { UAsyncContent } from '@uilo/kit-async-content';
 
 Type to suggest and select options with local or remote data, custom filtering, open on focus, first-item highlight, looping navigation, keyboard support, and a touch inline list.
 
-<p class="component-meta">Form · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-auto-complete">Source</DocLink></p>
+<p class="component-meta">Form · <DocLink href="https://github.com/UiloOrg/kit-auto-complete">Source</DocLink></p>
 
 ## Install
 
@@ -314,7 +314,7 @@ import { UAutoComplete } from '@uilo/kit-auto-complete';
 
 Image avatar with text fallback, sizes, shapes and presence.
 
-<p class="component-meta">Basic · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-avatar">Source</DocLink></p>
+<p class="component-meta">Basic · <DocLink href="https://github.com/UiloOrg/kit-avatar">Source</DocLink></p>
 
 ## Install
 
@@ -360,7 +360,7 @@ import { UAvatar } from '@uilo/kit-avatar';
 
 Status and category label with an optional dot.
 
-<p class="component-meta">Basic · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-badge">Source</DocLink></p>
+<p class="component-meta">Basic · <DocLink href="https://github.com/UiloOrg/kit-badge">Source</DocLink></p>
 
 ## Install
 
@@ -406,7 +406,7 @@ import { UBadge } from '@uilo/kit-badge';
 
 Shows the hierarchy path to the current page.
 
-<p class="component-meta">Navigation · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-breadcrumb">Source</DocLink></p>
+<p class="component-meta">Navigation · <DocLink href="https://github.com/UiloOrg/kit-breadcrumb">Source</DocLink></p>
 
 ## Install
 
@@ -438,7 +438,7 @@ import { UBreadcrumb } from '@uilo/kit-breadcrumb';
 
 Base action control with variants, sizes, loading and block layout.
 
-<p class="component-meta">Basic · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-button">Source</DocLink></p>
+<p class="component-meta">Basic · <DocLink href="https://github.com/UiloOrg/kit-button">Source</DocLink></p>
 
 ## Install
 
@@ -490,7 +490,7 @@ import { UButton } from '@uilo/kit-button';
 
 Adjacent buttons sharing borders and corner radius.
 
-<p class="component-meta">Basic · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-button-group">Source</DocLink></p>
+<p class="component-meta">Basic · <DocLink href="https://github.com/UiloOrg/kit-button-group">Source</DocLink></p>
 
 ## Install
 
@@ -530,7 +530,7 @@ import { UButtonGroup } from '@uilo/kit-button-group';
 
 A single-month date panel with single and range selection, min/max dates, disabled rules, week numbers, a date cell slot and full keyboard support.
 
-<p class="component-meta">Form · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-calendar">Source</DocLink></p>
+<p class="component-meta">Form · <DocLink href="https://github.com/UiloOrg/kit-calendar">Source</DocLink></p>
 
 ## Install
 
@@ -766,7 +766,7 @@ Build a fixed six-week month grid.
 
 Content container with header, actions, cover, body and footer slots.
 
-<p class="component-meta">Layout · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-card">Source</DocLink></p>
+<p class="component-meta">Layout · <DocLink href="https://github.com/UiloOrg/kit-card">Source</DocLink></p>
 
 ## Install
 
@@ -796,7 +796,7 @@ import { UCard } from '@uilo/kit-card';
 
 Image carousel with autoplay, loop, indicators, arrows, hover pause and keyboard navigation; respects reduced motion.
 
-<p class="component-meta">Data · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-carousel">Source</DocLink></p>
+<p class="component-meta">Data · <DocLink href="https://github.com/UiloOrg/kit-carousel">Source</DocLink></p>
 
 ## Install
 
@@ -854,7 +854,7 @@ import { UCarousel } from '@uilo/kit-carousel';
 
 Select one or more options level by level with highlighted search paths, hover or click expansion, tag collapse, lazy loading, custom fields, path separator, loading state, keyboard support, and mobile level tabs.
 
-<p class="component-meta">Form · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-cascader">Source</DocLink></p>
+<p class="component-meta">Form · <DocLink href="https://github.com/UiloOrg/kit-cascader">Source</DocLink></p>
 
 ## Install
 
@@ -966,7 +966,7 @@ import { UCascader } from '@uilo/kit-cascader';
 
 Boolean selection control with indeterminate, readonly, sizes, native form attributes, label slot and disabled state.
 
-<p class="component-meta">Form · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-checkbox">Source</DocLink></p>
+<p class="component-meta">Form · <DocLink href="https://github.com/UiloOrg/kit-checkbox">Source</DocLink></p>
 
 ## Install
 
@@ -1010,7 +1010,7 @@ import { UCheckbox } from '@uilo/kit-checkbox';
 
 Manage a set of checkbox values with options, custom slots, select-all, min/max limits, and disabled states.
 
-<p class="component-meta">Form · Since 0.2.0 · <DocLink href="https://github.com/UiloOrg/kit-checkbox-group">Source</DocLink></p>
+<p class="component-meta">Form · <DocLink href="https://github.com/UiloOrg/kit-checkbox-group">Source</DocLink></p>
 
 ## Install
 
@@ -1050,7 +1050,7 @@ import { UCheckboxGroup } from '@uilo/kit-checkbox-group';
 
 Group content into collapsible panels with accordion mode, controlled state, disabled items, and keyboard navigation.
 
-<p class="component-meta">Layout · Since 0.2.0 · <DocLink href="https://github.com/UiloOrg/kit-collapse">Source</DocLink></p>
+<p class="component-meta">Layout · <DocLink href="https://github.com/UiloOrg/kit-collapse">Source</DocLink></p>
 
 ## Install
 
@@ -1090,7 +1090,7 @@ import { UCollapse } from '@uilo/kit-collapse';
 
 Pick colors visually with a saturation panel, hue slider, hex input and presets.
 
-<p class="component-meta">Form · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-color-picker">Source</DocLink></p>
+<p class="component-meta">Form · <DocLink href="https://github.com/UiloOrg/kit-color-picker">Source</DocLink></p>
 
 ## Install
 
@@ -1130,7 +1130,7 @@ import { UColorPicker } from '@uilo/kit-color-picker';
 
 Remaining or elapsed time from a target timestamp with days/hours/minutes/seconds, format placeholders, custom interval, start/pause and a finish event.
 
-<p class="component-meta">Data · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-countdown">Source</DocLink></p>
+<p class="component-meta">Data · <DocLink href="https://github.com/UiloOrg/kit-countdown">Source</DocLink></p>
 
 ## Install
 
@@ -1182,7 +1182,7 @@ import { UCountdown } from '@uilo/kit-countdown';
 
 Pick a date, month, year or quarter with range selection, single-month range, custom formats, limits, clearing, a date cell slot and a touch bottom sheet.
 
-<p class="component-meta">Form · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-date-picker">Source</DocLink></p>
+<p class="component-meta">Form · <DocLink href="https://github.com/UiloOrg/kit-date-picker">Source</DocLink></p>
 
 ## Install
 
@@ -1276,7 +1276,7 @@ import { UDatePicker } from '@uilo/kit-date-picker';
 
 Combine a calendar and time columns in one panel to pick a date time, with step, limits, clearing and a touch segmented sheet.
 
-<p class="component-meta">Form · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-date-time-picker">Source</DocLink></p>
+<p class="component-meta">Form · <DocLink href="https://github.com/UiloOrg/kit-date-time-picker">Source</DocLink></p>
 
 ## Install
 
@@ -1388,7 +1388,7 @@ import { UDateTimePicker } from '@uilo/kit-date-time-picker';
 
 Display read-only label-value pairs with columns, borders, horizontal or vertical layout, and column spans.
 
-<p class="component-meta">Data · Since 0.2.0 · <DocLink href="https://github.com/UiloOrg/kit-descriptions">Source</DocLink></p>
+<p class="component-meta">Data · <DocLink href="https://github.com/UiloOrg/kit-descriptions">Source</DocLink></p>
 
 ## Install
 
@@ -1426,7 +1426,7 @@ import { UDescriptions } from '@uilo/kit-descriptions';
 
 Modal dialog with sizes, backdrop and Escape dismissal, focus management and header/footer slots.
 
-<p class="component-meta">Overlay · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-dialog">Source</DocLink></p>
+<p class="component-meta">Overlay · <DocLink href="https://github.com/UiloOrg/kit-dialog">Source</DocLink></p>
 
 ## Install
 
@@ -1504,7 +1504,7 @@ confirm(options?: DialogOptions | string): Promise<boolean>
 
 Separates content areas with text, line variants, alignment and spacing.
 
-<p class="component-meta">Layout · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-divider">Source</DocLink></p>
+<p class="component-meta">Layout · <DocLink href="https://github.com/UiloOrg/kit-divider">Source</DocLink></p>
 
 ## Install
 
@@ -1544,7 +1544,7 @@ import { UDivider } from '@uilo/kit-divider';
 
 Panel sliding from any edge with custom sizes, modal toggle, header control, guarded close and full open/close events; mobile action sheets are a bottom drawer with a clickable list.
 
-<p class="component-meta">Overlay · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-drawer">Source</DocLink></p>
+<p class="component-meta">Overlay · <DocLink href="https://github.com/UiloOrg/kit-drawer">Source</DocLink></p>
 
 ## Install
 
@@ -1694,7 +1694,7 @@ Resolve the mobile panel surface. The drawer defaults and global config live in 
 
 Action menu expanded from a trigger with groups, keyboard navigation, custom content and list semantics.
 
-<p class="component-meta">Overlay · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-dropdown">Source</DocLink></p>
+<p class="component-meta">Overlay · <DocLink href="https://github.com/UiloOrg/kit-dropdown">Source</DocLink></p>
 
 ## Install
 
@@ -1740,7 +1740,7 @@ import { UDropdown } from '@uilo/kit-dropdown';
 
 Form container with unified field layout and native validation, submit, reset and invalid events.
 
-<p class="component-meta">Form · Since 0.1.1 · <DocLink href="https://github.com/UiloOrg/kit-form">Source</DocLink></p>
+<p class="component-meta">Form · <DocLink href="https://github.com/UiloOrg/kit-form">Source</DocLink></p>
 
 ## Install
 
@@ -1792,7 +1792,7 @@ import { UForm } from '@uilo/kit-form';
 
 Container combining label, hint, error and control.
 
-<p class="component-meta">Form · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-form-field">Source</DocLink></p>
+<p class="component-meta">Form · <DocLink href="https://github.com/UiloOrg/kit-form-field">Source</DocLink></p>
 
 ## Install
 
@@ -1832,7 +1832,7 @@ import { UFormField } from '@uilo/kit-form-field';
 
 24-column responsive grid: rows control gutter, alignment and wrapping; columns control span, offset, push, pull, order and breakpoints.
 
-<p class="component-meta">Layout · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-grid">Source</DocLink></p>
+<p class="component-meta">Layout · <DocLink href="https://github.com/UiloOrg/kit-grid">Source</DocLink></p>
 
 ## Install
 
@@ -1878,7 +1878,7 @@ import { UGrid } from '@uilo/kit-grid';
 
 Icon container with consistent sizing and accessibility, bundling preset icons and supporting custom SVG slots.
 
-<p class="component-meta">Basic · Since 0.1.1 · <DocLink href="https://github.com/UiloOrg/kit-icon">Source</DocLink></p>
+<p class="component-meta">Basic · <DocLink href="https://github.com/UiloOrg/kit-icon">Source</DocLink></p>
 
 ## Install
 
@@ -1944,7 +1944,7 @@ createIcon(name: string, paths: readonly string[]): Component
 
 Image with placeholder and error fallback, fit modes, native lazy loading, native image attributes and a preview event (no built-in viewer).
 
-<p class="component-meta">Data · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-image">Source</DocLink></p>
+<p class="component-meta">Data · <DocLink href="https://github.com/UiloOrg/kit-image">Source</DocLink></p>
 
 ## Install
 
@@ -2002,7 +2002,7 @@ import { UImage } from '@uilo/kit-image';
 
 Fullscreen image viewer with pinch and wheel zoom, rotate, swipe and keyboard navigation, dot/number indicators, Escape close, focus trap and restore, inline preview and reduced-motion support.
 
-<p class="component-meta">Overlay · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-image-viewer">Source</DocLink></p>
+<p class="component-meta">Overlay · <DocLink href="https://github.com/UiloOrg/kit-image-viewer">Source</DocLink></p>
 
 ## Install
 
@@ -2048,7 +2048,7 @@ import { UImageViewer } from '@uilo/kit-image-viewer';
 
 Single-line text input with sizes, native attributes, invalid state, character count, clearable and prefix/suffix content.
 
-<p class="component-meta">Form · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-input">Source</DocLink></p>
+<p class="component-meta">Form · <DocLink href="https://github.com/UiloOrg/kit-input">Source</DocLink></p>
 
 ## Install
 
@@ -2100,7 +2100,7 @@ import { UInput } from '@uilo/kit-input';
 
 Numeric input with configurable step, precision, bounds, alignment, validation, native form attributes and optional controls on one or both sides.
 
-<p class="component-meta">Form · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-stepper">Source</DocLink></p>
+<p class="component-meta">Form · <DocLink href="https://github.com/UiloOrg/kit-stepper">Source</DocLink></p>
 
 ## Install
 
@@ -2152,7 +2152,7 @@ import { UInputNumber } from '@uilo/kit-input-number';
 
 One-time code input with autofill, formatting, boolean/character masking, per-character pattern constraints, indexed separators, per-cell accessible names, form submission and auto-submit when filled.
 
-<p class="component-meta">Form · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-input-otp">Source</DocLink></p>
+<p class="component-meta">Form · <DocLink href="https://github.com/UiloOrg/kit-input-otp">Source</DocLink></p>
 
 ## Install
 
@@ -2240,7 +2240,7 @@ import { UInputOtp } from '@uilo/kit-input-otp';
 
 Generic canvas and image helpers: load images, render images from a JSON config, export data URLs / Blobs, trigger downloads and draw to canvas. Poster templates and other business drawing stay out of this package.
 
-<p class="component-meta">Functions · Since 0.1.3 · <DocLink href="https://github.com/UiloOrg/kit-canvas">Source</DocLink></p>
+<p class="component-meta">Functions · <DocLink href="https://github.com/UiloOrg/kit-canvas">Source</DocLink> · <DocLink href="../reports/functions/canvas.html">Test report</DocLink> · <span class="component-coverage coverage-good">Unit coverage 100% / E2E coverage 100%</span></p>
 
 ## Install
 
@@ -2389,7 +2389,7 @@ imageToCanvas(image: HTMLImageElement, options?: ImageToCanvasOptions): HTMLCanv
 
 Copy and read the system clipboard: prefers the async Clipboard API and falls back to a temporary textarea.
 
-<p class="component-meta">Functions · Since 0.1.3 · <DocLink href="https://github.com/UiloOrg/kit-clipboard">Source</DocLink></p>
+<p class="component-meta">Functions · <DocLink href="https://github.com/UiloOrg/kit-clipboard">Source</DocLink> · <DocLink href="../reports/functions/clipboard.html">Test report</DocLink> · <span class="component-coverage coverage-good">Unit coverage 100% / E2E coverage 100%</span></p>
 
 ## Install
 
@@ -2443,7 +2443,7 @@ readText(): Promise<string>
 
 Global frontend configuration for Uilo: application config instances, provider scopes, component defaults, and built-in locale messages.
 
-<p class="component-meta">Commons · Since 0.1.4 · <DocLink href="https://github.com/UiloOrg/kit-config">Source</DocLink></p>
+<p class="component-meta">Commons · <DocLink href="https://github.com/UiloOrg/kit-config">Source</DocLink> · <DocLink href="../reports/commons/config.html">Test report</DocLink> · <span class="component-coverage coverage-good">Unit coverage 100% / E2E coverage 100%</span></p>
 
 ## Install
 
@@ -2727,7 +2727,7 @@ useInputMode(): Readonly<Ref<InputMode>>
 
 Browser and container detection: mobile, iOS / Android, WeChat, Electron, standalone (PWA) and query params.
 
-<p class="component-meta">Functions · Since 0.1.3 · <DocLink href="https://github.com/UiloOrg/kit-env">Source</DocLink></p>
+<p class="component-meta">Functions · <DocLink href="https://github.com/UiloOrg/kit-env">Source</DocLink> · <DocLink href="../reports/functions/env.html">Test report</DocLink> · <span class="component-coverage coverage-good">Unit coverage 100% / E2E coverage 100%</span></p>
 
 ## Install
 
@@ -2842,7 +2842,7 @@ getQueryParam(name: string, search?: string): string | null
 
 Frontend runtime i18n: object access, ICU formatting and Vue integration. Server message packs and the generation CLI live in `@uilo/i18n`.
 
-<p class="component-meta">Functions · Since 0.1.4 · <DocLink href="https://github.com/UiloOrg/kit-i18n">Source</DocLink></p>
+<p class="component-meta">Functions · <DocLink href="https://github.com/UiloOrg/kit-i18n">Source</DocLink> · <DocLink href="../reports/functions/i18n.html">Test report</DocLink> · <span class="component-coverage coverage-good">Unit coverage 100% / E2E coverage 100%</span></p>
 
 ## Install
 
@@ -2892,7 +2892,7 @@ createVueI18n<M extends object = Record<string, unknown>>(options: I18nOptions<M
 
 A single navigation entry for Vue 3 apps: `push / replace / go / back / forward`, plugin pipeline, strategy routing and pass-through params.
 
-<p class="component-meta">Functions · Since 0.1.3 · <DocLink href="https://github.com/UiloOrg/kit-navigation">Source</DocLink></p>
+<p class="component-meta">Functions · <DocLink href="https://github.com/UiloOrg/kit-navigation">Source</DocLink> · <DocLink href="../reports/functions/navigation.html">Test report</DocLink> · <span class="component-coverage coverage-good">Unit coverage 100% / E2E coverage 100%</span></p>
 
 ## Install
 
@@ -3090,7 +3090,7 @@ useLocation(): Location
 
 Overlay positioning and close behavior.
 
-<p class="component-meta">Functions · Since 0.1.3 · <DocLink href="https://github.com/UiloOrg/kit-overlay">Source</DocLink></p>
+<p class="component-meta">Functions · <DocLink href="https://github.com/UiloOrg/kit-overlay">Source</DocLink> · <DocLink href="../reports/functions/overlay.html">Test report</DocLink> · <span class="component-coverage coverage-good">Unit coverage 100% / E2E coverage 100%</span></p>
 
 ## Install
 
@@ -3252,7 +3252,7 @@ getOverlayRoot(): HTMLElement | null
 
 Inject external scripts at runtime: deduplicates by URL, supports timeouts, `data-*` attributes and SRI.
 
-<p class="component-meta">Functions · Since 0.1.3 · <DocLink href="https://github.com/UiloOrg/kit-script">Source</DocLink></p>
+<p class="component-meta">Functions · <DocLink href="https://github.com/UiloOrg/kit-script">Source</DocLink> · <DocLink href="../reports/functions/script.html">Test report</DocLink> · <span class="component-coverage coverage-good">Unit coverage 100% / E2E coverage 100%</span></p>
 
 ## Install
 
@@ -3304,7 +3304,7 @@ clearScriptCache(): void
 
 Uilo base styles: loads design tokens and initializes Uilo components by default, with optional site-wide initialization.
 
-<p class="component-meta">Commons · Since 0.1.2 · <DocLink href="https://github.com/UiloOrg/kit-style">Source</DocLink></p>
+<p class="component-meta">Commons · <DocLink href="https://github.com/UiloOrg/kit-style">Source</DocLink> · <DocLink href="../reports/commons/style.html">Test report</DocLink> · <span class="component-coverage coverage-good">Unit coverage 100% / E2E coverage 100%</span></p>
 
 ## Install
 
@@ -3403,7 +3403,7 @@ setStyleMode(mode: UiloStyleMode, options?: SetStyleModeOptions): (() => void)
 
 Shared implementation for composite-component pass-through: merges "inner sub-component config" with the component's own props/events under fixed precedence.
 
-<p class="component-meta">Commons · Since 0.1.2 · <DocLink href="https://github.com/UiloOrg/kit-sub-components">Source</DocLink></p>
+<p class="component-meta">Commons · <DocLink href="https://github.com/UiloOrg/kit-sub-components">Source</DocLink> · <DocLink href="../reports/commons/sub-components.html">Test report</DocLink> · <span class="component-coverage coverage-good">Unit coverage 100% / E2E coverage 100%</span></p>
 
 ## Install
 
@@ -3472,7 +3472,7 @@ mergeSubProps<T extends object>(subProps: Partial<T> | undefined, ownProps: T): 
 
 Uilo design tokens: colors, spacing, typography, radii, shadows and theme variables exposed as `--uilo-*` CSS custom properties.
 
-<p class="component-meta">Commons · Since 0.1.4 · <DocLink href="https://github.com/UiloOrg/kit-tokens">Source</DocLink></p>
+<p class="component-meta">Commons · <DocLink href="https://github.com/UiloOrg/kit-tokens">Source</DocLink> · <DocLink href="../reports/commons/tokens.html">Test report</DocLink> · <span class="component-coverage coverage-good">Unit coverage 100% / E2E coverage 100%</span></p>
 
 ## Install
 
@@ -3560,7 +3560,7 @@ applyTokens(tokens: TokenOverrides, root?: HTMLElement): (() => void)
 
 Converts incoming sizes for the current responsive plan: layout uses `calc(n * var(--uilo-unit))` (1px by default) and typography uses `calc(n * var(--uilo-font-unit))` (0.0625rem by default); touch mode never changes layout units.
 
-<p class="component-meta">Functions · Since 0.1.2 · <DocLink href="https://github.com/UiloOrg/kit-unit">Source</DocLink></p>
+<p class="component-meta">Functions · <DocLink href="https://github.com/UiloOrg/kit-unit">Source</DocLink> · <DocLink href="../reports/functions/unit.html">Test report</DocLink> · <span class="component-coverage coverage-good">Unit coverage 100% / E2E coverage 100%</span></p>
 
 ## Install
 
@@ -3647,7 +3647,7 @@ toFontUnit(value: DesignSize, options?: FontUnitOptions): string
 
 Wraps an async click / submit action with concurrency deduplication and a `loading` state. It does not embed global toast or loading singletons.
 
-<p class="component-meta">Hooks · Since 0.1.3 · <DocLink href="https://github.com/UiloOrg/kit-use-async-action">Source</DocLink></p>
+<p class="component-meta">Hooks · <DocLink href="https://github.com/UiloOrg/kit-use-async-action">Source</DocLink> · <DocLink href="../reports/hooks/use-async-action.html">Test report</DocLink> · <span class="component-coverage coverage-good">Unit coverage 100% / E2E coverage 100%</span></p>
 
 ## Install
 
@@ -3697,7 +3697,7 @@ useAsyncAction<Args extends unknown[] = [], Result = unknown>(action: (...args: 
 
 Unified controlled and uncontrolled state for `v-model` components.
 
-<p class="component-meta">Hooks · Since 0.1.3 · <DocLink href="https://github.com/UiloOrg/kit-use-controllable-state">Source</DocLink></p>
+<p class="component-meta">Hooks · <DocLink href="https://github.com/UiloOrg/kit-use-controllable-state">Source</DocLink> · <DocLink href="../reports/hooks/use-controllable-state.html">Test report</DocLink> · <span class="component-coverage coverage-good">Unit coverage 100% / E2E coverage 100%</span></p>
 
 ## Install
 
@@ -3749,7 +3749,7 @@ useControllableState<T>(options: ControllableStateOptions<T>): ControllableState
 
 Generates stable, readable ids for `label` / `aria-*` associations.
 
-<p class="component-meta">Hooks · Since 0.1.3 · <DocLink href="https://github.com/UiloOrg/kit-use-id">Source</DocLink></p>
+<p class="component-meta">Hooks · <DocLink href="https://github.com/UiloOrg/kit-use-id">Source</DocLink> · <DocLink href="../reports/hooks/use-id.html">Test report</DocLink> · <span class="component-coverage coverage-good">Unit coverage 100% / E2E coverage 100%</span></p>
 
 ## Install
 
@@ -3788,7 +3788,7 @@ useId(prefix?: string): string
 
 Label for a form field.
 
-<p class="component-meta">Form · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-label">Source</DocLink></p>
+<p class="component-meta">Form · <DocLink href="https://github.com/UiloOrg/kit-label">Source</DocLink></p>
 
 ## Install
 
@@ -3828,7 +3828,7 @@ import { ULabel } from '@uilo/kit-label';
 
 Link for plain URLs and in-app routes (via kit-navigation), with active state, navigation guards and custom rendering.
 
-<p class="component-meta">Basic · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-link">Source</DocLink></p>
+<p class="component-meta">Basic · <DocLink href="https://github.com/UiloOrg/kit-link">Source</DocLink></p>
 
 ## Install
 
@@ -3886,7 +3886,7 @@ import { ULink } from '@uilo/kit-link';
 
 Vertical content list with descriptions, icons, values, active item, keyboard support, loading skeletons, empty state and header/footer slots.
 
-<p class="component-meta">Data · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-list">Source</DocLink></p>
+<p class="component-meta">Data · <DocLink href="https://github.com/UiloOrg/kit-list">Source</DocLink></p>
 
 ## Install
 
@@ -3938,7 +3938,7 @@ import { UList } from '@uilo/kit-list';
 
 Centered loading block that does not lock scrolling or auto-dismiss, pairing well with async actions.
 
-<p class="component-meta">Feedback · Since 0.1.1 · <DocLink href="https://github.com/UiloOrg/kit-loading-block">Source</DocLink></p>
+<p class="component-meta">Feedback · <DocLink href="https://github.com/UiloOrg/kit-loading-block">Source</DocLink></p>
 
 ## Install
 
@@ -3978,7 +3978,7 @@ showLoadingBlock(props?: Props): ImperativeHandle<Props>
 
 Full-screen loading overlay with delay, minimum duration, scroll lock and an imperative API.
 
-<p class="component-meta">Feedback · Since 0.1.1 · <DocLink href="https://github.com/UiloOrg/kit-loading-overlay">Source</DocLink></p>
+<p class="component-meta">Feedback · <DocLink href="https://github.com/UiloOrg/kit-loading-overlay">Source</DocLink></p>
 
 ## Install
 
@@ -4034,7 +4034,7 @@ showLoadingOverlay(props?: Props): ImperativeHandle<Props>
 
 Mention input built on a textarea with multiple trigger prefixes, candidate filtering and query validation, whole-token deletion, keyboard selection, invalid/required states, custom slots and a touch inline list.
 
-<p class="component-meta">Form · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-mentions">Source</DocLink></p>
+<p class="component-meta">Form · <DocLink href="https://github.com/UiloOrg/kit-mentions">Source</DocLink></p>
 
 ## Install
 
@@ -4128,7 +4128,7 @@ import { UMentions } from '@uilo/kit-mentions';
 
 Navigation menu with vertical/horizontal orientation, collapsed icon mode, disabled items and keyboard navigation.
 
-<p class="component-meta">Navigation · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-menu">Source</DocLink></p>
+<p class="component-meta">Navigation · <DocLink href="https://github.com/UiloOrg/kit-menu">Source</DocLink></p>
 
 ## Install
 
@@ -4186,7 +4186,7 @@ import { UMenu } from '@uilo/kit-menu';
 
 Page navigation with layout composition, total count, page size selector, pager count, jump-to-page, plain/text/filled/outlined variants, circular buttons, simple mode and hide-on-single-page.
 
-<p class="component-meta">Navigation · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-pagination">Source</DocLink></p>
+<p class="component-meta">Navigation · <DocLink href="https://github.com/UiloOrg/kit-pagination">Source</DocLink></p>
 
 ## Install
 
@@ -4274,7 +4274,7 @@ import { UPagination } from '@uilo/kit-pagination';
 
 Confirm an action inline next to its trigger instead of a native confirm dialog, with danger, loading, controlled state, and custom actions.
 
-<p class="component-meta">Overlay · Since 0.2.0 · <DocLink href="https://github.com/UiloOrg/kit-popconfirm">Source</DocLink></p>
+<p class="component-meta">Overlay · <DocLink href="https://github.com/UiloOrg/kit-popconfirm">Source</DocLink></p>
 
 ## Install
 
@@ -4314,7 +4314,7 @@ import { UPopconfirm } from '@uilo/kit-popconfirm';
 
 Floating panel triggered by click or hover.
 
-<p class="component-meta">Overlay · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-popover">Source</DocLink></p>
+<p class="component-meta">Overlay · <DocLink href="https://github.com/UiloOrg/kit-popover">Source</DocLink></p>
 
 ## Install
 
@@ -4346,7 +4346,7 @@ import { UPopover } from '@uilo/kit-popover';
 
 Popup primitive for mask, placement, transition, scroll lock and focus.
 
-<p class="component-meta">Overlay · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-popup">Source</DocLink></p>
+<p class="component-meta">Overlay · <DocLink href="https://github.com/UiloOrg/kit-popup">Source</DocLink></p>
 
 ## Install
 
@@ -4398,7 +4398,7 @@ import { UPopup } from '@uilo/kit-popup';
 
 Shows task completion progress with determinate/indeterminate, stripes and formatted text.
 
-<p class="component-meta">Feedback · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-progress">Source</DocLink></p>
+<p class="component-meta">Feedback · <DocLink href="https://github.com/UiloOrg/kit-progress">Source</DocLink></p>
 
 ## Install
 
@@ -4438,7 +4438,7 @@ import { UProgress } from '@uilo/kit-progress';
 
 A single radio option with controlled and uncontrolled state, readonly, required, sizes and button appearance.
 
-<p class="component-meta">Form · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-radio">Source</DocLink></p>
+<p class="component-meta">Form · <DocLink href="https://github.com/UiloOrg/kit-radio">Source</DocLink></p>
 
 ## Install
 
@@ -4490,7 +4490,7 @@ import { URadio } from '@uilo/kit-radio';
 
 A group of mutually exclusive radio options with controlled and uncontrolled state, readonly, required, sizes, button appearance and custom options.
 
-<p class="component-meta">Form · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-radio-group">Source</DocLink></p>
+<p class="component-meta">Form · <DocLink href="https://github.com/UiloOrg/kit-radio-group">Source</DocLink></p>
 
 ## Install
 
@@ -4554,7 +4554,7 @@ import { URadioGroup } from '@uilo/kit-radio-group';
 
 Rate within a fixed scale with half values, read-only and disabled states, keyboard adjustment, and optional value display.
 
-<p class="component-meta">Form · Since 0.2.0 · <DocLink href="https://github.com/UiloOrg/kit-rate">Source</DocLink></p>
+<p class="component-meta">Form · <DocLink href="https://github.com/UiloOrg/kit-rate">Source</DocLink></p>
 
 ## Install
 
@@ -4594,7 +4594,7 @@ import { URate } from '@uilo/kit-rate';
 
 Displays empty, info, warning, error, success and loading states with one shared layout and action area.
 
-<p class="component-meta">Feedback · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-result">Source</DocLink></p>
+<p class="component-meta">Feedback · <DocLink href="https://github.com/UiloOrg/kit-result">Source</DocLink></p>
 
 ## Install
 
@@ -4640,7 +4640,7 @@ import { UResult } from '@uilo/kit-result';
 
 Switch quickly between a small set of mutually exclusive options with controlled state, sizes, block layout, disabled options, and arrow-key navigation.
 
-<p class="component-meta">Navigation · Since 0.2.0 · <DocLink href="https://github.com/UiloOrg/kit-segmented">Source</DocLink></p>
+<p class="component-meta">Navigation · <DocLink href="https://github.com/UiloOrg/kit-segmented">Source</DocLink></p>
 
 ## Install
 
@@ -4680,7 +4680,7 @@ import { USegmented } from '@uilo/kit-segmented';
 
 Custom dropdown select with local filter, remote search, multiple selection, tag creation, collapsed tags, keyboard navigation and accessibility attributes.
 
-<p class="component-meta">Form · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-select">Source</DocLink></p>
+<p class="component-meta">Form · <DocLink href="https://github.com/UiloOrg/kit-select">Source</DocLink></p>
 
 ## Install
 
@@ -4756,7 +4756,7 @@ import { USelect } from '@uilo/kit-select';
 
 Placeholder skeleton while loading. Use the `@uilo/cli-skeleton` CLI plugin to generate shapes from a real page.
 
-<p class="component-meta">Feedback · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-skeleton">Source</DocLink></p>
+<p class="component-meta">Feedback · <DocLink href="https://github.com/UiloOrg/kit-skeleton">Source</DocLink></p>
 
 ## Install
 
@@ -4808,7 +4808,7 @@ import { USkeleton } from '@uilo/kit-skeleton';
 
 Select a value along a continuous or discrete range with dual-thumb range selection, formatting, sizes and accessibility attributes.
 
-<p class="component-meta">Form · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-slider">Source</DocLink></p>
+<p class="component-meta">Form · <DocLink href="https://github.com/UiloOrg/kit-slider">Source</DocLink></p>
 
 ## Install
 
@@ -4860,7 +4860,7 @@ import { USlider } from '@uilo/kit-slider';
 
 Indeterminate loading indicator.
 
-<p class="component-meta">Feedback · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-spinner">Source</DocLink></p>
+<p class="component-meta">Feedback · <DocLink href="https://github.com/UiloOrg/kit-spinner">Source</DocLink></p>
 
 ## Install
 
@@ -4898,7 +4898,7 @@ import { USpinner } from '@uilo/kit-spinner';
 
 Resizable split layout: horizontal or vertical panes with initial size, min/max limits, keyboard adjustment and nesting.
 
-<p class="component-meta">Layout · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-splitter">Source</DocLink></p>
+<p class="component-meta">Layout · <DocLink href="https://github.com/UiloOrg/kit-splitter">Source</DocLink></p>
 
 ## Install
 
@@ -4950,7 +4950,7 @@ import { USplitter } from '@uilo/kit-splitter';
 
 Flex layout that arranges children in one direction.
 
-<p class="component-meta">Layout · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-stack">Source</DocLink></p>
+<p class="component-meta">Layout · <DocLink href="https://github.com/UiloOrg/kit-stack">Source</DocLink></p>
 
 ## Install
 
@@ -4990,7 +4990,7 @@ import { UStack } from '@uilo/kit-stack';
 
 Highlight key metrics with grouping, precision, prefix/suffix, trend, and custom formatting.
 
-<p class="component-meta">Data · Since 0.2.0 · <DocLink href="https://github.com/UiloOrg/kit-statistic">Source</DocLink></p>
+<p class="component-meta">Data · <DocLink href="https://github.com/UiloOrg/kit-statistic">Source</DocLink></p>
 
 ## Install
 
@@ -5030,7 +5030,7 @@ import { UStatistic } from '@uilo/kit-statistic';
 
 Show progress and status across a multi-step flow.
 
-<p class="component-meta">Navigation · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-steps">Source</DocLink></p>
+<p class="component-meta">Navigation · <DocLink href="https://github.com/UiloOrg/kit-steps">Source</DocLink></p>
 
 ## Install
 
@@ -5076,7 +5076,7 @@ import { USteps } from '@uilo/kit-steps';
 
 Sticky container based on CSS sticky and IntersectionObserver with offset, z-index, scroll container and state events.
 
-<p class="component-meta">Layout · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-sticky">Source</DocLink></p>
+<p class="component-meta">Layout · <DocLink href="https://github.com/UiloOrg/kit-sticky">Source</DocLink></p>
 
 ## Install
 
@@ -5140,7 +5140,7 @@ import { USticky } from '@uilo/kit-sticky';
 
 Immediate boolean switch with controlled and uncontrolled state, loading, async confirmation, sizes and native form attributes.
 
-<p class="component-meta">Form · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-switch">Source</DocLink></p>
+<p class="component-meta">Form · <DocLink href="https://github.com/UiloOrg/kit-switch">Source</DocLink></p>
 
 ## Install
 
@@ -5196,7 +5196,7 @@ import { USwitch } from '@uilo/kit-switch';
 
 Lightweight data table with column widths, alignment, truncation, sorting, row selection, sticky header, loading skeletons, empty states and custom cells.
 
-<p class="component-meta">Data · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-table">Source</DocLink></p>
+<p class="component-meta">Data · <DocLink href="https://github.com/UiloOrg/kit-table">Source</DocLink></p>
 
 ## Install
 
@@ -5254,7 +5254,7 @@ import { UTable } from '@uilo/kit-table';
 
 Switch between peer panels with controlled and uncontrolled modes, disabled items, sticky/card/icon types, show-all, scrollspy and keyboard navigation.
 
-<p class="component-meta">Layout · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-tabs">Source</DocLink></p>
+<p class="component-meta">Layout · <DocLink href="https://github.com/UiloOrg/kit-tabs">Source</DocLink></p>
 
 ## Install
 
@@ -5312,7 +5312,7 @@ import { UTabs } from '@uilo/kit-tabs';
 
 Lightweight category and status labels with semantic colors, sizes, closable and clickable states, and icons.
 
-<p class="component-meta">Basic · Since 0.2.0 · <DocLink href="https://github.com/UiloOrg/kit-tag">Source</DocLink></p>
+<p class="component-meta">Basic · <DocLink href="https://github.com/UiloOrg/kit-tag">Source</DocLink></p>
 
 ## Install
 
@@ -5352,7 +5352,7 @@ import { UTag } from '@uilo/kit-tag';
 
 Multi-line text input with autosize, character count, sizes, native attributes and accessibility associations.
 
-<p class="component-meta">Form · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-textarea">Source</DocLink></p>
+<p class="component-meta">Form · <DocLink href="https://github.com/UiloOrg/kit-textarea">Source</DocLink></p>
 
 ## Install
 
@@ -5404,7 +5404,7 @@ import { UTextarea } from '@uilo/kit-textarea';
 
 Pick hours, minutes and seconds with step, limits, range selection, clearing and a touch bottom sheet.
 
-<p class="component-meta">Form · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-time-picker">Source</DocLink></p>
+<p class="component-meta">Form · <DocLink href="https://github.com/UiloOrg/kit-time-picker">Source</DocLink></p>
 
 ## Install
 
@@ -5622,7 +5622,7 @@ Whether a candidate time falls within the allowed range.
 
 Show events in chronological order with left, right, alternate layouts, reverse order, semantic node colors, and custom nodes.
 
-<p class="component-meta">Data · Since 0.2.0 · <DocLink href="https://github.com/UiloOrg/kit-timeline">Source</DocLink></p>
+<p class="component-meta">Data · <DocLink href="https://github.com/UiloOrg/kit-timeline">Source</DocLink></p>
 
 ## Install
 
@@ -5662,7 +5662,7 @@ import { UTimeline } from '@uilo/kit-timeline';
 
 Briefly shows the result of an action with types, dismiss, hover pause, stacking and inline preview.
 
-<p class="component-meta">Feedback · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-toast">Source</DocLink></p>
+<p class="component-meta">Feedback · <DocLink href="https://github.com/UiloOrg/kit-toast">Source</DocLink></p>
 
 ## Install
 
@@ -5724,7 +5724,7 @@ showToast(props?: Props)
 
 Horizontal or vertical bar that holds actions.
 
-<p class="component-meta">Layout · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-toolbar">Source</DocLink></p>
+<p class="component-meta">Layout · <DocLink href="https://github.com/UiloOrg/kit-toolbar">Source</DocLink></p>
 
 ## Install
 
@@ -5754,7 +5754,7 @@ import { UToolbar } from '@uilo/kit-toolbar';
 
 Short hint on hover, focus or click with 12 placements, arrow, delays, controlled open state and automatic flipping.
 
-<p class="component-meta">Overlay · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-tooltip">Source</DocLink></p>
+<p class="component-meta">Overlay · <DocLink href="https://github.com/UiloOrg/kit-tooltip">Source</DocLink></p>
 
 ## Install
 
@@ -5812,7 +5812,7 @@ import { UTooltip } from '@uilo/kit-tooltip';
 
 Move options between two lists with search highlighting and custom filtering, optional select-all, one-way add, target ordering, error/warning states, panel footer slot and per-item add/remove actions on touch devices.
 
-<p class="component-meta">Form · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-transfer">Source</DocLink></p>
+<p class="component-meta">Form · <DocLink href="https://github.com/UiloOrg/kit-transfer">Source</DocLink></p>
 
 ## Install
 
@@ -5900,7 +5900,7 @@ import { UTransfer } from '@uilo/kit-transfer';
 
 Hierarchical data with expand, select and check, parent-child linkage, keyboard navigation, empty state and custom nodes.
 
-<p class="component-meta">Data · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-tree">Source</DocLink></p>
+<p class="component-meta">Data · <DocLink href="https://github.com/UiloOrg/kit-tree">Source</DocLink></p>
 
 ## Install
 
@@ -5952,7 +5952,7 @@ import { UTree } from '@uilo/kit-tree';
 
 Select one or more nodes from hierarchical data with search, path labels, check linkage, field mapping and a mobile panel.
 
-<p class="component-meta">Form · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-tree-select">Source</DocLink></p>
+<p class="component-meta">Form · <DocLink href="https://github.com/UiloOrg/kit-tree-select">Source</DocLink></p>
 
 ## Install
 
@@ -6070,7 +6070,7 @@ import { UTreeSelect } from '@uilo/kit-tree-select';
 
 Consistent sizes, line heights, tones, and truncation for headings, body text, captions, and code.
 
-<p class="component-meta">Basic · Since 0.2.0 · <DocLink href="https://github.com/UiloOrg/kit-typography">Source</DocLink></p>
+<p class="component-meta">Basic · <DocLink href="https://github.com/UiloOrg/kit-typography">Source</DocLink></p>
 
 ## Install
 
@@ -6110,7 +6110,7 @@ import { UTypography } from '@uilo/kit-typography';
 
 File picker and drop zone with controlled list, type/size/count validation, native attributes, auto-upload and preview events.
 
-<p class="component-meta">Form · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-upload">Source</DocLink></p>
+<p class="component-meta">Form · <DocLink href="https://github.com/UiloOrg/kit-upload">Source</DocLink></p>
 
 ## Install
 
@@ -6168,7 +6168,7 @@ import { UUpload } from '@uilo/kit-upload';
 
 页面级语义提示，支持图标、操作区、关闭生命周期、实色/通栏与居中布局。
 
-<p class="component-meta">反馈 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-alert">源码</DocLink></p>
+<p class="component-meta">反馈 · <DocLink href="https://github.com/UiloOrg/kit-alert">源码</DocLink></p>
 
 ## 安装
 
@@ -6200,7 +6200,7 @@ import { UAlert } from '@uilo/kit-alert';
 
 页面级骨架布局：由页头、侧栏、主内容与页脚组合；含页头或页脚时自动纵向排列，其余情况横向排列。
 
-<p class="component-meta">布局 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-app-shell">源码</DocLink></p>
+<p class="component-meta">布局 · <DocLink href="https://github.com/UiloOrg/kit-app-shell">源码</DocLink></p>
 
 ## 安装
 
@@ -6270,7 +6270,7 @@ import { UAppShell } from '@uilo/kit-app-shell';
 
 按固定宽高比约束内容区域，宽度随容器变化，高度自动计算。
 
-<p class="component-meta">布局 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-aspect-ratio">源码</DocLink></p>
+<p class="component-meta">布局 · <DocLink href="https://github.com/UiloOrg/kit-aspect-ratio">源码</DocLink></p>
 
 ## 安装
 
@@ -6308,7 +6308,7 @@ import { UAspectRatio } from '@uilo/kit-aspect-ratio';
 
 为异步页面或区块编排加载、成功与错误三态，并提供统一重试入口。
 
-<p class="component-meta">反馈 · 起始版本 0.1.1 · <DocLink href="https://github.com/UiloOrg/kit-async-content">源码</DocLink></p>
+<p class="component-meta">反馈 · <DocLink href="https://github.com/UiloOrg/kit-async-content">源码</DocLink></p>
 
 ## 安装
 
@@ -6366,7 +6366,7 @@ import { UAsyncContent } from '@uilo/kit-async-content';
 
 输入关键词联想并选择建议项，支持本地与远程数据、自定义过滤、聚焦展开、默认高亮、循环导航、键盘操作和触屏内联列表。
 
-<p class="component-meta">表单 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-auto-complete">源码</DocLink></p>
+<p class="component-meta">表单 · <DocLink href="https://github.com/UiloOrg/kit-auto-complete">源码</DocLink></p>
 
 ## 安装
 
@@ -6466,7 +6466,7 @@ import { UAutoComplete } from '@uilo/kit-auto-complete';
 
 图片头像与文字回退，支持尺寸、形状与在线状态。
 
-<p class="component-meta">基础 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-avatar">源码</DocLink></p>
+<p class="component-meta">基础 · <DocLink href="https://github.com/UiloOrg/kit-avatar">源码</DocLink></p>
 
 ## 安装
 
@@ -6512,7 +6512,7 @@ import { UAvatar } from '@uilo/kit-avatar';
 
 状态与分类标签，支持圆点模式。
 
-<p class="component-meta">基础 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-badge">源码</DocLink></p>
+<p class="component-meta">基础 · <DocLink href="https://github.com/UiloOrg/kit-badge">源码</DocLink></p>
 
 ## 安装
 
@@ -6558,7 +6558,7 @@ import { UBadge } from '@uilo/kit-badge';
 
 展示当前页面的层级路径。
 
-<p class="component-meta">导航 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-breadcrumb">源码</DocLink></p>
+<p class="component-meta">导航 · <DocLink href="https://github.com/UiloOrg/kit-breadcrumb">源码</DocLink></p>
 
 ## 安装
 
@@ -6590,7 +6590,7 @@ import { UBreadcrumb } from '@uilo/kit-breadcrumb';
 
 触发动作的基础控件，支持变体、尺寸、加载态与块级布局。
 
-<p class="component-meta">基础 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-button">源码</DocLink></p>
+<p class="component-meta">基础 · <DocLink href="https://github.com/UiloOrg/kit-button">源码</DocLink></p>
 
 ## 安装
 
@@ -6642,7 +6642,7 @@ import { UButton } from '@uilo/kit-button';
 
 紧贴排列的按钮组，共享边框与圆角。
 
-<p class="component-meta">基础 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-button-group">源码</DocLink></p>
+<p class="component-meta">基础 · <DocLink href="https://github.com/UiloOrg/kit-button-group">源码</DocLink></p>
 
 ## 安装
 
@@ -6682,7 +6682,7 @@ import { UButtonGroup } from '@uilo/kit-button-group';
 
 单月日期面板，支持单选与范围选择、最小/最大日期、禁用规则、周序号、日期格插槽与完整键盘操作。
 
-<p class="component-meta">表单 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-calendar">源码</DocLink></p>
+<p class="component-meta">表单 · <DocLink href="https://github.com/UiloOrg/kit-calendar">源码</DocLink></p>
 
 ## 安装
 
@@ -6918,7 +6918,7 @@ buildMonthMatrix(anchor: Date, firstDayOfWeek?: WeekStart): CalendarWeek[]
 
 内容分组容器，支持头部、操作、封面、主体与底部插槽。
 
-<p class="component-meta">布局 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-card">源码</DocLink></p>
+<p class="component-meta">布局 · <DocLink href="https://github.com/UiloOrg/kit-card">源码</DocLink></p>
 
 ## 安装
 
@@ -6948,7 +6948,7 @@ import { UCard } from '@uilo/kit-card';
 
 图片轮播：自动播放、循环、指示器、箭头、悬停暂停与键盘切换，尊重减少动画偏好。
 
-<p class="component-meta">数据 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-carousel">源码</DocLink></p>
+<p class="component-meta">数据 · <DocLink href="https://github.com/UiloOrg/kit-carousel">源码</DocLink></p>
 
 ## 安装
 
@@ -7006,7 +7006,7 @@ import { UCarousel } from '@uilo/kit-carousel';
 
 按层级逐级选择单个或多个选项，支持搜索路径高亮、悬停/点击展开、标签折叠、懒加载、自定义字段、路径分隔、加载态、键盘操作与移动端层级 tabs 下钻。
 
-<p class="component-meta">表单 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-cascader">源码</DocLink></p>
+<p class="component-meta">表单 · <DocLink href="https://github.com/UiloOrg/kit-cascader">源码</DocLink></p>
 
 ## 安装
 
@@ -7118,7 +7118,7 @@ import { UCascader } from '@uilo/kit-cascader';
 
 布尔选择控件，支持半选、只读、尺寸、原生表单属性、标签插槽与禁用。
 
-<p class="component-meta">表单 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-checkbox">源码</DocLink></p>
+<p class="component-meta">表单 · <DocLink href="https://github.com/UiloOrg/kit-checkbox">源码</DocLink></p>
 
 ## 安装
 
@@ -7162,7 +7162,7 @@ import { UCheckbox } from '@uilo/kit-checkbox';
 
 管理一组复选值，支持选项列表、自定义插槽、全选半选、最少/最多选择与禁用。
 
-<p class="component-meta">表单 · 起始版本 0.2.0 · <DocLink href="https://github.com/UiloOrg/kit-checkbox-group">源码</DocLink></p>
+<p class="component-meta">表单 · <DocLink href="https://github.com/UiloOrg/kit-checkbox-group">源码</DocLink></p>
 
 ## 安装
 
@@ -7202,7 +7202,7 @@ import { UCheckboxGroup } from '@uilo/kit-checkbox-group';
 
 按组收起与展开内容，支持手风琴、受控展开、禁用与键盘导航。
 
-<p class="component-meta">布局 · 起始版本 0.2.0 · <DocLink href="https://github.com/UiloOrg/kit-collapse">源码</DocLink></p>
+<p class="component-meta">布局 · <DocLink href="https://github.com/UiloOrg/kit-collapse">源码</DocLink></p>
 
 ## 安装
 
@@ -7242,7 +7242,7 @@ import { UCollapse } from '@uilo/kit-collapse';
 
 可视化选择颜色，支持色板拖动、色相调节、十六进制输入与预设色。
 
-<p class="component-meta">表单 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-color-picker">源码</DocLink></p>
+<p class="component-meta">表单 · <DocLink href="https://github.com/UiloOrg/kit-color-picker">源码</DocLink></p>
 
 ## 安装
 
@@ -7282,7 +7282,7 @@ import { UColorPicker } from '@uilo/kit-color-picker';
 
 按目标时间计算剩余或已用时间，支持天数/时分秒、格式占位、自定义间隔、开始/暂停/继续与结束事件。
 
-<p class="component-meta">数据 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-countdown">源码</DocLink></p>
+<p class="component-meta">数据 · <DocLink href="https://github.com/UiloOrg/kit-countdown">源码</DocLink></p>
 
 ## 安装
 
@@ -7334,7 +7334,7 @@ import { UCountdown } from '@uilo/kit-countdown';
 
 选择日期、月份、年份或季度，支持范围选择、单月范围、自定义格式、可选区间、清空、日期格插槽与触屏底部面板。
 
-<p class="component-meta">表单 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-date-picker">源码</DocLink></p>
+<p class="component-meta">表单 · <DocLink href="https://github.com/UiloOrg/kit-date-picker">源码</DocLink></p>
 
 ## 安装
 
@@ -7428,7 +7428,7 @@ import { UDatePicker } from '@uilo/kit-date-picker';
 
 在同一个面板内组合日历与时间列选择日期时间，支持步长、可选区间、清空与触屏分段面板。
 
-<p class="component-meta">表单 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-date-time-picker">源码</DocLink></p>
+<p class="component-meta">表单 · <DocLink href="https://github.com/UiloOrg/kit-date-time-picker">源码</DocLink></p>
 
 ## 安装
 
@@ -7540,7 +7540,7 @@ import { UDateTimePicker } from '@uilo/kit-date-time-picker';
 
 以标签-值的形式展示多项只读信息，支持列数、边框、横向/纵向排列与跨列。
 
-<p class="component-meta">数据 · 起始版本 0.2.0 · <DocLink href="https://github.com/UiloOrg/kit-descriptions">源码</DocLink></p>
+<p class="component-meta">数据 · <DocLink href="https://github.com/UiloOrg/kit-descriptions">源码</DocLink></p>
 
 ## 安装
 
@@ -7578,7 +7578,7 @@ import { UDescriptions } from '@uilo/kit-descriptions';
 
 模态对话框，支持尺寸、宽度覆盖、遮罩与 Esc 关闭、焦点管理以及头/脚插槽。
 
-<p class="component-meta">浮层 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-dialog">源码</DocLink></p>
+<p class="component-meta">浮层 · <DocLink href="https://github.com/UiloOrg/kit-dialog">源码</DocLink></p>
 
 ## 安装
 
@@ -7662,7 +7662,7 @@ confirm(options?: DialogOptions | string): Promise<boolean>
 
 分隔内容区域，支持文本、线型、对齐与间距。
 
-<p class="component-meta">布局 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-divider">源码</DocLink></p>
+<p class="component-meta">布局 · <DocLink href="https://github.com/UiloOrg/kit-divider">源码</DocLink></p>
 
 ## 安装
 
@@ -7702,7 +7702,7 @@ import { UDivider } from '@uilo/kit-divider';
 
 从四边滑出的面板，支持自定义尺寸、非模态、头部显隐、关闭拦截与完整开合事件；移动端动作面板可用底部抽屉加可点击列表实现。
 
-<p class="component-meta">浮层 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-drawer">源码</DocLink></p>
+<p class="component-meta">浮层 · <DocLink href="https://github.com/UiloOrg/kit-drawer">源码</DocLink></p>
 
 ## 安装
 
@@ -7853,7 +7853,7 @@ useMobileDrawer(options?: UseMobileDrawerOptions)
 
 触发器展开的操作菜单，支持分组、键盘导航、自定义内容与列表语义。
 
-<p class="component-meta">浮层 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-dropdown">源码</DocLink></p>
+<p class="component-meta">浮层 · <DocLink href="https://github.com/UiloOrg/kit-dropdown">源码</DocLink></p>
 
 ## 安装
 
@@ -7899,7 +7899,7 @@ import { UDropdown } from '@uilo/kit-dropdown';
 
 表单容器：统一字段布局与标签位置，提供原生校验、提交、重置与 invalid 事件。
 
-<p class="component-meta">表单 · 起始版本 0.1.1 · <DocLink href="https://github.com/UiloOrg/kit-form">源码</DocLink></p>
+<p class="component-meta">表单 · <DocLink href="https://github.com/UiloOrg/kit-form">源码</DocLink></p>
 
 ## 安装
 
@@ -7951,7 +7951,7 @@ import { UForm } from '@uilo/kit-form';
 
 标签、提示、错误与控件的组合容器。
 
-<p class="component-meta">表单 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-form-field">源码</DocLink></p>
+<p class="component-meta">表单 · <DocLink href="https://github.com/UiloOrg/kit-form-field">源码</DocLink></p>
 
 ## 安装
 
@@ -7991,7 +7991,7 @@ import { UFormField } from '@uilo/kit-form-field';
 
 24 栏响应式网格：行控制间距、对齐与换行，列控制跨栏、偏移、移动、顺序与断点。
 
-<p class="component-meta">布局 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-grid">源码</DocLink></p>
+<p class="component-meta">布局 · <DocLink href="https://github.com/UiloOrg/kit-grid">源码</DocLink></p>
 
 ## 安装
 
@@ -8037,7 +8037,7 @@ import { UGrid } from '@uilo/kit-grid';
 
 统一图标尺寸与可访问性；内置常用预置图标，也支持 SVG 插槽自定义。
 
-<p class="component-meta">基础 · 起始版本 0.1.1 · <DocLink href="https://github.com/UiloOrg/kit-icon">源码</DocLink></p>
+<p class="component-meta">基础 · <DocLink href="https://github.com/UiloOrg/kit-icon">源码</DocLink></p>
 
 ## 安装
 
@@ -8105,7 +8105,7 @@ createIcon(name: string, paths: readonly string[]): Component
 
 带占位与失败回退的图片组件，支持填充方式、原生懒加载、原生图片属性与点击预览事件（不内置查看器）。
 
-<p class="component-meta">数据 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-image">源码</DocLink></p>
+<p class="component-meta">数据 · <DocLink href="https://github.com/UiloOrg/kit-image">源码</DocLink></p>
 
 ## 安装
 
@@ -8163,7 +8163,7 @@ import { UImage } from '@uilo/kit-image';
 
 全屏图片查看：双指/滚轮缩放、旋转、触摸滑动与方向键切换、点/数字指示器、Esc 关闭、焦点循环与焦点恢复，支持内联预览与减少动画偏好。
 
-<p class="component-meta">浮层 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-image-viewer">源码</DocLink></p>
+<p class="component-meta">浮层 · <DocLink href="https://github.com/UiloOrg/kit-image-viewer">源码</DocLink></p>
 
 ## 安装
 
@@ -8209,7 +8209,7 @@ import { UImageViewer } from '@uilo/kit-image-viewer';
 
 单行文本输入，支持尺寸、原生属性、无效态、字符计数、可清空与前后缀。
 
-<p class="component-meta">表单 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-input">源码</DocLink></p>
+<p class="component-meta">表单 · <DocLink href="https://github.com/UiloOrg/kit-input">源码</DocLink></p>
 
 ## 安装
 
@@ -8261,7 +8261,7 @@ import { UInput } from '@uilo/kit-input';
 
 按固定步长增减数值，支持边界、精度、对齐、校验、表单属性与键盘操作。
 
-<p class="component-meta">表单 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-stepper">源码</DocLink></p>
+<p class="component-meta">表单 · <DocLink href="https://github.com/UiloOrg/kit-stepper">源码</DocLink></p>
 
 ## 安装
 
@@ -8313,7 +8313,7 @@ import { UInputNumber } from '@uilo/kit-input-number';
 
 一次性验证码输入，支持自动填充、格式化、布尔/字符遮罩、逐字符正则约束、按索引分隔、每格无障碍名称、表单提交与填满自动提交。
 
-<p class="component-meta">表单 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-input-otp">源码</DocLink></p>
+<p class="component-meta">表单 · <DocLink href="https://github.com/UiloOrg/kit-input-otp">源码</DocLink></p>
 
 ## 安装
 
@@ -8401,7 +8401,7 @@ import { UInputOtp } from '@uilo/kit-input-otp';
 
 canvas 与图片的通用能力：加载图片、按 JSON 配置生成图片、导出 data URL / Blob、触发下载、绘制到 canvas。具体业务模板内容由调用方提供。
 
-<p class="component-meta">函数 · 起始版本 0.1.3 · <DocLink href="https://github.com/UiloOrg/kit-canvas">源码</DocLink></p>
+<p class="component-meta">函数 · <DocLink href="https://github.com/UiloOrg/kit-canvas">源码</DocLink> · <DocLink href="../reports/functions/canvas.html">测试报告</DocLink> · <span class="component-coverage coverage-good">单元覆盖率 100% / E2E 覆盖率 100%</span></p>
 
 ## 安装
 
@@ -8566,7 +8566,7 @@ imageToCanvas(image: HTMLImageElement, options?: ImageToCanvasOptions): HTMLCanv
 
 复制与读取系统剪贴板：优先使用异步 Clipboard API，不可用时回退到临时 textarea。
 
-<p class="component-meta">函数 · 起始版本 0.1.3 · <DocLink href="https://github.com/UiloOrg/kit-clipboard">源码</DocLink></p>
+<p class="component-meta">函数 · <DocLink href="https://github.com/UiloOrg/kit-clipboard">源码</DocLink> · <DocLink href="../reports/functions/clipboard.html">测试报告</DocLink> · <span class="component-coverage coverage-good">单元覆盖率 100% / E2E 覆盖率 100%</span></p>
 
 ## 安装
 
@@ -8624,7 +8624,7 @@ readText(): Promise<string>
 
 Uilo 前端全局配置：应用级配置实例、Provider 子作用域、组件默认值与内置文案语言包。
 
-<p class="component-meta">通用 · 起始版本 0.1.4 · <DocLink href="https://github.com/UiloOrg/kit-config">源码</DocLink></p>
+<p class="component-meta">通用 · <DocLink href="https://github.com/UiloOrg/kit-config">源码</DocLink> · <DocLink href="../reports/commons/config.html">测试报告</DocLink> · <span class="component-coverage coverage-good">单元覆盖率 100% / E2E 覆盖率 100%</span></p>
 
 ## 安装
 
@@ -8941,7 +8941,7 @@ useInputMode(): Readonly<Ref<InputMode>>
 
 浏览器与容器环境识别：移动端、iOS / Android、微信、Electron、独立应用（PWA）与查询参数。
 
-<p class="component-meta">函数 · 起始版本 0.1.3 · <DocLink href="https://github.com/UiloOrg/kit-env">源码</DocLink></p>
+<p class="component-meta">函数 · <DocLink href="https://github.com/UiloOrg/kit-env">源码</DocLink> · <DocLink href="../reports/functions/env.html">测试报告</DocLink> · <span class="component-coverage coverage-good">单元覆盖率 100% / E2E 覆盖率 100%</span></p>
 
 ## 安装
 
@@ -9076,7 +9076,7 @@ getQueryParam(name: string, search?: string): string | null
 
 前端运行时多语言：对象访问、ICU 格式化与 Vue 集成。服务端语言包与生成 CLI 在 `@uilo/i18n`。
 
-<p class="component-meta">函数 · 起始版本 0.1.4 · <DocLink href="https://github.com/UiloOrg/kit-i18n">源码</DocLink></p>
+<p class="component-meta">函数 · <DocLink href="https://github.com/UiloOrg/kit-i18n">源码</DocLink> · <DocLink href="../reports/functions/i18n.html">测试报告</DocLink> · <span class="component-coverage coverage-good">单元覆盖率 100% / E2E 覆盖率 100%</span></p>
 
 ## 安装
 
@@ -9126,7 +9126,7 @@ createVueI18n<M extends object = Record<string, unknown>>(options: I18nOptions<M
 
 统一 Vue 3 应用的导航入口：`push / replace / go / back / forward`、插件管道、跳转策略分流与透传参数。
 
-<p class="component-meta">函数 · 起始版本 0.1.3 · <DocLink href="https://github.com/UiloOrg/kit-navigation">源码</DocLink></p>
+<p class="component-meta">函数 · <DocLink href="https://github.com/UiloOrg/kit-navigation">源码</DocLink> · <DocLink href="../reports/functions/navigation.html">测试报告</DocLink> · <span class="component-coverage coverage-good">单元覆盖率 100% / E2E 覆盖率 100%</span></p>
 
 ## 安装
 
@@ -9350,7 +9350,7 @@ useLocation(): Location
 
 命令式组件调用与浮层基础能力。
 
-<p class="component-meta">函数 · 起始版本 0.1.3 · <DocLink href="https://github.com/UiloOrg/kit-overlay">源码</DocLink></p>
+<p class="component-meta">函数 · <DocLink href="https://github.com/UiloOrg/kit-overlay">源码</DocLink> · <DocLink href="../reports/functions/overlay.html">测试报告</DocLink> · <span class="component-coverage coverage-good">单元覆盖率 100% / E2E 覆盖率 100%</span></p>
 
 ## 安装
 
@@ -9529,7 +9529,7 @@ getOverlayRoot(): HTMLElement | null
 
 动态注入外部脚本：按地址去重、可设超时、支持 `data-*` 属性与 SRI。
 
-<p class="component-meta">函数 · 起始版本 0.1.3 · <DocLink href="https://github.com/UiloOrg/kit-script">源码</DocLink></p>
+<p class="component-meta">函数 · <DocLink href="https://github.com/UiloOrg/kit-script">源码</DocLink> · <DocLink href="../reports/functions/script.html">测试报告</DocLink> · <span class="component-coverage coverage-good">单元覆盖率 100% / E2E 覆盖率 100%</span></p>
 
 ## 安装
 
@@ -9585,7 +9585,7 @@ clearScriptCache(): void
 
 Uilo 初始化样式：引入 design tokens，默认只初始化 Uilo 组件自身样式，可按配置开启全站初始化。
 
-<p class="component-meta">通用 · 起始版本 0.1.2 · <DocLink href="https://github.com/UiloOrg/kit-style">源码</DocLink></p>
+<p class="component-meta">通用 · <DocLink href="https://github.com/UiloOrg/kit-style">源码</DocLink> · <DocLink href="../reports/commons/style.html">测试报告</DocLink> · <span class="component-coverage coverage-good">单元覆盖率 100% / E2E 覆盖率 100%</span></p>
 
 ## 安装
 
@@ -9688,7 +9688,7 @@ setStyleMode(mode: UiloStyleMode, options?: SetStyleModeOptions): (() => void)
 
 复合组件透传的共享实现：把「内部子组件配置」与「组件自身 props/events」按固定优先级合并。
 
-<p class="component-meta">通用 · 起始版本 0.1.2 · <DocLink href="https://github.com/UiloOrg/kit-sub-components">源码</DocLink></p>
+<p class="component-meta">通用 · <DocLink href="https://github.com/UiloOrg/kit-sub-components">源码</DocLink> · <DocLink href="../reports/commons/sub-components.html">测试报告</DocLink> · <span class="component-coverage coverage-good">单元覆盖率 100% / E2E 覆盖率 100%</span></p>
 
 ## 安装
 
@@ -9766,7 +9766,7 @@ mergeSubProps<T extends object>(subProps: Partial<T> | undefined, ownProps: T): 
 
 Uilo design tokens：颜色、间距、字体、圆角、阴影与主题变量，以 `--uilo-*` CSS 自定义属性导出。
 
-<p class="component-meta">通用 · 起始版本 0.1.4 · <DocLink href="https://github.com/UiloOrg/kit-tokens">源码</DocLink></p>
+<p class="component-meta">通用 · <DocLink href="https://github.com/UiloOrg/kit-tokens">源码</DocLink> · <DocLink href="../reports/commons/tokens.html">测试报告</DocLink> · <span class="component-coverage coverage-good">单元覆盖率 100% / E2E 覆盖率 100%</span></p>
 
 ## 安装
 
@@ -9865,7 +9865,7 @@ applyTokens(tokens: TokenOverrides, root?: HTMLElement): (() => void)
 
 按当前响应式方案转换传入尺寸：布局输出 `calc(n * var(--uilo-unit))`（默认 1px），字号输出 `calc(n * var(--uilo-font-unit))`（默认 0.0625rem），不随触屏模式切换布局单位。
 
-<p class="component-meta">函数 · 起始版本 0.1.2 · <DocLink href="https://github.com/UiloOrg/kit-unit">源码</DocLink></p>
+<p class="component-meta">函数 · <DocLink href="https://github.com/UiloOrg/kit-unit">源码</DocLink> · <DocLink href="../reports/functions/unit.html">测试报告</DocLink> · <span class="component-coverage coverage-good">单元覆盖率 100% / E2E 覆盖率 100%</span></p>
 
 ## 安装
 
@@ -9972,7 +9972,7 @@ toFontUnit(value: DesignSize, options?: FontUnitOptions): string
 
 包装一次异步点击 / 提交动作，提供并发去重与 `loading` 状态；不内置全局 toast 或 loading 单例。
 
-<p class="component-meta">组合式函数 · 起始版本 0.1.3 · <DocLink href="https://github.com/UiloOrg/kit-use-async-action">源码</DocLink></p>
+<p class="component-meta">组合式函数 · <DocLink href="https://github.com/UiloOrg/kit-use-async-action">源码</DocLink> · <DocLink href="../reports/hooks/use-async-action.html">测试报告</DocLink> · <span class="component-coverage coverage-good">单元覆盖率 100% / E2E 覆盖率 100%</span></p>
 
 ## 安装
 
@@ -10024,7 +10024,7 @@ useAsyncAction<Args extends unknown[] = [], Result = unknown>(action: (...args: 
 
 统一受控与非受控状态，供 `v-model` 组件复用。
 
-<p class="component-meta">组合式函数 · 起始版本 0.1.3 · <DocLink href="https://github.com/UiloOrg/kit-use-controllable-state">源码</DocLink></p>
+<p class="component-meta">组合式函数 · <DocLink href="https://github.com/UiloOrg/kit-use-controllable-state">源码</DocLink> · <DocLink href="../reports/hooks/use-controllable-state.html">测试报告</DocLink> · <span class="component-coverage coverage-good">单元覆盖率 100% / E2E 覆盖率 100%</span></p>
 
 ## 安装
 
@@ -10078,7 +10078,7 @@ useControllableState<T>(options: ControllableStateOptions<T>): ControllableState
 
 为组件生成稳定、可读、可用于 `label` / `aria-*` 关联的 id。
 
-<p class="component-meta">组合式函数 · 起始版本 0.1.3 · <DocLink href="https://github.com/UiloOrg/kit-use-id">源码</DocLink></p>
+<p class="component-meta">组合式函数 · <DocLink href="https://github.com/UiloOrg/kit-use-id">源码</DocLink> · <DocLink href="../reports/hooks/use-id.html">测试报告</DocLink> · <span class="component-coverage coverage-good">单元覆盖率 100% / E2E 覆盖率 100%</span></p>
 
 ## 安装
 
@@ -10119,7 +10119,7 @@ useId(prefix?: string): string
 
 表单字段的说明标签。
 
-<p class="component-meta">表单 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-label">源码</DocLink></p>
+<p class="component-meta">表单 · <DocLink href="https://github.com/UiloOrg/kit-label">源码</DocLink></p>
 
 ## 安装
 
@@ -10159,7 +10159,7 @@ import { ULabel } from '@uilo/kit-label';
 
 链接组件：支持普通地址与站内路由跳转（经 kit-navigation），带激活态、导航守卫与自定义渲染。
 
-<p class="component-meta">基础 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-link">源码</DocLink></p>
+<p class="component-meta">基础 · <DocLink href="https://github.com/UiloOrg/kit-link">源码</DocLink></p>
 
 ## 安装
 
@@ -10217,7 +10217,7 @@ import { ULink } from '@uilo/kit-link';
 
 纵向排列的内容列表，支持描述、图标、值、激活项、键盘操作、加载骨架、空状态与头尾插槽。
 
-<p class="component-meta">数据 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-list">源码</DocLink></p>
+<p class="component-meta">数据 · <DocLink href="https://github.com/UiloOrg/kit-list">源码</DocLink></p>
 
 ## 安装
 
@@ -10269,7 +10269,7 @@ import { UList } from '@uilo/kit-list';
 
 页面居中加载块：固定居中、不锁滚动、不自动消失，可配合异步动作使用。
 
-<p class="component-meta">反馈 · 起始版本 0.1.1 · <DocLink href="https://github.com/UiloOrg/kit-loading-block">源码</DocLink></p>
+<p class="component-meta">反馈 · <DocLink href="https://github.com/UiloOrg/kit-loading-block">源码</DocLink></p>
 
 ## 安装
 
@@ -10311,7 +10311,7 @@ showLoadingBlock(props?: Props): ImperativeHandle<Props>
 
 全屏加载遮罩：延迟显示、最短时长、滚动锁与命令式 API。
 
-<p class="component-meta">反馈 · 起始版本 0.1.1 · <DocLink href="https://github.com/UiloOrg/kit-loading-overlay">源码</DocLink></p>
+<p class="component-meta">反馈 · <DocLink href="https://github.com/UiloOrg/kit-loading-overlay">源码</DocLink></p>
 
 ## 安装
 
@@ -10369,7 +10369,7 @@ showLoadingOverlay(props?: Props): ImperativeHandle<Props>
 
 基于多行输入的提及组件，支持多触发字符、候选过滤与查询校验、整块删除、键盘选择、错误/必填状态、自定义插槽与触屏内联列表。
 
-<p class="component-meta">表单 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-mentions">源码</DocLink></p>
+<p class="component-meta">表单 · <DocLink href="https://github.com/UiloOrg/kit-mentions">源码</DocLink></p>
 
 ## 安装
 
@@ -10463,7 +10463,7 @@ import { UMentions } from '@uilo/kit-mentions';
 
 导航菜单，支持纵向/水平排列、折叠图标模式、禁用项与键盘导航。
 
-<p class="component-meta">导航 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-menu">源码</DocLink></p>
+<p class="component-meta">导航 · <DocLink href="https://github.com/UiloOrg/kit-menu">源码</DocLink></p>
 
 ## 安装
 
@@ -10521,7 +10521,7 @@ import { UMenu } from '@uilo/kit-menu';
 
 页码导航，支持总数、每页条数、受控页码、省略号、禁用态，支持 layout 组合（总数、每页条数、跳转、右对齐）、页码数量、尺寸、单页隐藏、朴素/纯数字/实底/描边风格、圆形按钮与简洁模式。
 
-<p class="component-meta">导航 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-pagination">源码</DocLink></p>
+<p class="component-meta">导航 · <DocLink href="https://github.com/UiloOrg/kit-pagination">源码</DocLink></p>
 
 ## 安装
 
@@ -10609,7 +10609,7 @@ import { UPagination } from '@uilo/kit-pagination';
 
 在触发元素旁就地确认操作，替代系统原生 confirm；支持危险操作、加载态、受控与自定义操作。
 
-<p class="component-meta">浮层 · 起始版本 0.2.0 · <DocLink href="https://github.com/UiloOrg/kit-popconfirm">源码</DocLink></p>
+<p class="component-meta">浮层 · <DocLink href="https://github.com/UiloOrg/kit-popconfirm">源码</DocLink></p>
 
 ## 安装
 
@@ -10649,7 +10649,7 @@ import { UPopconfirm } from '@uilo/kit-popconfirm';
 
 点击或悬停触发的浮层。
 
-<p class="component-meta">浮层 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-popover">源码</DocLink></p>
+<p class="component-meta">浮层 · <DocLink href="https://github.com/UiloOrg/kit-popover">源码</DocLink></p>
 
 ## 安装
 
@@ -10681,7 +10681,7 @@ import { UPopover } from '@uilo/kit-popover';
 
 独立淡入淡出遮罩、位置、过渡、滚动锁与焦点管理的弹层基元。
 
-<p class="component-meta">浮层 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-popup">源码</DocLink></p>
+<p class="component-meta">浮层 · <DocLink href="https://github.com/UiloOrg/kit-popup">源码</DocLink></p>
 
 ## 安装
 
@@ -10733,7 +10733,7 @@ import { UPopup } from '@uilo/kit-popup';
 
 展示任务完成进度，支持确定/不确定、条纹与格式化文本。
 
-<p class="component-meta">反馈 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-progress">源码</DocLink></p>
+<p class="component-meta">反馈 · <DocLink href="https://github.com/UiloOrg/kit-progress">源码</DocLink></p>
 
 ## 安装
 
@@ -10773,7 +10773,7 @@ import { UProgress } from '@uilo/kit-progress';
 
 单个单选项，支持受控与非受控、只读、必填、尺寸与按钮外观。
 
-<p class="component-meta">表单 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-radio">源码</DocLink></p>
+<p class="component-meta">表单 · <DocLink href="https://github.com/UiloOrg/kit-radio">源码</DocLink></p>
 
 ## 安装
 
@@ -10825,7 +10825,7 @@ import { URadio } from '@uilo/kit-radio';
 
 一组互斥的单选项，支持受控与非受控、只读、必填、尺寸、按钮外观与自定义选项。
 
-<p class="component-meta">表单 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-radio-group">源码</DocLink></p>
+<p class="component-meta">表单 · <DocLink href="https://github.com/UiloOrg/kit-radio-group">源码</DocLink></p>
 
 ## 安装
 
@@ -10889,7 +10889,7 @@ import { URadioGroup } from '@uilo/kit-radio-group';
 
 在固定分值范围内打分，支持半星、只读、禁用、键盘调整与当前分值展示。
 
-<p class="component-meta">表单 · 起始版本 0.2.0 · <DocLink href="https://github.com/UiloOrg/kit-rate">源码</DocLink></p>
+<p class="component-meta">表单 · <DocLink href="https://github.com/UiloOrg/kit-rate">源码</DocLink></p>
 
 ## 安装
 
@@ -10929,7 +10929,7 @@ import { URate } from '@uilo/kit-rate';
 
 统一展示空、信息、警告、错误、成功与加载状态，共用同一套布局与操作区。
 
-<p class="component-meta">反馈 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-result">源码</DocLink></p>
+<p class="component-meta">反馈 · <DocLink href="https://github.com/UiloOrg/kit-result">源码</DocLink></p>
 
 ## 安装
 
@@ -10975,7 +10975,7 @@ import { UResult } from '@uilo/kit-result';
 
 在少量互斥选项之间快速切换，支持受控、尺寸、块级、禁用与方向键导航。
 
-<p class="component-meta">导航 · 起始版本 0.2.0 · <DocLink href="https://github.com/UiloOrg/kit-segmented">源码</DocLink></p>
+<p class="component-meta">导航 · <DocLink href="https://github.com/UiloOrg/kit-segmented">源码</DocLink></p>
 
 ## 安装
 
@@ -11015,7 +11015,7 @@ import { USegmented } from '@uilo/kit-segmented';
 
 自定义下拉选择器，支持本地筛选、远程搜索、多选新建、标签折叠、键盘导航与可访问性属性。
 
-<p class="component-meta">表单 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-select">源码</DocLink></p>
+<p class="component-meta">表单 · <DocLink href="https://github.com/UiloOrg/kit-select">源码</DocLink></p>
 
 ## 安装
 
@@ -11091,7 +11091,7 @@ import { USelect } from '@uilo/kit-select';
 
 加载中的占位骨架。推荐使用 CLI 插件 `@uilo/cli-skeleton` 从真实页面生成形状。
 
-<p class="component-meta">反馈 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-skeleton">源码</DocLink></p>
+<p class="component-meta">反馈 · <DocLink href="https://github.com/UiloOrg/kit-skeleton">源码</DocLink></p>
 
 ## 安装
 
@@ -11143,7 +11143,7 @@ import { USkeleton } from '@uilo/kit-skeleton';
 
 在连续或离散区间内选择数值，支持双滑块范围、格式化、尺寸与可访问性属性。
 
-<p class="component-meta">表单 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-slider">源码</DocLink></p>
+<p class="component-meta">表单 · <DocLink href="https://github.com/UiloOrg/kit-slider">源码</DocLink></p>
 
 ## 安装
 
@@ -11195,7 +11195,7 @@ import { USlider } from '@uilo/kit-slider';
 
 不确定进度的加载指示。
 
-<p class="component-meta">反馈 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-spinner">源码</DocLink></p>
+<p class="component-meta">反馈 · <DocLink href="https://github.com/UiloOrg/kit-spinner">源码</DocLink></p>
 
 ## 安装
 
@@ -11233,7 +11233,7 @@ import { USpinner } from '@uilo/kit-spinner';
 
 可拖拽的分割布局：水平或垂直分栏，支持初始尺寸、最小/最大限制、面板级禁用、键盘调整与嵌套。
 
-<p class="component-meta">布局 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-splitter">源码</DocLink></p>
+<p class="component-meta">布局 · <DocLink href="https://github.com/UiloOrg/kit-splitter">源码</DocLink></p>
 
 ## 安装
 
@@ -11285,7 +11285,7 @@ import { USplitter } from '@uilo/kit-splitter';
 
 按方向排列子元素的弹性布局。
 
-<p class="component-meta">布局 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-stack">源码</DocLink></p>
+<p class="component-meta">布局 · <DocLink href="https://github.com/UiloOrg/kit-stack">源码</DocLink></p>
 
 ## 安装
 
@@ -11325,7 +11325,7 @@ import { UStack } from '@uilo/kit-stack';
 
 突出展示关键指标，支持千分位、精度、前后缀、趋势与自定义格式化。
 
-<p class="component-meta">数据 · 起始版本 0.2.0 · <DocLink href="https://github.com/UiloOrg/kit-statistic">源码</DocLink></p>
+<p class="component-meta">数据 · <DocLink href="https://github.com/UiloOrg/kit-statistic">源码</DocLink></p>
 
 ## 安装
 
@@ -11365,7 +11365,7 @@ import { UStatistic } from '@uilo/kit-statistic';
 
 展示多步骤流程的当前进度与状态。
 
-<p class="component-meta">导航 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-steps">源码</DocLink></p>
+<p class="component-meta">导航 · <DocLink href="https://github.com/UiloOrg/kit-steps">源码</DocLink></p>
 
 ## 安装
 
@@ -11411,7 +11411,7 @@ import { USteps } from '@uilo/kit-steps';
 
 基于 CSS sticky 与 IntersectionObserver 的吸顶容器，支持偏移、层级、滚动容器与状态事件。
 
-<p class="component-meta">布局 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-sticky">源码</DocLink></p>
+<p class="component-meta">布局 · <DocLink href="https://github.com/UiloOrg/kit-sticky">源码</DocLink></p>
 
 ## 安装
 
@@ -11475,7 +11475,7 @@ import { USticky } from '@uilo/kit-sticky';
 
 即时生效的布尔开关，支持受控与非受控、加载、异步确认、尺寸与表单属性。
 
-<p class="component-meta">表单 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-switch">源码</DocLink></p>
+<p class="component-meta">表单 · <DocLink href="https://github.com/UiloOrg/kit-switch">源码</DocLink></p>
 
 ## 安装
 
@@ -11531,7 +11531,7 @@ import { USwitch } from '@uilo/kit-switch';
 
 轻量数据表格，支持列宽、对齐、省略、排序、行选择、固定表头、加载骨架、空状态与自定义单元格。
 
-<p class="component-meta">数据 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-table">源码</DocLink></p>
+<p class="component-meta">数据 · <DocLink href="https://github.com/UiloOrg/kit-table">源码</DocLink></p>
 
 ## 安装
 
@@ -11589,7 +11589,7 @@ import { UTable } from '@uilo/kit-table';
 
 在同级内容之间切换，支持受控/非受控、禁用项、line/card/card-border/icon 形态、吸顶、全部展开、滚动联动与键盘导航。
 
-<p class="component-meta">布局 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-tabs">源码</DocLink></p>
+<p class="component-meta">布局 · <DocLink href="https://github.com/UiloOrg/kit-tabs">源码</DocLink></p>
 
 ## 安装
 
@@ -11647,7 +11647,7 @@ import { UTabs } from '@uilo/kit-tabs';
 
 轻量分类与状态标记，支持语义色、尺寸、可关闭、可点击与图标。
 
-<p class="component-meta">基础 · 起始版本 0.2.0 · <DocLink href="https://github.com/UiloOrg/kit-tag">源码</DocLink></p>
+<p class="component-meta">基础 · <DocLink href="https://github.com/UiloOrg/kit-tag">源码</DocLink></p>
 
 ## 安装
 
@@ -11687,7 +11687,7 @@ import { UTag } from '@uilo/kit-tag';
 
 多行文本输入，支持自动高度、字数统计、尺寸、原生属性与可访问性关联。
 
-<p class="component-meta">表单 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-textarea">源码</DocLink></p>
+<p class="component-meta">表单 · <DocLink href="https://github.com/UiloOrg/kit-textarea">源码</DocLink></p>
 
 ## 安装
 
@@ -11739,7 +11739,7 @@ import { UTextarea } from '@uilo/kit-textarea';
 
 以时/分/秒列选择时间，支持步长、可选区间、范围选择、清空与触屏底部面板。
 
-<p class="component-meta">表单 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-time-picker">源码</DocLink></p>
+<p class="component-meta">表单 · <DocLink href="https://github.com/UiloOrg/kit-time-picker">源码</DocLink></p>
 
 ## 安装
 
@@ -11957,7 +11957,7 @@ isTimeWithin(candidate: TimeParts, min?: string | null, max?: string | null): bo
 
 按时间顺序展示事件，支持左右与交替布局、倒序、语义节点颜色与自定义节点。
 
-<p class="component-meta">数据 · 起始版本 0.2.0 · <DocLink href="https://github.com/UiloOrg/kit-timeline">源码</DocLink></p>
+<p class="component-meta">数据 · <DocLink href="https://github.com/UiloOrg/kit-timeline">源码</DocLink></p>
 
 ## 安装
 
@@ -11997,7 +11997,7 @@ import { UTimeline } from '@uilo/kit-timeline';
 
 短暂显示操作结果，支持类型、关闭、悬停暂停、堆叠与内联预览。
 
-<p class="component-meta">反馈 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-toast">源码</DocLink></p>
+<p class="component-meta">反馈 · <DocLink href="https://github.com/UiloOrg/kit-toast">源码</DocLink></p>
 
 ## 安装
 
@@ -12061,7 +12061,7 @@ showToast(props?: Props)
 
 承载操作按钮的横向或纵向工具条。
 
-<p class="component-meta">布局 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-toolbar">源码</DocLink></p>
+<p class="component-meta">布局 · <DocLink href="https://github.com/UiloOrg/kit-toolbar">源码</DocLink></p>
 
 ## 安装
 
@@ -12091,7 +12091,7 @@ import { UToolbar } from '@uilo/kit-toolbar';
 
 悬浮、聚焦或点击时显示简短说明，支持 12 个方向、箭头、延迟、受控显示与自动翻转。
 
-<p class="component-meta">浮层 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-tooltip">源码</DocLink></p>
+<p class="component-meta">浮层 · <DocLink href="https://github.com/UiloOrg/kit-tooltip">源码</DocLink></p>
 
 ## 安装
 
@@ -12149,7 +12149,7 @@ import { UTooltip } from '@uilo/kit-tooltip';
 
 在两个列表之间移动选项，支持搜索命中高亮与自定义过滤、可关闭全选、单向添加、目标排序、错误/警告状态、面板底部插槽以及移动端逐项添加/移除。
 
-<p class="component-meta">表单 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-transfer">源码</DocLink></p>
+<p class="component-meta">表单 · <DocLink href="https://github.com/UiloOrg/kit-transfer">源码</DocLink></p>
 
 ## 安装
 
@@ -12237,7 +12237,7 @@ import { UTransfer } from '@uilo/kit-transfer';
 
 层级数据的展开、选择与勾选，支持父子联动、键盘导航、空状态与自定义节点。
 
-<p class="component-meta">数据 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-tree">源码</DocLink></p>
+<p class="component-meta">数据 · <DocLink href="https://github.com/UiloOrg/kit-tree">源码</DocLink></p>
 
 ## 安装
 
@@ -12289,7 +12289,7 @@ import { UTree } from '@uilo/kit-tree';
 
 从层级数据中选择单个或多个节点，支持搜索、路径、勾选联动、字段映射与移动端面板。
 
-<p class="component-meta">表单 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-tree-select">源码</DocLink></p>
+<p class="component-meta">表单 · <DocLink href="https://github.com/UiloOrg/kit-tree-select">源码</DocLink></p>
 
 ## 安装
 
@@ -12407,7 +12407,7 @@ import { UTreeSelect } from '@uilo/kit-tree-select';
 
 统一标题、正文、说明与代码的字号、行高、色调和截断，保持页面层级一致。
 
-<p class="component-meta">基础 · 起始版本 0.2.0 · <DocLink href="https://github.com/UiloOrg/kit-typography">源码</DocLink></p>
+<p class="component-meta">基础 · <DocLink href="https://github.com/UiloOrg/kit-typography">源码</DocLink></p>
 
 ## 安装
 
@@ -12447,7 +12447,7 @@ import { UTypography } from '@uilo/kit-typography';
 
 文件选择与拖拽上传入口，支持受控列表、类型/大小/数量校验、原生属性、自动上传事件与预览事件。
 
-<p class="component-meta">表单 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-upload">源码</DocLink></p>
+<p class="component-meta">表单 · <DocLink href="https://github.com/UiloOrg/kit-upload">源码</DocLink></p>
 
 ## 安装
 
