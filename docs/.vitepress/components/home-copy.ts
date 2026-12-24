@@ -172,7 +172,7 @@ export const homeCopy: Record<'zh' | 'en', HomeCopy> = {
     },
     featuresTitle: 'Not another component library.',
     featuresBody:
-      'Components, hooks and browser capabilities built as configurable, composable, testable infrastructure.',
+      'Components, hooks and browser capabilities built as configurable, composable, testable infrastructure. Each component and capability publishes unit and E2E test reports, with 100% line coverage required on src/**.',
     features: [
       {
         icon: 'grid',
@@ -217,7 +217,7 @@ export const homeCopy: Record<'zh' | 'en', HomeCopy> = {
       {
         icon: 'eye',
         title: 'Engineered delivery',
-        body: 'Real-browser E2E, mobile audits, component reports and a docs site; built-in copy follows one locale package.',
+        body: 'Real-browser E2E, mobile audits, per-component unit + E2E reports and a docs site. Open Test reports in the nav to inspect any component; src/** line coverage must stay at 100%.',
       },
     ],
     quick: {
@@ -251,8 +251,8 @@ export const homeCopy: Record<'zh' | 'en', HomeCopy> = {
     skill: {
       eyebrow: 'AI agent skill',
       title: 'Every component, ready for coding agents.',
-      body: 'The package ships English and Chinese Agent Skills–compatible skills. Each SKILL.md indexes every component and capability, and each resources/*.md file is a sub-skill with its own APIs and examples. Copy one or both into your agent skills directory and let agents open only the components they need.',
-      code: 'pnpm add @uilo/kit\nmkdir -p .kilo/skills\ncp -R node_modules/@uilo/kit/skills/uilo-kit .kilo/skills/          # English\ncp -R node_modules/@uilo/kit/skills/uilo-kit-zh-cn .kilo/skills/   # Chinese',
+      body: 'The package ships English and Chinese Agent Skills–compatible skills. Each SKILL.md indexes every component and capability, and each resources/*.md file is a sub-skill with its own APIs and examples. Sync one language skill into your agent directories and let agents open only the components they need.',
+      code: 'pnpm add @uilo/kit\nnpx skills sync -y --include @uilo/kit#uilo-kit          # English\nnpx skills sync -y --include @uilo/kit#uilo-kit-zh-cn   # Chinese',
       link: '/guide/agent-skill',
       linkLabel: 'Integration guide',
     },
@@ -336,7 +336,8 @@ export const homeCopy: Record<'zh' | 'en', HomeCopy> = {
       },
     },
     featuresTitle: '不是"又一个组件库"。',
-    featuresBody: '把组件、hooks 与浏览器能力做成可配置、可组合、可测试的基础设施。',
+    featuresBody:
+      '把组件、hooks 与浏览器能力做成可配置、可组合、可测试的基础设施。每个组件与能力都提供单元与 E2E 测试报告，src/** 行覆盖率要求 100%。',
     features: [
       {
         icon: 'grid',
@@ -381,7 +382,7 @@ export const homeCopy: Record<'zh' | 'en', HomeCopy> = {
       {
         icon: 'eye',
         title: '工程化交付',
-        body: '真实浏览器 E2E、移动端审计、组件报告与文档站；内置文案统一走语言包。',
+        body: '真实浏览器 E2E、移动端审计、逐组件单元 + E2E 测试报告与文档站。顶部「测试报告」可查看每个组件的用例与覆盖率；src/** 行覆盖率要求 100%。',
       },
     ],
     quick: {
@@ -415,8 +416,8 @@ export const homeCopy: Record<'zh' | 'en', HomeCopy> = {
     skill: {
       eyebrow: 'AI 组件库 Skill',
       title: '每个组件都准备好给编码代理使用。',
-      body: '包内自带中英双语、兼容 Agent Skills 规范的组件库 skill：各版本 SKILL.md 都按分类索引全部组件与能力，每个 resources/*.md 都是带完整 API 与示例的子技能。复制英文版、中文版或两者到代理 skills 目录后，代理只按需打开相关组件。',
-      code: 'pnpm add @uilo/kit\nmkdir -p .kilo/skills\ncp -R node_modules/@uilo/kit/skills/uilo-kit .kilo/skills/          # English\ncp -R node_modules/@uilo/kit/skills/uilo-kit-zh-cn .kilo/skills/   # 中文',
+      body: '包内自带中英双语、兼容 Agent Skills 规范的组件库 skill：每份 SKILL.md 都按分类索引全部组件与能力，每个 resources/*.md 都是带完整 API 与示例的子技能。同步一种语言到代理目录后，代理只按需打开相关组件。',
+      code: 'pnpm add @uilo/kit\nnpx skills sync -y --include @uilo/kit#uilo-kit          # 英文\nnpx skills sync -y --include @uilo/kit#uilo-kit-zh-cn   # 中文',
       link: '/guide/agent-skill',
       linkLabel: '查看接入方案',
     },

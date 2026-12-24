@@ -235,6 +235,38 @@ export default defineUiloConfig({
         cli: 'components',
         guide: 'components',
       },
+      llms: {
+        sections: [
+          {
+            title: { 'zh-CN': 'Agent 接入', 'en-US': 'Agent setup' },
+            links: [
+              {
+                title: {
+                  'zh-CN': 'AI 组件库 Skill 接入说明',
+                  'en-US': 'AI agent skill setup guide',
+                },
+                url: '/guide/agent-skill',
+                description: {
+                  'zh-CN': '组件库 skill 的安装、接入、兜底与验收。',
+                  'en-US':
+                    'Installation, integration, fallbacks and verification for the component-library skill.',
+                },
+              },
+              {
+                title: {
+                  'zh-CN': 'AI 组件库 Skill 原始 Markdown',
+                  'en-US': 'AI agent skill raw Markdown',
+                },
+                url: '/guide/agent-skill.md',
+                description: {
+                  'zh-CN': '供代理直接读取的页面原文。',
+                  'en-US': 'Self-contained page text for coding agents.',
+                },
+              },
+            ],
+          },
+        ],
+      },
       overview: {
         style: 'gallery',
         intro: {

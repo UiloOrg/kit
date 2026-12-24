@@ -33,6 +33,16 @@ import { UBadge, UButton, UCard } from '@uilo/kit';
 
 聚合包统一导出组件、hooks、函数与基础能力。希望只维护一个依赖时使用它；追求最小安装体积时使用独立包。
 
+## 使用编码代理
+
+安装 `@uilo/kit` 后，把组件库 skill 同步到代理目录：
+
+```bash
+npx skills sync -y --include @uilo/kit#uilo-kit-zh-cn
+```
+
+语言选择、兜底方式与校验见 [AI 组件库 Skill](/guide/agent-skill)。
+
 ## 包分组
 
 | 分组       | 示例                                                      |

@@ -33,6 +33,16 @@ import { UBadge, UButton, UCard } from '@uilo/kit';
 
 The aggregate package re-exports components, hooks, functions, and foundations. Use it when you want one dependency; use single packages for the smallest install surface.
 
+## Using an AI coding agent
+
+After installing `@uilo/kit`, sync the component-library skill into your agent directories:
+
+```bash
+npx skills sync -y --include @uilo/kit#uilo-kit
+```
+
+See [AI agent skill](/guide/agent-skill) for language choice, fallbacks and verification.
+
 ## Package layout
 
 | Group       | Examples                                                  |

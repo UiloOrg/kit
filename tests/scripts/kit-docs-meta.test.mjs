@@ -235,6 +235,7 @@ describe('文档生成编排', () => {
     const order = [
       'playground-meta',
       'uilo-press',
+      'agent-md',
       'verify-docs',
       'sync-readmes',
       'skill',

@@ -1,5 +1,15 @@
 # UI Kit — Full documentation
 
+## Agent setup (en-US)
+
+- [AI agent skill setup guide](https://uiloorg.github.io/kit/guide/agent-skill): Installation, integration, fallbacks and verification for the component-library skill.
+- [AI agent skill raw Markdown](https://uiloorg.github.io/kit/guide/agent-skill.md): Self-contained page text for coding agents.
+
+## Agent 接入 (zh-CN)
+
+- [AI 组件库 Skill 接入说明](https://uiloorg.github.io/kit/zh-CN/guide/agent-skill): 组件库 skill 的安装、接入、兜底与验收。
+- [AI 组件库 Skill 原始 Markdown](https://uiloorg.github.io/kit/zh-CN/guide/agent-skill.md): 供代理直接读取的页面原文。
+
 ## UAlert Alert (en-US)
 
 # UAlert Alert

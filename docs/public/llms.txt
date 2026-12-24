@@ -2,6 +2,11 @@
 
 ## en-US
 
+### Agent setup
+
+- [AI agent skill setup guide](https://uiloorg.github.io/kit/guide/agent-skill): Installation, integration, fallbacks and verification for the component-library skill.
+- [AI agent skill raw Markdown](https://uiloorg.github.io/kit/guide/agent-skill.md): Self-contained page text for coding agents.
+
 - [UAlert Alert](https://uiloorg.github.io/kit/components/alert): Page-level semantic notice with icons, actions, dismissible lifecycle, filled/banner and centered layouts.
 - [UAppShell App shell](https://uiloorg.github.io/kit/components/app-shell): Page-level skeleton composed of header, aside, main and footer; stacks vertically when a header or footer is present, otherwise lays out horizontally.
 - [UAspectRatio Aspect ratio](https://uiloorg.github.io/kit/components/aspect-ratio): Constrains content to a fixed aspect ratio; height follows the container width.
@@ -95,6 +100,11 @@
 - [UUpload Upload](https://uiloorg.github.io/kit/components/upload): File picker and drop zone with controlled list, type/size/count validation, native attributes, auto-upload and preview events.
 
 ## zh-CN
+
+### Agent 接入
+
+- [AI 组件库 Skill 接入说明](https://uiloorg.github.io/kit/zh-CN/guide/agent-skill): 组件库 skill 的安装、接入、兜底与验收。
+- [AI 组件库 Skill 原始 Markdown](https://uiloorg.github.io/kit/zh-CN/guide/agent-skill.md): 供代理直接读取的页面原文。
 
 - [UAlert 提示条](https://uiloorg.github.io/kit/zh-CN/components/alert): 页面级语义提示，支持图标、操作区、关闭生命周期、实色/通栏与居中布局。
 - [UAppShell 应用骨架](https://uiloorg.github.io/kit/zh-CN/components/app-shell): 页面级骨架布局：由页头、侧栏、主内容与页脚组合；含页头或页脚时自动纵向排列，其余情况横向排列。

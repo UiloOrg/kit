@@ -69,7 +69,7 @@ Declarative and imperative calls share the same props, events and slots. Theme, 
 1. [Install](/guide/installation) the aggregate package or a single component.
 2. [Quick start](/guide/getting-started) a screen in a few lines.
 3. [Integrate](/guide/integrations) Vite, Nuxt, Electron, or SSR.
-4. Install the [AI agent skill](/guide/agent-skill) for coding agents.
+4. Install the [AI agent skill](/guide/agent-skill) for coding agents (`npx skills sync`) or point them at `llms.txt`.
 5. Browse [components](/components/) and open the [playground](/playground).
 
 ## Foundations

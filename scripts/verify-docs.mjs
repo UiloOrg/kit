@@ -1,6 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
+import { siteUrl } from '@uilo/config/docs';
+
+import { checkAgentMarkdown } from './lib/agent-md.mjs';
+
 const root = resolve(import.meta.dirname, '..');
 const read = (file) => readFileSync(resolve(root, file), 'utf8');
 const MIN_COMPONENTS = 50;
@@ -26,9 +30,19 @@ if (!index.includes('component-gallery') || cards < MIN_COMPONENTS) {
 if (links < MIN_COMPONENTS) {
   failures.push(`侧边栏组件条目不足（${links} 个）；sidebar.json 可能未生成完整`);
 }
+for (const problem of checkAgentMarkdown(root)) failures.push(problem);
+const llms = read('docs/public/llms.txt');
+for (const path of ['/guide/agent-skill', '/guide/agent-skill.md']) {
+  for (const locale of ['en-US', 'zh-CN']) {
+    const url = siteUrl('kit', path, locale);
+    if (!llms.includes(`(${url})`)) failures.push(`llms.txt 缺少 Agent 入口：${url}`);
+  }
+}
 
 if (failures.length > 0) {
   for (const failure of failures) console.error(`- ${failure}`);
   process.exit(1);
 }
-console.log(`docs verify：${cards} 张组件卡片，${links} 个侧边栏条目`);
+console.log(
+  `docs verify：${cards} 张组件卡片，${links} 个侧边栏条目，agent Markdown 与 llms 入口就绪`,
+);

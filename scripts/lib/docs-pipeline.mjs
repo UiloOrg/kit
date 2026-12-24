@@ -54,6 +54,7 @@ export function buildDocsPipelineSteps({ kitRoot = defaultRoot, only = [] } = {}
       command: 'pnpm',
       args: ['exec', 'uilo-press', ...(hasOnly ? ['--only', onlyKeys] : [])],
     },
+    scriptStep('agent-md', kitRoot, 'gen-agent-md.mjs'),
     scriptStep('verify-docs', kitRoot, 'verify-docs.mjs'),
     scriptStep('sync-readmes', kitRoot, 'sync-readmes.mjs', withOnly(onlyKeys)),
     scriptStep('skill', kitRoot, 'gen-skill.mjs'),
