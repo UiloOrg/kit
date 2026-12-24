@@ -335,6 +335,7 @@ const nav = mergeDocsNav(
   {
     'en-US': [
       { text: 'Guide', link: '/guide/' },
+      { text: 'AI agents', link: '/guide/agent-skill' },
       { text: 'Components', link: '/components/' },
       { text: 'Playground', link: '/playground' },
       { text: 'Changelog', link: '/changelog/' },
@@ -342,6 +343,7 @@ const nav = mergeDocsNav(
     ],
     'zh-CN': [
       { text: '指南', link: '/zh-CN/guide/' },
+      { text: 'AI 接入', link: '/zh-CN/guide/agent-skill' },
       { text: '组件', link: '/zh-CN/components/' },
       { text: '演练场', link: '/zh-CN/playground' },
       { text: '更新日志', link: '/zh-CN/changelog/' },
@@ -461,7 +463,6 @@ export default defineDocsSiteConfig({
       [reportsOverviewLink('zh')]: reportSidebar('zh'),
     },
   },
-  favicon: 'brand/uilo-kit-favicon.svg',
   footer: {
     message: {
       'en-US': 'Desktop component library built with Vue 3 and TypeScript.',
@@ -470,11 +471,6 @@ export default defineDocsSiteConfig({
   },
   ignoreDeadLinks: [new RegExp(`^${REPORTS_ROUTE}/`)],
   themeConfig: {
-    logo: {
-      light: '/brand/uilo-kit-mark.svg',
-      dark: '/brand/uilo-kit-mark-dark.svg',
-      alt: 'Uilo Kit',
-    },
     socialLinks: [{ icon: 'github', link: 'https://github.com/UiloOrg/kit' }],
   },
   vite: {
