@@ -1,14 +1,14 @@
 [submodule "docs/agents/core"]
 	path = docs/agents/core
-	url = git@github.com:UiloOrg/agent-rules-core.git
+	url = git@github.com:UiloOrg/agent-rules-core-zh.git
 	branch = main
 [submodule "docs/agents/testing"]
 	path = docs/agents/testing
-	url = git@github.com:UiloOrg/agent-rules-testing.git
+	url = git@github.com:UiloOrg/agent-rules-testing-zh.git
 	branch = main
 [submodule "docs/agents/frontend"]
 	path = docs/agents/frontend
-	url = git@github.com:UiloOrg/agent-rules-frontend.git
+	url = git@github.com:UiloOrg/agent-rules-frontend-zh.git
 	branch = main
 [submodule "packages/basic/link"]
 	path = packages/basic/link
@@ -259,7 +259,7 @@
 	url = git@github.com:UiloOrg/kit-segmented.git
 [submodule "docs/agents/workspace"]
 	path = docs/agents/workspace
-	url = git@github.com:UiloOrg/agent-rules-workspace.git
+	url = git@github.com:UiloOrg/agent-rules-workspace-zh.git
 	branch = main
 
 [submodule "packages/form/color-picker"]
