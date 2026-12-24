@@ -304,7 +304,7 @@ import { UAutoComplete } from '@uilo/kit-auto-complete';
 
 Image avatar with text fallback, sizes, shapes and presence.
 
-<p class="component-meta">Basic · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-avatar">Source</DocLink> · <DocLink href="../reports/basic/avatar.html">Test report</DocLink> · <span class="component-coverage coverage-good">Unit coverage 100% / E2E coverage 100%</span></p>
+<p class="component-meta">Basic · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-avatar">Source</DocLink></p>
 
 ## Install
 
@@ -350,7 +350,7 @@ import { UAvatar } from '@uilo/kit-avatar';
 
 Status and category label with an optional dot.
 
-<p class="component-meta">Basic · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-badge">Source</DocLink> · <DocLink href="../reports/basic/badge.html">Test report</DocLink> · <span class="component-coverage coverage-good">Unit coverage 100% / E2E coverage 100%</span></p>
+<p class="component-meta">Basic · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-badge">Source</DocLink></p>
 
 ## Install
 
@@ -428,7 +428,7 @@ import { UBreadcrumb } from '@uilo/kit-breadcrumb';
 
 Base action control with variants, sizes, loading and block layout.
 
-<p class="component-meta">Basic · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-button">Source</DocLink> · <DocLink href="../reports/basic/button.html">Test report</DocLink> · <span class="component-coverage coverage-good">Unit coverage 100% / E2E coverage 100%</span></p>
+<p class="component-meta">Basic · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-button">Source</DocLink></p>
 
 ## Install
 
@@ -480,7 +480,7 @@ import { UButton } from '@uilo/kit-button';
 
 Adjacent buttons sharing borders and corner radius.
 
-<p class="component-meta">Basic · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-button-group">Source</DocLink> · <DocLink href="../reports/basic/button-group.html">Test report</DocLink> · <span class="component-coverage coverage-good">Unit coverage 100% / E2E coverage 100%</span></p>
+<p class="component-meta">Basic · Since 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-button-group">Source</DocLink></p>
 
 ## Install
 
@@ -1868,7 +1868,7 @@ import { UGrid } from '@uilo/kit-grid';
 
 Icon container with consistent sizing and accessibility, bundling preset icons and supporting custom SVG slots.
 
-<p class="component-meta">Basic · Since 0.1.1 · <DocLink href="https://github.com/UiloOrg/kit-icon">Source</DocLink> · <DocLink href="../reports/basic/icon.html">Test report</DocLink> · <span class="component-coverage coverage-good">Unit coverage 100% / E2E coverage 100%</span></p>
+<p class="component-meta">Basic · Since 0.1.1 · <DocLink href="https://github.com/UiloOrg/kit-icon">Source</DocLink></p>
 
 ## Install
 
@@ -6456,7 +6456,7 @@ import { UAutoComplete } from '@uilo/kit-auto-complete';
 
 图片头像与文字回退，支持尺寸、形状与在线状态。
 
-<p class="component-meta">基础 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-avatar">源码</DocLink> · <DocLink href="../reports/basic/avatar.html">测试报告</DocLink> · <span class="component-coverage coverage-good">单元覆盖率 100% / E2E 覆盖率 100%</span></p>
+<p class="component-meta">基础 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-avatar">源码</DocLink></p>
 
 ## 安装
 
@@ -6502,7 +6502,7 @@ import { UAvatar } from '@uilo/kit-avatar';
 
 状态与分类标签，支持圆点模式。
 
-<p class="component-meta">基础 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-badge">源码</DocLink> · <DocLink href="../reports/basic/badge.html">测试报告</DocLink> · <span class="component-coverage coverage-good">单元覆盖率 100% / E2E 覆盖率 100%</span></p>
+<p class="component-meta">基础 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-badge">源码</DocLink></p>
 
 ## 安装
 
@@ -6580,7 +6580,7 @@ import { UBreadcrumb } from '@uilo/kit-breadcrumb';
 
 触发动作的基础控件，支持变体、尺寸、加载态与块级布局。
 
-<p class="component-meta">基础 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-button">源码</DocLink> · <DocLink href="../reports/basic/button.html">测试报告</DocLink> · <span class="component-coverage coverage-good">单元覆盖率 100% / E2E 覆盖率 100%</span></p>
+<p class="component-meta">基础 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-button">源码</DocLink></p>
 
 ## 安装
 
@@ -6632,7 +6632,7 @@ import { UButton } from '@uilo/kit-button';
 
 紧贴排列的按钮组，共享边框与圆角。
 
-<p class="component-meta">基础 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-button-group">源码</DocLink> · <DocLink href="../reports/basic/button-group.html">测试报告</DocLink> · <span class="component-coverage coverage-good">单元覆盖率 100% / E2E 覆盖率 100%</span></p>
+<p class="component-meta">基础 · 起始版本 0.1.0 · <DocLink href="https://github.com/UiloOrg/kit-button-group">源码</DocLink></p>
 
 ## 安装
 
@@ -8027,7 +8027,7 @@ import { UGrid } from '@uilo/kit-grid';
 
 统一图标尺寸与可访问性；内置常用预置图标，也支持 SVG 插槽自定义。
 
-<p class="component-meta">基础 · 起始版本 0.1.1 · <DocLink href="https://github.com/UiloOrg/kit-icon">源码</DocLink> · <DocLink href="../reports/basic/icon.html">测试报告</DocLink> · <span class="component-coverage coverage-good">单元覆盖率 100% / E2E 覆盖率 100%</span></p>
+<p class="component-meta">基础 · 起始版本 0.1.1 · <DocLink href="https://github.com/UiloOrg/kit-icon">源码</DocLink></p>
 
 ## 安装
 

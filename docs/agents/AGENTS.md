@@ -13,16 +13,16 @@
 
 - 所有子仓的 `docs/agents/<主题>` 在 `.gitmodules` 注册为 `agent-rules-<主题>` submodule。
 - 父仓内 `pnpm rules:link` 转相对软链节省空间，注册与 gitlink 保留；独立 clone 用 `--recurse-submodules`。
-- 每仓由 `uilo-rules build` 按 `rules.sources` 生成 `AGENTS.md` / `CLAUDE.md`（默认源含 `AGENTS.project.md`、`AGENTS.local.md`、`docs/agents`、`docs/agents.project`、`docs/agents.local`）；产物加入 `.gitignore`。
+- 每仓由 `uilo-agents-md build` 按 `rules.sources` 生成 `AGENTS.md` / `CLAUDE.md`（默认源含 `AGENTS.project.md`、`AGENTS.local.md`、`docs/agents`、`docs/agents.project`、`docs/agents.local`）；产物加入 `.gitignore`。
 - `sources` 统一扫描所有文档源：每项 `{ name, desc?, glob, exclude?, inline? }`，不区分规则 / Skill；`inline` 为 `true` 整组内联，`string[]` 按文档 ID／仓库内相对或绝对路径／glob 只内联组内部分文档，其余按 `name` 分组进入按需索引；文档 ID 取 glob 通配符段；每组只写一次统一本地绝对基准目录，条目只写 ID，绝对路径只入本地生成物。
 
 ## 校验
 
 ```bash
 pnpm test:rules                  # 规则父仓：check --only rules
-uilo-rules check                 # 使用侧：只读聚合校验
-uilo-rules check --only agents --workspace # 校验 AGENTS.md 与嵌套子库索引
-uilo-rules build --workspace   # 使用侧：构建/同步规则文档（默认命令可省略 build）
+uilo-agents-md check                 # 使用侧：只读聚合校验
+uilo-agents-md check --only agents --workspace # 校验 AGENTS.md 与嵌套子库索引
+uilo-agents-md build --workspace   # 使用侧：构建/同步规则文档（默认命令可省略 build）
 ```
 
 ## 维护

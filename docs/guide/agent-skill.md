@@ -23,12 +23,12 @@ skills/
         └── ...
 ```
 
-## Integrate with `uilo-rules` (recommended)
+## Integrate with `uilo-agents-md` (recommended)
 
 ### 0. Agent constraints
 
-- Check whether the project already installs `@uilo/kit` and `@uilo/cli-rules`; install them if missing.
-- Expose the skills under a scannable project directory (such as `skills/`). `uilo-rules` skips `node_modules`, so never point a rules source directly at `node_modules/@uilo/kit/skills`.
+- Check whether the project already installs `@uilo/kit` and `@uilo/cli-agents-md`; install them if missing.
+- Expose the skills under a scannable project directory (such as `skills/`). `uilo-agents-md` skips `node_modules`, so never point a rules source directly at `node_modules/@uilo/kit/skills`.
 - Preserve existing `uilo.config.*` settings and merge only the `rules` field; do not overwrite `docs`, `cli` or other configuration.
 - `AGENTS.md` / `CLAUDE.md` are generated outputs. Do not edit them by hand; add them to `.gitignore`.
 
@@ -36,7 +36,7 @@ skills/
 
 ```bash
 pnpm add @uilo/kit
-pnpm add -D @uilo/cli-rules @uilo/config
+pnpm add -D @uilo/cli-agents-md @uilo/config
 ```
 
 ### 2. Expose the skill directories
@@ -73,8 +73,8 @@ export default defineUiloConfig({
 ### 4. Build and verify
 
 ```bash
-pnpm exec uilo-rules build
-pnpm exec uilo-rules check
+pnpm exec uilo-agents-md build
+pnpm exec uilo-agents-md check
 ```
 
 Add generated files to `.gitignore`:
@@ -99,7 +99,7 @@ Acceptance checks:
 
 ## Mainstream agents
 
-Complete the `uilo-rules` integration above first. Then add native skill directories for your agent if needed; rules-index discovery works without them.
+Complete the `uilo-agents-md` integration above first. Then add native skill directories for your agent if needed; rules-index discovery works without them.
 
 | Agent                                      | Rules entry                                             | Native skills directory                                         | Action                                                                                                           |
 | ------------------------------------------ | ------------------------------------------------------- | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |

@@ -9,7 +9,7 @@ import { describe, it } from 'node:test';
 import { KIT_CATEGORIES } from '../../categories.ts';
 
 const kitRoot = resolve(import.meta.dirname, '../..');
-const generator = realpathSync(resolve(kitRoot, 'node_modules/@uilo/cli-docs/src/generate.mjs'));
+const generator = realpathSync(resolve(kitRoot, 'node_modules/@uilo/cli-press/src/generate.mjs'));
 const packageRoot = join(kitRoot, 'packages');
 
 const EXTRAS = KIT_CATEGORIES.filter((category) => category.kind === 'library').flatMap(

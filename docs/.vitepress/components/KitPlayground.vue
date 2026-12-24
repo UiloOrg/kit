@@ -264,7 +264,7 @@ const readmeExampleTitles = (entry: Entry): Record<string, string> => {
   return titles;
 };
 
-/** 单示例页面不生成 `###` 标题，通用示例名与 @uilo/cli-docs 内置标题保持一致。 */
+/** 单示例页面不生成 `###` 标题，通用示例名与 @uilo/cli-press 内置标题保持一致。 */
 const COMMON_EXAMPLE_TITLES: Record<string, { en: string; zh: string }> = {
   BasicDemo: { en: 'Basic usage', zh: '基础用法' },
   FeaturesDemo: { en: 'Features', zh: '功能示例' },

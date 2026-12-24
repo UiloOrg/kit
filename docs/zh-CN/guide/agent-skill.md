@@ -23,12 +23,12 @@ skills/
         └── ...
 ```
 
-## 接入：使用 `uilo-rules`（推荐）
+## 接入：使用 `uilo-agents-md`（推荐）
 
 ### 0. Agent 执行约束
 
-- 先检查项目是否已装 `@uilo/kit` 与 `@uilo/cli-rules`；缺则安装，不要跳过。
-- 必须把 skill 暴露到仓库内可扫描目录（如 `skills/`）；`uilo-rules` 会跳过 `node_modules`，不能直接把 `node_modules/@uilo/kit/skills` 当规则源。
+- 先检查项目是否已装 `@uilo/kit` 与 `@uilo/cli-agents-md`；缺则安装，不要跳过。
+- 必须把 skill 暴露到仓库内可扫描目录（如 `skills/`）；`uilo-agents-md` 会跳过 `node_modules`，不能直接把 `node_modules/@uilo/kit/skills` 当规则源。
 - 保留项目已有 `uilo.config.*` 配置，只合并 `rules` 字段，不覆盖 `docs`、`cli` 等现有配置。
 - `AGENTS.md` / `CLAUDE.md` 是生成物；禁止手改，加入 `.gitignore`。
 
@@ -36,7 +36,7 @@ skills/
 
 ```bash
 pnpm add @uilo/kit
-pnpm add -D @uilo/cli-rules @uilo/config
+pnpm add -D @uilo/cli-agents-md @uilo/config
 ```
 
 ### 2. 暴露 skill 目录
@@ -73,8 +73,8 @@ export default defineUiloConfig({
 ### 4. 生成并校验
 
 ```bash
-pnpm exec uilo-rules build
-pnpm exec uilo-rules check
+pnpm exec uilo-agents-md build
+pnpm exec uilo-agents-md check
 ```
 
 把生成物加入 `.gitignore`：
@@ -99,7 +99,7 @@ pnpm exec uilo-rules check
 
 ## 主流 Agent 接入
 
-先完成上面的 `uilo-rules` 接入；再按代理工具补原生 skill 目录（可选，不影响 rules 索引读取）。
+先完成上面的 `uilo-agents-md` 接入；再按代理工具补原生 skill 目录（可选，不影响 rules 索引读取）。
 
 | Agent                                  | rules 入口                                           | 原生 skills 目录                                             | 接入动作                                                                                        |
 | -------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------- |

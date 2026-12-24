@@ -7,7 +7,7 @@ import test from 'node:test';
 import { ignoredWatchPath, pkgKeyAt } from '../../scripts/lib/docs-dev-filter.mjs';
 
 test('docs-dev watcher allows source directories and filters generated/ignored paths', () => {
-  const root = mkdtempSync(join(tmpdir(), 'uilo-docs-dev-'));
+  const root = mkdtempSync(join(tmpdir(), 'uilo-press-dev-'));
   try {
     const packagesRoot = join(root, 'packages');
     const sourceDir = join(packagesRoot, 'basic', 'button', 'src');

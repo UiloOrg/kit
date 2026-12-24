@@ -50,9 +50,9 @@ export function buildDocsPipelineSteps({ kitRoot = defaultRoot, only = [] } = {}
   return [
     scriptStep('playground-meta', kitRoot, 'gen-playground-meta.mjs'),
     {
-      id: 'uilo-docs',
+      id: 'uilo-press',
       command: 'pnpm',
-      args: ['exec', 'uilo-docs', ...(hasOnly ? ['--only', onlyKeys] : [])],
+      args: ['exec', 'uilo-press', ...(hasOnly ? ['--only', onlyKeys] : [])],
     },
     scriptStep('verify-docs', kitRoot, 'verify-docs.mjs'),
     scriptStep('sync-readmes', kitRoot, 'sync-readmes.mjs', withOnly(onlyKeys)),

@@ -234,7 +234,7 @@ describe('文档生成编排', () => {
     const delta = buildDocsPipelineSteps({ kitRoot: '/fixture', only: 'basic/button' });
     const order = [
       'playground-meta',
-      'uilo-docs',
+      'uilo-press',
       'verify-docs',
       'sync-readmes',
       'skill',
@@ -255,7 +255,7 @@ describe('文档生成编排', () => {
       assert.equal(step.args.includes('--only'), false, `${step.id} 全量不应带 --only`);
     }
     for (const id of [
-      'uilo-docs',
+      'uilo-press',
       'sync-readmes',
       'gen-report-pages',
       'gen-changelog-pages',
@@ -267,7 +267,7 @@ describe('文档生成编排', () => {
       assert.ok(index >= 0, `${id} 应透传 --only`);
       assert.equal(
         step.args[index + 1],
-        id === 'uilo-docs' || id === 'sync-readmes' ? 'basic/button' : 'button',
+        id === 'uilo-press' || id === 'sync-readmes' ? 'basic/button' : 'button',
       );
     }
   });

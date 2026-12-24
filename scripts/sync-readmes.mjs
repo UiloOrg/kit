@@ -57,7 +57,8 @@ const auditReadme = ({ pkg, dir, file, locale, sections, slug, examples = [], au
 
 // 优先使用本仓安装的生成器，避免各子仓旧版本导致产物不一致；UILO_DOCS_BIN 可指向源码。
 const docsBin =
-  process.env.UILO_DOCS_BIN ?? join(kitRoot, 'node_modules', '@uilo', 'cli-docs', 'src', 'cli.mjs');
+  process.env.UILO_DOCS_BIN ??
+  join(kitRoot, 'node_modules', '@uilo', 'cli-press', 'src', 'cli.mjs');
 const useDocsBin = existsSync(docsBin);
 
 const generate = (dir, pkg) => {
@@ -65,7 +66,7 @@ const generate = (dir, pkg) => {
     const command = useDocsBin ? process.execPath : 'pnpm';
     const args = useDocsBin
       ? [docsBin, 'readme', '--root', '.']
-      : ['exec', 'uilo-docs', 'readme', '--root', '.'];
+      : ['exec', 'uilo-press', 'readme', '--root', '.'];
     execFileSync(command, args, {
       cwd: dir,
       stdio: 'ignore',
@@ -98,7 +99,7 @@ const generateRootReadme = () => {
   const command = useDocsBin ? process.execPath : 'pnpm';
   const args = useDocsBin
     ? [docsBin, 'readme', '--root', '.']
-    : ['exec', 'uilo-docs', 'readme', '--root', '.'];
+    : ['exec', 'uilo-press', 'readme', '--root', '.'];
   try {
     execFileSync(command, args, {
       cwd: kitRoot,
