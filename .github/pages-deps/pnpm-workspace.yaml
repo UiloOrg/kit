@@ -11,3 +11,6 @@ minimumReleaseAgeExclude:
   - '@uilo/kit-table@1.0.0'
   - '@uilo/kit-tokens@1.0.0'
   - '@uilo/kit-unit@1.0.0'
+  - '@uilo/cli-agents-md@1.0.0'
+  - '@uilo/cli-i18n@1.0.0'
+  - '@uilo/cli-press@1.0.0'
