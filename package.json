@@ -46,8 +46,7 @@
     "test:scripts": "node --test tests/scripts/*.test.mjs",
     "units:check": "uilo-validate-units --root packages --tokens packages/commons/tokens/src/styles/tokens.css",
     "docs:readmes": "node scripts/sync-readmes.mjs",
-    "check:global-pseudo": "node scripts/check-global-pseudo.mjs",
-    "release": "uilo-release"
+    "check:global-pseudo": "node scripts/check-global-pseudo.mjs"
   },
   "dependencies": {
     "@uilo/kit-alert": "^1.0.0",
@@ -148,11 +147,10 @@
     "@shikijs/themes": "^2.5.0",
     "@uilo/cli-ci": "^1.0.0",
     "@uilo/cli-press": "^1.0.0",
-    "@uilo/cli-publish": "^0.1.2",
     "@uilo/cli-agents-md": "^1.0.0",
     "@uilo/cli-skeleton": "^1.0.0",
     "@uilo/config": "^1.0.0",
-    "@uilo/docs-theme": "^0.1.13",
+    "@uilo/docs-theme": "^1.0.0",
     "@uilo/test-utils": "^1.0.0",
     "@vitejs/plugin-vue": "^5.2.1",
     "@vitest/browser": "2.1.9",
@@ -174,7 +172,9 @@
     "vitepress": "^1.6.4",
     "vitest": "^2.1.8",
     "vue": "3.5.13",
-    "vue-router": "^4.5.0"
+    "vue-router": "^4.5.0",
+    "@number-flow/vue": "^0.5.2",
+    "@uilo/i18n": "^1.0.0"
   },
   "simple-git-hooks": {
     "pre-commit": "pnpm exec lint-staged && node scripts/sync-components.mjs --check"
