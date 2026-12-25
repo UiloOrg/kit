@@ -4,7 +4,7 @@ English | [简体中文](https://github.com/UiloOrg/kit/blob/main/README.zh-CN.m
 
 Uilo Kit component and capability library: components, functions and composables.
 
-**When to use**：Use when building or editing pages, forms, tables, dialogs, navigation or styles in a project that uses @uilo/kit.
+**When to use**: Use when building or editing pages, forms, tables, dialogs, navigation or styles in a project that uses @uilo/kit.
 
 - Category: UI Kit
 - Repository: [UiloOrg/kit](https://github.com/UiloOrg/kit)

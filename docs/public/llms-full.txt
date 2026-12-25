@@ -2240,7 +2240,7 @@ import { UInputOtp } from '@uilo/kit-input-otp';
 
 Generic canvas and image helpers: load images, render images from a JSON config, export data URLs / Blobs, trigger downloads and draw to canvas. Poster templates and other business drawing stay out of this package.
 
-<p class="component-meta">Functions · <DocLink href="https://github.com/UiloOrg/kit-canvas">Source</DocLink> · <DocLink href="../reports/functions/canvas.html">Test report</DocLink> · <span class="component-coverage coverage-good">Unit coverage 100% / E2E coverage 100%</span></p>
+<p class="component-meta">Functions · <DocLink href="https://github.com/UiloOrg/kit-canvas">Source</DocLink></p>
 
 ## Install
 
@@ -2389,7 +2389,7 @@ imageToCanvas(image: HTMLImageElement, options?: ImageToCanvasOptions): HTMLCanv
 
 Copy and read the system clipboard: prefers the async Clipboard API and falls back to a temporary textarea.
 
-<p class="component-meta">Functions · <DocLink href="https://github.com/UiloOrg/kit-clipboard">Source</DocLink> · <DocLink href="../reports/functions/clipboard.html">Test report</DocLink> · <span class="component-coverage coverage-good">Unit coverage 100% / E2E coverage 100%</span></p>
+<p class="component-meta">Functions · <DocLink href="https://github.com/UiloOrg/kit-clipboard">Source</DocLink></p>
 
 ## Install
 
@@ -2443,7 +2443,7 @@ readText(): Promise<string>
 
 Global frontend configuration for Uilo: application config instances, provider scopes, component defaults, and built-in locale messages.
 
-<p class="component-meta">Commons · <DocLink href="https://github.com/UiloOrg/kit-config">Source</DocLink> · <DocLink href="../reports/commons/config.html">Test report</DocLink> · <span class="component-coverage coverage-good">Unit coverage 100% / E2E coverage 100%</span></p>
+<p class="component-meta">Commons · <DocLink href="https://github.com/UiloOrg/kit-config">Source</DocLink></p>
 
 ## Install
 
@@ -2727,7 +2727,7 @@ useInputMode(): Readonly<Ref<InputMode>>
 
 Browser and container detection: mobile, iOS / Android, WeChat, Electron, standalone (PWA) and query params.
 
-<p class="component-meta">Functions · <DocLink href="https://github.com/UiloOrg/kit-env">Source</DocLink> · <DocLink href="../reports/functions/env.html">Test report</DocLink> · <span class="component-coverage coverage-good">Unit coverage 100% / E2E coverage 100%</span></p>
+<p class="component-meta">Functions · <DocLink href="https://github.com/UiloOrg/kit-env">Source</DocLink></p>
 
 ## Install
 
@@ -2842,7 +2842,7 @@ getQueryParam(name: string, search?: string): string | null
 
 Frontend runtime i18n: object access, ICU formatting and Vue integration. Server message packs and the generation CLI live in `@uilo/i18n`.
 
-<p class="component-meta">Functions · <DocLink href="https://github.com/UiloOrg/kit-i18n">Source</DocLink> · <DocLink href="../reports/functions/i18n.html">Test report</DocLink> · <span class="component-coverage coverage-good">Unit coverage 100% / E2E coverage 100%</span></p>
+<p class="component-meta">Functions · <DocLink href="https://github.com/UiloOrg/kit-i18n">Source</DocLink></p>
 
 ## Install
 
@@ -2892,7 +2892,7 @@ createVueI18n<M extends object = Record<string, unknown>>(options: I18nOptions<M
 
 A single navigation entry for Vue 3 apps: `push / replace / go / back / forward`, plugin pipeline, strategy routing and pass-through params.
 
-<p class="component-meta">Functions · <DocLink href="https://github.com/UiloOrg/kit-navigation">Source</DocLink> · <DocLink href="../reports/functions/navigation.html">Test report</DocLink> · <span class="component-coverage coverage-good">Unit coverage 100% / E2E coverage 100%</span></p>
+<p class="component-meta">Functions · <DocLink href="https://github.com/UiloOrg/kit-navigation">Source</DocLink></p>
 
 ## Install
 
@@ -3090,7 +3090,7 @@ useLocation(): Location
 
 Overlay positioning and close behavior.
 
-<p class="component-meta">Functions · <DocLink href="https://github.com/UiloOrg/kit-overlay">Source</DocLink> · <DocLink href="../reports/functions/overlay.html">Test report</DocLink> · <span class="component-coverage coverage-good">Unit coverage 100% / E2E coverage 100%</span></p>
+<p class="component-meta">Functions · <DocLink href="https://github.com/UiloOrg/kit-overlay">Source</DocLink></p>
 
 ## Install
 
@@ -3252,7 +3252,7 @@ getOverlayRoot(): HTMLElement | null
 
 Inject external scripts at runtime: deduplicates by URL, supports timeouts, `data-*` attributes and SRI.
 
-<p class="component-meta">Functions · <DocLink href="https://github.com/UiloOrg/kit-script">Source</DocLink> · <DocLink href="../reports/functions/script.html">Test report</DocLink> · <span class="component-coverage coverage-good">Unit coverage 100% / E2E coverage 100%</span></p>
+<p class="component-meta">Functions · <DocLink href="https://github.com/UiloOrg/kit-script">Source</DocLink></p>
 
 ## Install
 
@@ -3304,7 +3304,7 @@ clearScriptCache(): void
 
 Uilo base styles: loads design tokens and initializes Uilo components by default, with optional site-wide initialization.
 
-<p class="component-meta">Commons · <DocLink href="https://github.com/UiloOrg/kit-style">Source</DocLink> · <DocLink href="../reports/commons/style.html">Test report</DocLink> · <span class="component-coverage coverage-good">Unit coverage 100% / E2E coverage 100%</span></p>
+<p class="component-meta">Commons · <DocLink href="https://github.com/UiloOrg/kit-style">Source</DocLink></p>
 
 ## Install
 
@@ -3403,7 +3403,7 @@ setStyleMode(mode: UiloStyleMode, options?: SetStyleModeOptions): (() => void)
 
 Shared implementation for composite-component pass-through: merges "inner sub-component config" with the component's own props/events under fixed precedence.
 
-<p class="component-meta">Commons · <DocLink href="https://github.com/UiloOrg/kit-sub-components">Source</DocLink> · <DocLink href="../reports/commons/sub-components.html">Test report</DocLink> · <span class="component-coverage coverage-good">Unit coverage 100% / E2E coverage 100%</span></p>
+<p class="component-meta">Commons · <DocLink href="https://github.com/UiloOrg/kit-sub-components">Source</DocLink></p>
 
 ## Install
 
@@ -3472,7 +3472,7 @@ mergeSubProps<T extends object>(subProps: Partial<T> | undefined, ownProps: T): 
 
 Uilo design tokens: colors, spacing, typography, radii, shadows and theme variables exposed as `--uilo-*` CSS custom properties.
 
-<p class="component-meta">Commons · <DocLink href="https://github.com/UiloOrg/kit-tokens">Source</DocLink> · <DocLink href="../reports/commons/tokens.html">Test report</DocLink> · <span class="component-coverage coverage-good">Unit coverage 100% / E2E coverage 100%</span></p>
+<p class="component-meta">Commons · <DocLink href="https://github.com/UiloOrg/kit-tokens">Source</DocLink></p>
 
 ## Install
 
@@ -3560,7 +3560,7 @@ applyTokens(tokens: TokenOverrides, root?: HTMLElement): (() => void)
 
 Converts incoming sizes for the current responsive plan: layout uses `calc(n * var(--uilo-unit))` (1px by default) and typography uses `calc(n * var(--uilo-font-unit))` (0.0625rem by default); touch mode never changes layout units.
 
-<p class="component-meta">Functions · <DocLink href="https://github.com/UiloOrg/kit-unit">Source</DocLink> · <DocLink href="../reports/functions/unit.html">Test report</DocLink> · <span class="component-coverage coverage-good">Unit coverage 100% / E2E coverage 100%</span></p>
+<p class="component-meta">Functions · <DocLink href="https://github.com/UiloOrg/kit-unit">Source</DocLink></p>
 
 ## Install
 
@@ -3647,7 +3647,7 @@ toFontUnit(value: DesignSize, options?: FontUnitOptions): string
 
 Wraps an async click / submit action with concurrency deduplication and a `loading` state. It does not embed global toast or loading singletons.
 
-<p class="component-meta">Hooks · <DocLink href="https://github.com/UiloOrg/kit-use-async-action">Source</DocLink> · <DocLink href="../reports/hooks/use-async-action.html">Test report</DocLink> · <span class="component-coverage coverage-good">Unit coverage 100% / E2E coverage 100%</span></p>
+<p class="component-meta">Hooks · <DocLink href="https://github.com/UiloOrg/kit-use-async-action">Source</DocLink></p>
 
 ## Install
 
@@ -3697,7 +3697,7 @@ useAsyncAction<Args extends unknown[] = [], Result = unknown>(action: (...args: 
 
 Unified controlled and uncontrolled state for `v-model` components.
 
-<p class="component-meta">Hooks · <DocLink href="https://github.com/UiloOrg/kit-use-controllable-state">Source</DocLink> · <DocLink href="../reports/hooks/use-controllable-state.html">Test report</DocLink> · <span class="component-coverage coverage-good">Unit coverage 100% / E2E coverage 100%</span></p>
+<p class="component-meta">Hooks · <DocLink href="https://github.com/UiloOrg/kit-use-controllable-state">Source</DocLink></p>
 
 ## Install
 
@@ -3749,7 +3749,7 @@ useControllableState<T>(options: ControllableStateOptions<T>): ControllableState
 
 Generates stable, readable ids for `label` / `aria-*` associations.
 
-<p class="component-meta">Hooks · <DocLink href="https://github.com/UiloOrg/kit-use-id">Source</DocLink> · <DocLink href="../reports/hooks/use-id.html">Test report</DocLink> · <span class="component-coverage coverage-good">Unit coverage 100% / E2E coverage 100%</span></p>
+<p class="component-meta">Hooks · <DocLink href="https://github.com/UiloOrg/kit-use-id">Source</DocLink></p>
 
 ## Install
 
@@ -8401,7 +8401,7 @@ import { UInputOtp } from '@uilo/kit-input-otp';
 
 canvas 与图片的通用能力：加载图片、按 JSON 配置生成图片、导出 data URL / Blob、触发下载、绘制到 canvas。具体业务模板内容由调用方提供。
 
-<p class="component-meta">函数 · <DocLink href="https://github.com/UiloOrg/kit-canvas">源码</DocLink> · <DocLink href="../reports/functions/canvas.html">测试报告</DocLink> · <span class="component-coverage coverage-good">单元覆盖率 100% / E2E 覆盖率 100%</span></p>
+<p class="component-meta">函数 · <DocLink href="https://github.com/UiloOrg/kit-canvas">源码</DocLink></p>
 
 ## 安装
 
@@ -8566,7 +8566,7 @@ imageToCanvas(image: HTMLImageElement, options?: ImageToCanvasOptions): HTMLCanv
 
 复制与读取系统剪贴板：优先使用异步 Clipboard API，不可用时回退到临时 textarea。
 
-<p class="component-meta">函数 · <DocLink href="https://github.com/UiloOrg/kit-clipboard">源码</DocLink> · <DocLink href="../reports/functions/clipboard.html">测试报告</DocLink> · <span class="component-coverage coverage-good">单元覆盖率 100% / E2E 覆盖率 100%</span></p>
+<p class="component-meta">函数 · <DocLink href="https://github.com/UiloOrg/kit-clipboard">源码</DocLink></p>
 
 ## 安装
 
@@ -8624,7 +8624,7 @@ readText(): Promise<string>
 
 Uilo 前端全局配置：应用级配置实例、Provider 子作用域、组件默认值与内置文案语言包。
 
-<p class="component-meta">通用 · <DocLink href="https://github.com/UiloOrg/kit-config">源码</DocLink> · <DocLink href="../reports/commons/config.html">测试报告</DocLink> · <span class="component-coverage coverage-good">单元覆盖率 100% / E2E 覆盖率 100%</span></p>
+<p class="component-meta">通用 · <DocLink href="https://github.com/UiloOrg/kit-config">源码</DocLink></p>
 
 ## 安装
 
@@ -8941,7 +8941,7 @@ useInputMode(): Readonly<Ref<InputMode>>
 
 浏览器与容器环境识别：移动端、iOS / Android、微信、Electron、独立应用（PWA）与查询参数。
 
-<p class="component-meta">函数 · <DocLink href="https://github.com/UiloOrg/kit-env">源码</DocLink> · <DocLink href="../reports/functions/env.html">测试报告</DocLink> · <span class="component-coverage coverage-good">单元覆盖率 100% / E2E 覆盖率 100%</span></p>
+<p class="component-meta">函数 · <DocLink href="https://github.com/UiloOrg/kit-env">源码</DocLink></p>
 
 ## 安装
 
@@ -9076,7 +9076,7 @@ getQueryParam(name: string, search?: string): string | null
 
 前端运行时多语言：对象访问、ICU 格式化与 Vue 集成。服务端语言包与生成 CLI 在 `@uilo/i18n`。
 
-<p class="component-meta">函数 · <DocLink href="https://github.com/UiloOrg/kit-i18n">源码</DocLink> · <DocLink href="../reports/functions/i18n.html">测试报告</DocLink> · <span class="component-coverage coverage-good">单元覆盖率 100% / E2E 覆盖率 100%</span></p>
+<p class="component-meta">函数 · <DocLink href="https://github.com/UiloOrg/kit-i18n">源码</DocLink></p>
 
 ## 安装
 
@@ -9126,7 +9126,7 @@ createVueI18n<M extends object = Record<string, unknown>>(options: I18nOptions<M
 
 统一 Vue 3 应用的导航入口：`push / replace / go / back / forward`、插件管道、跳转策略分流与透传参数。
 
-<p class="component-meta">函数 · <DocLink href="https://github.com/UiloOrg/kit-navigation">源码</DocLink> · <DocLink href="../reports/functions/navigation.html">测试报告</DocLink> · <span class="component-coverage coverage-good">单元覆盖率 100% / E2E 覆盖率 100%</span></p>
+<p class="component-meta">函数 · <DocLink href="https://github.com/UiloOrg/kit-navigation">源码</DocLink></p>
 
 ## 安装
 
@@ -9350,7 +9350,7 @@ useLocation(): Location
 
 命令式组件调用与浮层基础能力。
 
-<p class="component-meta">函数 · <DocLink href="https://github.com/UiloOrg/kit-overlay">源码</DocLink> · <DocLink href="../reports/functions/overlay.html">测试报告</DocLink> · <span class="component-coverage coverage-good">单元覆盖率 100% / E2E 覆盖率 100%</span></p>
+<p class="component-meta">函数 · <DocLink href="https://github.com/UiloOrg/kit-overlay">源码</DocLink></p>
 
 ## 安装
 
@@ -9529,7 +9529,7 @@ getOverlayRoot(): HTMLElement | null
 
 动态注入外部脚本：按地址去重、可设超时、支持 `data-*` 属性与 SRI。
 
-<p class="component-meta">函数 · <DocLink href="https://github.com/UiloOrg/kit-script">源码</DocLink> · <DocLink href="../reports/functions/script.html">测试报告</DocLink> · <span class="component-coverage coverage-good">单元覆盖率 100% / E2E 覆盖率 100%</span></p>
+<p class="component-meta">函数 · <DocLink href="https://github.com/UiloOrg/kit-script">源码</DocLink></p>
 
 ## 安装
 
@@ -9585,7 +9585,7 @@ clearScriptCache(): void
 
 Uilo 初始化样式：引入 design tokens，默认只初始化 Uilo 组件自身样式，可按配置开启全站初始化。
 
-<p class="component-meta">通用 · <DocLink href="https://github.com/UiloOrg/kit-style">源码</DocLink> · <DocLink href="../reports/commons/style.html">测试报告</DocLink> · <span class="component-coverage coverage-good">单元覆盖率 100% / E2E 覆盖率 100%</span></p>
+<p class="component-meta">通用 · <DocLink href="https://github.com/UiloOrg/kit-style">源码</DocLink></p>
 
 ## 安装
 
@@ -9688,7 +9688,7 @@ setStyleMode(mode: UiloStyleMode, options?: SetStyleModeOptions): (() => void)
 
 复合组件透传的共享实现：把「内部子组件配置」与「组件自身 props/events」按固定优先级合并。
 
-<p class="component-meta">通用 · <DocLink href="https://github.com/UiloOrg/kit-sub-components">源码</DocLink> · <DocLink href="../reports/commons/sub-components.html">测试报告</DocLink> · <span class="component-coverage coverage-good">单元覆盖率 100% / E2E 覆盖率 100%</span></p>
+<p class="component-meta">通用 · <DocLink href="https://github.com/UiloOrg/kit-sub-components">源码</DocLink></p>
 
 ## 安装
 
@@ -9766,7 +9766,7 @@ mergeSubProps<T extends object>(subProps: Partial<T> | undefined, ownProps: T): 
 
 Uilo design tokens：颜色、间距、字体、圆角、阴影与主题变量，以 `--uilo-*` CSS 自定义属性导出。
 
-<p class="component-meta">通用 · <DocLink href="https://github.com/UiloOrg/kit-tokens">源码</DocLink> · <DocLink href="../reports/commons/tokens.html">测试报告</DocLink> · <span class="component-coverage coverage-good">单元覆盖率 100% / E2E 覆盖率 100%</span></p>
+<p class="component-meta">通用 · <DocLink href="https://github.com/UiloOrg/kit-tokens">源码</DocLink></p>
 
 ## 安装
 
@@ -9865,7 +9865,7 @@ applyTokens(tokens: TokenOverrides, root?: HTMLElement): (() => void)
 
 按当前响应式方案转换传入尺寸：布局输出 `calc(n * var(--uilo-unit))`（默认 1px），字号输出 `calc(n * var(--uilo-font-unit))`（默认 0.0625rem），不随触屏模式切换布局单位。
 
-<p class="component-meta">函数 · <DocLink href="https://github.com/UiloOrg/kit-unit">源码</DocLink> · <DocLink href="../reports/functions/unit.html">测试报告</DocLink> · <span class="component-coverage coverage-good">单元覆盖率 100% / E2E 覆盖率 100%</span></p>
+<p class="component-meta">函数 · <DocLink href="https://github.com/UiloOrg/kit-unit">源码</DocLink></p>
 
 ## 安装
 
@@ -9972,7 +9972,7 @@ toFontUnit(value: DesignSize, options?: FontUnitOptions): string
 
 包装一次异步点击 / 提交动作，提供并发去重与 `loading` 状态；不内置全局 toast 或 loading 单例。
 
-<p class="component-meta">组合式函数 · <DocLink href="https://github.com/UiloOrg/kit-use-async-action">源码</DocLink> · <DocLink href="../reports/hooks/use-async-action.html">测试报告</DocLink> · <span class="component-coverage coverage-good">单元覆盖率 100% / E2E 覆盖率 100%</span></p>
+<p class="component-meta">组合式函数 · <DocLink href="https://github.com/UiloOrg/kit-use-async-action">源码</DocLink></p>
 
 ## 安装
 
@@ -10024,7 +10024,7 @@ useAsyncAction<Args extends unknown[] = [], Result = unknown>(action: (...args: 
 
 统一受控与非受控状态，供 `v-model` 组件复用。
 
-<p class="component-meta">组合式函数 · <DocLink href="https://github.com/UiloOrg/kit-use-controllable-state">源码</DocLink> · <DocLink href="../reports/hooks/use-controllable-state.html">测试报告</DocLink> · <span class="component-coverage coverage-good">单元覆盖率 100% / E2E 覆盖率 100%</span></p>
+<p class="component-meta">组合式函数 · <DocLink href="https://github.com/UiloOrg/kit-use-controllable-state">源码</DocLink></p>
 
 ## 安装
 
@@ -10078,7 +10078,7 @@ useControllableState<T>(options: ControllableStateOptions<T>): ControllableState
 
 为组件生成稳定、可读、可用于 `label` / `aria-*` 关联的 id。
 
-<p class="component-meta">组合式函数 · <DocLink href="https://github.com/UiloOrg/kit-use-id">源码</DocLink> · <DocLink href="../reports/hooks/use-id.html">测试报告</DocLink> · <span class="component-coverage coverage-good">单元覆盖率 100% / E2E 覆盖率 100%</span></p>
+<p class="component-meta">组合式函数 · <DocLink href="https://github.com/UiloOrg/kit-use-id">源码</DocLink></p>
 
 ## 安装
 

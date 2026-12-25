@@ -1,7 +1,7 @@
 {
   "name": "@uilo/kit",
   "version": "1.0.0",
-  "description": "Uilo 前端能力套件聚合入口（组件 / hooks / functions / commons）",
+  "description": "Uilo frontend capability kit aggregate (components, hooks, functions and commons)",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

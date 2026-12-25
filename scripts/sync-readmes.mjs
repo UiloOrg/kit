@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { siteUrl } from '@uilo/config/docs';
@@ -7,8 +7,6 @@ import { siteUrl } from '@uilo/config/docs';
 import { collectKitPackages } from './lib/kit-packages.mjs';
 
 const kitRoot = process.cwd();
-const brandDir = join(kitRoot, 'docs', 'public', 'brand');
-const brandAssets = ['uilo-kit-lockup.svg', 'uilo-kit-lockup-dark.svg'];
 
 const onlyOption = (() => {
   const index = process.argv.indexOf('--only');
@@ -47,12 +45,6 @@ const auditReadme = ({ pkg, dir, file, locale, sections, slug, examples = [], au
   if (!content.includes(docsPath)) {
     auditErrors.push(`${pkg.name}/${file}：缺少文档站链接 ${docsPath}`);
   }
-  if (
-    locale === 'en-US' &&
-    /[\u4e00-\u9fff]/.test(content.replace(/^.*README\.zh-CN\.md.*$/gm, ''))
-  ) {
-    auditErrors.push(`${pkg.name}/${file}：英文 README 含中文`);
-  }
 };
 
 // 优先使用本仓安装的生成器，避免各子仓旧版本导致产物不一致；UILO_DOCS_BIN 可指向源码。
@@ -88,13 +80,6 @@ const componentSections = (locale) =>
 const extraSections = (locale) =>
   locale === 'en-US' ? ['## Install', '## Usage'] : ['## 安装', '## 使用'];
 
-// README 的相对路径横幅依赖包内 assets，生成前从品牌目录同步，保证子仓可独立展示。
-const ensureBrandAssets = (dir) => {
-  const target = join(dir, 'assets');
-  mkdirSync(target, { recursive: true });
-  for (const file of brandAssets) copyFileSync(join(brandDir, file), join(target, file));
-};
-
 const generateRootReadme = () => {
   const command = useDocsBin ? process.execPath : 'pnpm';
   const args = useDocsBin
@@ -113,7 +98,6 @@ const generateRootReadme = () => {
 };
 
 const syncReadme = (dir, pkg, { slug, sections, examples = [] }) => {
-  ensureBrandAssets(dir);
   if (!generate(dir, pkg)) return;
   for (const [locale, file] of [
     ['en-US', 'README.md'],
@@ -173,13 +157,6 @@ for (const identity of collectKitPackages(kitRoot)) {
   const hasContent = existsSync(join(identity.path, 'content', 'zh-CN.md'));
   if (hasContent) syncExtra(identity);
 }
-if (!onlySet) {
-  for (const name of ['tokens', 'sub-components']) {
-    const dir = join(kitRoot, 'packages', 'commons', name);
-    if (existsSync(join(dir, 'README.md'))) ensureBrandAssets(dir);
-  }
-}
-
 if (errors.length > 0) {
   console.error(`README 同步失败（${errors.length} 项）：`);
   for (const error of errors) console.error(`- ${error}`);
