@@ -72,7 +72,13 @@ const alias = async (): Promise<Record<string, string>> => {
         continue;
       }
       const pkg = JSON.parse(await readFile(join(dir, PACKAGE_JSON), 'utf8')) as { name: string };
-      pairs.push([`${pkg.name}/style.css`, join(dir, 'dist', 'index.css')]);
+      const styleFile =
+        pkg.name === '@uilo/kit-tokens'
+          ? join(root, 'packages', 'commons', 'tokens', 'src', 'styles', 'tokens.css')
+          : pkg.name === '@uilo/kit-style'
+            ? join(root, 'packages', 'commons', 'style', 'src', 'style.css')
+            : join(root, 'docs', '.vitepress', 'theme', 'empty.css');
+      pairs.push([`${pkg.name}/style.css`, styleFile]);
       pairs.push([pkg.name, entryFile]);
     }
   }
