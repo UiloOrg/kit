@@ -5,7 +5,7 @@ description: "Orchestrates loading, success and error states for async pages or 
 # UAsyncContent Async Content
 
 - Package: `@uilo/kit-async-content`
-- Since: 0.1.1
+- Since: 1.0.0
 - Docs: https://uiloorg.github.io/kit/components/async-content
 - Category: Feedback
 
@@ -354,3 +354,11 @@ Internal loading overlay configuration.
 | --------- | ------------------------------------ | ------- | ----------------------- |
 | `props?`  | `Partial<LoadingOverlayProps>`       | `—`     | Loading overlay props.  |
 | `events?` | `EventHandlers<LoadingOverlayEmits>` | `—`     | Loading overlay events. |
+
+#### `EventHandlers`
+
+```ts
+{
+  [K in keyof E]?: (...args: E[K] extends unknown[] ? E[K] : never) => void;
+}
+```

@@ -5,7 +5,7 @@ description: "自定义下拉选择器，支持本地筛选、远程搜索、多
 # USelect 选择器
 
 - 包：`@uilo/kit-select`
-- 起始版本：0.1.0
+- 起始版本：1.0.0
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/select
 - 分类：表单
 
@@ -530,3 +530,21 @@ string | number;
 | --------- | ---------------------------- | ------ | ---- |
 | `props?`  | `Partial<MobileDrawerProps>` | `—`    | —    |
 | `events?` | `EventHandlers<DrawerEmits>` | `—`    | —    |
+
+#### `EventHandlers`
+
+事件处理器映射：把 emits 声明转换为同名处理函数的可选集合。
+
+```ts
+{
+  [K in keyof E]?: (...args: E[K] extends unknown[] ? E[K] : never) => void;
+}
+```
+
+#### `OverlayTarget`
+
+浮层挂载目标：元素、选择器或 null（默认 overlay 容器）。
+
+```ts
+HTMLElement | string | null | undefined;
+```

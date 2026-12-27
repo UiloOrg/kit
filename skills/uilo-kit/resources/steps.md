@@ -5,7 +5,7 @@ description: "Show progress and status across a multi-step flow."
 # USteps Steps
 
 - Package: `@uilo/kit-steps`
-- Since: 0.1.0
+- Since: 1.0.0
 - Docs: https://uiloorg.github.io/kit/components/steps
 - Category: Navigation
 

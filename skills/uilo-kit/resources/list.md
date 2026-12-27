@@ -5,7 +5,7 @@ description: "Vertical content list with descriptions, icons, values, active ite
 # UList List
 
 - Package: `@uilo/kit-list`
-- Since: 0.1.0
+- Since: 1.0.0
 - Docs: https://uiloorg.github.io/kit/components/list
 - Category: Data
 
@@ -144,7 +144,7 @@ const items: ListItem[] = [
     key: 'create',
     title: 'Create app',
     description: 'Start from a template or blank project',
-    icon: '＋',
+    icon: '+',
     arrow: true,
   },
   {
@@ -158,7 +158,7 @@ const items: ListItem[] = [
     key: 'docs',
     title: 'Read the docs',
     description: 'Learn the integration and release flow',
-    icon: '＃',
+    icon: '#',
     arrow: true,
   },
 ];

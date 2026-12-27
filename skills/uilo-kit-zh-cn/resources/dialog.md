@@ -5,7 +5,7 @@ description: "模态对话框，支持尺寸、宽度覆盖、遮罩与 Esc 关�
 # UDialog 对话框
 
 - 包：`@uilo/kit-dialog`
-- 起始版本：0.1.0
+- 起始版本：1.0.0
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/dialog
 - 分类：浮层
 
@@ -503,6 +503,14 @@ const lastEvent = ref('');
 
 ### 类型定义
 
+#### `OverlayTarget`
+
+浮层挂载目标：元素、选择器或 null（默认 overlay 容器）。
+
+```ts
+HTMLElement | string | null | undefined;
+```
+
 #### `SubComponents`
 
 内部组件配置。
@@ -519,6 +527,16 @@ const lastEvent = ref('');
 | --------- | --------------------------- | ------ | ------------ |
 | `props?`  | `Partial<PopupProps>`       | `—`    | 弹层 props。 |
 | `events?` | `EventHandlers<PopupEmits>` | `—`    | 弹层事件。   |
+
+#### `EventHandlers`
+
+事件处理器映射：把 emits 声明转换为同名处理函数的可选集合。
+
+```ts
+{
+  [K in keyof E]?: (...args: E[K] extends unknown[] ? E[K] : never) => void;
+}
+```
 
 #### `DialogMessage`
 

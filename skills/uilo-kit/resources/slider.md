@@ -5,7 +5,7 @@ description: "Select a value along a continuous or discrete range with dual-thum
 # USlider Slider
 
 - Package: `@uilo/kit-slider`
-- Since: 0.1.0
+- Since: 1.0.0
 - Docs: https://uiloorg.github.io/kit/components/slider
 - Category: Form
 

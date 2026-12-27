@@ -5,7 +5,7 @@ description: "Consistent sizes, line heights, tones, and truncation for headings
 # UTypography Typography
 
 - Package: `@uilo/kit-typography`
-- Since: 0.2.0
+- Since: 1.0.0
 - Docs: https://uiloorg.github.io/kit/components/typography
 - Category: Basic
 

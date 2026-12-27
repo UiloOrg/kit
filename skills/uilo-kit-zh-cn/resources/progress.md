@@ -5,7 +5,7 @@ description: "展示任务完成进度，支持确定/不确定、条纹与格�
 # UProgress 进度条
 
 - 包：`@uilo/kit-progress`
-- 起始版本：0.1.0
+- 起始版本：1.0.0
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/progress
 - 分类：反馈
 

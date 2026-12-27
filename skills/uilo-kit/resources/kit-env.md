@@ -5,7 +5,7 @@ description: "Browser and container detection: mobile, iOS / Android, WeChat, El
 # @uilo/kit-env Environment
 
 - Package: `@uilo/kit-env`
-- Since: 0.1.3
+- Since: 1.0.0
 - Docs: https://uiloorg.github.io/kit/components/kit-env
 - Category: Functions
 
@@ -47,7 +47,7 @@ parseEnvInfo(userAgent: string, options?: ParseEnvOptions): EnvInfo
 | `userAgent` | `string`          | —       | —           |
 | `options?`  | `ParseEnvOptions` | `{}`    | —           |
 
-**Returns**：`EnvInfo`
+**Returns**: `EnvInfo`
 
 #### `getEnvInfo`
 
@@ -55,7 +55,7 @@ parseEnvInfo(userAgent: string, options?: ParseEnvOptions): EnvInfo
 getEnvInfo(): EnvInfo
 ```
 
-**Returns**：`EnvInfo`
+**Returns**: `EnvInfo`
 
 #### `isBrowser`
 
@@ -63,7 +63,7 @@ getEnvInfo(): EnvInfo
 isBrowser(): boolean
 ```
 
-**Returns**：`boolean`
+**Returns**: `boolean`
 
 #### `isElectron`
 
@@ -71,7 +71,7 @@ isBrowser(): boolean
 isElectron(): boolean
 ```
 
-**Returns**：`boolean`
+**Returns**: `boolean`
 
 #### `isMobile`
 
@@ -79,7 +79,7 @@ isElectron(): boolean
 isMobile(): boolean
 ```
 
-**Returns**：`boolean`
+**Returns**: `boolean`
 
 #### `isIOS`
 
@@ -87,7 +87,7 @@ isMobile(): boolean
 isIOS(): boolean
 ```
 
-**Returns**：`boolean`
+**Returns**: `boolean`
 
 #### `isAndroid`
 
@@ -95,7 +95,7 @@ isIOS(): boolean
 isAndroid(): boolean
 ```
 
-**Returns**：`boolean`
+**Returns**: `boolean`
 
 #### `isWeChat`
 
@@ -103,7 +103,7 @@ isAndroid(): boolean
 isWeChat(): boolean
 ```
 
-**Returns**：`boolean`
+**Returns**: `boolean`
 
 #### `isStandalone`
 
@@ -111,7 +111,7 @@ isWeChat(): boolean
 isStandalone(): boolean
 ```
 
-**Returns**：`boolean`
+**Returns**: `boolean`
 
 #### `getQueryParam`
 
@@ -124,7 +124,7 @@ getQueryParam(name: string, search?: string): string | null
 | `name`    | `string` | —       | —           |
 | `search?` | `string` | —       | —           |
 
-**Returns**：`string | null`
+**Returns**: `string | null`
 
 ### Type definitions
 

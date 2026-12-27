@@ -5,7 +5,7 @@ description: "Uilo 前端全局配置：应用级配置实例、Provider 子作�
 # @uilo/kit-config 全局配置
 
 - 包：`@uilo/kit-config`
-- 起始版本：0.1.4
+- 起始版本：1.0.0
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/kit-config
 - 分类：通用
 

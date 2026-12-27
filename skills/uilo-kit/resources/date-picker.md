@@ -5,7 +5,7 @@ description: "Pick a date, month, year or quarter with range selection, single-m
 # UDatePicker Date Picker
 
 - Package: `@uilo/kit-date-picker`
-- Since: 0.1.0
+- Since: 1.0.0
 - Docs: https://uiloorg.github.io/kit/components/date-picker
 - Category: Form
 

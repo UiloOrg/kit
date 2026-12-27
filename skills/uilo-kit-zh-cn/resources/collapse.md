@@ -5,7 +5,7 @@ description: "按组收起与展开内容，支持手风琴、受控展开、禁
 # UCollapse 折叠面板
 
 - 包：`@uilo/kit-collapse`
-- 起始版本：0.2.0
+- 起始版本：1.0.0
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/collapse
 - 分类：布局
 

@@ -5,7 +5,7 @@ description: "Image avatar with text fallback, sizes, shapes and presence."
 # UAvatar Avatar
 
 - Package: `@uilo/kit-avatar`
-- Since: 0.1.0
+- Since: 1.0.0
 - Docs: https://uiloorg.github.io/kit/components/avatar
 - Category: Basic
 

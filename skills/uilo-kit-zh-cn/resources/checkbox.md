@@ -5,7 +5,7 @@ description: "布尔选择控件，支持半选、只读、尺寸、原生表单
 # UCheckbox 复选框
 
 - 包：`@uilo/kit-checkbox`
-- 起始版本：0.1.0
+- 起始版本：1.0.0
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/checkbox
 - 分类：表单
 

@@ -5,7 +5,7 @@ description: "复制与读取系统剪贴板：优先使用异步 Clipboard API�
 # @uilo/kit-clipboard 剪贴板
 
 - 包：`@uilo/kit-clipboard`
-- 起始版本：0.1.3
+- 起始版本：1.0.0
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/kit-clipboard
 - 分类：函数
 

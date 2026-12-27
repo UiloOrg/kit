@@ -5,7 +5,7 @@ description: "Uilo 的 design tokens：颜色、间距、字号、圆角、阴�
 # @uilo/kit-tokens 设计变量
 
 - 包：`@uilo/kit-tokens`
-- 起始版本：0.1.4
+- 起始版本：1.0.0
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/kit-tokens
 - 分类：通用
 

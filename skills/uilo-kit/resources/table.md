@@ -5,7 +5,7 @@ description: "Lightweight data table with column widths, alignment, truncation, 
 # UTable Table
 
 - Package: `@uilo/kit-table`
-- Since: 0.1.0
+- Since: 1.0.0
 - Docs: https://uiloorg.github.io/kit/components/table
 - Category: Data
 

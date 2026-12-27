@@ -5,7 +5,7 @@ description: "触发器展开的操作菜单，支持分组、键盘导航、自
 # UDropdown 下拉菜单
 
 - 包：`@uilo/kit-dropdown`
-- 起始版本：0.1.0
+- 起始版本：1.0.0
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/dropdown
 - 分类：浮层
 
@@ -179,6 +179,14 @@ const items: DropdownItem[] = [
 | `item`    | `item: DropdownItem`<br>`index: number` | 自定义单个菜单项内容；作用域提供当前项与索引。 |
 
 ### 类型定义
+
+#### `OverlayTarget`
+
+浮层挂载目标：元素、选择器或 null（默认 overlay 容器）。
+
+```ts
+HTMLElement | string | null | undefined;
+```
 
 #### `DropdownItem`
 

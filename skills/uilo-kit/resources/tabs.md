@@ -5,7 +5,7 @@ description: "Switch between peer panels with controlled and uncontrolled modes,
 # UTabs Tabs
 
 - Package: `@uilo/kit-tabs`
-- Since: 0.1.0
+- Since: 1.0.0
 - Docs: https://uiloorg.github.io/kit/components/tabs
 - Category: Layout
 
@@ -308,3 +308,11 @@ Internal sticky configuration.
 | --------- | ---------------------------- | ------- | ---------------------------------------------------------------- |
 | `props?`  | `Partial<StickyProps>`       | `—`     | Sticky props; `offsetTop` and `disabled` are controlled by tabs. |
 | `events?` | `EventHandlers<StickyEmits>` | `—`     | Sticky events.                                                   |
+
+#### `EventHandlers`
+
+```ts
+{
+  [K in keyof E]?: (...args: E[K] extends unknown[] ? E[K] : never) => void;
+}
+```

@@ -5,7 +5,7 @@ description: "Wraps an async click / submit action with concurrency deduplicatio
 # @uilo/kit-use-async-action Async action
 
 - Package: `@uilo/kit-use-async-action`
-- Since: 0.1.3
+- Since: 1.0.0
 - Docs: https://uiloorg.github.io/kit/components/kit-use-async-action
 - Category: Hooks
 
@@ -109,7 +109,7 @@ useAsyncAction<Args extends unknown[] = [], Result = unknown>(action: (...args: 
 | `action`   | `(...args: Args) => Promise<Result>` | —       | —           |
 | `options?` | `AsyncActionOptions`                 | `{}`    | —           |
 
-**Returns**：`UseAsyncActionReturn<Args, Result>`
+**Returns**: `UseAsyncActionReturn<Args, Result>`
 
 ### Type definitions
 

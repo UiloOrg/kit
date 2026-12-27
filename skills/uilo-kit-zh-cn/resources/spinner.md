@@ -5,7 +5,7 @@ description: "不确定进度的加载指示。"
 # USpinner 加载指示
 
 - 包：`@uilo/kit-spinner`
-- 起始版本：0.1.0
+- 起始版本：1.0.0
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/spinner
 - 分类：反馈
 

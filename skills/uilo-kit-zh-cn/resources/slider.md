@@ -5,7 +5,7 @@ description: "在连续或离散区间内选择数值，支持双滑块范围、
 # USlider 滑块
 
 - 包：`@uilo/kit-slider`
-- 起始版本：0.1.0
+- 起始版本：1.0.0
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/slider
 - 分类：表单
 

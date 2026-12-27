@@ -5,7 +5,7 @@ description: "A single radio option with controlled and uncontrolled state, read
 # URadio Radio
 
 - Package: `@uilo/kit-radio`
-- Since: 0.1.0
+- Since: 1.0.0
 - Docs: https://uiloorg.github.io/kit/components/radio
 - Category: Form
 

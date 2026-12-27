@@ -5,7 +5,7 @@ description: "Global frontend configuration for Uilo: application config instanc
 # @uilo/kit-config Global config
 
 - Package: `@uilo/kit-config`
-- Since: 0.1.4
+- Since: 1.0.0
 - Docs: https://uiloorg.github.io/kit/components/kit-config
 - Category: Commons
 
@@ -176,7 +176,7 @@ createUiloConfig(initial?: UiloConfigPatch, options?: UiloConfigOptions): UiloCo
 | `initial?` | `UiloConfigPatch`   | `{}`    | —           |
 | `options?` | `UiloConfigOptions` | `{}`    | —           |
 
-**Returns**：`UiloConfigApi`
+**Returns**: `UiloConfigApi`
 
 #### `useUiloConfig`
 
@@ -184,7 +184,7 @@ createUiloConfig(initial?: UiloConfigPatch, options?: UiloConfigOptions): UiloCo
 useUiloConfig(): UiloConfigApi
 ```
 
-**Returns**：`UiloConfigApi`
+**Returns**: `UiloConfigApi`
 
 #### `mergeComponentDefault`
 
@@ -197,7 +197,7 @@ mergeComponentDefault(base: UiloComponentDefault | undefined, overrides: UiloCom
 | `base`      | `UiloComponentDefault \| undefined` | —       | —           |
 | `overrides` | `UiloComponentDefault \| undefined` | —       | —           |
 
-**Returns**：`UiloComponentDefault`
+**Returns**: `UiloComponentDefault`
 
 #### `mergeComponentDefaults`
 
@@ -210,7 +210,7 @@ mergeComponentDefaults(base?: UiloComponentDefaults, overrides?: UiloComponentDe
 | `base?`      | `UiloComponentDefaults` | `{}`    | —           |
 | `overrides?` | `UiloComponentDefaults` | `{}`    | —           |
 
-**Returns**：`UiloComponentDefaults`
+**Returns**: `UiloComponentDefaults`
 
 #### `mergeConfig`
 
@@ -223,7 +223,7 @@ mergeConfig(base: UiloConfig, overrides?: UiloConfigPatch): UiloConfig
 | `base`       | `UiloConfig`      | —       | —           |
 | `overrides?` | `UiloConfigPatch` | `{}`    | —           |
 
-**Returns**：`UiloConfig`
+**Returns**: `UiloConfig`
 
 #### `resolveSize`
 
@@ -236,7 +236,7 @@ resolveSize<T extends string>(size: string, allowed: readonly T[]): T
 | `size`    | `string`       | —       | —           |
 | `allowed` | `readonly T[]` | —       | —           |
 
-**Returns**：`T`
+**Returns**: `T`
 
 #### `useUiloLocale`
 
@@ -244,7 +244,7 @@ resolveSize<T extends string>(size: string, allowed: readonly T[]): T
 useUiloLocale();
 ```
 
-**Returns**：`void`
+**Returns**: `void`
 
 #### `useComponentSize`
 
@@ -258,7 +258,7 @@ useComponentSize<T extends string>(props: { size?: string | undefined }, allowed
 | `allowed`        | `readonly T[]`                   | —       | —           |
 | `componentName?` | `string`                         | —       | —           |
 
-**Returns**：`ComputedRef<T>`
+**Returns**: `ComputedRef<T>`
 
 #### `useComponentDefaults`
 
@@ -270,7 +270,7 @@ useComponentDefaults<K extends string>(name: K): ComputedRef<ComponentDefaultByN
 | --------- | ---- | ------- | ----------- |
 | `name`    | `K`  | —       | —           |
 
-**Returns**：`ComputedRef<ComponentDefaultByName<K> | undefined>`
+**Returns**: `ComputedRef<ComponentDefaultByName<K> | undefined>`
 
 #### `useMobileMode`
 
@@ -282,7 +282,7 @@ useMobileMode(mode?: () => MobileMode | undefined): ComputedRef<MobileMode>
 | --------- | ------------------------------- | ------- | ----------- |
 | `mode?`   | `() => MobileMode \| undefined` | —       | —           |
 
-**Returns**：`ComputedRef<MobileMode>`
+**Returns**: `ComputedRef<MobileMode>`
 
 #### `useComponentProps`
 
@@ -295,7 +295,7 @@ useComponentProps<P extends object>(name: string, props: P): P
 | `name`    | `string` | —       | —           |
 | `props`   | `P`      | —       | —           |
 
-**Returns**：`P`
+**Returns**: `P`
 
 #### `useComponentEvents`
 
@@ -307,7 +307,7 @@ useComponentEvents<K extends string>(name: K)
 | --------- | ---- | ------- | ----------- |
 | `name`    | `K`  | —       | —           |
 
-**Returns**：`void`
+**Returns**: `void`
 
 #### `useComponentSlots`
 
@@ -319,7 +319,7 @@ useComponentSlots<K extends string>(name: K)
 | --------- | ---- | ------- | ----------- |
 | `name`    | `K`  | —       | —           |
 
-**Returns**：`void`
+**Returns**: `void`
 
 #### `readInputMode`
 
@@ -327,7 +327,7 @@ useComponentSlots<K extends string>(name: K)
 readInputMode(): InputMode
 ```
 
-**Returns**：`InputMode`
+**Returns**: `InputMode`
 
 #### `useInputMode`
 
@@ -335,7 +335,7 @@ readInputMode(): InputMode
 useInputMode(): Readonly<Ref<InputMode>>
 ```
 
-**Returns**：`Readonly<Ref<InputMode>>`
+**Returns**: `Readonly<Ref<InputMode>>`
 
 ### Variables
 

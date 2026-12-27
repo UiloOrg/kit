@@ -5,7 +5,7 @@ description: "Placeholder skeleton while loading. Use the `@uilo/cli-skeleton` C
 # USkeleton Skeleton
 
 - Package: `@uilo/kit-skeleton`
-- Since: 0.1.0
+- Since: 1.0.0
 - Docs: https://uiloorg.github.io/kit/components/skeleton
 - Category: Feedback
 

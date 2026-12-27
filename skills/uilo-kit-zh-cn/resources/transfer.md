@@ -5,7 +5,7 @@ description: "在两个列表之间移动选项，支持搜索命中高亮与自
 # UTransfer 穿梭框
 
 - 包：`@uilo/kit-transfer`
-- 起始版本：0.1.0
+- 起始版本：1.0.0
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/transfer
 - 分类：表单
 
@@ -969,3 +969,13 @@ string | number;
 | -------- | ------------------------------------------- | ------ | ---- |
 | `props?` | `Partial<IconProps>`                        | `—`    | —    |
 | `slots?` | `{     default?: IconSlots['default'];   }` | `—`    | —    |
+
+#### `EventHandlers`
+
+事件处理器映射：把 emits 声明转换为同名处理函数的可选集合。
+
+```ts
+{
+  [K in keyof E]?: (...args: E[K] extends unknown[] ? E[K] : never) => void;
+}
+```

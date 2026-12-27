@@ -5,7 +5,7 @@ description: "图片轮播：自动播放、循环、指示器、箭头、悬停
 # UCarousel 轮播
 
 - 包：`@uilo/kit-carousel`
-- 起始版本：0.1.0
+- 起始版本：1.0.0
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/carousel
 - 分类：数据
 

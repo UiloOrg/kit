@@ -5,7 +5,7 @@ description: "Panel sliding from any edge with custom sizes, modal toggle, heade
 # UDrawer Drawer
 
 - Package: `@uilo/kit-drawer`
-- Since: 0.1.0
+- Since: 1.0.0
 - Docs: https://uiloorg.github.io/kit/components/drawer
 - Category: Overlay
 
@@ -732,4 +732,4 @@ Resolve the mobile panel surface. The drawer defaults and global config live in 
 | ---------- | ------------------------ | ------- | ----------- |
 | `options?` | `UseMobileDrawerOptions` | `{}`    | —           |
 
-**Returns**：`void`
+**Returns**: `void`

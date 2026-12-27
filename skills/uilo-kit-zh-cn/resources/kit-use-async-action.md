@@ -5,7 +5,7 @@ description: "包装一次异步点击 / 提交动作，提供并发去重与 `l
 # @uilo/kit-use-async-action 异步动作
 
 - 包：`@uilo/kit-use-async-action`
-- 起始版本：0.1.3
+- 起始版本：1.0.0
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/kit-use-async-action
 - 分类：组合式函数
 

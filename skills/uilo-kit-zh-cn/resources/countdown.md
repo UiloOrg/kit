@@ -5,7 +5,7 @@ description: "按目标时间计算剩余或已用时间，支持天数/时分�
 # UCountdown 倒计时
 
 - 包：`@uilo/kit-countdown`
-- 起始版本：0.1.0
+- 起始版本：1.0.0
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/countdown
 - 分类：数据
 

@@ -5,7 +5,7 @@ description: "Horizontal or vertical bar that holds actions."
 # UToolbar Toolbar
 
 - Package: `@uilo/kit-toolbar`
-- Since: 0.1.0
+- Since: 1.0.0
 - Docs: https://uiloorg.github.io/kit/components/toolbar
 - Category: Layout
 

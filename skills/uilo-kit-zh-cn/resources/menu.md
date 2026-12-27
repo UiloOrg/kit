@@ -5,7 +5,7 @@ description: "导航菜单，支持纵向/水平排列、折叠图标模式、�
 # UMenu 菜单
 
 - 包：`@uilo/kit-menu`
-- 起始版本：0.1.0
+- 起始版本：1.0.0
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/menu
 - 分类：导航
 

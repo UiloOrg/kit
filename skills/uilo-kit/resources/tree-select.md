@@ -5,7 +5,7 @@ description: "Select one or more nodes from hierarchical data with search, path 
 # UTreeSelect Tree Select
 
 - Package: `@uilo/kit-tree-select`
-- Since: 0.1.0
+- Since: 1.0.0
 - Docs: https://uiloorg.github.io/kit/components/tree-select
 - Category: Form
 
@@ -1190,3 +1190,35 @@ Internal tag configuration.
 | --------- | ------------------------- | ------- | ----------- |
 | `props?`  | `Partial<TagProps>`       | `—`     | —           |
 | `events?` | `EventHandlers<TagEmits>` | `—`     | —           |
+
+#### `EventHandlers`
+
+```ts
+{
+  [K in keyof E]?: (...args: E[K] extends unknown[] ? E[K] : never) => void;
+}
+```
+
+#### `OverlayTarget`
+
+Overlay target: element, selector, or null for the default overlay container.
+
+```ts
+HTMLElement | string | null | undefined;
+```
+
+#### `Placement`
+
+Legacy side type kept for compatibility.
+
+```ts
+AnchorSide;
+```
+
+#### `AnchorSide`
+
+Side of the floating layer relative to its trigger.
+
+```ts
+'top' | 'bottom' | 'left' | 'right';
+```

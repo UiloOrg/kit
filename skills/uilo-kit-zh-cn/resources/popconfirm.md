@@ -5,7 +5,7 @@ description: "在触发元素旁就地确认操作，替代系统原生 confirm�
 # UPopconfirm 气泡确认
 
 - 包：`@uilo/kit-popconfirm`
-- 起始版本：0.2.0
+- 起始版本：1.0.0
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/popconfirm
 - 分类：浮层
 
@@ -246,10 +246,34 @@ const startLoading = (): void => {
 'warning' | 'danger' | 'info' | 'none';
 ```
 
+#### `Placement`
+
+旧版方向类型，保留以兼容既有调用。
+
+```ts
+AnchorSide;
+```
+
 #### `PopconfirmTrigger`
 
 触发方式。
 
 ```ts
 'click' | 'manual';
+```
+
+#### `OverlayTarget`
+
+浮层挂载目标：元素、选择器或 null（默认 overlay 容器）。
+
+```ts
+HTMLElement | string | null | undefined;
+```
+
+#### `AnchorSide`
+
+浮层相对触发元素的方向。
+
+```ts
+'top' | 'bottom' | 'left' | 'right';
 ```

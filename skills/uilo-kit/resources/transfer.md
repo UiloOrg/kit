@@ -5,7 +5,7 @@ description: "Move options between two lists with search highlighting and custom
 # UTransfer Transfer
 
 - Package: `@uilo/kit-transfer`
-- Since: 0.1.0
+- Since: 1.0.0
 - Docs: https://uiloorg.github.io/kit/components/transfer
 - Category: Form
 
@@ -971,3 +971,11 @@ Internal icon configuration.
 | -------- | ------------------------------------------- | ------- | ----------- |
 | `props?` | `Partial<IconProps>`                        | `—`     | —           |
 | `slots?` | `{     default?: IconSlots['default'];   }` | `—`     | —           |
+
+#### `EventHandlers`
+
+```ts
+{
+  [K in keyof E]?: (...args: E[K] extends unknown[] ? E[K] : never) => void;
+}
+```

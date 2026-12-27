@@ -5,7 +5,7 @@ description: "展示多步骤流程的当前进度与状态。"
 # USteps 步骤条
 
 - 包：`@uilo/kit-steps`
-- 起始版本：0.1.0
+- 起始版本：1.0.0
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/steps
 - 分类：导航
 

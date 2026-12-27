@@ -5,7 +5,7 @@ description: "Display read-only label-value pairs with columns, borders, horizon
 # UDescriptions Descriptions
 
 - Package: `@uilo/kit-descriptions`
-- Since: 0.2.0
+- Since: 1.0.0
 - Docs: https://uiloorg.github.io/kit/components/descriptions
 - Category: Data
 

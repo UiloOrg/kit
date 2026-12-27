@@ -5,7 +5,7 @@ description: "Displays empty, info, warning, error, success and loading states w
 # UResult Result
 
 - Package: `@uilo/kit-result`
-- Since: 0.1.0
+- Since: 1.0.0
 - Docs: https://uiloorg.github.io/kit/components/result
 - Category: Feedback
 

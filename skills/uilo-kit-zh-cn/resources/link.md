@@ -5,7 +5,7 @@ description: "链接组件：支持普通地址与站内路由跳转（经 kit-n
 # ULink 链接
 
 - 包：`@uilo/kit-link`
-- 起始版本：0.1.0
+- 起始版本：1.0.0
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/link
 - 分类：基础
 

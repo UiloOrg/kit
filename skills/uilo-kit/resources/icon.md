@@ -5,7 +5,7 @@ description: "Icon container with consistent sizing and accessibility, bundling 
 # UIcon Icon
 
 - Package: `@uilo/kit-icon`
-- Since: 0.1.1
+- Since: 1.0.0
 - Docs: https://uiloorg.github.io/kit/components/icon
 - Category: Basic
 
@@ -376,7 +376,7 @@ createIcon(name: string, paths: readonly string[]): Component
 | `name`    | `string`            | —       | —           |
 | `paths`   | `readonly string[]` | —       | —           |
 
-**Returns**：`Component`
+**Returns**: `Component`
 
 ### Variables
 

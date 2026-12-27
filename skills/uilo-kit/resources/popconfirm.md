@@ -5,7 +5,7 @@ description: "Confirm an action inline next to its trigger instead of a native c
 # UPopconfirm Popconfirm
 
 - Package: `@uilo/kit-popconfirm`
-- Since: 0.2.0
+- Since: 1.0.0
 - Docs: https://uiloorg.github.io/kit/components/popconfirm
 - Category: Overlay
 
@@ -246,10 +246,34 @@ Icon type.
 'warning' | 'danger' | 'info' | 'none';
 ```
 
+#### `Placement`
+
+Legacy side type kept for compatibility.
+
+```ts
+AnchorSide;
+```
+
 #### `PopconfirmTrigger`
 
 Trigger mode.
 
 ```ts
 'click' | 'manual';
+```
+
+#### `OverlayTarget`
+
+Overlay target: element, selector, or null for the default overlay container.
+
+```ts
+HTMLElement | string | null | undefined;
+```
+
+#### `AnchorSide`
+
+Side of the floating layer relative to its trigger.
+
+```ts
+'top' | 'bottom' | 'left' | 'right';
 ```

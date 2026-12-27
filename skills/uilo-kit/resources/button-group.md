@@ -5,7 +5,7 @@ description: "Adjacent buttons sharing borders and corner radius."
 # UButtonGroup Button Group
 
 - Package: `@uilo/kit-button-group`
-- Since: 0.1.0
+- Since: 1.0.0
 - Docs: https://uiloorg.github.io/kit/components/button-group
 - Category: Basic
 
@@ -140,3 +140,17 @@ import { UButtonGroup } from '@uilo/kit-button-group';
 | Slot      | Payload | Description |
 | --------- | ------- | ----------- |
 | `default` | —       | Buttons.    |
+
+### Type definitions
+
+#### `ButtonGroupSize`
+
+```ts
+'sm' | 'md' | 'lg';
+```
+
+#### `ButtonGroupVariant`
+
+```ts
+'primary' | 'secondary' | 'ghost' | 'danger';
+```

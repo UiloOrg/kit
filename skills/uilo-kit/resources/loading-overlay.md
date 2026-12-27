@@ -5,7 +5,7 @@ description: "Full-screen loading overlay with delay, minimum duration, scroll l
 # ULoadingOverlay Loading overlay
 
 - Package: `@uilo/kit-loading-overlay`
-- Since: 0.1.1
+- Since: 1.0.0
 - Docs: https://uiloorg.github.io/kit/components/loading-overlay
 - Category: Feedback
 
@@ -271,4 +271,4 @@ showLoadingOverlay(props?: Props): ImperativeHandle<Props>
 | --------- | ------- | ------- | ----------- |
 | `props?`  | `Props` | `{}`    | —           |
 
-**Returns**：`ImperativeHandle<Props>`
+**Returns**: `ImperativeHandle<Props>`

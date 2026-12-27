@@ -5,7 +5,7 @@ description: "Centered loading block that does not lock scrolling or auto-dismis
 # ULoadingBlock Loading block
 
 - Package: `@uilo/kit-loading-block`
-- Since: 0.1.1
+- Since: 1.0.0
 - Docs: https://uiloorg.github.io/kit/components/loading-block
 - Category: Feedback
 
@@ -157,4 +157,4 @@ showLoadingBlock(props?: Props): ImperativeHandle<Props>
 | --------- | ------- | ------- | ----------- |
 | `props?`  | `Props` | `{}`    | —           |
 
-**Returns**：`ImperativeHandle<Props>`
+**Returns**: `ImperativeHandle<Props>`

@@ -5,7 +5,7 @@ description: "层级数据的展开、选择与勾选，支持父子联动、键
 # UTree 树
 
 - 包：`@uilo/kit-tree`
-- 起始版本：0.1.0
+- 起始版本：1.0.0
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/tree
 - 分类：数据
 

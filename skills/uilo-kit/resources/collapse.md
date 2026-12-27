@@ -5,7 +5,7 @@ description: "Group content into collapsible panels with accordion mode, control
 # UCollapse Collapse
 
 - Package: `@uilo/kit-collapse`
-- Since: 0.2.0
+- Since: 1.0.0
 - Docs: https://uiloorg.github.io/kit/components/collapse
 - Category: Layout
 

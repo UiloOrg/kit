@@ -5,7 +5,7 @@ description: "Type to suggest and select options with local or remote data, cust
 # UAutoComplete Auto Complete
 
 - Package: `@uilo/kit-auto-complete`
-- Since: 0.1.0
+- Since: 1.0.0
 - Docs: https://uiloorg.github.io/kit/components/auto-complete
 - Category: Form
 
@@ -932,6 +932,22 @@ Internal component configuration.
 | `input?`   | `AutoCompleteInputPart`   | `—`     | Internal input.  |
 | `popover?` | `AutoCompletePopoverPart` | `—`     | Desktop popover. |
 
+#### `OverlayTarget`
+
+Overlay target: element, selector, or null for the default overlay container.
+
+```ts
+HTMLElement | string | null | undefined;
+```
+
+#### `Placement`
+
+Legacy side type kept for compatibility.
+
+```ts
+AnchorSide;
+```
+
 #### `AutoCompleteInputPart`
 
 Internal input configuration.
@@ -950,3 +966,19 @@ Internal popover configuration.
 | --------- | ----------------------------- | ------- | --------------- |
 | `props?`  | `Partial<PopoverProps>`       | `—`     | Popover props.  |
 | `events?` | `EventHandlers<PopoverEmits>` | `—`     | Popover events. |
+
+#### `AnchorSide`
+
+Side of the floating layer relative to its trigger.
+
+```ts
+'top' | 'bottom' | 'left' | 'right';
+```
+
+#### `EventHandlers`
+
+```ts
+{
+  [K in keyof E]?: (...args: E[K] extends unknown[] ? E[K] : never) => void;
+}
+```

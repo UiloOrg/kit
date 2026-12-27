@@ -5,7 +5,7 @@ description: "在同一个面板内组合日历与时间列选择日期时间，
 # UDateTimePicker 日期时间选择器
 
 - 包：`@uilo/kit-date-time-picker`
-- 起始版本：0.1.0
+- 起始版本：1.0.0
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/date-time-picker
 - 分类：表单
 
@@ -965,3 +965,37 @@ Date | null;
 | --------- | --------------------------------- | ------ | -------------- |
 | `props?`  | `Partial<TimeColumnsProps>`       | `—`    | 时间列 props。 |
 | `events?` | `EventHandlers<TimeColumnsEmits>` | `—`    | 时间列事件。   |
+
+#### `EventHandlers`
+
+事件处理器映射：把 emits 声明转换为同名处理函数的可选集合。
+
+```ts
+{
+  [K in keyof E]?: (...args: E[K] extends unknown[] ? E[K] : never) => void;
+}
+```
+
+#### `OverlayTarget`
+
+浮层挂载目标：元素、选择器或 null（默认 overlay 容器）。
+
+```ts
+HTMLElement | string | null | undefined;
+```
+
+#### `Placement`
+
+旧版方向类型，保留以兼容既有调用。
+
+```ts
+AnchorSide;
+```
+
+#### `AnchorSide`
+
+浮层相对触发元素的方向。
+
+```ts
+'top' | 'bottom' | 'left' | 'right';
+```

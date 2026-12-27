@@ -5,7 +5,7 @@ description: "Page-level semantic notice with icons, actions, dismissible lifecy
 # UAlert Alert
 
 - Package: `@uilo/kit-alert`
-- Since: 0.1.0
+- Since: 1.0.0
 - Docs: https://uiloorg.github.io/kit/components/alert
 - Category: Feedback
 

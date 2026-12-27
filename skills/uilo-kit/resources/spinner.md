@@ -5,7 +5,7 @@ description: "Indeterminate loading indicator."
 # USpinner Spinner
 
 - Package: `@uilo/kit-spinner`
-- Since: 0.1.0
+- Since: 1.0.0
 - Docs: https://uiloorg.github.io/kit/components/spinner
 - Category: Feedback
 

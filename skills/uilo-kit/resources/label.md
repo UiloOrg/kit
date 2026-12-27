@@ -5,7 +5,7 @@ description: "Label for a form field."
 # ULabel Label
 
 - Package: `@uilo/kit-label`
-- Since: 0.1.0
+- Since: 1.0.0
 - Docs: https://uiloorg.github.io/kit/components/label
 - Category: Form
 

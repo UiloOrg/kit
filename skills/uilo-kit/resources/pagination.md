@@ -5,7 +5,7 @@ description: "Page navigation with layout composition, total count, page size se
 # UPagination Pagination
 
 - Package: `@uilo/kit-pagination`
-- Since: 0.1.0
+- Since: 1.0.0
 - Docs: https://uiloorg.github.io/kit/components/pagination
 - Category: Navigation
 

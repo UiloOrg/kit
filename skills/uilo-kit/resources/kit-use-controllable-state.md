@@ -5,7 +5,7 @@ description: "Unified controlled and uncontrolled state for `v-model` components
 # @uilo/kit-use-controllable-state Controllable state
 
 - Package: `@uilo/kit-use-controllable-state`
-- Since: 0.1.3
+- Since: 1.0.0
 - Docs: https://uiloorg.github.io/kit/components/kit-use-controllable-state
 - Category: Hooks
 
@@ -129,7 +129,7 @@ useControllableState<T>(options: ControllableStateOptions<T>): ControllableState
 | --------- | ----------------------------- | ------- | ----------- |
 | `options` | `ControllableStateOptions<T>` | —       | —           |
 
-**Returns**：`ControllableState<T>`
+**Returns**: `ControllableState<T>`
 
 ### Type definitions
 

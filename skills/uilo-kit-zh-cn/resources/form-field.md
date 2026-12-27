@@ -5,7 +5,7 @@ description: "标签、提示、错误与控件的组合容器。"
 # UFormField 表单字段
 
 - 包：`@uilo/kit-form-field`
-- 起始版本：0.1.0
+- 起始版本：1.0.0
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/form-field
 - 分类：表单
 
@@ -230,3 +230,21 @@ const callback = ref('');
 | `default` | `describedBy: string`<br>`labelledBy: string`<br>`invalid: boolean`<br>`required: boolean`<br>`disabled: boolean` | 表单控件；作用域提供可访问性关联值。        |
 | `label`   | —                                                                                                                 | 自定义标签内容，替代 label 文本。           |
 | `message` | —                                                                                                                 | 自定义提示/错误内容，替代 hint/error 文本。 |
+
+### 类型定义
+
+#### `FormLabelPosition`
+
+表单标签位置：上下、左右、行内。
+
+```ts
+'top' | 'left' | 'inline';
+```
+
+#### `FormLabelAlign`
+
+表单标签对齐方式。
+
+```ts
+'left' | 'right';
+```

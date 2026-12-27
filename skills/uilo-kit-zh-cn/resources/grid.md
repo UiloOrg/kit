@@ -5,7 +5,7 @@ description: "24 栏响应式网格：行控制间距、对齐与换行，列控
 # UGrid 网格布局
 
 - 包：`@uilo/kit-grid`
-- 起始版本：0.1.0
+- 起始版本：1.0.0
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/grid
 - 分类：布局
 

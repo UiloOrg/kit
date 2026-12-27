@@ -5,7 +5,7 @@ description: "Navigation menu with vertical/horizontal orientation, collapsed ic
 # UMenu Menu
 
 - Package: `@uilo/kit-menu`
-- Since: 0.1.0
+- Since: 1.0.0
 - Docs: https://uiloorg.github.io/kit/components/menu
 - Category: Navigation
 

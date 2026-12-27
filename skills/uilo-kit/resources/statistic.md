@@ -5,7 +5,7 @@ description: "Highlight key metrics with grouping, precision, prefix/suffix, tre
 # UStatistic Statistic
 
 - Package: `@uilo/kit-statistic`
-- Since: 0.2.0
+- Since: 1.0.0
 - Docs: https://uiloorg.github.io/kit/components/statistic
 - Category: Data
 

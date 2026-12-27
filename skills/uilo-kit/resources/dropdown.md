@@ -5,7 +5,7 @@ description: "Action menu expanded from a trigger with groups, keyboard navigati
 # UDropdown Dropdown
 
 - Package: `@uilo/kit-dropdown`
-- Since: 0.1.0
+- Since: 1.0.0
 - Docs: https://uiloorg.github.io/kit/components/dropdown
 - Category: Overlay
 
@@ -179,6 +179,14 @@ const items: DropdownItem[] = [
 | `item`    | `item: DropdownItem`<br>`index: number` | Custom menu item content; the scope provides the current item and index. |
 
 ### Type definitions
+
+#### `OverlayTarget`
+
+Overlay target: element, selector, or null for the default overlay container.
+
+```ts
+HTMLElement | string | null | undefined;
+```
 
 #### `DropdownItem`
 

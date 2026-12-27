@@ -5,7 +5,7 @@ description: "Shows the hierarchy path to the current page."
 # UBreadcrumb Breadcrumb
 
 - Package: `@uilo/kit-breadcrumb`
-- Since: 0.1.0
+- Since: 1.0.0
 - Docs: https://uiloorg.github.io/kit/components/breadcrumb
 - Category: Navigation
 

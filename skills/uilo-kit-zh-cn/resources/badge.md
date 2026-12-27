@@ -5,7 +5,7 @@ description: "状态与分类标签，支持圆点模式。"
 # UBadge 徽标
 
 - 包：`@uilo/kit-badge`
-- 起始版本：0.1.0
+- 起始版本：1.0.0
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/badge
 - 分类：基础
 

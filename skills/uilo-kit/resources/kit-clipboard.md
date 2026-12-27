@@ -5,7 +5,7 @@ description: "Copy and read the system clipboard: prefers the async Clipboard AP
 # @uilo/kit-clipboard Clipboard
 
 - Package: `@uilo/kit-clipboard`
-- Since: 0.1.3
+- Since: 1.0.0
 - Docs: https://uiloorg.github.io/kit/components/kit-clipboard
 - Category: Functions
 
@@ -127,7 +127,7 @@ copyText(text: string): Promise<boolean>
 | --------- | -------- | ------- | ----------- |
 | `text`    | `string` | —       | —           |
 
-**Returns**：`Promise<boolean>`
+**Returns**: `Promise<boolean>`
 
 #### `readText`
 
@@ -135,4 +135,4 @@ copyText(text: string): Promise<boolean>
 readText(): Promise<string>
 ```
 
-**Returns**：`Promise<string>`
+**Returns**: `Promise<string>`

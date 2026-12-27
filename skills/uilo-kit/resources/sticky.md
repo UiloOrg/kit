@@ -5,7 +5,7 @@ description: "Sticky container based on CSS sticky and IntersectionObserver with
 # USticky Sticky
 
 - Package: `@uilo/kit-sticky`
-- Since: 0.1.0
+- Since: 1.0.0
 - Docs: https://uiloorg.github.io/kit/components/sticky
 - Category: Layout
 

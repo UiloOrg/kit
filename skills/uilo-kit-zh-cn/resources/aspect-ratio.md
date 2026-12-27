@@ -5,7 +5,7 @@ description: "按固定宽高比约束内容区域，宽度随容器变化，高
 # UAspectRatio 宽高比容器
 
 - 包：`@uilo/kit-aspect-ratio`
-- 起始版本：0.1.0
+- 起始版本：1.0.0
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/aspect-ratio
 - 分类：布局
 

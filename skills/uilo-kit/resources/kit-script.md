@@ -5,7 +5,7 @@ description: "Inject external scripts at runtime: deduplicates by URL, supports 
 # @uilo/kit-script Script loader
 
 - Package: `@uilo/kit-script`
-- Since: 0.1.3
+- Since: 1.0.0
 - Docs: https://uiloorg.github.io/kit/components/kit-script
 - Category: Functions
 
@@ -48,7 +48,7 @@ loadScript(src: string, options?: LoadScriptOptions): Promise<void>
 | `src`      | `string`            | —       | —           |
 | `options?` | `LoadScriptOptions` | `{}`    | —           |
 
-**Returns**：`Promise<void>`
+**Returns**: `Promise<void>`
 
 #### `clearScriptCache`
 
@@ -56,7 +56,7 @@ loadScript(src: string, options?: LoadScriptOptions): Promise<void>
 clearScriptCache(): void
 ```
 
-**Returns**：`void`
+**Returns**: `void`
 
 ### Type definitions
 

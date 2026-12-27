@@ -5,7 +5,7 @@ description: "Rate within a fixed scale with half values, read-only and disabled
 # URate Rate
 
 - Package: `@uilo/kit-rate`
-- Since: 0.2.0
+- Since: 1.0.0
 - Docs: https://uiloorg.github.io/kit/components/rate
 - Category: Form
 

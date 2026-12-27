@@ -5,7 +5,7 @@ description: "单月日期面板，支持单选与范围选择、最小/最大�
 # UCalendar 日历
 
 - 包：`@uilo/kit-calendar`
-- 起始版本：0.1.0
+- 起始版本：1.0.0
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/calendar
 - 分类：表单
 

@@ -5,7 +5,7 @@ description: "Manage a set of checkbox values with options, custom slots, select
 # UCheckboxGroup Checkbox group
 
 - Package: `@uilo/kit-checkbox-group`
-- Since: 0.2.0
+- Since: 1.0.0
 - Docs: https://uiloorg.github.io/kit/components/checkbox-group
 - Category: Form
 

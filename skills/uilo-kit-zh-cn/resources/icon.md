@@ -5,7 +5,7 @@ description: "统一图标尺寸与可访问性；内置常用预置图标，也
 # UIcon 图标
 
 - 包：`@uilo/kit-icon`
-- 起始版本：0.1.1
+- 起始版本：1.0.0
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/icon
 - 分类：基础
 

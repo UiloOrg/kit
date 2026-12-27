@@ -5,7 +5,7 @@ description: "Content container with header, actions, cover, body and footer slo
 # UCard Card
 
 - Package: `@uilo/kit-card`
-- Since: 0.1.0
+- Since: 1.0.0
 - Docs: https://uiloorg.github.io/kit/components/card
 - Category: Layout
 

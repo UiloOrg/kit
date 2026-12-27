@@ -5,7 +5,7 @@ description: "One-time code input with autofill, formatting, boolean/character m
 # UInputOtp Input OTP
 
 - Package: `@uilo/kit-input-otp`
-- Since: 0.1.0
+- Since: 1.0.0
 - Docs: https://uiloorg.github.io/kit/components/input-otp
 - Category: Form
 

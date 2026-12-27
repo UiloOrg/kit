@@ -5,7 +5,7 @@ description: "动态注入外部脚本：按地址去重、可设超时、支持
 # @uilo/kit-script 脚本加载
 
 - 包：`@uilo/kit-script`
-- 起始版本：0.1.3
+- 起始版本：1.0.0
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/kit-script
 - 分类：函数
 

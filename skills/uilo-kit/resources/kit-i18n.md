@@ -5,7 +5,7 @@ description: "Frontend runtime i18n: object access, ICU formatting and Vue integ
 # @uilo/kit-i18n i18n
 
 - Package: `@uilo/kit-i18n`
-- Since: 0.1.4
+- Since: 1.0.0
 - Docs: https://uiloorg.github.io/kit/components/kit-i18n
 - Category: Functions
 
@@ -55,4 +55,4 @@ createVueI18n<M extends object = Record<string, unknown>>(options: I18nOptions<M
 | --------- | ---------------- | ------- | ----------- |
 | `options` | `I18nOptions<M>` | —       | —           |
 
-**Returns**：`void`
+**Returns**: `void`

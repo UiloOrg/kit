@@ -5,7 +5,7 @@ description: "为异步页面或区块编排加载、成功与错误三态，并
 # UAsyncContent 异步内容
 
 - 包：`@uilo/kit-async-content`
-- 起始版本：0.1.1
+- 起始版本：1.0.0
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/async-content
 - 分类：反馈
 
@@ -354,3 +354,13 @@ const resultAction = () =>
 | --------- | ------------------------------------ | ------ | ---------------- |
 | `props?`  | `Partial<LoadingOverlayProps>`       | `—`    | 加载遮罩 props。 |
 | `events?` | `EventHandlers<LoadingOverlayEmits>` | `—`    | 加载遮罩事件。   |
+
+#### `EventHandlers`
+
+事件处理器映射：把 emits 声明转换为同名处理函数的可选集合。
+
+```ts
+{
+  [K in keyof E]?: (...args: E[K] extends unknown[] ? E[K] : never) => void;
+}
+```

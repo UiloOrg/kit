@@ -5,7 +5,7 @@ description: "Shared implementation for composite-component pass-through: merges
 # @uilo/kit-sub-components Sub-components pass-through
 
 - Package: `@uilo/kit-sub-components`
-- Since: 0.1.2
+- Since: 1.0.0
 - Docs: https://uiloorg.github.io/kit/components/kit-sub-components
 - Category: Commons
 
@@ -65,7 +65,7 @@ mergeSubEvents<H extends Record<string, (...args: never[]) => void>>(subEvents: 
 | `subEvents` | `Partial<H> \| undefined` | —       | —           |
 | `ownEvents` | `Partial<H>`              | —       | —           |
 
-**Returns**：`Partial<H>`
+**Returns**: `Partial<H>`
 
 #### `mergeSubProps`
 
@@ -78,7 +78,7 @@ mergeSubProps<T extends object>(subProps: Partial<T> | undefined, ownProps: T): 
 | `subProps` | `Partial<T> \| undefined` | —       | —           |
 | `ownProps` | `T`                       | —       | —           |
 
-**Returns**：`T`
+**Returns**: `T`
 
 ### Type definitions
 

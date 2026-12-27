@@ -5,7 +5,7 @@ description: "紧贴排列的按钮组，共享边框与圆角。"
 # UButtonGroup 按钮组
 
 - 包：`@uilo/kit-button-group`
-- 起始版本：0.1.0
+- 起始版本：1.0.0
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/button-group
 - 分类：基础
 
@@ -140,3 +140,21 @@ import { UButtonGroup } from '@uilo/kit-button-group';
 | 插槽      | 参数 | 说明   |
 | --------- | ---- | ------ |
 | `default` | —    | 按钮。 |
+
+### 类型定义
+
+#### `ButtonGroupSize`
+
+按钮组尺寸（与按钮的 `size` 取值一致）。
+
+```ts
+'sm' | 'md' | 'lg';
+```
+
+#### `ButtonGroupVariant`
+
+按钮组变体（与按钮的 `variant` 取值一致）。
+
+```ts
+'primary' | 'secondary' | 'ghost' | 'danger';
+```

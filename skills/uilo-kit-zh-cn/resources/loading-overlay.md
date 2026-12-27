@@ -5,7 +5,7 @@ description: "全屏加载遮罩：延迟显示、最短时长、滚动锁与命
 # ULoadingOverlay 全屏加载
 
 - 包：`@uilo/kit-loading-overlay`
-- 起始版本：0.1.1
+- 起始版本：1.0.0
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/loading-overlay
 - 分类：反馈
 

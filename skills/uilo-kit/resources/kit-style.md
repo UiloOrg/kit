@@ -5,7 +5,7 @@ description: "Uilo base styles: loads design tokens and initializes Uilo compone
 # @uilo/kit-style Base style
 
 - Package: `@uilo/kit-style`
-- Since: 0.1.2
+- Since: 1.0.0
 - Docs: https://uiloorg.github.io/kit/components/kit-style
 - Category: Commons
 
@@ -94,7 +94,7 @@ getStyleMode(root?: HTMLElement): UiloStyleMode
 | --------- | ------------- | ------- | ----------- |
 | `root?`   | `HTMLElement` | —       | —           |
 
-**Returns**：`UiloStyleMode`
+**Returns**: `UiloStyleMode`
 
 #### `setStyleMode`
 
@@ -107,7 +107,7 @@ setStyleMode(mode: UiloStyleMode, options?: SetStyleModeOptions): (() => void)
 | `mode`     | `UiloStyleMode`       | —       | —           |
 | `options?` | `SetStyleModeOptions` | `{}`    | —           |
 
-**Returns**：`(() => void)`
+**Returns**: `(() => void)`
 
 ### Variables
 

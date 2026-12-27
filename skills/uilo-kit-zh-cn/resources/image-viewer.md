@@ -5,7 +5,7 @@ description: "全屏图片查看：双指/滚轮缩放、旋转、触摸滑动�
 # UImageViewer 图片查看器
 
 - 包：`@uilo/kit-image-viewer`
-- 起始版本：0.1.0
+- 起始版本：1.0.0
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/image-viewer
 - 分类：浮层
 
@@ -385,3 +385,13 @@ string | { src: string; alt?: string }
 | --------- | ------------------------------ | ------ | ------------------------------------------------------------------- |
 | `props?`  | `Partial<CarouselProps>`       | `—`    | 轮播 props；`items`、`index`、`indicators`、`arrows` 由查看器接管。 |
 | `events?` | `EventHandlers<CarouselEmits>` | `—`    | 轮播事件。                                                          |
+
+#### `EventHandlers`
+
+事件处理器映射：把 emits 声明转换为同名处理函数的可选集合。
+
+```ts
+{
+  [K in keyof E]?: (...args: E[K] extends unknown[] ? E[K] : never) => void;
+}
+```

@@ -5,7 +5,7 @@ description: "即时生效的布尔开关，支持受控与非受控、加载、
 # USwitch 开关
 
 - 包：`@uilo/kit-switch`
-- 起始版本：0.1.0
+- 起始版本：1.0.0
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/switch
 - 分类：表单
 

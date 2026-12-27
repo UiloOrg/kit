@@ -5,7 +5,7 @@ description: "A single navigation entry for Vue 3 apps: `push / replace / go / b
 # @uilo/kit-navigation Navigation
 
 - Package: `@uilo/kit-navigation`
-- Since: 0.1.3
+- Since: 1.0.0
 - Docs: https://uiloorg.github.io/kit/components/kit-navigation
 - Category: Functions
 
@@ -74,7 +74,7 @@ attachLinkHijack(location: Location, options?: LinkHijackOptions): (() => void)
 | `location` | `Location`          | —       | —           |
 | `options?` | `LinkHijackOptions` | `{}`    | —           |
 
-**Returns**：`(() => void)`
+**Returns**: `(() => void)`
 
 #### `createLocation`
 
@@ -86,7 +86,7 @@ createLocation(options?: CreateLocationOptions): Location
 | ---------- | ----------------------- | ------- | ----------- |
 | `options?` | `CreateLocationOptions` | `{}`    | —           |
 
-**Returns**：`Location`
+**Returns**: `Location`
 
 #### `getThroughParams`
 
@@ -94,7 +94,7 @@ createLocation(options?: CreateLocationOptions): Location
 getThroughParams(): string[]
 ```
 
-**Returns**：`string[]`
+**Returns**: `string[]`
 
 #### `addThroughParams`
 
@@ -106,7 +106,7 @@ addThroughParams(key: string): string[]
 | --------- | -------- | ------- | ----------- |
 | `key`     | `string` | —       | —           |
 
-**Returns**：`string[]`
+**Returns**: `string[]`
 
 #### `removeThroughParams`
 
@@ -118,7 +118,7 @@ removeThroughParams(keys?: string | string[]): string[]
 | --------- | -------------------- | ------- | ----------- |
 | `keys?`   | `string \| string[]` | `[]`    | —           |
 
-**Returns**：`string[]`
+**Returns**: `string[]`
 
 #### `getRouteQuery`
 
@@ -132,7 +132,7 @@ getRouteQuery(to: ResolvedLocation, from: ResolvedLocation, firstOnly?: readonly
 | `from`       | `ResolvedLocation`  | —                | —           |
 | `firstOnly?` | `readonly string[]` | `['inviteCode']` | —           |
 
-**Returns**：`Record<string, unknown>`
+**Returns**: `Record<string, unknown>`
 
 #### `getRouteLocation`
 
@@ -145,7 +145,7 @@ getRouteLocation(url: string, params?: Record<string, unknown>): string
 | `url`     | `string`                  | —       | —           |
 | `params?` | `Record<string, unknown>` | `{}`    | —           |
 
-**Returns**：`string`
+**Returns**: `string`
 
 #### `createThroughParamsPlugin`
 
@@ -157,7 +157,7 @@ createThroughParamsPlugin(pluginOptions?: ThroughParamsPluginOptions): Navigatio
 | ---------------- | ---------------------------- | ------- | ----------- |
 | `pluginOptions?` | `ThroughParamsPluginOptions` | `{}`    | —           |
 
-**Returns**：`NavigationPlugin`
+**Returns**: `NavigationPlugin`
 
 #### `serializeLocation`
 
@@ -169,7 +169,7 @@ serializeLocation(location: ResolvedLocation): string
 | ---------- | ------------------ | ------- | ----------- |
 | `location` | `ResolvedLocation` | —       | —           |
 
-**Returns**：`string`
+**Returns**: `string`
 
 #### `resolveLocation`
 
@@ -183,7 +183,7 @@ resolveLocation(input: LocationLike, config: LocationConfig, options?: { keepSta
 | `config`   | `LocationConfig`                       | —       | —           |
 | `options?` | `{ keepState?: boolean \| undefined }` | `{}`    | —           |
 
-**Returns**：`ResolvedLocation`
+**Returns**: `ResolvedLocation`
 
 #### `createRouterStrategy`
 
@@ -195,7 +195,7 @@ createRouterStrategy(options: RouterStrategyOptions): NavigationStrategy
 | --------- | ----------------------- | ------- | ----------- |
 | `options` | `RouterStrategyOptions` | —       | —           |
 
-**Returns**：`NavigationStrategy`
+**Returns**: `NavigationStrategy`
 
 #### `createNativeStrategy`
 
@@ -207,7 +207,7 @@ createNativeStrategy(factoryOptions?: NativeStrategyOptions): NavigationStrategy
 | ----------------- | ----------------------- | ------- | ----------- |
 | `factoryOptions?` | `NativeStrategyOptions` | `{}`    | —           |
 
-**Returns**：`NavigationStrategy`
+**Returns**: `NavigationStrategy`
 
 #### `createExternalStrategy`
 
@@ -219,7 +219,7 @@ createExternalStrategy(factoryOptions?: ExternalStrategyOptions): NavigationStra
 | ----------------- | ------------------------- | ------- | ----------- |
 | `factoryOptions?` | `ExternalStrategyOptions` | `{}`    | —           |
 
-**Returns**：`NavigationStrategy`
+**Returns**: `NavigationStrategy`
 
 #### `defaultStrategies`
 
@@ -231,7 +231,7 @@ defaultStrategies(factoryOptions?: ExternalStrategyOptions): NavigationStrategy[
 | ----------------- | ------------------------- | ------- | ----------- |
 | `factoryOptions?` | `ExternalStrategyOptions` | —       | —           |
 
-**Returns**：`NavigationStrategy[]`
+**Returns**: `NavigationStrategy[]`
 
 #### `provideLocation`
 
@@ -245,7 +245,7 @@ provideLocation(app: App, location: Location, options?: { global?: boolean }): v
 | `location` | `Location`             | —       | —           |
 | `options?` | `{ global?: boolean }` | `{}`    | —           |
 
-**Returns**：`void`
+**Returns**: `void`
 
 #### `useLocation`
 
@@ -253,7 +253,7 @@ provideLocation(app: App, location: Location, options?: { global?: boolean }): v
 useLocation(): Location
 ```
 
-**Returns**：`Location`
+**Returns**: `Location`
 
 ### Variables
 

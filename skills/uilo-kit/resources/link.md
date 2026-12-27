@@ -5,7 +5,7 @@ description: "Link for plain URLs and in-app routes (via kit-navigation), with a
 # ULink Link
 
 - Package: `@uilo/kit-link`
-- Since: 0.1.0
+- Since: 1.0.0
 - Docs: https://uiloorg.github.io/kit/components/link
 - Category: Basic
 

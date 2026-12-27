@@ -5,7 +5,7 @@ description: "Image carousel with autoplay, loop, indicators, arrows, hover paus
 # UCarousel Carousel
 
 - Package: `@uilo/kit-carousel`
-- Since: 0.1.0
+- Since: 1.0.0
 - Docs: https://uiloorg.github.io/kit/components/carousel
 - Category: Data
 

@@ -5,7 +5,7 @@ description: "命令式组件调用与浮层基础能力。"
 # @uilo/kit-overlay 浮层基座
 
 - 包：`@uilo/kit-overlay`
-- 起始版本：0.1.3
+- 起始版本：1.0.0
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/kit-overlay
 - 分类：函数
 

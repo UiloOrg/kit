@@ -5,7 +5,7 @@ description: "Generic canvas and image helpers: load images, render images from 
 # @uilo/kit-canvas Canvas
 
 - Package: `@uilo/kit-canvas`
-- Since: 0.1.3
+- Since: 1.0.0
 - Docs: https://uiloorg.github.io/kit/components/kit-canvas
 - Category: Functions
 
@@ -273,7 +273,7 @@ loadImage(src: string, options?: LoadImageOptions): Promise<HTMLImageElement>
 | `src`      | `string`           | —       | —           |
 | `options?` | `LoadImageOptions` | `{}`    | —           |
 
-**Returns**：`Promise<HTMLImageElement>`
+**Returns**: `Promise<HTMLImageElement>`
 
 #### `renderImage`
 
@@ -286,7 +286,7 @@ renderImage(config: ImageConfig, options?: ImageRenderOptions): Promise<string>
 | `config`   | `ImageConfig`        | —       | —           |
 | `options?` | `ImageRenderOptions` | `{}`    | —           |
 
-**Returns**：`Promise<string>`
+**Returns**: `Promise<string>`
 
 #### `renderImageToBlob`
 
@@ -299,7 +299,7 @@ renderImageToBlob(config: ImageConfig, options?: Omit<ImageRenderOptions, 'expor
 | `config`   | `ImageConfig`                             | —       | —           |
 | `options?` | `Omit<ImageRenderOptions, 'exportImage'>` | `{}`    | —           |
 
-**Returns**：`Promise<Blob>`
+**Returns**: `Promise<Blob>`
 
 #### `canvasToDataUrl`
 
@@ -313,7 +313,7 @@ canvasToDataUrl(canvas: HTMLCanvasElement, type?: string, quality?: number): str
 | `type?`    | `string`            | `'image/png'` | —           |
 | `quality?` | `number`            | —             | —           |
 
-**Returns**：`string`
+**Returns**: `string`
 
 #### `canvasToBlob`
 
@@ -327,7 +327,7 @@ canvasToBlob(canvas: HTMLCanvasElement, type?: string, quality?: number): Promis
 | `type?`    | `string`            | `'image/png'` | —           |
 | `quality?` | `number`            | —             | —           |
 
-**Returns**：`Promise<Blob>`
+**Returns**: `Promise<Blob>`
 
 #### `downloadBlob`
 
@@ -340,7 +340,7 @@ downloadBlob(blob: Blob, filename: string): void
 | `blob`     | `Blob`   | —       | —           |
 | `filename` | `string` | —       | —           |
 
-**Returns**：`void`
+**Returns**: `void`
 
 #### `downloadCanvas`
 
@@ -355,7 +355,7 @@ downloadCanvas(canvas: HTMLCanvasElement, filename: string, type?: string, quali
 | `type?`    | `string`            | `'image/png'` | —           |
 | `quality?` | `number`            | —             | —           |
 
-**Returns**：`Promise<void>`
+**Returns**: `Promise<void>`
 
 #### `imageToCanvas`
 
@@ -368,7 +368,7 @@ imageToCanvas(image: HTMLImageElement, options?: ImageToCanvasOptions): HTMLCanv
 | `image`    | `HTMLImageElement`     | —       | —           |
 | `options?` | `ImageToCanvasOptions` | `{}`    | —           |
 
-**Returns**：`HTMLCanvasElement`
+**Returns**: `HTMLCanvasElement`
 
 ### Type definitions
 

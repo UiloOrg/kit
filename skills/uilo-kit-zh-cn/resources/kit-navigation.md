@@ -5,7 +5,7 @@ description: "统一 Vue 3 应用的导航入口：`push / replace / go / back /
 # @uilo/kit-navigation 导航
 
 - 包：`@uilo/kit-navigation`
-- 起始版本：0.1.3
+- 起始版本：1.0.0
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/kit-navigation
 - 分类：函数
 

@@ -5,7 +5,7 @@ description: "Generates stable, readable ids for `label` / `aria-*` associations
 # @uilo/kit-use-id Unique ID
 
 - Package: `@uilo/kit-use-id`
-- Since: 0.1.3
+- Since: 1.0.0
 - Docs: https://uiloorg.github.io/kit/components/kit-use-id
 - Category: Hooks
 
@@ -44,4 +44,4 @@ useId(prefix?: string): string
 | --------- | -------- | -------- | ----------- |
 | `prefix?` | `string` | `'uilo'` | —           |
 
-**Returns**：`string`
+**Returns**: `string`

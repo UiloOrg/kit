@@ -5,7 +5,7 @@ description: "选择日期、月份、年份或季度，支持范围选择、单
 # UDatePicker 日期选择器
 
 - 包：`@uilo/kit-date-picker`
-- 起始版本：0.1.0
+- 起始版本：1.0.0
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/date-picker
 - 分类：表单
 

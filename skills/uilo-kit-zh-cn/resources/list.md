@@ -5,7 +5,7 @@ description: "纵向排列的内容列表，支持描述、图标、值、激活
 # UList 列表
 
 - 包：`@uilo/kit-list`
-- 起始版本：0.1.0
+- 起始版本：1.0.0
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/list
 - 分类：数据
 

@@ -5,7 +5,7 @@ description: "Overlay positioning and close behavior."
 # @uilo/kit-overlay Overlay base
 
 - Package: `@uilo/kit-overlay`
-- Since: 0.1.3
+- Since: 1.0.0
 - Docs: https://uiloorg.github.io/kit/components/kit-overlay
 - Category: Functions
 
@@ -184,7 +184,7 @@ setDefaultOverlayContainer(target: OverlayTarget): void
 | --------- | --------------- | ------- | ----------- |
 | `target`  | `OverlayTarget` | —       | —           |
 
-**Returns**：`void`
+**Returns**: `void`
 
 #### `getDefaultOverlayContainer`
 
@@ -192,7 +192,7 @@ setDefaultOverlayContainer(target: OverlayTarget): void
 getDefaultOverlayContainer(): OverlayTarget
 ```
 
-**Returns**：`OverlayTarget`
+**Returns**: `OverlayTarget`
 
 #### `resolveOverlayContainer`
 
@@ -205,7 +205,7 @@ resolveOverlayContainer(kind: string, target?: OverlayTarget): HTMLElement | str
 | `kind`    | `string`        | —       | —           |
 | `target?` | `OverlayTarget` | —       | —           |
 
-**Returns**：`HTMLElement | string`
+**Returns**: `HTMLElement | string`
 
 #### `useOverlayContainer`
 
@@ -220,7 +220,7 @@ Reactive overlay target that re-resolves after its container is recycled.
 | `kind`    | `string`                          | —       | —           |
 | `target?` | `MaybeRefOrGetter<OverlayTarget>` | —       | —           |
 
-**Returns**：`ComputedRef<HTMLElement | string>`
+**Returns**: `ComputedRef<HTMLElement | string>`
 
 #### `getOverlayContainer`
 
@@ -233,7 +233,7 @@ getOverlayContainer(kind: string, target?: OverlayTarget): HTMLElement | null
 | `kind`    | `string`        | —       | —           |
 | `target?` | `OverlayTarget` | —       | —           |
 
-**Returns**：`HTMLElement | null`
+**Returns**: `HTMLElement | null`
 
 #### `releaseOverlayContainer`
 
@@ -245,7 +245,7 @@ releaseOverlayContainer(kind: string): void
 | --------- | -------- | ------- | ----------- |
 | `kind`    | `string` | —       | —           |
 
-**Returns**：`void`
+**Returns**: `void`
 
 #### `getOverlayRoot`
 
@@ -253,7 +253,7 @@ releaseOverlayContainer(kind: string): void
 getOverlayRoot(): HTMLElement | null
 ```
 
-**Returns**：`HTMLElement | null`
+**Returns**: `HTMLElement | null`
 
 ### Type definitions
 

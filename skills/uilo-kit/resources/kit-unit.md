@@ -5,7 +5,7 @@ description: "Converts incoming sizes for the current responsive plan: layout us
 # @uilo/kit-unit Responsive units
 
 - Package: `@uilo/kit-unit`
-- Since: 0.1.2
+- Since: 1.0.0
 - Docs: https://uiloorg.github.io/kit/components/kit-unit
 - Category: Functions
 
@@ -98,7 +98,7 @@ parsePx(value: DesignSize): number
 | --------- | ------------ | ------- | ----------- |
 | `value`   | `DesignSize` | —       | —           |
 
-**Returns**：`number`
+**Returns**: `number`
 
 #### `isMobileUnitMode`
 
@@ -106,7 +106,7 @@ parsePx(value: DesignSize): number
 isMobileUnitMode(): boolean
 ```
 
-**Returns**：`boolean`
+**Returns**: `boolean`
 
 #### `toUnit`
 
@@ -118,7 +118,7 @@ toUnit(value: DesignSize): string
 | --------- | ------------ | ------- | ----------- |
 | `value`   | `DesignSize` | —       | —           |
 
-**Returns**：`string`
+**Returns**: `string`
 
 #### `px`
 
@@ -130,7 +130,7 @@ px(value: DesignSize): string
 | --------- | ------------ | ------- | ----------- |
 | `value`   | `DesignSize` | —       | —           |
 
-**Returns**：`string`
+**Returns**: `string`
 
 #### `toFontUnit`
 
@@ -143,7 +143,7 @@ toFontUnit(value: DesignSize, options?: FontUnitOptions): string
 | `value`    | `DesignSize`      | —       | —           |
 | `options?` | `FontUnitOptions` | `{}`    | —           |
 
-**Returns**：`string`
+**Returns**: `string`
 
 ### Type definitions
 

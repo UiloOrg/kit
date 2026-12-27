@@ -5,7 +5,7 @@ description: "Status and category label with an optional dot."
 # UBadge Badge
 
 - Package: `@uilo/kit-badge`
-- Since: 0.1.0
+- Since: 1.0.0
 - Docs: https://uiloorg.github.io/kit/components/badge
 - Category: Basic
 

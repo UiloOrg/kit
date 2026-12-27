@@ -5,7 +5,7 @@ description: "Remaining or elapsed time from a target timestamp with days/hours/
 # UCountdown Countdown
 
 - Package: `@uilo/kit-countdown`
-- Since: 0.1.0
+- Since: 1.0.0
 - Docs: https://uiloorg.github.io/kit/components/countdown
 - Category: Data
 

@@ -5,7 +5,7 @@ description: "页面级语义提示，支持图标、操作区、关闭生命周
 # UAlert 提示条
 
 - 包：`@uilo/kit-alert`
-- 起始版本：0.1.0
+- 起始版本：1.0.0
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/alert
 - 分类：反馈
 
