@@ -453,6 +453,9 @@ export default defineDocsSiteConfig({
     'en-US': 'Uilo component library: design tokens, composition and accessibility',
     'zh-CN': 'Uilo 基础组件库：设计 token、组件组合与可访问性',
   },
+  share: {
+    image: { 'en-US': 'og-image.png', 'zh-CN': 'zh-CN/og-image.png' },
+  },
   editLink: false,
   nav,
   sidebar: {
