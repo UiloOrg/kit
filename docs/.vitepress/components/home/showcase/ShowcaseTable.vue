@@ -4,8 +4,6 @@ import { UTable, type TableColumn, type TableRow } from '@uilo/kit-table';
 import { px } from '@uilo/kit-unit';
 import { computed } from 'vue';
 
-import { kitVersion } from '../kit-meta';
-
 import type { HomeCopy } from '../../home-copy';
 
 const props = defineProps<{
@@ -14,13 +12,12 @@ const props = defineProps<{
 
 const columns = computed<TableColumn[]>(() => [
   { key: 'name', title: props.labels.tableName },
-  { key: 'version', title: props.labels.tableVersion, width: px(88) },
   { key: 'status', title: props.labels.tableStatus, width: px(104) },
 ]);
 
 const rows: TableRow[] = [
-  { id: 1, name: 'Uilo Hub', version: kitVersion, status: 'running' },
-  { id: 2, name: 'Uilo Launcher', version: kitVersion, status: 'stopped' },
+  { id: 1, name: 'Uilo Hub', status: 'running' },
+  { id: 2, name: 'Uilo Launcher', status: 'stopped' },
 ];
 </script>
 

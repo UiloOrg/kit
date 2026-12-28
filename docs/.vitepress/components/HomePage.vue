@@ -9,19 +9,18 @@ import HomeQuickStart from './home/HomeQuickStart.vue';
 import HomeShowcase from './home/HomeShowcase.vue';
 import HomeSkill from './home/HomeSkill.vue';
 import HomeStats from './home/HomeStats.vue';
-import { getKitHomeStats, kitVersion } from './home/kit-meta';
+import { getKitHomeStats } from './home/kit-meta';
 import { homeCopy } from './home-copy';
 
 const { lang } = useData();
 const isEn = computed(() => lang.value.startsWith('en'));
 const copy = computed(() => (isEn.value ? homeCopy.en : homeCopy.zh));
-const version = kitVersion;
 const stats = computed(() => getKitHomeStats(isEn.value ? 'en-US' : 'zh-CN'));
 </script>
 
 <template>
   <div class="home">
-    <HomeHero :copy="copy" :version="version" />
+    <HomeHero :copy="copy" />
     <HomeStats :labels="copy.stats" :values="stats" />
     <HomeFeatures :title="copy.featuresTitle" :body="copy.featuresBody" :features="copy.features" />
     <HomeShowcase :copy="copy.showcase" />

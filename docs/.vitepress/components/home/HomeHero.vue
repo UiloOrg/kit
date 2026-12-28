@@ -10,7 +10,6 @@ import type { HomeCopy } from '../home-copy';
 
 defineProps<{
   copy: HomeCopy;
-  version: string;
 }>();
 
 const localePath = useLocalePath();
@@ -40,7 +39,6 @@ const markDark = logo.dark;
           height="24"
         />
         <p class="home-eyebrow">{{ copy.eyebrow }}</p>
-        <span class="home-version">v{{ version }}</span>
       </div>
       <h1 class="home-title">{{ copy.title }}</h1>
       <p class="home-lead">{{ copy.lead }}</p>
@@ -112,15 +110,6 @@ const markDark = logo.dark;
   font-size: var(--uilo-font-size-12);
   font-weight: var(--uilo-font-weight-semibold);
   letter-spacing: 0.14em;
-}
-
-.home-version {
-  padding: var(--uilo-space-1) var(--uilo-space-2);
-  border: 1px solid var(--uilo-color-border-default);
-  border-radius: var(--uilo-radius-full);
-  color: var(--uilo-color-text-muted);
-  font-size: var(--uilo-font-size-12);
-  line-height: var(--uilo-line-height-normal);
 }
 
 .home-title {

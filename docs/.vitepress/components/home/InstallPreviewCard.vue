@@ -41,7 +41,6 @@ const enabled = ref(true);
       <p class="preview-list__title">{{ copy.listTitle }}</p>
       <div v-for="row in copy.listRows" :key="row.name" class="preview-list__row">
         <span class="preview-list__name">{{ row.name }}</span>
-        <span class="preview-list__version">{{ row.version }}</span>
         <UBadge variant="success" :label="row.status" />
       </div>
     </div>
@@ -102,7 +101,7 @@ const enabled = ref(true);
 
 .preview-list__row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--uilo-space-2);
   font-size: var(--uilo-font-size-12);
@@ -113,10 +112,5 @@ const enabled = ref(true);
   color: var(--uilo-color-text-primary);
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.preview-list__version {
-  color: var(--uilo-color-text-muted);
-  font-family: var(--uilo-font-mono);
 }
 </style>

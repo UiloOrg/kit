@@ -16,8 +16,6 @@ export interface KitHomeStats {
 const sidebarGroups = sidebar as unknown as Record<KitLocale, SidebarGroup[]>;
 const componentCategories = KIT_CATEGORIES.filter((category) => category.kind === 'component');
 
-export const kitVersion: string = kitPackage.version;
-
 export const kitPackageCount = Object.keys(kitPackage.dependencies ?? {}).filter((name) =>
   name.startsWith('@uilo/kit-'),
 ).length;

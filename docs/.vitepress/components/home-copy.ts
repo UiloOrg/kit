@@ -1,4 +1,4 @@
-import { getKitHomeStats, kitVersion } from './home/kit-meta';
+import { getKitHomeStats } from './home/kit-meta';
 
 export interface HomeFeature {
   icon: string;
@@ -47,7 +47,7 @@ export interface HomeCopy {
     cardAction: string;
     cardBadge: string;
     listTitle: string;
-    listRows: { name: string; version: string; status: string }[];
+    listRows: { name: string; status: string }[];
     progressLabel: string;
   };
   stats: HomeStatLabels;
@@ -65,7 +65,6 @@ export interface HomeCopy {
       progress: string;
       done: string;
       tableName: string;
-      tableVersion: string;
       tableStatus: string;
     };
   };
@@ -110,15 +109,15 @@ export const homeCopy: Record<'zh' | 'en', HomeCopy> = {
     meta: ['Vue 3.5+', 'TypeScript', `${enStats.components} components`, 'SSR / Electron'],
     hero: {
       cardTitle: 'Install application',
-      cardBody: 'Choose a version and install it into your library.',
+      cardBody: 'Choose an app and install it into your library.',
       cardInput: 'Application name',
       cardSwitch: 'Auto update',
       cardAction: 'Install',
       cardBadge: 'Stable',
       listTitle: 'Recent installs',
       listRows: [
-        { name: 'Uilo Hub', version: kitVersion, status: 'Installed' },
-        { name: 'Uilo Launcher', version: kitVersion, status: 'Installed' },
+        { name: 'Uilo Hub', status: 'Installed' },
+        { name: 'Uilo Launcher', status: 'Installed' },
       ],
       progressLabel: 'Installing',
     },
@@ -166,7 +165,6 @@ export const homeCopy: Record<'zh' | 'en', HomeCopy> = {
         progress: 'Syncing library',
         done: 'Published',
         tableName: 'Application',
-        tableVersion: 'Version',
         tableStatus: 'Status',
       },
     },
@@ -275,15 +273,15 @@ export const homeCopy: Record<'zh' | 'en', HomeCopy> = {
     meta: ['Vue 3.5+', 'TypeScript', `${zhStats.components} 个组件`, 'SSR / Electron'],
     hero: {
       cardTitle: '安装应用',
-      cardBody: '选择版本并安装到你的应用库。',
+      cardBody: '选择应用并安装到你的应用库。',
       cardInput: '应用名称',
       cardSwitch: '自动更新',
       cardAction: '安装',
       cardBadge: '稳定版',
       listTitle: '最近安装',
       listRows: [
-        { name: 'Uilo Hub', version: kitVersion, status: '已安装' },
-        { name: 'Uilo Launcher', version: kitVersion, status: '已安装' },
+        { name: 'Uilo Hub', status: '已安装' },
+        { name: 'Uilo Launcher', status: '已安装' },
       ],
       progressLabel: '安装中',
     },
@@ -331,7 +329,6 @@ export const homeCopy: Record<'zh' | 'en', HomeCopy> = {
         progress: '同步组件库',
         done: '已发布',
         tableName: '应用',
-        tableVersion: '版本',
         tableStatus: '状态',
       },
     },
