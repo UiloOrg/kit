@@ -1,7 +1,7 @@
 minimumReleaseAgeExclude:
   - '@uilo/config@1.0.1'
   - '@uilo/docs-theme@1.0.0'
-  - '@uilo/i18n@1.0.0'
+  - '@uilo/i18n@1.0.1'
   - '@uilo/kit-checkbox@1.0.0'
   - '@uilo/kit-clipboard@1.0.0'
   - '@uilo/kit-config@1.0.0'
@@ -11,6 +11,6 @@ minimumReleaseAgeExclude:
   - '@uilo/kit-table@1.0.0'
   - '@uilo/kit-tokens@1.0.0'
   - '@uilo/kit-unit@1.0.0'
-  - '@uilo/cli-agents-md@1.0.0'
+  - '@uilo/cli-agents-md@1.0.1'
   - '@uilo/cli-i18n@1.0.0'
-  - '@uilo/cli-press@1.0.0'
+  - '@uilo/cli-press@1.0.1'
