@@ -16,8 +16,8 @@ const columns = computed<TableColumn[]>(() => [
 ]);
 
 const rows: TableRow[] = [
-  { id: 1, name: 'Uilo Hub', status: 'running' },
-  { id: 2, name: 'Uilo Launcher', status: 'stopped' },
+  { id: 1, name: 'Uilo Kit', status: 'running' },
+  { id: 2, name: 'Uilo Press', status: 'stopped' },
 ];
 </script>
 

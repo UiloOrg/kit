@@ -64,6 +64,8 @@ export interface HomeCopy {
       save: string;
       progress: string;
       done: string;
+      desktop: string;
+      beta: string;
       tableName: string;
       tableStatus: string;
     };
@@ -116,8 +118,8 @@ export const homeCopy: Record<'zh' | 'en', HomeCopy> = {
       cardBadge: 'Stable',
       listTitle: 'Recent installs',
       listRows: [
-        { name: 'Uilo Hub', status: 'Installed' },
-        { name: 'Uilo Launcher', status: 'Installed' },
+        { name: 'Uilo Kit', status: 'Installed' },
+        { name: 'Uilo Press', status: 'Installed' },
       ],
       progressLabel: 'Installing',
     },
@@ -164,6 +166,8 @@ export const homeCopy: Record<'zh' | 'en', HomeCopy> = {
         save: 'Save',
         progress: 'Syncing library',
         done: 'Published',
+        desktop: 'Desktop',
+        beta: 'Beta',
         tableName: 'Application',
         tableStatus: 'Status',
       },
@@ -262,7 +266,7 @@ export const homeCopy: Record<'zh' | 'en', HomeCopy> = {
   zh: {
     eyebrow: 'UILO KIT',
     title: '不止组件库，\n是前端能力套件。',
-    lead: `${zhStats.components} 个组件、独立 npm 包，内置响应式、可插拔路由、命令式调用、复合组件透传、三层 Design Tokens 与全局默认配置。把组件库变成可扩展的基础设施。`,
+    lead: `${zhStats.components} 个组件、独立 npm 包，内置响应式、可插拔路由、命令式调用、复合组件透传、三层设计令牌与全局默认配置。把组件库变成可扩展的基础设施。`,
     primary: '快速开始',
     secondary: '浏览组件',
     playground: '打开演练场',
@@ -280,8 +284,8 @@ export const homeCopy: Record<'zh' | 'en', HomeCopy> = {
       cardBadge: '稳定版',
       listTitle: '最近安装',
       listRows: [
-        { name: 'Uilo Hub', status: '已安装' },
-        { name: 'Uilo Launcher', status: '已安装' },
+        { name: 'Uilo Kit', status: '已安装' },
+        { name: 'Uilo Press', status: '已安装' },
       ],
       progressLabel: '安装中',
     },
@@ -328,6 +332,8 @@ export const homeCopy: Record<'zh' | 'en', HomeCopy> = {
         save: '保存',
         progress: '同步组件库',
         done: '已发布',
+        desktop: '桌面端',
+        beta: '测试版',
         tableName: '应用',
         tableStatus: '状态',
       },
@@ -358,18 +364,18 @@ export const homeCopy: Record<'zh' | 'en', HomeCopy> = {
       },
       {
         icon: 'settings',
-        title: '三层 Design Tokens',
-        body: 'Primitive → Semantic → Component，OKLCH 色阶，支持运行时逐键覆盖与作用域主题。',
+        title: '三层设计令牌',
+        body: '基础 → 语义 → 组件，OKLCH 色阶，支持运行时逐键覆盖与作用域主题。',
       },
       {
         icon: 'filter',
-        title: '全局默认覆盖 props/events/slots',
-        body: 'componentsDefault 三态默认值，Provider 递归作用域，卸载后自动回退父级。',
+        title: '全局默认覆盖属性、事件与插槽',
+        body: 'componentsDefault 统一设置属性、事件与插槽默认值，Provider 支持递归作用域并在卸载后回退到父级。',
       },
       {
         icon: 'download',
         title: '一库一仓一包',
-        body: '每个组件独立安装、独立版本、独立测试与 CI；聚合入口只做 re-export。',
+        body: '每个组件独立安装、独立版本、独立测试与 CI；聚合入口只做重新导出。',
       },
       {
         icon: 'check',
@@ -411,9 +417,9 @@ export const homeCopy: Record<'zh' | 'en', HomeCopy> = {
       ],
     },
     skill: {
-      eyebrow: 'AI 组件库 Skill',
+      eyebrow: 'AI 组件库技能包',
       title: '每个组件都准备好给编码代理使用。',
-      body: '包内自带中英双语、兼容 Agent Skills 规范的组件库 skill：每份 SKILL.md 都按分类索引全部组件与能力，每个 resources/*.md 都是带完整 API 与示例的子技能。同步一种语言到代理目录后，代理只按需打开相关组件。',
+      body: '包内自带中英双语、兼容 Agent Skills 规范的组件库技能包：每份 SKILL.md 都按分类索引全部组件与能力，每个 resources/*.md 都是带完整 API 与示例的子技能。同步一种语言的技能包到代理目录后，代理只按需打开相关组件。',
       code: 'pnpm add @uilo/kit\nnpx skills sync -y --include @uilo/kit#uilo-kit          # 英文\nnpx skills sync -y --include @uilo/kit#uilo-kit-zh-cn   # 中文',
       link: '/guide/agent-skill',
       linkLabel: '查看接入方案',

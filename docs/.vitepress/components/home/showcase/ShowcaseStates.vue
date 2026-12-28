@@ -12,8 +12,8 @@ defineProps<{
 <template>
   <div class="showcase-states">
     <div class="showcase-states__tags">
-      <UTag variant="brand">Desktop</UTag>
-      <UTag variant="info">Beta</UTag>
+      <UTag variant="brand">{{ labels.desktop }}</UTag>
+      <UTag variant="info">{{ labels.beta }}</UTag>
     </div>
     <div class="showcase-states__badges">
       <UBadge variant="success" :label="labels.running" />
