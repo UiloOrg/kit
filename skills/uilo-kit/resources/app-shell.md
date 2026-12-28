@@ -5,7 +5,7 @@ description: "Page-level skeleton composed of header, aside, main and footer; st
 # UAppShell App shell
 
 - Package: `@uilo/kit-app-shell`
-- Since: 1.0.0
+- Since: 1.0.1
 - Docs: https://uiloorg.github.io/kit/components/app-shell
 - Category: Layout
 

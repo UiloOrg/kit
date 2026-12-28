@@ -5,7 +5,7 @@ description: "Orchestrates loading, success and error states for async pages or 
 # UAsyncContent Async Content
 
 - Package: `@uilo/kit-async-content`
-- Since: 1.0.0
+- Since: 1.0.1
 - Docs: https://uiloorg.github.io/kit/components/async-content
 - Category: Feedback
 

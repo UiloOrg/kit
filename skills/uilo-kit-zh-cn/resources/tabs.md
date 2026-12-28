@@ -5,7 +5,7 @@ description: "在同级内容之间切换，支持受控/非受控、禁用项�
 # UTabs 标签页
 
 - 包：`@uilo/kit-tabs`
-- 起始版本：1.0.0
+- 起始版本：1.0.1
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/tabs
 - 分类：布局
 
@@ -308,13 +308,3 @@ const active = ref('tab-1');
 | --------- | ---------------------------- | ------ | -------------------------------------------------- |
 | `props?`  | `Partial<StickyProps>`       | `—`    | 吸顶 props；`offsetTop`、`disabled` 由标签页接管。 |
 | `events?` | `EventHandlers<StickyEmits>` | `—`    | 吸顶事件。                                         |
-
-#### `EventHandlers`
-
-事件处理器映射：把 emits 声明转换为同名处理函数的可选集合。
-
-```ts
-{
-  [K in keyof E]?: (...args: E[K] extends unknown[] ? E[K] : never) => void;
-}
-```

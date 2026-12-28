@@ -5,7 +5,7 @@ description: "Copy and read the system clipboard: prefers the async Clipboard AP
 # @uilo/kit-clipboard Clipboard
 
 - Package: `@uilo/kit-clipboard`
-- Since: 1.0.0
+- Since: 1.0.1
 - Docs: https://uiloorg.github.io/kit/components/kit-clipboard
 - Category: Functions
 

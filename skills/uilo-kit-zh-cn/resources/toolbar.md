@@ -5,7 +5,7 @@ description: "承载操作按钮的横向或纵向工具条。"
 # UToolbar 工具栏
 
 - 包：`@uilo/kit-toolbar`
-- 起始版本：1.0.0
+- 起始版本：1.0.1
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/toolbar
 - 分类：布局
 

@@ -5,7 +5,7 @@ description: "图片头像与文字回退，支持尺寸、形状与在线状态
 # UAvatar 头像
 
 - 包：`@uilo/kit-avatar`
-- 起始版本：1.0.0
+- 起始版本：1.0.1
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/avatar
 - 分类：基础
 

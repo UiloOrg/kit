@@ -5,7 +5,7 @@ description: "Flex layout that arranges children in one direction."
 # UStack Stack
 
 - Package: `@uilo/kit-stack`
-- Since: 1.0.0
+- Since: 1.0.1
 - Docs: https://uiloorg.github.io/kit/components/stack
 - Category: Layout
 

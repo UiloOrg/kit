@@ -5,7 +5,7 @@ description: "复合组件透传的共享实现：把「内部子组件配置」
 # @uilo/kit-sub-components 复合组件透传
 
 - 包：`@uilo/kit-sub-components`
-- 起始版本：1.0.0
+- 起始版本：1.0.1
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/kit-sub-components
 - 分类：通用
 

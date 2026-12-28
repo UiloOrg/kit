@@ -5,7 +5,7 @@ description: "为异步页面或区块编排加载、成功与错误三态，并
 # UAsyncContent 异步内容
 
 - 包：`@uilo/kit-async-content`
-- 起始版本：1.0.0
+- 起始版本：1.0.1
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/async-content
 - 分类：反馈
 

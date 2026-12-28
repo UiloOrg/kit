@@ -5,7 +5,7 @@ description: "A group of mutually exclusive radio options with controlled and un
 # URadioGroup Radio Group
 
 - Package: `@uilo/kit-radio-group`
-- Since: 1.0.0
+- Since: 1.0.1
 - Docs: https://uiloorg.github.io/kit/components/radio-group
 - Category: Form
 

@@ -5,7 +5,7 @@ description: "单行文本输入，支持尺寸、原生属性、无效态、字
 # UInput 输入框
 
 - 包：`@uilo/kit-input`
-- 起始版本：1.0.0
+- 起始版本：1.0.1
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/input
 - 分类：表单
 

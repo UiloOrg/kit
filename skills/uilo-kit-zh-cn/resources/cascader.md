@@ -5,7 +5,7 @@ description: "按层级逐级选择单个或多个选项，支持搜索路径高
 # UCascader 级联选择
 
 - 包：`@uilo/kit-cascader`
-- 起始版本：1.0.0
+- 起始版本：1.0.1
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/cascader
 - 分类：表单
 
@@ -1144,37 +1144,3 @@ string | number;
 | --------- | ------------------------- | ------ | ------------ |
 | `props?`  | `Partial<TagProps>`       | `—`    | 标签 props。 |
 | `events?` | `EventHandlers<TagEmits>` | `—`    | 标签事件。   |
-
-#### `EventHandlers`
-
-事件处理器映射：把 emits 声明转换为同名处理函数的可选集合。
-
-```ts
-{
-  [K in keyof E]?: (...args: E[K] extends unknown[] ? E[K] : never) => void;
-}
-```
-
-#### `OverlayTarget`
-
-浮层挂载目标：元素、选择器或 null（默认 overlay 容器）。
-
-```ts
-HTMLElement | string | null | undefined;
-```
-
-#### `Placement`
-
-旧版方向类型，保留以兼容既有调用。
-
-```ts
-AnchorSide;
-```
-
-#### `AnchorSide`
-
-浮层相对触发元素的方向。
-
-```ts
-'top' | 'bottom' | 'left' | 'right';
-```

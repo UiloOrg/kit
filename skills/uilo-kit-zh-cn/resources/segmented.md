@@ -5,7 +5,7 @@ description: "在少量互斥选项之间快速切换，支持受控、尺寸、
 # USegmented 分段控制器
 
 - 包：`@uilo/kit-segmented`
-- 起始版本：1.0.0
+- 起始版本：1.0.1
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/segmented
 - 分类：导航
 

@@ -5,7 +5,7 @@ description: "文件选择与拖拽上传入口，支持受控列表、类型/�
 # UUpload 上传
 
 - 包：`@uilo/kit-upload`
-- 起始版本：1.0.0
+- 起始版本：1.0.1
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/upload
 - 分类：表单
 

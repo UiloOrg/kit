@@ -5,7 +5,7 @@ description: "Form container with unified field layout and native validation, su
 # UForm Form
 
 - Package: `@uilo/kit-form`
-- Since: 1.0.0
+- Since: 1.0.1
 - Docs: https://uiloorg.github.io/kit/components/form
 - Category: Form
 
@@ -310,17 +310,3 @@ const reset = (): void => {
 | Slot      | Payload | Description  |
 | --------- | ------- | ------------ |
 | `default` | —       | Form fields. |
-
-### Type definitions
-
-#### `FormLabelPosition`
-
-```ts
-'top' | 'left' | 'inline';
-```
-
-#### `FormLabelAlign`
-
-```ts
-'left' | 'right';
-```

@@ -5,7 +5,7 @@ description: "Uilo design tokens: colors, spacing, typography, radii, shadows, a
 # @uilo/kit-tokens Design tokens
 
 - Package: `@uilo/kit-tokens`
-- Since: 1.0.0
+- Since: 1.0.1
 - Docs: https://uiloorg.github.io/kit/components/kit-tokens
 - Category: Commons
 
@@ -145,13 +145,13 @@ applyTokens(tokens: TokenOverrides, root?: HTMLElement): (() => void)
 #### `TokenOverrides`
 
 ```ts
-Partial<Record<TokenKey, string>> & Record<string, string | undefined>;
+(Partial<Record<TokenKey, string>>) & (Record<string, string | undefined>);
 ```
 
 #### `SetTokenOverrides`
 
 ```ts
-Partial<Record<TokenKey, string | null>> & Record<string, string | null | undefined>;
+(Partial<Record<TokenKey, string | null>>) & (Record<string, string | null | undefined>);
 ```
 
 #### `SetTokensOptions`

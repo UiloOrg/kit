@@ -5,7 +5,7 @@ description: "可拖拽的分割布局：水平或垂直分栏，支持初始尺
 # USplitter 分割面板
 
 - 包：`@uilo/kit-splitter`
-- 起始版本：1.0.0
+- 起始版本：1.0.1
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/splitter
 - 分类：布局
 

@@ -5,7 +5,7 @@ description: "在两个列表之间移动选项，支持搜索命中高亮与自
 # UTransfer 穿梭框
 
 - 包：`@uilo/kit-transfer`
-- 起始版本：1.0.0
+- 起始版本：1.0.1
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/transfer
 - 分类：表单
 

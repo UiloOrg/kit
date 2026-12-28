@@ -5,7 +5,7 @@ description: "File picker and drop zone with controlled list, type/size/count va
 # UUpload Upload
 
 - Package: `@uilo/kit-upload`
-- Since: 1.0.0
+- Since: 1.0.1
 - Docs: https://uiloorg.github.io/kit/components/upload
 - Category: Form
 

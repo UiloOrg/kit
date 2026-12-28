@@ -5,7 +5,7 @@ description: "前端运行时多语言：对象访问、ICU 格式化与 Vue 集
 # @uilo/kit-i18n 国际化
 
 - 包：`@uilo/kit-i18n`
-- 起始版本：1.0.0
+- 起始版本：1.0.1
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/kit-i18n
 - 分类：函数
 

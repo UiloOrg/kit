@@ -5,7 +5,7 @@ description: "页面居中加载块：固定居中、不锁滚动、不自动消
 # ULoadingBlock 加载块
 
 - 包：`@uilo/kit-loading-block`
-- 起始版本：1.0.0
+- 起始版本：1.0.1
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/loading-block
 - 分类：反馈
 

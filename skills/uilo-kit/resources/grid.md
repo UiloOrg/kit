@@ -5,7 +5,7 @@ description: "24-column responsive grid: rows control gutter, alignment and wrap
 # UGrid Grid
 
 - Package: `@uilo/kit-grid`
-- Since: 1.0.0
+- Since: 1.0.1
 - Docs: https://uiloorg.github.io/kit/components/grid
 - Category: Layout
 

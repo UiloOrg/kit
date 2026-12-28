@@ -5,7 +5,7 @@ description: "Popup primitive for mask, placement, transition, scroll lock and f
 # UPopup Popup
 
 - Package: `@uilo/kit-popup`
-- Since: 1.0.0
+- Since: 1.0.1
 - Docs: https://uiloorg.github.io/kit/components/popup
 - Category: Overlay
 
@@ -353,14 +353,6 @@ const second = ref(false);
 | `default` | —       | Panel content. |
 
 ### Type definitions
-
-#### `OverlayTarget`
-
-Overlay target: element, selector, or null for the default overlay container.
-
-```ts
-HTMLElement | string | null | undefined;
-```
 
 #### `PopupPosition`
 

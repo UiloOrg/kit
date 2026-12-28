@@ -5,7 +5,7 @@ description: "多行文本输入，支持自动高度、字数统计、尺寸、
 # UTextarea 多行输入
 
 - 包：`@uilo/kit-textarea`
-- 起始版本：1.0.0
+- 起始版本：1.0.1
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/textarea
 - 分类：表单
 

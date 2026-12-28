@@ -5,7 +5,7 @@ description: "悬浮、聚焦或点击时显示简短说明，支持 12 个方�
 # UTooltip 文字提示
 
 - 包：`@uilo/kit-tooltip`
-- 起始版本：1.0.0
+- 起始版本：1.0.1
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/tooltip
 - 分类：浮层
 
@@ -250,14 +250,6 @@ const open = ref(false);
 | `content` | —    | 自定义提示内容。 |
 
 ### 类型定义
-
-#### `OverlayTarget`
-
-浮层挂载目标：元素、选择器或 null（默认 overlay 容器）。
-
-```ts
-HTMLElement | string | null | undefined;
-```
 
 #### `TooltipPlacement`
 

@@ -5,7 +5,7 @@ description: "Global frontend configuration for Uilo: application config instanc
 # @uilo/kit-config Global config
 
 - Package: `@uilo/kit-config`
-- Since: 1.0.0
+- Since: 1.0.1
 - Docs: https://uiloorg.github.io/kit/components/kit-config
 - Category: Commons
 

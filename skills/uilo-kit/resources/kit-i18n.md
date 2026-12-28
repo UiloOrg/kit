@@ -5,7 +5,7 @@ description: "Frontend runtime i18n: object access, ICU formatting and Vue integ
 # @uilo/kit-i18n i18n
 
 - Package: `@uilo/kit-i18n`
-- Since: 1.0.0
+- Since: 1.0.1
 - Docs: https://uiloorg.github.io/kit/components/kit-i18n
 - Category: Functions
 

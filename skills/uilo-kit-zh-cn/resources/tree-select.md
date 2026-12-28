@@ -5,7 +5,7 @@ description: "从层级数据中选择单个或多个节点，支持搜索、路
 # UTreeSelect 树形选择器
 
 - 包：`@uilo/kit-tree-select`
-- 起始版本：1.0.0
+- 起始版本：1.0.1
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/tree-select
 - 分类：表单
 

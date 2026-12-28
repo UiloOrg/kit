@@ -5,7 +5,7 @@ description: "Constrains content to a fixed aspect ratio; height follows the con
 # UAspectRatio Aspect ratio
 
 - Package: `@uilo/kit-aspect-ratio`
-- Since: 1.0.0
+- Since: 1.0.1
 - Docs: https://uiloorg.github.io/kit/components/aspect-ratio
 - Category: Layout
 

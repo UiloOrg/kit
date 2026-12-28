@@ -5,7 +5,7 @@ description: "Combine a calendar and time columns in one panel to pick a date ti
 # UDateTimePicker Date Time Picker
 
 - Package: `@uilo/kit-date-time-picker`
-- Since: 1.0.0
+- Since: 1.0.1
 - Docs: https://uiloorg.github.io/kit/components/date-time-picker
 - Category: Form
 
@@ -965,35 +965,3 @@ Internal time columns configuration.
 | --------- | --------------------------------- | ------- | -------------------- |
 | `props?`  | `Partial<TimeColumnsProps>`       | `—`     | Time columns props.  |
 | `events?` | `EventHandlers<TimeColumnsEmits>` | `—`     | Time columns events. |
-
-#### `EventHandlers`
-
-```ts
-{
-  [K in keyof E]?: (...args: E[K] extends unknown[] ? E[K] : never) => void;
-}
-```
-
-#### `OverlayTarget`
-
-Overlay target: element, selector, or null for the default overlay container.
-
-```ts
-HTMLElement | string | null | undefined;
-```
-
-#### `Placement`
-
-Legacy side type kept for compatibility.
-
-```ts
-AnchorSide;
-```
-
-#### `AnchorSide`
-
-Side of the floating layer relative to its trigger.
-
-```ts
-'top' | 'bottom' | 'left' | 'right';
-```

@@ -5,7 +5,7 @@ description: "Generic canvas and image helpers: load images, render images from 
 # @uilo/kit-canvas Canvas
 
 - Package: `@uilo/kit-canvas`
-- Since: 1.0.0
+- Since: 1.0.1
 - Docs: https://uiloorg.github.io/kit/components/kit-canvas
 - Category: Functions
 

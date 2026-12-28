@@ -5,7 +5,7 @@ description: "Full-screen loading overlay with delay, minimum duration, scroll l
 # ULoadingOverlay Loading overlay
 
 - Package: `@uilo/kit-loading-overlay`
-- Since: 1.0.0
+- Since: 1.0.1
 - Docs: https://uiloorg.github.io/kit/components/loading-overlay
 - Category: Feedback
 

@@ -5,7 +5,7 @@ description: "统一受控与非受控状态，供 `v-model` 组件复用。"
 # @uilo/kit-use-controllable-state 受控状态
 
 - 包：`@uilo/kit-use-controllable-state`
-- 起始版本：1.0.0
+- 起始版本：1.0.1
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/kit-use-controllable-state
 - 分类：组合式函数
 

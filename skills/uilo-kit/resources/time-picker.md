@@ -5,7 +5,7 @@ description: "Pick hours, minutes and seconds with step, limits, range selection
 # UTimePicker Time Picker
 
 - Package: `@uilo/kit-time-picker`
-- Since: 1.0.0
+- Since: 1.0.1
 - Docs: https://uiloorg.github.io/kit/components/time-picker
 - Category: Form
 

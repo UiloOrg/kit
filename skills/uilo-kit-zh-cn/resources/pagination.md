@@ -5,7 +5,7 @@ description: "页码导航，支持总数、每页条数、受控页码、省略
 # UPagination 分页
 
 - 包：`@uilo/kit-pagination`
-- 起始版本：1.0.0
+- 起始版本：1.0.1
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/pagination
 - 分类：导航
 

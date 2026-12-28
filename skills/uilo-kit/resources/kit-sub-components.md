@@ -5,7 +5,7 @@ description: "Shared implementation for composite-component pass-through: merges
 # @uilo/kit-sub-components Sub-components pass-through
 
 - Package: `@uilo/kit-sub-components`
-- Since: 1.0.0
+- Since: 1.0.1
 - Docs: https://uiloorg.github.io/kit/components/kit-sub-components
 - Category: Commons
 

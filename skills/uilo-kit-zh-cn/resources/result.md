@@ -5,7 +5,7 @@ description: "统一展示空、信息、警告、错误、成功与加载状态
 # UResult 结果状态
 
 - 包：`@uilo/kit-result`
-- 起始版本：1.0.0
+- 起始版本：1.0.1
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/result
 - 分类：反馈
 

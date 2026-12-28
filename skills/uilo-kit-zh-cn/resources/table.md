@@ -5,7 +5,7 @@ description: "轻量数据表格，支持列宽、对齐、省略、排序、行
 # UTable 数据表格
 
 - 包：`@uilo/kit-table`
-- 起始版本：1.0.0
+- 起始版本：1.0.1
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/table
 - 分类：数据
 

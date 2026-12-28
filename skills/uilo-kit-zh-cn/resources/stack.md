@@ -5,7 +5,7 @@ description: "按方向排列子元素的弹性布局。"
 # UStack 堆叠布局
 
 - 包：`@uilo/kit-stack`
-- 起始版本：1.0.0
+- 起始版本：1.0.1
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/stack
 - 分类：布局
 

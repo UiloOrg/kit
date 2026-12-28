@@ -5,7 +5,7 @@ description: "按当前响应式方案转换传入尺寸：布局输出 `calc(n 
 # @uilo/kit-unit 响应式单位
 
 - 包：`@uilo/kit-unit`
-- 起始版本：1.0.0
+- 起始版本：1.0.1
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/kit-unit
 - 分类：函数
 

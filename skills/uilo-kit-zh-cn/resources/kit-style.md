@@ -5,7 +5,7 @@ description: "Uilo 初始化样式：引入 design tokens，默认只初始化 U
 # @uilo/kit-style 初始化样式
 
 - 包：`@uilo/kit-style`
-- 起始版本：1.0.0
+- 起始版本：1.0.1
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/kit-style
 - 分类：通用
 

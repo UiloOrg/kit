@@ -5,7 +5,7 @@ description: "Converts incoming sizes for the current responsive plan: layout us
 # @uilo/kit-unit Responsive units
 
 - Package: `@uilo/kit-unit`
-- Since: 1.0.0
+- Since: 1.0.1
 - Docs: https://uiloorg.github.io/kit/components/kit-unit
 - Category: Functions
 

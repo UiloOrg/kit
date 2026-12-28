@@ -5,7 +5,7 @@ description: "为组件生成稳定、可读、可用于 `label` / `aria-*` 关�
 # @uilo/kit-use-id 唯一 ID
 
 - 包：`@uilo/kit-use-id`
-- 起始版本：1.0.0
+- 起始版本：1.0.1
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/kit-use-id
 - 分类：组合式函数
 

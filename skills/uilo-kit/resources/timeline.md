@@ -5,7 +5,7 @@ description: "Show events in chronological order with left, right, alternate lay
 # UTimeline Timeline
 
 - Package: `@uilo/kit-timeline`
-- Since: 1.0.0
+- Since: 1.0.1
 - Docs: https://uiloorg.github.io/kit/components/timeline
 - Category: Data
 

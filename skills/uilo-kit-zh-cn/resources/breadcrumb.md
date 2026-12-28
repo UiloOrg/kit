@@ -5,7 +5,7 @@ description: "展示当前页面的层级路径。"
 # UBreadcrumb 面包屑
 
 - 包：`@uilo/kit-breadcrumb`
-- 起始版本：1.0.0
+- 起始版本：1.0.1
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/breadcrumb
 - 分类：导航
 

@@ -5,7 +5,7 @@ description: "以标签-值的形式展示多项只读信息，支持列数、�
 # UDescriptions 描述列表
 
 - 包：`@uilo/kit-descriptions`
-- 起始版本：1.0.0
+- 起始版本：1.0.1
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/descriptions
 - 分类：数据
 

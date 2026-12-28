@@ -5,7 +5,7 @@ description: "以时/分/秒列选择时间，支持步长、可选区间、范�
 # UTimePicker 时间选择器
 
 - 包：`@uilo/kit-time-picker`
-- 起始版本：1.0.0
+- 起始版本：1.0.1
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/time-picker
 - 分类：表单
 

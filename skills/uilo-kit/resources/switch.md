@@ -5,7 +5,7 @@ description: "Immediate boolean switch with controlled and uncontrolled state, l
 # USwitch Switch
 
 - Package: `@uilo/kit-switch`
-- Since: 1.0.0
+- Since: 1.0.1
 - Docs: https://uiloorg.github.io/kit/components/switch
 - Category: Form
 

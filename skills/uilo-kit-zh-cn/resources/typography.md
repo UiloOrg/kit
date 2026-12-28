@@ -5,7 +5,7 @@ description: "统一标题、正文、说明与代码的字号、行高、色调
 # UTypography 排版
 
 - 包：`@uilo/kit-typography`
-- 起始版本：1.0.0
+- 起始版本：1.0.1
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/typography
 - 分类：基础
 

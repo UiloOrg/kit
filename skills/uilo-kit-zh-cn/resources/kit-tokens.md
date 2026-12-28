@@ -5,7 +5,7 @@ description: "Uilo 的 design tokens：颜色、间距、字号、圆角、阴�
 # @uilo/kit-tokens 设计变量
 
 - 包：`@uilo/kit-tokens`
-- 起始版本：1.0.0
+- 起始版本：1.0.1
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/kit-tokens
 - 分类：通用
 
@@ -163,7 +163,7 @@ applyTokens(tokens: TokenOverrides, root?: HTMLElement): (() => void)
 返回恢复函数，适合局部或品牌覆盖。
 
 ```ts
-Partial<Record<TokenKey, string>> & Record<string, string | undefined>;
+(Partial<Record<TokenKey, string>>) & (Record<string, string | undefined>);
 ```
 
 #### `SetTokenOverrides`
@@ -171,7 +171,7 @@ Partial<Record<TokenKey, string>> & Record<string, string | undefined>;
 setTokens 的覆盖对象；值为 null 时移除覆盖。
 
 ```ts
-Partial<Record<TokenKey, string | null>> & Record<string, string | null | undefined>;
+(Partial<Record<TokenKey, string | null>>) & (Record<string, string | null | undefined>);
 ```
 
 #### `SetTokensOptions`

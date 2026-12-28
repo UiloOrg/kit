@@ -5,7 +5,7 @@ description: "页面级骨架布局：由页头、侧栏、主内容与页脚组
 # UAppShell 应用骨架
 
 - 包：`@uilo/kit-app-shell`
-- 起始版本：1.0.0
+- 起始版本：1.0.1
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/app-shell
 - 分类：布局
 

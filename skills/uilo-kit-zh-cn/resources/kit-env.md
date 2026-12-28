@@ -5,7 +5,7 @@ description: "浏览器与容器环境识别：移动端、iOS / Android、微�
 # @uilo/kit-env 环境信息
 
 - 包：`@uilo/kit-env`
-- 起始版本：1.0.0
+- 起始版本：1.0.1
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/kit-env
 - 分类：函数
 

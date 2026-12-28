@@ -5,7 +5,7 @@ description: "Boolean selection control with indeterminate, readonly, sizes, nat
 # UCheckbox Checkbox
 
 - Package: `@uilo/kit-checkbox`
-- Since: 1.0.0
+- Since: 1.0.1
 - Docs: https://uiloorg.github.io/kit/components/checkbox
 - Category: Form
 

@@ -5,7 +5,7 @@ description: "Uilo base styles: loads design tokens and initializes Uilo compone
 # @uilo/kit-style Base style
 
 - Package: `@uilo/kit-style`
-- Since: 1.0.0
+- Since: 1.0.1
 - Docs: https://uiloorg.github.io/kit/components/kit-style
 - Category: Commons
 

@@ -5,7 +5,7 @@ description: "单个单选项，支持受控与非受控、只读、必填、尺
 # URadio 单选框
 
 - 包：`@uilo/kit-radio`
-- 起始版本：1.0.0
+- 起始版本：1.0.1
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/radio
 - 分类：表单
 

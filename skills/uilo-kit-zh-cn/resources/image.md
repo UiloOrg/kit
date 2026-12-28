@@ -5,7 +5,7 @@ description: "带占位与失败回退的图片组件，支持填充方式、原
 # UImage 图片
 
 - 包：`@uilo/kit-image`
-- 起始版本：1.0.0
+- 起始版本：1.0.1
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/image
 - 分类：数据
 

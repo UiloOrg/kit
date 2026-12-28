@@ -5,7 +5,7 @@ description: "管理一组复选值，支持选项列表、自定义插槽、全
 # UCheckboxGroup 复选框组
 
 - 包：`@uilo/kit-checkbox-group`
-- 起始版本：1.0.0
+- 起始版本：1.0.1
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/checkbox-group
 - 分类：表单
 

@@ -5,7 +5,7 @@ description: "Select one or more nodes from hierarchical data with search, path 
 # UTreeSelect Tree Select
 
 - Package: `@uilo/kit-tree-select`
-- Since: 1.0.0
+- Since: 1.0.1
 - Docs: https://uiloorg.github.io/kit/components/tree-select
 - Category: Form
 

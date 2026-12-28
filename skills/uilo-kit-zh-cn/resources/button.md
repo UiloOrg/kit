@@ -5,7 +5,7 @@ description: "触发动作的基础控件，支持变体、尺寸、加载态与
 # UButton 按钮
 
 - 包：`@uilo/kit-button`
-- 起始版本：1.0.0
+- 起始版本：1.0.1
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/button
 - 分类：基础
 

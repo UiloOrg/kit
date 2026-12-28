@@ -5,7 +5,7 @@ description: "Single-line text input with sizes, native attributes, invalid stat
 # UInput Input
 
 - Package: `@uilo/kit-input`
-- Since: 1.0.0
+- Since: 1.0.1
 - Docs: https://uiloorg.github.io/kit/components/input
 - Category: Form
 

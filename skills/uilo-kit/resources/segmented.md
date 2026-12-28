@@ -5,7 +5,7 @@ description: "Switch quickly between a small set of mutually exclusive options w
 # USegmented Segmented
 
 - Package: `@uilo/kit-segmented`
-- Since: 1.0.0
+- Since: 1.0.1
 - Docs: https://uiloorg.github.io/kit/components/segmented
 - Category: Navigation
 

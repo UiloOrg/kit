@@ -5,7 +5,7 @@ description: "按时间顺序展示事件，支持左右与交替布局、倒序
 # UTimeline 时间轴
 
 - 包：`@uilo/kit-timeline`
-- 起始版本：1.0.0
+- 起始版本：1.0.1
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/timeline
 - 分类：数据
 

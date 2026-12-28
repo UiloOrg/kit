@@ -5,7 +5,7 @@ description: "Wraps an async click / submit action with concurrency deduplicatio
 # @uilo/kit-use-async-action Async action
 
 - Package: `@uilo/kit-use-async-action`
-- Since: 1.0.0
+- Since: 1.0.1
 - Docs: https://uiloorg.github.io/kit/components/kit-use-async-action
 - Category: Hooks
 

@@ -5,7 +5,7 @@ description: "Inject external scripts at runtime: deduplicates by URL, supports 
 # @uilo/kit-script Script loader
 
 - Package: `@uilo/kit-script`
-- Since: 1.0.0
+- Since: 1.0.1
 - Docs: https://uiloorg.github.io/kit/components/kit-script
 - Category: Functions
 

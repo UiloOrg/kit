@@ -5,7 +5,7 @@ description: "A single navigation entry for Vue 3 apps: `push / replace / go / b
 # @uilo/kit-navigation Navigation
 
 - Package: `@uilo/kit-navigation`
-- Since: 1.0.0
+- Since: 1.0.1
 - Docs: https://uiloorg.github.io/kit/components/kit-navigation
 - Category: Functions
 
@@ -383,7 +383,7 @@ new PreventError(reason: unknown, message?: string)
 
 ```ts
 (to: ResolvedLocation, from: ResolvedLocation, ctx: NavigationContext) =>
-  ResolvedLocation | false | Promise<ResolvedLocation | false>;
+  ResolvedLocation | false | (Promise<ResolvedLocation | false>);
 ```
 
 #### `NavigationStrategy`

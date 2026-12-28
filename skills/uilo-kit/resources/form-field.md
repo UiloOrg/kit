@@ -5,7 +5,7 @@ description: "Container combining label, hint, error and control."
 # UFormField Form field
 
 - Package: `@uilo/kit-form-field`
-- Since: 1.0.0
+- Since: 1.0.1
 - Docs: https://uiloorg.github.io/kit/components/form-field
 - Category: Form
 
@@ -234,17 +234,3 @@ const callback = ref('');
 | `default` | `describedBy: string`<br>`labelledBy: string`<br>`invalid: boolean`<br>`required: boolean`<br>`disabled: boolean` | Form control; scope exposes describedBy, labelledBy, invalid, required and disabled. |
 | `label`   | —                                                                                                                 | —                                                                                    |
 | `message` | —                                                                                                                 | —                                                                                    |
-
-### Type definitions
-
-#### `FormLabelPosition`
-
-```ts
-'top' | 'left' | 'inline';
-```
-
-#### `FormLabelAlign`
-
-```ts
-'left' | 'right';
-```

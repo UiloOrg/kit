@@ -24,7 +24,7 @@
     "format": "prettier --write .",
     "prepare": "simple-git-hooks",
     "format:check": "prettier --check .",
-    "ci": "uilo-ci",
+    "ci": "pnpm components:build && uilo-ci",
     "test:rules": "uilo-agents-md check --only rules,agents,components --categories basic,form,feedback,layout,navigation,overlay,data && node scripts/sync-components.mjs --check && node scripts/gen-skill.mjs --check && node scripts/check-global-pseudo.mjs",
     "skill:gen": "node scripts/gen-skill.mjs",
     "skill:check": "node scripts/gen-skill.mjs --check",
@@ -44,7 +44,7 @@
     "sync:components": "node scripts/sync-components.mjs",
     "check:components": "node scripts/sync-components.mjs --check",
     "test:scripts": "node --test tests/scripts/*.test.mjs",
-    "units:check": "uilo-validate-units --root packages --tokens packages/commons/tokens/src/styles/tokens.css",
+    "units:check": "node node_modules/@uilo/config/src/lint/scripts/validate-units.mjs --root packages --tokens packages/commons/tokens/src/styles/tokens.css",
     "docs:readmes": "node scripts/sync-readmes.mjs",
     "check:global-pseudo": "node scripts/check-global-pseudo.mjs"
   },

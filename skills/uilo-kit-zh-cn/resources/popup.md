@@ -5,7 +5,7 @@ description: "独立淡入淡出遮罩、位置、过渡、滚动锁与焦点管
 # UPopup 弹层
 
 - 包：`@uilo/kit-popup`
-- 起始版本：1.0.0
+- 起始版本：1.0.1
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/popup
 - 分类：浮层
 
@@ -351,14 +351,6 @@ const second = ref(false);
 | `default` | —    | 面板内容。 |
 
 ### 类型定义
-
-#### `OverlayTarget`
-
-浮层挂载目标：元素、选择器或 null（默认 overlay 容器）。
-
-```ts
-HTMLElement | string | null | undefined;
-```
 
 #### `PopupPosition`
 

@@ -5,7 +5,7 @@ description: "Short hint on hover, focus or click with 12 placements, arrow, del
 # UTooltip Tooltip
 
 - Package: `@uilo/kit-tooltip`
-- Since: 1.0.0
+- Since: 1.0.1
 - Docs: https://uiloorg.github.io/kit/components/tooltip
 - Category: Overlay
 
@@ -257,14 +257,6 @@ const open = ref(false);
 | `content` | —       | Custom tooltip content. |
 
 ### Type definitions
-
-#### `OverlayTarget`
-
-Overlay target: element, selector, or null for the default overlay container.
-
-```ts
-HTMLElement | string | null | undefined;
-```
 
 #### `TooltipPlacement`
 

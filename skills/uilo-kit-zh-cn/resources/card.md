@@ -5,7 +5,7 @@ description: "内容分组容器，支持头部、操作、封面、主体与底
 # UCard 卡片
 
 - 包：`@uilo/kit-card`
-- 起始版本：1.0.0
+- 起始版本：1.0.1
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/card
 - 分类：布局
 

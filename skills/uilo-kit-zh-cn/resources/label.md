@@ -5,7 +5,7 @@ description: "表单字段的说明标签。"
 # ULabel 标签
 
 - 包：`@uilo/kit-label`
-- 起始版本：1.0.0
+- 起始版本：1.0.1
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/label
 - 分类：表单
 

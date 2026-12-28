@@ -5,7 +5,7 @@ description: "轻量分类与状态标记，支持语义色、尺寸、可关闭
 # UTag 标签
 
 - 包：`@uilo/kit-tag`
-- 起始版本：1.0.0
+- 起始版本：1.0.1
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/tag
 - 分类：基础
 

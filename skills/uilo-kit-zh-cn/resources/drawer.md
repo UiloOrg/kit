@@ -5,7 +5,7 @@ description: "从四边滑出的面板，支持自定义尺寸、非模态、头
 # UDrawer 抽屉
 
 - 包：`@uilo/kit-drawer`
-- 起始版本：1.0.0
+- 起始版本：1.0.1
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/drawer
 - 分类：浮层
 

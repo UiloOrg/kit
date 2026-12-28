@@ -5,7 +5,7 @@ description: "Icon container with consistent sizing and accessibility, bundling 
 # UIcon Icon
 
 - Package: `@uilo/kit-icon`
-- Since: 1.0.0
+- Since: 1.0.1
 - Docs: https://uiloorg.github.io/kit/components/icon
 - Category: Basic
 

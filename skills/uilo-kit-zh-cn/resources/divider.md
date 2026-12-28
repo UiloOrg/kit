@@ -5,7 +5,7 @@ description: "分隔内容区域，支持文本、线型、对齐与间距。"
 # UDivider 分割线
 
 - 包：`@uilo/kit-divider`
-- 起始版本：1.0.0
+- 起始版本：1.0.1
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/divider
 - 分类：布局
 

@@ -5,7 +5,7 @@ description: "Floating panel triggered by click or hover."
 # UPopover Popover
 
 - Package: `@uilo/kit-popover`
-- Since: 1.0.0
+- Since: 1.0.2
 - Docs: https://uiloorg.github.io/kit/components/popover
 - Category: Overlay
 
@@ -85,34 +85,10 @@ const open = ref(false);
 
 ### Type definitions
 
-#### `OverlayTarget`
-
-Overlay target: element, selector, or null for the default overlay container.
-
-```ts
-HTMLElement | string | null | undefined;
-```
-
-#### `Placement`
-
-Legacy side type kept for compatibility.
-
-```ts
-AnchorSide;
-```
-
 #### `PopoverTrigger`
 
 Trigger mode.
 
 ```ts
 'click' | 'hover';
-```
-
-#### `AnchorSide`
-
-Side of the floating layer relative to its trigger.
-
-```ts
-'top' | 'bottom' | 'left' | 'right';
 ```

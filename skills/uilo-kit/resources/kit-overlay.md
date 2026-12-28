@@ -5,7 +5,7 @@ description: "Overlay positioning and close behavior."
 # @uilo/kit-overlay Overlay base
 
 - Package: `@uilo/kit-overlay`
-- Since: 1.0.0
+- Since: 1.0.1
 - Docs: https://uiloorg.github.io/kit/components/kit-overlay
 - Category: Functions
 

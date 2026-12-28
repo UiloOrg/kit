@@ -5,7 +5,7 @@ description: "Image with placeholder and error fallback, fit modes, native lazy 
 # UImage Image
 
 - Package: `@uilo/kit-image`
-- Since: 1.0.0
+- Since: 1.0.1
 - Docs: https://uiloorg.github.io/kit/components/image
 - Category: Data
 

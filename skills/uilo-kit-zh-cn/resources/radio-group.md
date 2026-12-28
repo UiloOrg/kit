@@ -5,7 +5,7 @@ description: "一组互斥的单选项，支持受控与非受控、只读、必
 # URadioGroup 单选组
 
 - 包：`@uilo/kit-radio-group`
-- 起始版本：1.0.0
+- 起始版本：1.0.1
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/radio-group
 - 分类：表单
 

@@ -5,7 +5,7 @@ description: "Hierarchical data with expand, select and check, parent-child link
 # UTree Tree
 
 - Package: `@uilo/kit-tree`
-- Since: 1.0.0
+- Since: 1.0.1
 - Docs: https://uiloorg.github.io/kit/components/tree
 - Category: Data
 

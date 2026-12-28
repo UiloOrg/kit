@@ -5,7 +5,7 @@ description: "在固定分值范围内打分，支持半星、只读、禁用、
 # URate 评分
 
 - 包：`@uilo/kit-rate`
-- 起始版本：1.0.0
+- 起始版本：1.0.1
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/rate
 - 分类：表单
 

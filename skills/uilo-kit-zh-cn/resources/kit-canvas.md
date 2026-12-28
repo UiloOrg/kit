@@ -5,7 +5,7 @@ description: "canvas 与图片的通用能力：加载图片、按 JSON 配置�
 # @uilo/kit-canvas 画布
 
 - 包：`@uilo/kit-canvas`
-- 起始版本：1.0.0
+- 起始版本：1.0.1
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/kit-canvas
 - 分类：函数
 

@@ -5,7 +5,7 @@ description: "Move options between two lists with search highlighting and custom
 # UTransfer Transfer
 
 - Package: `@uilo/kit-transfer`
-- Since: 1.0.0
+- Since: 1.0.1
 - Docs: https://uiloorg.github.io/kit/components/transfer
 - Category: Form
 

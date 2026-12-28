@@ -5,7 +5,7 @@ description: "Fullscreen image viewer with pinch and wheel zoom, rotate, swipe a
 # UImageViewer Image viewer
 
 - Package: `@uilo/kit-image-viewer`
-- Since: 1.0.0
+- Since: 1.0.1
 - Docs: https://uiloorg.github.io/kit/components/image-viewer
 - Category: Overlay
 
@@ -387,11 +387,3 @@ Internal carousel configuration.
 | --------- | ------------------------------ | ------- | ------------------------------------------------------------------------------------------ |
 | `props?`  | `Partial<CarouselProps>`       | `—`     | Carousel props; `items`, `index`, `indicators`, and `arrows` are controlled by the viewer. |
 | `events?` | `EventHandlers<CarouselEmits>` | `—`     | Carousel events.                                                                           |
-
-#### `EventHandlers`
-
-```ts
-{
-  [K in keyof E]?: (...args: E[K] extends unknown[] ? E[K] : never) => void;
-}
-```

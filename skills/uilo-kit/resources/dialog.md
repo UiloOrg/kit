@@ -5,7 +5,7 @@ description: "Modal dialog with sizes, backdrop and Escape dismissal, focus mana
 # UDialog Dialog
 
 - Package: `@uilo/kit-dialog`
-- Since: 1.0.0
+- Since: 1.0.1
 - Docs: https://uiloorg.github.io/kit/components/dialog
 - Category: Overlay
 
@@ -509,14 +509,6 @@ const lastEvent = ref('');
 
 ### Type definitions
 
-#### `OverlayTarget`
-
-Overlay target: element, selector, or null for the default overlay container.
-
-```ts
-HTMLElement | string | null | undefined;
-```
-
 #### `SubComponents`
 
 Internal component configuration.
@@ -533,14 +525,6 @@ Internal popup configuration.
 | --------- | --------------------------- | ------- | ------------- |
 | `props?`  | `Partial<PopupProps>`       | `—`     | Popup props.  |
 | `events?` | `EventHandlers<PopupEmits>` | `—`     | Popup events. |
-
-#### `EventHandlers`
-
-```ts
-{
-  [K in keyof E]?: (...args: E[K] extends unknown[] ? E[K] : never) => void;
-}
-```
 
 #### `DialogMessage`
 

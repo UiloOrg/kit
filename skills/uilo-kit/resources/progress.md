@@ -5,7 +5,7 @@ description: "Shows task completion progress with determinate/indeterminate, str
 # UProgress Progress
 
 - Package: `@uilo/kit-progress`
-- Since: 1.0.0
+- Since: 1.0.1
 - Docs: https://uiloorg.github.io/kit/components/progress
 - Category: Feedback
 

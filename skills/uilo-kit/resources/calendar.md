@@ -5,7 +5,7 @@ description: "A single-month date panel with single and range selection, min/max
 # UCalendar Calendar
 
 - Package: `@uilo/kit-calendar`
-- Since: 1.0.0
+- Since: 1.0.1
 - Docs: https://uiloorg.github.io/kit/components/calendar
 - Category: Form
 

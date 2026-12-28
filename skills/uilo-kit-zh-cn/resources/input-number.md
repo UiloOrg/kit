@@ -5,7 +5,7 @@ description: "按固定步长增减数值，支持边界、精度、对齐、校
 # UInputNumber 数字输入框
 
 - 包：`@uilo/kit-input-number`
-- 起始版本：1.0.0
+- 起始版本：1.0.1
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/input-number
 - 分类：表单
 

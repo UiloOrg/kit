@@ -5,7 +5,7 @@ description: "突出展示关键指标，支持千分位、精度、前后缀、
 # UStatistic 统计数值
 
 - 包：`@uilo/kit-statistic`
-- 起始版本：1.0.0
+- 起始版本：1.0.1
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/statistic
 - 分类：数据
 

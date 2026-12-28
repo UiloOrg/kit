@@ -5,7 +5,7 @@ description: "表单容器：统一字段布局与标签位置，提供原生校
 # UForm 表单
 
 - 包：`@uilo/kit-form`
-- 起始版本：1.0.0
+- 起始版本：1.0.1
 - 文档：https://uiloorg.github.io/kit/zh-CN/components/form
 - 分类：表单
 
@@ -300,21 +300,3 @@ const reset = (): void => {
 | 插槽      | 参数 | 说明       |
 | --------- | ---- | ---------- |
 | `default` | —    | 表单字段。 |
-
-### 类型定义
-
-#### `FormLabelPosition`
-
-表单标签位置：上下、左右、行内。
-
-```ts
-'top' | 'left' | 'inline';
-```
-
-#### `FormLabelAlign`
-
-表单标签对齐方式。
-
-```ts
-'left' | 'right';
-```
