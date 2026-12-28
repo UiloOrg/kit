@@ -150,7 +150,7 @@
     "@uilo/cli-agents-md": "^1.0.0",
     "@uilo/cli-skeleton": "^1.0.0",
     "@uilo/config": "^1.0.0",
-    "@uilo/docs-theme": "^1.0.0",
+    "@uilo/docs-theme": "^1.0.1",
     "@uilo/test-utils": "^1.0.0",
     "@vitejs/plugin-vue": "^5.2.1",
     "@vitest/browser": "2.1.9",
