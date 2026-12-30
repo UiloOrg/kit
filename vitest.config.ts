@@ -14,6 +14,7 @@ export default defineConfig({
       provider: 'playwright',
       name: 'chromium',
       headless: true,
+      fileParallelism: false,
       screenshotFailures: false,
       providerOptions: {
         launch: { channel: 'chromium' },
