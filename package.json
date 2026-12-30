@@ -46,7 +46,9 @@
     "test:scripts": "node --test tests/scripts/*.test.mjs",
     "units:check": "node node_modules/@uilo/config/src/lint/scripts/validate-units.mjs --root packages --tokens packages/commons/tokens/src/styles/tokens.css",
     "docs:readmes": "node scripts/sync-readmes.mjs",
-    "check:global-pseudo": "node scripts/check-global-pseudo.mjs"
+    "check:global-pseudo": "node scripts/check-global-pseudo.mjs",
+    "prepack": "pnpm run build",
+    "prepublishOnly": "pnpm test"
   },
   "dependencies": {
     "@uilo/kit-alert": "^1.0.0",
@@ -177,7 +179,8 @@
     "@uilo/i18n": "^1.0.0"
   },
   "simple-git-hooks": {
-    "pre-commit": "pnpm exec lint-staged && node scripts/sync-components.mjs --check"
+    "pre-commit": "pnpm exec lint-staged && node scripts/sync-components.mjs --check && node -e \"const {execFileSync}=require('node:child_process');const s=execFileSync('git',['show',':AGENTS.md'],{encoding:'utf8'});if(!s.includes('[BOOTSTRAP.md]'))process.exit(1)\"",
+    "pre-push": "pnpm run ci"
   },
   "engines": {
     "node": ">=24"
