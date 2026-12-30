@@ -15,6 +15,9 @@ export default defineConfig({
       name: 'chromium',
       headless: true,
       screenshotFailures: false,
+      providerOptions: {
+        launch: { channel: 'chromium' },
+      },
     },
     server: {
       deps: {
