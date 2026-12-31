@@ -5,6 +5,7 @@ coverage
 pnpm-lock.yaml
 **/docs/agents
 **/docs/agents.local
+**/docs/agents.custom
 **/tests/artifacts
 tests/artifacts
 packages/commons/tokens/docs/tokens.md
