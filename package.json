@@ -148,13 +148,13 @@
   },
   "devDependencies": {
     "@lezer/highlight": "^1.2.0",
-    "@playwright/test": "^1.49.1",
+    "@playwright/test": "^1.66.0",
     "@shikijs/themes": "^2.5.0",
-    "@uilo/cli-ci": "^1.0.0",
-    "@uilo/cli-press": "^1.0.0",
-    "@uilo/cli-agents-md": "^1.0.0",
+    "@uilo/cli-ci": "^1.1.0",
+    "@uilo/cli-press": "^1.1.0",
+    "@uilo/cli-agents-md": "^1.2.0",
     "@uilo/cli-skeleton": "^1.0.0",
-    "@uilo/config": "^1.0.0",
+    "@uilo/config": "^1.2.0",
     "@uilo/docs-theme": "^1.0.1",
     "@uilo/test-utils": "^1.0.0",
     "@vitejs/plugin-vue": "^5.2.1",
@@ -167,7 +167,7 @@
     "esbuild": "^0.24.2",
     "eslint": "^9.17.0",
     "lint-staged": "^15.2.11",
-    "playwright": "1.65.1",
+    "playwright": "1.66.0",
     "prettier": "^3.4.2",
     "shiki": "^2.5.0",
     "simple-git-hooks": "^2.11.1",
@@ -179,8 +179,8 @@
     "vue": "3.5.13",
     "vue-router": "^4.5.0",
     "@number-flow/vue": "^0.5.2",
-    "@uilo/i18n": "^1.0.0",
-    "@uilo/cli-publish": "^1.0.0"
+    "@uilo/i18n": "^1.1.0",
+    "@uilo/cli-publish": "^1.1.0"
   },
   "simple-git-hooks": {
     "pre-commit": "pnpm exec lint-staged && node scripts/sync-components.mjs --check && pnpm exec uilo-agents-md check --only bootstrap",
