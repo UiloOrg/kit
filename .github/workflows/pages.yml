@@ -1,7 +1,9 @@
 name: pages
 
 on:
-  push:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
     branches: [main]
   workflow_dispatch:
 
@@ -15,29 +17,19 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          submodules: true
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: pnpm
-          cache-dependency-path: .github/pages-deps/pnpm-lock.yaml
-      - run: pnpm --dir .github/pages-deps install --ignore-workspace --frozen-lockfile --ignore-scripts
-      - run: |
-          ln -s "$PWD/.github/pages-deps/node_modules" node_modules
-          node scripts/lib/docs-pipeline.mjs
-          ./node_modules/.bin/vitepress build docs
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: docs/.vitepress/dist
-      - id: deployment
-        uses: actions/deploy-pages@v4
+  pages:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    uses: UiloOrg/ci-workflows/.github/workflows/pages-deploy.yml@6f93b7a46f3772affbad3acd9206de42865fca0e
+    secrets: inherit
+    with:
+      ci-ref: 6f93b7a46f3772affbad3acd9206de42865fca0e
+      project-name: kit
+      install-command: ''
+      build-command: |
+        set -euo pipefail
+        pnpm --dir .github/pages-deps install --ignore-workspace --frozen-lockfile --ignore-scripts
+        ln -s "$PWD/.github/pages-deps/node_modules" node_modules
+        node scripts/lib/docs-pipeline.mjs
+        ./node_modules/.bin/vitepress build docs
+      artifact-path: docs/.vitepress/dist
+      submodules: recursive

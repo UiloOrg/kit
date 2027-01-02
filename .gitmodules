@@ -400,7 +400,6 @@
 [submodule "docs/agents.custom/frontend"]
 	path = docs/agents.custom/frontend
 	url = https://github.com/UiloOrg/agent-rules-frontend-custom.git
-	update = none
 
 [submodule "docs/agents.custom/workspace"]
 	path = docs/agents.custom/workspace

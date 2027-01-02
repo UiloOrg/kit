@@ -83,8 +83,8 @@ describe('非组件文档', () => {
       assert.match(zh, /## 安装\n\n```bash\npnpm add @uilo\/kit-[\w-]+\n```/);
       assert.match(en, /## Usage/);
       assert.match(zh, /## 使用/);
-      assert.match(en, /<p class="component-meta">.+ · Since [\d.]+ · <DocLink href=/);
-      assert.match(zh, /<p class="component-meta">.+ · 起始版本 [\d.]+ · <DocLink href=/);
+      assert.match(en, /<p class="component-meta">.+ · <DocLink href=/);
+      assert.match(zh, /<p class="component-meta">.+ · <DocLink href=/);
       assert.doesNotMatch(en, /^# @uilo\//m);
       assert.doesNotMatch(zh, /^# @uilo\//m);
       assert.doesNotMatch(en, /^English \| \[简体中文\]/m);

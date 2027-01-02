@@ -354,11 +354,3 @@ Internal loading overlay configuration.
 | --------- | ------------------------------------ | ------- | ----------------------- |
 | `props?`  | `Partial<LoadingOverlayProps>`       | `—`     | Loading overlay props.  |
 | `events?` | `EventHandlers<LoadingOverlayEmits>` | `—`     | Loading overlay events. |
-
-#### `EventHandlers`
-
-```ts
-{
-  [K in keyof E]?: (...args: E[K] extends unknown[] ? E[K] : never) => void;
-}
-```

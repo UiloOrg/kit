@@ -971,11 +971,3 @@ Internal icon configuration.
 | -------- | ------------------------------------------- | ------- | ----------- |
 | `props?` | `Partial<IconProps>`                        | `—`     | —           |
 | `slots?` | `{     default?: IconSlots['default'];   }` | `—`     | —           |
-
-#### `EventHandlers`
-
-```ts
-{
-  [K in keyof E]?: (...args: E[K] extends unknown[] ? E[K] : never) => void;
-}
-```
