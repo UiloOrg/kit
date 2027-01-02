@@ -24,8 +24,11 @@
     "format": "prettier --write .",
     "prepare": "simple-git-hooks",
     "format:check": "prettier --check .",
-    "ci": "pnpm components:build && uilo-ci",
+    "ci": "pnpm components:build && pnpm test:scripts && uilo-ci",
     "test:rules": "uilo-agents-md check --only rules,agents,components --categories basic,form,feedback,layout,navigation,overlay,data && node scripts/sync-components.mjs --check && node scripts/gen-skill.mjs --check && node scripts/check-global-pseudo.mjs",
+    "test:docs": "node scripts/docs-coverage.mjs --check && node scripts/check-tokens.mjs && node scripts/check-focus-ring.mjs && node node_modules/@uilo/cli-agents-md/src/cli.mjs check --only sub-components --root .",
+    "test:tokens": "node packages/commons/tokens/scripts/generate-token-types.mjs --check && node scripts/check-tokens.mjs && node scripts/check-focus-ring.mjs",
+    "verify:components": "node scripts/verify-component-install.mjs",
     "skill:gen": "node scripts/gen-skill.mjs",
     "skill:check": "node scripts/gen-skill.mjs --check",
     "docs:gen": "node scripts/lib/docs-pipeline.mjs",
@@ -48,7 +51,7 @@
     "docs:readmes": "node scripts/sync-readmes.mjs",
     "check:global-pseudo": "node scripts/check-global-pseudo.mjs",
     "prepack": "pnpm run build",
-    "prepublishOnly": "pnpm test"
+    "prepublishOnly": "uilo-release prepublish-guard"
   },
   "dependencies": {
     "@uilo/kit-alert": "^1.0.0",
@@ -176,7 +179,8 @@
     "vue": "3.5.13",
     "vue-router": "^4.5.0",
     "@number-flow/vue": "^0.5.2",
-    "@uilo/i18n": "^1.0.0"
+    "@uilo/i18n": "^1.0.0",
+    "@uilo/cli-publish": "^1.0.0"
   },
   "simple-git-hooks": {
     "pre-commit": "pnpm exec lint-staged && node scripts/sync-components.mjs --check && pnpm exec uilo-agents-md check --only bootstrap",
